@@ -149,9 +149,8 @@ export default function HeroSection({ heroStats = DEFAULT_HERO_STATS }: HeroSect
                 fontWeight: 800,
               }}
             >
-              Your Global Trusted<br />
-              <span className="text-gradient-hyperdrive" style={{ display: 'inline-block' }}>Academic &amp; Project</span><br />
-              <span className="text-color-changing-fire" style={{ display: 'inline-block' }}>Execution Companion</span>
+              <span className="text-color-changing-cyan">Your Trusted</span><br />
+              <span className="text-color-changing-fire">Work Companion</span>
             </h1>
 
             {/* Tagline with color shifting animation */}
