@@ -11,7 +11,7 @@ export default function HeroSection() {
   return (
     <>
       <section
-        aria-label="Hero — Global Project Solutions & Expert Guidance"
+        aria-label="Hero — Your Vision. Our Expertise. Your Success."
         className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-white"
       >
         {/* Visible dot-dot background pattern */}
@@ -46,45 +46,60 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-slate-50/90 hover:bg-slate-100/90 border border-slate-200/90 text-[11px] sm:text-xs font-semibold text-slate-700 mb-6 shadow-2xs backdrop-blur-md transition-all duration-200 hover:scale-[1.02] max-w-full text-center"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-indigo-50/90 hover:bg-indigo-100/80 border border-indigo-200 text-[11px] sm:text-xs font-semibold text-indigo-700 mb-6 shadow-2xs backdrop-blur-md transition-all duration-200 hover:scale-[1.02] max-w-full text-center"
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
               </span>
-              <span>Global Academic &amp; Technical Project Solutions • 24/7 Expert Support</span>
+              <span>India&apos;s First Project Solutions Company Where Education Meets Execution</span>
             </motion.div>
 
             {/* Main Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.14] mb-5"
-              style={{ color: '#0f172a' }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.14] mb-4"
+              style={{ color: "#0f172a" }}
             >
-              Get Your Projects Built by Experts.{' '}
+              Your Vision. Our Expertise.{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 bg-clip-text text-transparent block sm:inline mt-1">
-                Learn How It’s Done.
+                Your Success.
               </span>
             </motion.h1>
 
-            {/* Sub-text: Strictly professional English */}
-            <motion.p
+            {/* Sub-heading / Slogan */}
+            <motion.h2
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
+              className="text-lg sm:text-2xl font-bold text-indigo-600 mb-5 tracking-tight"
+            >
+              Hum Hai Aapke Saarthi — Your Trusted Partner.
+            </motion.h2>
+
+            {/* Sub-text Paragraphs */}
+            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-              className="text-base sm:text-xl leading-relaxed max-w-3xl mx-auto mb-8 font-normal"
-              style={{ color: '#334155' }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              className="space-y-3.5 max-w-3xl mx-auto mb-8 text-base sm:text-lg md:text-xl leading-relaxed font-normal"
+              style={{ color: "#334155" }}
             >
-              End-to-end engineering, research, and technical delivery paired with 1-on-1 walkthroughs.
-            </motion.p>
+              <p>
+                Have an idea to build, a project to complete, or a skill to develop? Karya Saarthi is your partner in academic guidance, research support, software development, and digital solutions.
+              </p>
+              <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed font-normal">
+                We bring technical expertise and practical guidance together to help you turn your ideas into meaningful outcomes—with greater clarity, confidence, and control at every step.
+              </p>
+            </motion.div>
 
             {/* Trust points with checkmarks */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25, ease: 'easeOut' }}
+              transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
               className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-600 font-medium mb-10"
             >
               <span className="inline-flex items-center gap-1.5">
@@ -101,11 +116,11 @@ export default function HeroSection() {
               </span>
             </motion.div>
 
-            {/* CTA Buttons with spring interactions */}
+            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
               className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6"
             >
               <button
@@ -113,16 +128,16 @@ export default function HeroSection() {
                 onClick={() => setEstimateOpen(true)}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
               >
-                <span>Get Free Quote Now</span>
+                <span>Start Your Project</span>
                 <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
               </button>
 
               <Link
                 href="/#services"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50/90 text-slate-900 font-semibold text-sm border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
-                style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
+                style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
               >
-                <span style={{ color: '#0f172a' }}>Explore Our Services</span>
+                <span style={{ color: "#0f172a" }}>Explore Our Services</span>
               </Link>
             </motion.div>
 

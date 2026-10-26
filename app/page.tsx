@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Karya Saarthi — Technology Solutions & Expert Guidance',
     description:
-      'Get your projects built by experts. Learn how it’s done. Academic research, web development & digital solutions.',
+      'Your Vision. Our Expertise. Your Success. Hum Hai Aapke Saarthi — Your Trusted Partner.',
     images: ['/og-image.png'],
   },
 }
