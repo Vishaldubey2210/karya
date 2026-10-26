@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
@@ -205,7 +205,7 @@ export default function ChatbotPage() {
                     {m.text.split('\n').map((line, lIdx) => {
                       // Parse links [Label](URL)
                       const linkRegex = /\[(.*?)\]\((.*?)\)/g
-                      const parts = []
+                      const parts: React.ReactNode[] = []
                       let lastIndex = 0
                       let match
 

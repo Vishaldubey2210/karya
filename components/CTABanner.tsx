@@ -1,98 +1,94 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
+import EstimateModal from './EstimateModal'
 
 export default function CTABanner() {
+  const [estimateOpen, setEstimateOpen] = useState(false)
+
   return (
-    <section style={{
-      padding: 'var(--space-section) var(--space-xl)',
-      backgroundColor: 'var(--color-surface-1)',
-      borderTop: '1px solid var(--color-hairline-soft)',
-      borderBottom: '1px solid var(--color-hairline-soft)',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      {/* Background gradient accent */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 70% 80% at 50% 110%, rgba(106,76,245,0.12) 0%, transparent 70%)',
-      }} />
-      <div aria-hidden="true" style={{
-        position: 'absolute', top: -60, right: -60, width: 320, height: 320,
-        borderRadius: '50%', backgroundColor: 'rgba(0,153,255,0.04)',
-        pointerEvents: 'none',
-      }} />
+    <>
+      <section
+        aria-label="Final Call to Action"
+        className="relative py-20 md:py-28 bg-white text-center border-b border-slate-200 overflow-hidden"
+      >
+        {/* Ambient radial glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          style={{
+            backgroundImage: `radial-gradient(#0f172a 1px, transparent 1px)`,
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-indigo-100/50 via-purple-100/30 to-pink-50/20 blur-3xl pointer-events-none rounded-full"
+        />
 
-      <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
+        <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50/90 border border-indigo-100 px-3.5 py-1 rounded-full shadow-2xs backdrop-blur-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+              <span>Begin Your Journey</span>
+            </span>
 
-        {/* Badge */}
-        <span style={{
-          display: 'inline-block', fontSize: 11, fontWeight: 700,
-          letterSpacing: '0.1em', textTransform: 'uppercase',
-          padding: '4px 12px', borderRadius: 'var(--radius-pill)',
-          backgroundColor: 'rgba(0,153,255,0.08)', color: 'var(--color-accent-blue)',
-          border: '1px solid rgba(0,153,255,0.18)', marginBottom: 24,
-        }}>
-          Get Started Today
-        </span>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-5 mb-4 leading-tight"
+              style={{ color: '#0f172a' }}
+            >
+              Ready to Move Your Project Forward?
+            </h2>
 
-        <h2 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(28px, 4vw, 52px)',
-          fontWeight: 700,
-          color: 'var(--color-ink)',
-          letterSpacing: '-2px',
-          marginBottom: 16,
-          lineHeight: 1.05,
-        }}>
-          Ready to Get Started?
-        </h2>
+            <p
+              className="text-base sm:text-lg text-slate-700 leading-relaxed mb-10 font-normal max-w-xl mx-auto"
+              style={{ color: '#334155' }}
+            >
+              Share your requirements and let our team help you explore the right next steps with structured execution.
+            </p>
 
-        <p style={{
-          fontSize: 16, color: 'var(--color-ink-muted)',
-          maxWidth: 480, margin: '0 auto 40px',
-          lineHeight: 1.65,
-        }}>
-          Join 500+ satisfied clients who trust Karya Saarthi for their academic and professional needs. Get your free quote today.
-        </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => setEstimateOpen(true)}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+              >
+                <span>Get a Project Estimate</span>
+                <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+              </button>
 
-        {/* CTA buttons */}
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/contact" className="btn-primary" style={{ minWidth: 180, justifyContent: 'center', padding: '14px 32px', fontSize: 15 }}>
-            Get Free Quote Now →
-          </Link>
-          <a
-            href="https://wa.me/918595025753"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '13px 28px', minWidth: 180, justifyContent: 'center',
-              borderRadius: 'var(--radius-pill)',
-              border: '1px solid var(--color-hairline)',
-              backgroundColor: 'var(--color-surface-2)',
-              color: 'var(--color-ink)',
-              fontSize: 15, fontWeight: 600, textDecoration: 'none',
-              transition: 'border-color 0.15s, background-color 0.15s',
-            }}
-            className="cta-wa-btn"
-          >
-            💬 WhatsApp Us
-          </a>
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm border border-slate-300 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
+              >
+                <span style={{ color: '#0f172a' }}>Contact Our Team</span>
+              </Link>
+            </div>
+
+            <div className="mt-12 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Transparent Milestone Pricing
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                NDA Protected
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Global Delivery Capabilities
+              </span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Trust strip */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          gap: 24, marginTop: 44, flexWrap: 'wrap',
-        }}>
-          {['⚡ 2-hr response', '🔒 100% secure', '✅ 2000+ clients', '⭐ 98% satisfaction'].map(t => (
-            <span key={t} style={{ fontSize: 12, color: 'var(--color-ink-muted)', fontWeight: 500 }}>{t}</span>
-          ))}
-        </div>
-      </div>
-
-      <style>{`.cta-wa-btn:hover { border-color: rgba(34,197,94,0.4) !important; background-color: rgba(34,197,94,0.06) !important; }`}</style>
-    </section>
+      <EstimateModal
+        isOpen={estimateOpen}
+        onClose={() => setEstimateOpen(false)}
+      />
+    </>
   )
 }

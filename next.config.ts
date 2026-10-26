@@ -86,7 +86,7 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
         ],
       },
-      {
+      ...(!isDev ? [{
         source: '/_next/static/:path*',
         headers: [
           // Hashed filenames guarantee uniqueness — immutable is safe here.
@@ -94,7 +94,7 @@ const nextConfig: NextConfig = {
           // don't serve stale modules after deploys.
           { key: 'Cache-Control', value: 'public, max-age=31536000, must-revalidate' },
         ],
-      },
+      }] : []),
     ]
   },
 

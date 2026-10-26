@@ -1,373 +1,286 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import EstimateModal from './EstimateModal'
 
-export interface HeroStat {
-  value: string
-  label: string
-}
-
-const DEFAULT_HERO_STATS: HeroStat[] = [
-  { value: '500+',  label: 'Projects Completed' },
-  { value: '2000+', label: 'Happy Clients' },
-  { value: '98%',   label: 'Satisfaction Rate' },
-  { value: '5★',    label: 'Average Rating' },
-]
-
-interface HeroSectionProps {
-  heroStats?: HeroStat[]
-}
-
-export default function HeroSection({ heroStats = DEFAULT_HERO_STATS }: HeroSectionProps) {
-  const stats = heroStats.length > 0 ? heroStats : DEFAULT_HERO_STATS
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const el = sectionRef.current
-    if (!el) return
-    const onMouseMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect()
-      const x = ((e.clientX - rect.left) / rect.width) * 100
-      const y = ((e.clientY - rect.top) / rect.height) * 100
-      el.style.setProperty('--gx', `${x}%`)
-      el.style.setProperty('--gy', `${y}%`)
-    }
-    el.addEventListener('mousemove', onMouseMove)
-    return () => el.removeEventListener('mousemove', onMouseMove)
-  }, [])
+export default function HeroSection() {
+  const [estimateOpen, setEstimateOpen] = useState(false)
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Hero — Your Trusted Partner"
-      className="hero-section"
-      style={{
-        backgroundColor: 'var(--color-canvas)',
-        paddingTop: 'calc(56px + var(--ticker-h, 0px) + 80px)',
-        paddingBottom: 'var(--space-section)',
-        paddingLeft: 'var(--space-xl)',
-        paddingRight: 'var(--space-xl)',
-        position: 'relative',
-        overflow: 'hidden',
-        '--gx': '50%',
-        '--gy': '50%',
-      } as React.CSSProperties}
-    >
-      {/* Subtle radial mouse-follow glow */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(600px circle at var(--gx) var(--gy), rgba(0,153,255,0.04) 0%, transparent 70%)',
-          pointerEvents: 'none',
-          transition: 'background 0.1s',
-        }}
-      />
+    <>
+      <section
+        aria-label="Hero — Global Project Solutions & Expert Guidance"
+        className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-white"
+      >
+        {/* Visible dot-dot background pattern */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(#6366f1 1.6px, transparent 1.6px)`,
+            backgroundSize: '24px 24px',
+            opacity: 0.18,
+          }}
+        />
 
-      <div style={{ maxWidth: 1199, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-        <div className="hero-grid">
+        {/* Soft atmospheric radial gradients */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-gradient-to-b from-indigo-100/60 via-purple-50/30 to-transparent blur-3xl pointer-events-none animate-pulse duration-[8000ms]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-28 -left-32 w-80 h-80 bg-blue-100/40 rounded-full blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-36 -right-32 w-80 h-80 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none"
+        />
 
-          {/* ── Left: Text ─────────────────────────────────── */}
-          <div className="hero-left">
-
-            {/* Eyebrow chip */}
-            <div className="hero-reveal" style={{ marginBottom: 'var(--space-lg)' }}>
-              <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6,
-                backgroundColor: 'var(--color-surface-1)',
-                color: 'var(--color-ink-muted)',
-                fontSize: 'var(--text-caption-size)',
-                fontWeight: 600,
-                letterSpacing: '0.04em',
-                padding: '5px 12px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--color-hairline)',
-              }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--color-accent-blue)', display: 'inline-block', flexShrink: 0 }} />
-                India&apos;s First Project Solutions Company Where Education Meets Execution
+        <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto text-center">
+            {/* Eyebrow Pill with live pulse beacon */}
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-slate-50/90 hover:bg-slate-100/90 border border-slate-200/90 text-[11px] sm:text-xs font-semibold text-slate-700 mb-6 shadow-2xs backdrop-blur-md transition-all duration-200 hover:scale-[1.02] max-w-full text-center"
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
               </span>
-            </div>
+              <span>Global Academic &amp; Technical Project Solutions • 24/7 Expert Support</span>
+            </motion.div>
 
-            {/* Headline */}
-            <h1
-              className="text-display-xxl hero-headline hero-reveal"
-              style={{
-                color: 'var(--color-ink)',
-                marginBottom: 'var(--space-md)',
-                fontFamily: 'var(--font-sora, "Sora", sans-serif)',
-                fontWeight: 700,
-              }}
+            {/* Main Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.14] mb-5"
+              style={{ color: '#0f172a' }}
             >
-              Your Trusted<br />Work Companion
-            </h1>
+              Get Your Projects Built by Experts.{' '}
+              <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 bg-clip-text text-transparent block sm:inline mt-1">
+                Learn How It’s Done.
+              </span>
+            </motion.h1>
 
-            {/* Tagline */}
-            <p
-              className="hero-reveal"
-              style={{
-                color: 'var(--color-accent-blue)',
-                fontSize: 'var(--text-body-lg-size)',
-                fontWeight: 500,
-                fontFamily: 'var(--font-sora, "Sora", sans-serif)',
-                fontStyle: 'italic',
-                marginBottom: 'var(--space-lg)',
-              }}
+            {/* Sub-text: Strictly professional English */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+              className="text-base sm:text-xl leading-relaxed max-w-3xl mx-auto mb-8 font-normal"
+              style={{ color: '#334155' }}
             >
-              Hum Hai Aapke Saathi — Your Trusted Partner
+              End-to-end engineering, research, and technical delivery paired with 1-on-1 walkthroughs.
+            </motion.p>
+
+            {/* Trust points with checkmarks */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.25, ease: 'easeOut' }}
+              className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-600 font-medium mb-10"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-emerald-600 font-bold">✓</span>
+                <span>Strict NDA Confidentiality</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-emerald-600 font-bold">✓</span>
+                <span>Guaranteed Response &lt; 24h</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-emerald-600 font-bold">✓</span>
+                <span>Direct Specialist Collaboration</span>
+              </span>
+            </motion.div>
+
+            {/* CTA Buttons with spring interactions */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6"
+            >
+              <button
+                type="button"
+                onClick={() => setEstimateOpen(true)}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+              >
+                <span>Get Free Quote Now</span>
+                <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+              </button>
+
+              <Link
+                href="/#services"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50/90 text-slate-900 font-semibold text-sm border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
+              >
+                <span style={{ color: '#0f172a' }}>Explore Our Services</span>
+              </Link>
+            </motion.div>
+
+            {/* Social Proof Line */}
+            <p className="text-xs sm:text-sm text-slate-500 font-medium mb-8">
+              Trusted by 2,000+ Students &amp; Professionals from Top Universities
             </p>
 
-            {/* Subheadline */}
-            <p
-              className="text-body-lg hero-reveal"
-              style={{
-                color: 'var(--color-ink-muted)',
-                maxWidth: 520,
-                marginBottom: 'var(--space-lg)',
-              }}
+            {/* 4 Key Hero Stats (500+, 2000+, 98%, 5★) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.35, ease: 'easeOut' }}
+              className="pt-6 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center w-full max-w-4xl mx-auto mb-10"
             >
-              Struggling with your thesis? Can&apos;t complete your project? Need a website built? Karya Saarthi is your one-stop solution. We don&apos;t just complete projects — we teach you everything. So when you submit or present, you do it with confidence.
-            </p>
+              <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:border-indigo-200 hover:bg-white transition-all shadow-2xs">
+                <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>500+</p>
+                <p className="text-xs font-semibold text-slate-600 mt-1">Projects Completed</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:border-indigo-200 hover:bg-white transition-all shadow-2xs">
+                <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>2000+</p>
+                <p className="text-xs font-semibold text-slate-600 mt-1">Happy Clients</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:border-indigo-200 hover:bg-white transition-all shadow-2xs">
+                <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>98%</p>
+                <p className="text-xs font-semibold text-slate-600 mt-1">Satisfaction Rate</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:border-indigo-200 hover:bg-white transition-all shadow-2xs">
+                <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>5★</p>
+                <p className="text-xs font-semibold text-slate-600 mt-1">Average Rating</p>
+              </div>
+            </motion.div>
 
-
-
-            {/* CTA row */}
-            <div
-              className="hero-reveal hero-cta-row"
-              style={{
-                display: 'flex', gap: 'var(--space-xs)',
-                flexWrap: 'wrap', alignItems: 'center',
-                marginBottom: 'var(--space-xxl)',
-              }}
+            {/* Core Value Pillars */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
+              className="pt-8 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left w-full"
             >
-              <Link href="/contact" className="btn-primary" style={{ minWidth: 148, fontFamily: 'var(--font-inter, "Inter", sans-serif)', fontWeight: 500 }}>
-                Get Free Quote Now
-              </Link>
-              <Link href="/login?role=vendor" className="btn-secondary" style={{ minWidth: 148, fontFamily: 'var(--font-inter, "Inter", sans-serif)', fontWeight: 500 }}>
-                Vendor Login
-              </Link>
-            </div>
-
-            {/* Social Proof */}
-            <div className="hero-reveal" style={{ marginBottom: 'var(--space-lg)', animationDelay: '210ms' }}>
-              <p style={{ fontSize: 'var(--text-caption-size)', fontWeight: 600, color: 'var(--color-ink-muted)' }}>
-                Trusted by 2000+ Students from Top Universities
-              </p>
-            </div>
-
-            {/* Stats row — driven by server-fetched data */}
-            <div
-              className="hero-stats-grid hero-reveal"
-              style={{
-                paddingTop: 'var(--space-lg)',
-                borderTop: '1px solid var(--color-hairline-soft)',
-                animationDelay: '240ms',
-              }}
-            >
-              {stats.map((s, i) => (
-                <div key={s.label} style={{ animationDelay: `${300 + i * 60}ms` }}>
-                  <p className="text-display-md" style={{ color: 'var(--color-ink)', marginBottom: 4 }}>{s.value}</p>
-                  <p className="text-caption" style={{ color: 'var(--color-ink-muted)' }}>{s.label}</p>
-                </div>
-              ))}
-            </div>
+              <div className="p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-slate-200/70 hover:border-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs group">
+                <p className="text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors" style={{ color: '#0f172a' }}>
+                  Structured Execution
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5" style={{ color: '#64748b' }}>
+                  Defined milestones &amp; deliverables
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-slate-200/70 hover:border-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs group">
+                <p className="text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors" style={{ color: '#0f172a' }}>
+                  Direct Guidance
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5" style={{ color: '#64748b' }}>
+                  Walkthroughs &amp; learning sessions
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-slate-200/70 hover:border-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs group">
+                <p className="text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors" style={{ color: '#0f172a' }}>
+                  Multi-Stack Expertise
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5" style={{ color: '#64748b' }}>
+                  Full-stack, AI, research &amp; SEO
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50/70 hover:bg-white border border-slate-200/70 hover:border-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs group">
+                <p className="text-xs font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors" style={{ color: '#0f172a' }}>
+                  Global Standards
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5" style={{ color: '#64748b' }}>
+                  Serving clients worldwide
+                </p>
+              </div>
+            </motion.div>
           </div>
 
-          {/* ── Right: Video ────────────────────────────────── */}
-          <div className="hero-right hero-reveal" style={{ animationDelay: '100ms' }}>
+          {/* Polished Interface Mockup / Technical Workspace Visual — Full Coverage */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5, ease: 'easeOut' }}
+            className="mt-14 w-full max-w-[1600px] mx-auto rounded-2xl border border-slate-800 bg-slate-950 text-slate-200 shadow-2xl overflow-hidden hover:border-slate-700 transition-all duration-300"
+          >
+            {/* Apple / Mac OS style Mockup chrome */}
+            <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-900/90 border-b border-slate-800/80 text-xs gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] inline-block shadow-xs shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e] inline-block shadow-xs shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f] inline-block shadow-xs shrink-0" />
+                <span className="ml-1 sm:ml-2 font-mono text-[10px] sm:text-[11px] text-slate-400 truncate">
+                  workspace.karyasaarthi.com/project-hub
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 sm:gap-2 text-slate-400 text-[10px] sm:text-[11px] shrink-0">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                <span className="font-medium text-emerald-400 hidden xs:inline">Live Project Engine</span>
+                <span className="font-medium text-emerald-400 xs:hidden">Live</span>
+              </div>
+            </div>
 
-            {/* Ambient glow behind the card */}
-            <div aria-hidden="true" style={{
-              position: 'absolute',
-              inset: -40,
-              background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(106,76,245,0.18) 0%, transparent 70%)',
-              pointerEvents: 'none',
-              zIndex: 0,
-            }} />
-
-            {/* Video card with browser chrome */}
-            <div className="hero-video-card" style={{ position: 'relative', zIndex: 1 }}>
-
-              {/* Browser chrome bar */}
-              <div style={{
-                display: 'flex', alignItems: 'center', gap: 6,
-                padding: '10px 16px',
-                borderBottom: '1px solid var(--color-hairline)',
-                backgroundColor: 'var(--color-surface-2)',
-                borderRadius: 'var(--radius-xl) var(--radius-xl) 0 0',
-              }}>
-                {['#ff5f57','#ffbd2e','#28ca41'].map(c => (
-                  <div key={c} style={{ width: 11, height: 11, borderRadius: '50%', backgroundColor: c, flexShrink: 0 }} />
-                ))}
-                <div style={{
-                  flex: 1, height: 24, backgroundColor: 'var(--color-surface-1)',
-                  borderRadius: 'var(--radius-pill)', marginLeft: 8,
-                  display: 'flex', alignItems: 'center', paddingLeft: 12, maxWidth: 280,
-                }}>
-                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted)' }}>karyasaarthi.com</span>
+            {/* Dashboard Content Mockup */}
+            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-sans">
+              <div className="bg-slate-900/80 p-4 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-colors">
+                <p className="text-slate-400 font-medium text-[11px] uppercase tracking-wider mb-2">Milestone Tracking</p>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                    <span className="text-slate-200 font-medium">1. Technical Specification</span>
+                    <span className="text-emerald-400 font-semibold text-[10px]">Verified ✓</span>
+                  </div>
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                    <span className="text-slate-200 font-medium">2. Core Build / Analysis</span>
+                    <span className="text-indigo-400 font-semibold text-[10px]">In Progress 85%</span>
+                  </div>
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/70 border border-slate-800/60">
+                    <span className="text-slate-300 font-medium">3. Peer Review &amp; Walkthrough</span>
+                    <span className="text-slate-500 text-[10px]">Scheduled</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Video */}
-              <div style={{
-                backgroundColor: '#000',
-                borderRadius: '0 0 var(--radius-xl) var(--radius-xl)',
-                overflow: 'hidden',
-                lineHeight: 0,
-                /* Reserve exact space so CLS is 0 — matches video maxHeight */
-                aspectRatio: '16/9',
-                maxHeight: 380,
-              }}>
-                <video
-                  src="/images/karyasaarthi.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  aria-label="Karya Saarthi platform demo"
-                  style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }}
-                  onError={(e) => {
-                    const el = e.currentTarget as HTMLVideoElement
-                    el.style.opacity = '0'
-                  }}
-                >
+              <div className="bg-slate-900/80 p-4 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-colors">
+                <p className="text-slate-400 font-medium text-[11px] uppercase tracking-wider mb-2">Architecture &amp; Artifacts</p>
+                <div className="space-y-2 font-mono text-[11px]">
+                  <div className="p-2 rounded-lg bg-slate-950/90 text-slate-300 border border-slate-800/50">
+                    <span className="text-indigo-400">git</span> checkout release/v2.4<br />
+                    <span className="text-emerald-400">✓ 42 unit tests passed</span><br />
+                    <span className="text-slate-400">✓ Documentation generated</span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 font-sans">
+                    Clean code, structured documentation, and artifact packages delivered.
+                  </p>
+                </div>
+              </div>
 
-                </video>
+              <div className="bg-slate-900/80 p-4 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-colors">
+                <p className="text-slate-400 font-medium text-[11px] uppercase tracking-wider mb-2">Guided Learning Session</p>
+                <div className="p-3 rounded-lg bg-indigo-950/50 border border-indigo-900/60 mb-2">
+                  <p className="text-indigo-200 font-medium text-xs mb-1">Interactive Code &amp; Thesis Review</p>
+                  <p className="text-[11px] text-indigo-300/80">
+                    Understand the codebase architecture, methodology, and rationale to defend or present with total confidence.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                  <span>Mentor Assigned</span>
+                  <span className="text-emerald-400 font-semibold">Active Specialist</span>
+                </div>
               </div>
             </div>
-
-            {/* Floating "Project delivered" badge */}
-            <div style={{
-              position: 'absolute',
-              bottom: -16, left: -16,
-              backgroundColor: 'var(--color-surface-2)',
-              border: '1px solid var(--color-hairline)',
-              borderRadius: 'var(--radius-xl)',
-              padding: '12px 16px',
-              zIndex: 2,
-              display: 'flex', alignItems: 'center', gap: 10,
-              boxShadow: 'var(--shadow-level-2)',
-              animation: 'hero-badge-float 3s ease-in-out infinite',
-            }}>
-              <div style={{
-                width: 36, height: 36, borderRadius: 'var(--radius-full)',
-                backgroundColor: '#0d1f17',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18,
-              }}>🤝</div>
-              <div>
-                <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink)', letterSpacing: '-0.3px' }}>Your Saarthi</p>
-              </div>
-            </div>
-
-            {/* Top-right "Live" badge */}
-            <div style={{
-              position: 'absolute', top: -12, right: -12, zIndex: 2,
-              backgroundColor: 'var(--color-surface-2)',
-              border: '1px solid rgba(0,153,255,0.25)',
-              borderRadius: 'var(--radius-xl)',
-              padding: '8px 14px',
-              display: 'flex', alignItems: 'center', gap: 7,
-              animation: 'hero-badge-float 3s ease-in-out infinite',
-              animationDelay: '1.5s',
-              boxShadow: 'var(--shadow-level-2)',
-            }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block', animation: 'live-pulse 1.4s ease-in-out infinite' }} />
-              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-ink)' }}>24/7 Support</span>
-            </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </section>
 
-      <style>{`
-        @keyframes hero-fade-up {
-          from { opacity: 0; transform: translateY(16px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes hero-badge-float {
-          0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-6px); }
-        }
-        @keyframes live-pulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50%       { opacity: 0.5; transform: scale(1.3); }
-        }
-
-        /* Content is VISIBLE immediately — animation is progressive enhancement only */
-        .hero-reveal { opacity: 1; }
-
-        /* Apply animation only when user has no motion preference */
-        /* fill-mode: forwards (NOT both) so elements stay visible during delay */
-        @media (prefers-reduced-motion: no-preference) {
-          .hero-reveal {
-            animation: hero-fade-up 0.4s var(--ease-out) forwards;
-          }
-        }
-
-        .hero-video-card {
-          border-radius: var(--radius-xl);
-          border: 1px solid var(--color-hairline-soft);
-          overflow: hidden;
-          box-shadow: 0 0 0 1px var(--color-hairline-soft), 0 32px 80px rgba(0,0,0,0.6);
-          transition: box-shadow 0.3s;
-        }
-        .hero-video-card:hover {
-          box-shadow: 0 0 0 1px rgba(0,153,255,0.2), 0 32px 80px rgba(0,0,0,0.7), 0 0 40px rgba(0,153,255,0.08);
-        }
-        .hero-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 80px;
-          align-items: center;
-        }
-        .hero-right { position: relative; }
-        .hero-headline { font-family: var(--font-display); }
-        .hero-stats-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: var(--space-lg);
-        }
-        @media (max-width: 1024px) { .hero-grid { gap: 48px; } }
-        @media (max-width: 810px) {
-          .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-          .hero-right { order: -1; max-width: 480px; margin: 0 auto; width: 100%; }
-          .hero-headline {
-            font-size: clamp(32px, 8vw, 56px) !important;
-            line-height: 1.1 !important;
-            letter-spacing: -1.5px !important;
-            word-break: break-word;
-          }
-          .hero-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-        }
-        @media (max-width: 480px) {
-          .hero-section {
-            padding-left: 16px !important;
-            padding-right: 16px !important;
-            padding-top: calc(56px + 32px) !important;
-          }
-          /* Hide the video column completely on small phones — text only */
-          .hero-right { display: none !important; }
-          .hero-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
-          .hero-headline {
-            font-size: clamp(30px, 9vw, 44px) !important;
-            line-height: 1.15 !important;
-            letter-spacing: -0.8px !important;
-          }
-          .hero-cta-row {
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: 10px !important;
-          }
-          .hero-cta-row .btn-primary,
-          .hero-cta-row .btn-secondary {
-            width: 100% !important;
-            min-width: unset !important;
-            justify-content: center !important;
-          }
-          .hero-stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-        }
-      `}</style>
-    </section>
+      <EstimateModal
+        isOpen={estimateOpen}
+        onClose={() => setEstimateOpen(false)}
+      />
+    </>
   )
 }

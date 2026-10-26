@@ -89,7 +89,7 @@ export default function ChatbotWidget() {
 
     // Check if the query is a simple match in FAQ responses locally for instant response
     const lower = text.toLowerCase().trim()
-    let faqMatch = null
+    let faqMatch: string | null = null
     for (const [key, response] of Object.entries(FAQ_RESPONSES)) {
       // Check for exact word or clean substring match to prevent accidental overrides
       if (lower === key || lower.startsWith(key + ' ') || lower.endsWith(' ' + key) || lower.includes(' ' + key + ' ')) {

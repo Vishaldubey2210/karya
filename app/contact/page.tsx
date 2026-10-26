@@ -1,139 +1,526 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
-
-const SERVICES = ['Programming & Tech','Graphics & Design','Digital Marketing','Writing & Translation','Video & Animation','AI Services','Music & Audio','Business','Consulting','Other']
-
-const CONTACT_ITEMS = [
-  { icon: '📍', label: 'Address',  value: 'Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi — 110084' },
-  { icon: '📱', label: 'Phone',    value: '+91 8595025753 / +91 6238521530' },
-  { icon: '✉️', label: 'Email',    value: 'support@karyasaarthi.com' },
-  { icon: '🕐', label: 'Hours',    value: 'Open 24/7 (Closed only on major festivals)' },
+const SERVICE_CATEGORIES = [
+  { id: 'academic', name: 'Academic & Research Support', short: 'Academic & Research', icon: '🎓' },
+  { id: 'technical', name: 'Software & Full-Stack Web Development', short: 'Software & Web', icon: '💻' },
+  { id: 'marketing', name: 'Digital Growth & International SEO', short: 'Digital Growth', icon: '📈' },
+  { id: 'xpress', name: 'Saarthi Xpress (Fast-Track Technical Support)', short: 'Saarthi Xpress ⚡', icon: '⚡' },
+  { id: 'enterprise', name: 'Enterprise & Institutional Consulting', short: 'Enterprise', icon: '🏢' },
+  { id: 'custom', name: 'Other Custom Project Requirements', short: 'Custom Scope', icon: '✨' },
 ]
 
-const inp: React.CSSProperties = {
-  display: 'block', width: '100%', boxSizing: 'border-box',
-  padding: '12px 14px', borderRadius: 'var(--radius-md)',
-  border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-2)',
-  color: 'var(--color-ink)', fontSize: 14, fontFamily: 'var(--font-body)', outline: 'none',
-}
+const CONTACT_CHANNELS = [
+  {
+    icon: '📞',
+    label: 'Verified Phone',
+    value: '+91-8595025753',
+    link: 'tel:+918595025753',
+    actionText: 'Direct Call',
+    desc: 'Mon – Sat: 9:00 AM – 7:00 PM IST (WhatsApp inquiries active)',
+  },
+  {
+    icon: '✉️',
+    label: 'Official Support Email',
+    value: 'support@karyasaarthi.com',
+    link: 'mailto:support@karyasaarthi.com',
+    actionText: 'Send Email',
+    desc: 'Average response time: within 1 business day',
+  },
+  {
+    icon: '📍',
+    label: 'Registered Office',
+    value: 'Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi — 110084, IN',
+    link: null,
+    actionText: null,
+    desc: 'Corporate operations and technical coordination center',
+  },
+]
 
-export default function ContactPage() {
-  const [form,   setForm]   = useState({ name: '', email: '', phone: '', service: '', message: '' })
+const TRUST_POINTS = [
+  { icon: '🔒', title: '100% Strict NDA', desc: 'Your project brief, datasets, and codebase remain strictly confidential.' },
+  { icon: '⚡', title: 'Rapid Scoping', desc: 'Direct technical evaluation and milestone roadmap within 24 hours.' },
+  { icon: '🎯', title: 'Domain-Matched Team', desc: 'Assigned to qualified computer scientists, researchers, or marketers.' },
+  { icon: '🛡️', title: 'Revision Support', desc: 'Structured post-delivery walkthroughs and agreed revision policies.' },
+]
+
+function ContactForm() {
+  const searchParams = useSearchParams()
+  const typeParam = searchParams.get('type')
+
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    country: 'United States',
+    service: 'Enterprise & Institutional Consulting',
+    message: '',
+  })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [msg,    setMsg]    = useState('')
+  const [msg, setMsg] = useState('')
+
+  // Pre-select service based on URL parameter ?type=enterprise, etc.
+  useEffect(() => {
+    if (!typeParam) return
+    const lower = typeParam.toLowerCase()
+    if (lower.includes('enterprise')) {
+      setForm((prev) => ({ ...prev, service: 'Enterprise & Institutional Consulting' }))
+    } else if (lower.includes('academic') || lower.includes('research')) {
+      setForm((prev) => ({ ...prev, service: 'Academic & Research Support' }))
+    } else if (lower.includes('tech') || lower.includes('software') || lower.includes('web')) {
+      setForm((prev) => ({ ...prev, service: 'Software & Full-Stack Web Development' }))
+    } else if (lower.includes('xpress') || lower.includes('urgent') || lower.includes('fast')) {
+      setForm((prev) => ({ ...prev, service: 'Saarthi Xpress (Fast-Track Technical Support)' }))
+    } else if (lower.includes('marketing') || lower.includes('seo') || lower.includes('growth')) {
+      setForm((prev) => ({ ...prev, service: 'Digital Growth & International SEO' }))
+    }
+  }, [typeParam])
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault(); setStatus('loading')
+    e.preventDefault()
+    setStatus('loading')
+    setMsg('')
+
     try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-      if (res.ok) {
-        setStatus('success'); setMsg("Thank you! We'll get back to you within 2 hours. 🎉")
-        setForm({ name: '', email: '', phone: '', service: '', message: '' })
-      } else {
-        const d = await res.json(); setStatus('error'); setMsg(d.error || 'Something went wrong.')
+      const payload = {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone ? form.phone.trim().slice(0, 20) : null,
+        service: form.service || 'General Inquiry',
+        message: `[Country: ${form.country}]\n\n${form.message.trim()}`,
       }
-    } catch { setStatus('error'); setMsg('Network error. Please try again.') }
+
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      if (res.ok) {
+        setStatus('success')
+        setMsg('Thank you for reaching out! Our technical solutions lead will review your project requirements and get back to you within 24 hours.')
+        setForm({
+          name: '',
+          email: '',
+          phone: '',
+          country: 'United States',
+          service: 'Enterprise & Institutional Consulting',
+          message: '',
+        })
+      } else {
+        const d = await res.json().catch(() => ({}))
+        setStatus('error')
+        setMsg(d.error || 'Failed to submit message. Please try again or reach out directly via WhatsApp.')
+      }
+    } catch {
+      setStatus('error')
+      setMsg('Network connection issue. Please try again or contact us directly at support@karyasaarthi.com')
+    }
   }
 
   return (
-    <>
-      <Navbar />
-      <main style={{ paddingTop: 80, paddingBottom: 80, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
-
-        {/* Page hero */}
-        <div style={{ backgroundColor: 'var(--color-surface-1)', borderBottom: '1px solid var(--color-hairline-soft)', padding: '48px var(--space-xl) 52px' }}>
-          <div style={{ maxWidth: 1199, margin: '0 auto' }}>
-            <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '4px 12px', borderRadius: 'var(--radius-pill)', backgroundColor: 'rgba(0,153,255,0.1)', color: 'var(--color-accent-blue)', border: '1px solid rgba(0,153,255,0.2)', marginBottom: 16 }}>Contact Us</span>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 700, color: 'var(--color-ink)', letterSpacing: '-2px', marginBottom: 12 }}>Get In Touch</h1>
-            <p style={{ fontSize: 'var(--text-body-size)', color: 'var(--color-ink-muted)', maxWidth: 480 }}>Have a project in mind? Let&apos;s talk. We typically respond within 2 hours.</p>
-          </div>
+    <div className="w-full max-w-6xl mx-auto">
+      {/* ── Page Hero Header (Centered) ─────────────────────────── */}
+      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700 shadow-xs mb-4">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
+          </span>
+          Global Scoping & Technical Inquiries
         </div>
 
-        <div style={{ maxWidth: 1199, margin: '0 auto', padding: '48px var(--space-xl) 0' }}>
-          <div className="contact-grid">
+        <h1
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-4"
+          style={{ color: '#0f172a' }}
+        >
+          Let’s Build Something Exceptional Together
+        </h1>
 
-            {/* ── Form ── */}
-            <form onSubmit={handleSubmit} style={{ backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline-soft)', borderRadius: 'var(--radius-xl)', padding: 32 }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 24, letterSpacing: '-0.5px' }}>Send Us a Message</h2>
+        <p
+          className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
+          style={{ color: '#475569' }}
+        >
+          Have a complex technical project, postgraduate research inquiry, or institutional requirement? Share your brief to receive an honest technical assessment and milestone roadmap.
+        </p>
 
-              <div className="form-row" style={{ marginBottom: 14 }}>
-                <input type="text"  placeholder="Your Name *"      required  value={form.name}    onChange={e => setForm(p => ({ ...p, name:    e.target.value }))} style={inp} />
-                <input type="email" placeholder="Email Address *"  required  value={form.email}   onChange={e => setForm(p => ({ ...p, email:   e.target.value }))} style={inp} />
+        {/* Quick Micro-Trust Badges */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-6 pt-6 border-t border-slate-200/70 text-xs text-slate-500 font-medium">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="text-emerald-500 font-bold">✓</span>
+            Strict NDA Confidentiality
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="text-indigo-500 font-bold">✓</span>
+            Guaranteed Response &lt; 24h
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="text-amber-500 font-bold">✓</span>
+            Direct Specialist Collaboration
+          </span>
+        </div>
+      </div>
+
+      {/* ── Main Two-Column Centered Container ─────────────────────── */}
+      <div className="w-full flex flex-col lg:flex-row gap-8 lg:gap-10 items-stretch justify-center">
+        {/* ── Left Column: Interactive Form (58%) ─────────────────── */}
+        <div className="w-full lg:w-[58%] flex flex-col">
+          <form
+            onSubmit={handleSubmit}
+            className="group relative h-full bg-white rounded-3xl border border-slate-200/90 hover:border-indigo-200 shadow-xl shadow-slate-200/40 p-7 sm:p-10 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+          >
+            {/* Top accent light bar */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"
+            />
+
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-6">
+                <div>
+                  <h2
+                    className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight"
+                    style={{ color: '#0f172a' }}
+                  >
+                    Send Project Requirements
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Fill in your details below for a structured scope & timeline estimate.
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg hidden sm:inline-block">
+                  Step 1 of 1
+                </span>
               </div>
-              <input type="tel" placeholder="Phone Number" value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} style={{ ...inp, marginBottom: 14 }} />
-              <select value={form.service} onChange={e => setForm(p => ({ ...p, service: e.target.value }))} style={{ ...inp, marginBottom: 14, cursor: 'pointer' }}>
-                <option value="">Select Service Category</option>
-                {SERVICES.map(s => <option key={s}>{s}</option>)}
-              </select>
-              <textarea rows={5} placeholder="Tell us about your project..." required value={form.message} onChange={e => setForm(p => ({ ...p, message: e.target.value }))} style={{ ...inp, marginBottom: 14, resize: 'none' }} />
 
+              {/* Status Alerts */}
               {status === 'success' && (
-                <div style={{ marginBottom: 14, padding: '12px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.25)', color: '#22c55e', fontSize: 13 }}>✅ {msg}</div>
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-3">
+                  <span className="text-emerald-600 text-base font-bold flex-shrink-0">✓</span>
+                  <div>
+                    <span className="font-bold block">Inquiry Submitted Successfully!</span>
+                    <p className="mt-0.5 text-emerald-700 leading-relaxed">{msg}</p>
+                  </div>
+                </div>
               )}
               {status === 'error' && (
-                <div style={{ marginBottom: 14, padding: '12px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)', color: '#f87171', fontSize: 13 }}>❌ {msg}</div>
+                <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3">
+                  <span className="text-rose-600 text-base font-bold flex-shrink-0">✕</span>
+                  <div>
+                    <span className="font-bold block">Submission Problem</span>
+                    <p className="mt-0.5 text-rose-700 leading-relaxed">{msg}</p>
+                  </div>
+                </div>
               )}
 
-              <button type="submit" disabled={status === 'loading' || status === 'success'} className="btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '14px', fontSize: 15, opacity: (status === 'loading' || status === 'success') ? 0.6 : 1, cursor: 'pointer' }}>
-                {status === 'loading' ? '⏳ Sending…' : status === 'success' ? '✅ Sent!' : 'Get Free Quote →'}
-              </button>
-            </form>
-
-            {/* ── Info panel ── */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-
-              {/* Contact details */}
-              <div style={{ backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline-soft)', borderRadius: 'var(--radius-xl)', padding: 28 }}>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20, letterSpacing: '-0.5px' }}>Contact Information</h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  {CONTACT_ITEMS.map(c => (
-                    <div key={c.label} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                      <span style={{ fontSize: 20, lineHeight: 1.2, flexShrink: 0 }}>{c.icon}</span>
-                      <div>
-                        <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--color-ink-muted)', marginBottom: 2 }}>{c.label}</p>
-                        <p style={{ fontSize: 13, color: 'var(--color-ink)', lineHeight: 1.5 }}>{c.value}</p>
-                      </div>
-                    </div>
-                  ))}
+              {/* Category Quick Pills */}
+              <div className="mb-6">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
+                  Select Service Domain *
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {SERVICE_CATEGORIES.map((cat) => {
+                    const isSelected = form.service === cat.name
+                    return (
+                      <button
+                        type="button"
+                        key={cat.id}
+                        onClick={() => setForm({ ...form, service: cat.name })}
+                        className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer border ${
+                          isSelected
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/25 scale-[1.02]'
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80 hover:border-slate-300'
+                        }`}
+                      >
+                        <span>{cat.icon}</span>
+                        <span>{cat.short}</span>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
-              {/* WhatsApp CTA */}
-              <div style={{ borderRadius: 'var(--radius-xl)', padding: 28, textAlign: 'center', background: 'linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(0,153,255,0.08) 100%)', border: '1px solid rgba(34,197,94,0.2)' }}>
-                <div style={{ fontSize: 28, marginBottom: 10 }}>💬</div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 6, fontFamily: 'var(--font-display)' }}>Quick Response on WhatsApp</h3>
-                <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 16 }}>Get an instant response — just send us a message!</p>
-                <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 'var(--radius-pill)', backgroundColor: '#22c55e', color: '#fff', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
-                  💬 WhatsApp Us Now
-                </a>
+              {/* Form Fields */}
+              <div className="space-y-4">
+                {/* Name + Email Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Your Full Name <span className="text-indigo-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Jordan Lee"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Email Address <span className="text-indigo-600">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="jordan@company.com"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                    />
+                  </div>
+                </div>
+
+                {/* Country + Phone Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Target Country / Region
+                    </label>
+                    <select
+                      value={form.country}
+                      onChange={(e) => setForm({ ...form, country: e.target.value })}
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs cursor-pointer"
+                    >
+                      <option value="United States">🇺🇸 United States (US)</option>
+                      <option value="United Kingdom">🇬🇧 United Kingdom (UK)</option>
+                      <option value="Canada">🇨🇦 Canada (CA)</option>
+                      <option value="Australia">🇦🇺 Australia (AU)</option>
+                      <option value="India">🇮🇳 India (IN)</option>
+                      <option value="Pakistan">🇵🇰 Pakistan (PK)</option>
+                      <option value="Germany">🇩🇪 Germany (DE)</option>
+                      <option value="United Arab Emirates">🇦🇪 United Arab Emirates (UAE)</option>
+                      <option value="Other">🌍 Other International</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Phone / WhatsApp <span className="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+1 (555) 000-0000"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                    />
+                  </div>
+                </div>
+
+                {/* Requirements Textarea */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Project Scope, Requirements &amp; Target Deadlines <span className="text-indigo-600">*</span>
+                    </label>
+                    <span className="text-[10px] text-slate-400">Be as specific as possible</span>
+                  </div>
+                  <textarea
+                    required
+                    rows={5}
+                    placeholder="Describe your technical requirements, methodology guidelines, target completion date, tech stack preferences, or specific deliverables..."
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs resize-y"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Submit Row */}
+            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                <span>🔒</span>
+                <span>Encrypted transmission. No marketing spam.</span>
+              </span>
+
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs sm:text-sm shadow-md shadow-indigo-500/20 hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                <span>{status === 'loading' ? 'Transmitting Requirements...' : 'Submit Project Inquiry'}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* ── Right Column: Verified Info & WhatsApp Fast-Track (42%) ── */}
+        <div className="w-full lg:w-[42%] flex flex-col gap-6">
+          {/* Card 1: Instant WhatsApp Scoping (High Conversion) */}
+          <div className="group relative rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-950 text-white p-7 sm:p-8 border border-emerald-800/60 shadow-xl overflow-hidden">
+            {/* Ambient emerald blur */}
+            <div
+              aria-hidden="true"
+              className="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"
+            />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-between mb-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Fast Track Available
+                </span>
+                <span className="text-xl">💬</span>
               </div>
 
-              {/* Map */}
-              <div style={{ borderRadius: 'var(--radius-xl)', overflow: 'hidden', border: '1px solid var(--color-hairline-soft)' }}>
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3498.2!2d77.19!3d28.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDQ1JzAwLjAiTiA3N8KwMTEnMjQuMCJF!5e0!3m2!1sen!2sin!4v1"
-                  width="100%" height="220" style={{ border: 0, display: 'block' }}
-                  allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-                  title="Karya Saarthi Location"
-                />
+              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-2">
+                Need an Immediate Answer or Urgent Scope?
+              </h3>
+              <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed font-normal mb-6">
+                Connect directly with our senior project coordinator on WhatsApp for rapid feasibility checks, milestone queries, or urgent Saarthi Xpress delivery.
+              </p>
+
+              <a
+                href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project%20requirement."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all duration-200 hover:scale-[1.02]"
+              >
+                <span>Chat on WhatsApp Directly</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Card 2: Verified Direct Contact Channels */}
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/40 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                <h3
+                  className="text-base font-bold text-slate-900 tracking-tight"
+                  style={{ color: '#0f172a' }}
+                >
+                  Verified Contact Directory
+                </h3>
+                <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                  Official
+                </span>
               </div>
+
+              <div className="space-y-5">
+                {CONTACT_CHANNELS.map((ch) => (
+                  <div
+                    key={ch.label}
+                    className="group/ch p-3.5 rounded-2xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 hover:border-indigo-200 transition-all duration-200"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs group-hover/ch:scale-105 transition-transform">
+                        {ch.icon}
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+                          {ch.label}
+                        </span>
+
+                        {ch.link ? (
+                          <div className="flex items-center justify-between gap-2 mt-0.5">
+                            <a
+                              href={ch.link}
+                              className="text-xs sm:text-sm font-bold text-slate-900 hover:text-indigo-600 truncate transition-colors"
+                              style={{ color: '#0f172a' }}
+                            >
+                              {ch.value}
+                            </a>
+                            {ch.actionText && (
+                              <a
+                                href={ch.link}
+                                className="text-[10px] font-bold text-indigo-600 bg-white border border-indigo-200 px-2.5 py-1 rounded-md hover:bg-indigo-600 hover:text-white transition-all whitespace-nowrap flex-shrink-0"
+                              >
+                                {ch.actionText} →
+                              </a>
+                            )}
+                          </div>
+                        ) : (
+                          <p
+                            className="text-xs font-semibold text-slate-800 mt-0.5 leading-snug"
+                            style={{ color: '#0f172a' }}
+                          >
+                            {ch.value}
+                          </p>
+                        )}
+
+                        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                          {ch.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Enterprise Support Link */}
+            <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+              <span>Looking for Institutional Retainers?</span>
+              <Link
+                href="/services#technical"
+                className="font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                Learn More →
+              </Link>
+            </div>
+          </div>
+
+          {/* Card 3: Four Core Assurances */}
+          <div className="bg-slate-50/80 rounded-2xl border border-slate-200/80 p-5">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-3">
+              Our Engagement Standards
+            </span>
+            <div className="grid grid-cols-2 gap-3 text-left">
+              {TRUST_POINTS.map((tp) => (
+                <div key={tp.title} className="text-xs">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900 mb-0.5">
+                    <span>{tp.icon}</span>
+                    <span className="truncate">{tp.title}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    {tp.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  )
+}
+
+export default function ContactPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="min-h-screen bg-slate-50/40 pt-28 md:pt-36 pb-24 relative overflow-hidden">
+        {/* Ambient Top Glow (Linear / Stripe style) */}
+        <div
+          aria-hidden="true"
+          className="absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-indigo-100/50 rounded-full blur-3xl pointer-events-none -z-10"
+        />
+
+        <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <Suspense
+            fallback={
+              <div className="text-center py-24 text-slate-500 text-sm">
+                Loading Contact Experience...
+              </div>
+            }
+          >
+            <ContactForm />
+          </Suspense>
+        </div>
       </main>
       <Footer />
-
-
-      <style>{`
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .form-row     { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { .form-row     { grid-template-columns: 1fr; } }
-      `}</style>
     </>
   )
 }

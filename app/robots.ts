@@ -1,4 +1,4 @@
-﻿import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karyasaarthi.vercel.app'
 
@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
           '/about',
           '/services',
           '/services/',
+          '/saarthi-xpress',
+          '/saarthi-xpress/',
           '/blogs',
           '/blogs/',
           '/contact',

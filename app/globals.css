@@ -16,42 +16,48 @@
 /* These use hardcoded hex so they fire BEFORE @custom-variant  */
 /* and CSS variable resolution â€” this kills FOUC permanently.   */
 html {
-  background-color: #090909 !important;
-  color: #ffffff !important;
-  color-scheme: dark;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  color-scheme: light;
 }
 body {
-  background-color: #090909;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 
 
 @custom-variant dark (&:is(.dark *));
 
-/* â”€â”€ Design Tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Design Tokens ─────────────────────────────────────────── */
 :root {
-  /* Colors â€” DESIGN.md */
-  --color-primary:          #ffffff;
-  --color-on-primary:       #000000;
-  --color-accent-blue:      #0099ff;
-  --color-ink:              #ffffff;
-  --color-ink-muted:        #999999;
-  --color-canvas:           #090909;
-  --color-surface-1:        #141414;
-  --color-surface-2:        #1c1c1c;
-  --color-hairline:         #262626;
-  --color-hairline-soft:    #1a1a1a;
-  --color-inverse-canvas:   #ffffff;
-  --color-inverse-ink:      #000000;
-  --color-gradient-magenta: #d44df0;
-  --color-gradient-violet:  #6a4cf5;
-  --color-gradient-orange:  #ff7a3d;
-  --color-gradient-coral:   #ff5577;
-  --color-semantic-success: #22c55e;
+  /* Colors — Restrained International Palette (Apple, Linear, Stripe inspired) */
+  --color-primary:          #4f46e5;
+  --color-primary-hover:    #4338ca;
+  --color-on-primary:       #ffffff;
+  --color-accent-blue:      #4f46e5;
+  --color-ink:              #0f172a;
+  --color-ink-muted:        #64748b;
+  --color-ink-subtle:       #94a3b8;
+  --color-body:             #475569;
+  --color-canvas:           #ffffff;
+  --color-canvas-alt:       #f8fafc;
+  --color-surface-1:        #ffffff;
+  --color-surface-2:        #f8fafc;
+  --color-surface-3:        #f1f5f9;
+  --color-hairline:         #e2e8f0;
+  --color-hairline-soft:    #f1f5f9;
+  --color-inverse-canvas:   #0f172a;
+  --color-inverse-ink:      #ffffff;
+  --color-footer-bg:        #0f172a;
+  --color-footer-text:      #ffffff;
+  --color-footer-muted:     #94a3b8;
+  --color-semantic-success: #16a34a;
+  --color-semantic-warning: #f59e0b;
+  --color-semantic-error:   #ef4444;
 
   /* Admin slight lift */
-  --color-admin-base:       #141414;
+  --color-admin-base:       #0f172a;
 
   /* Typography scale â€” DESIGN.md */
   --font-display:       var(--font-sora, 'Sora', 'Inter', system-ui, sans-serif);
@@ -196,29 +202,32 @@ body {
 
 /* â”€â”€ Tailwind theme bridge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @theme {
-  --color-canvas:           #090909;
-  --color-surface-1:        #141414;
-  --color-surface-2:        #1c1c1c;
-  --color-ink:              #ffffff;
-  --color-ink-muted:        #999999;
-  --color-hairline:         #262626;
-  --color-hairline-soft:    #1a1a1a;
-  --color-accent-blue:      #0099ff;
-  --color-gradient-violet:  #6a4cf5;
-  --color-gradient-magenta: #d44df0;
-  --color-gradient-orange:  #ff7a3d;
-  --color-gradient-coral:   #ff5577;
-  --color-success:          #22c55e;
-  --color-admin-base:       #141414;
+  --color-canvas:           #ffffff;
+  --color-surface-1:        #ffffff;
+  --color-surface-2:        #f8fafc;
+  --color-ink:              #0f172a;
+  --color-ink-muted:        #64748b;
+  --color-hairline:         #e2e8f0;
+  --color-hairline-soft:    #f1f5f9;
+  --color-accent-blue:      #4f46e5;
+  --color-gradient-violet:  #6366f1;
+  --color-gradient-magenta: #a855f7;
+  --color-gradient-orange:  #f97316;
+  --color-gradient-coral:   #ef4444;
+  --color-success:          #16a34a;
+  --color-admin-base:       #0f172a;
 
   --font-display: var(--font-sora, 'Sora', 'Inter', system-ui, sans-serif);
   --font-body:    var(--font-inter, 'Inter', system-ui, sans-serif);
 }
 
-/* â”€â”€ Base Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Base Reset ─────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-canvas);
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -227,14 +236,27 @@ body {
   font-weight: var(--text-body-weight);
   line-height: var(--text-body-lh);
   letter-spacing: var(--text-body-ls);
-  color: var(--color-ink);
-  background-color: var(--color-canvas);
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  overflow-x: hidden;
+  max-width: 100vw;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  /* Inter Variable OpenType character variants â€” brand voice */
   font-feature-settings: 'cv01' 1, 'cv05' 1, 'cv09' 1, 'cv11' 1, 'ss03' 1, 'ss07' 1, 'dlig' 1;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+}
+
+/* Explicit high-contrast typography tokens */
+.text-slate-900 { color: #0f172a !important; }
+.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #334155 !important; }
+.text-slate-600 { color: #475569 !important; }
+.text-slate-500 { color: #64748b !important; }
+.text-slate-400 { color: #94a3b8 !important; }
 
 /* â”€â”€ Typography Utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .text-display-xxl {
@@ -535,14 +557,16 @@ body {
 
 /* top-nav */
 .top-nav {
-  height: 56px;
-  background-color: var(--color-canvas);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--color-ink);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-normal) var(--ease-out);
+  border-bottom: 1px solid var(--color-hairline);
+  transition: border-color var(--dur-normal) var(--ease-out), box-shadow var(--dur-normal) var(--ease-out);
 }
 .top-nav.scrolled {
-  border-bottom-color: var(--color-hairline-soft);
+  border-bottom-color: var(--color-hairline);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
 /* â”€â”€ Focus Rings (DESIGN.md level-3) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -733,28 +757,30 @@ section {
 
 /* btn-primary */
 .btn-primary {
-  display: inline-flex; align-items: center; gap: var(--space-3xs);
-  padding: 10px 20px; border-radius: var(--radius-pill); border: none;
-  background: var(--color-ink); color: var(--color-canvas);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3xs);
+  padding: 10px 22px; border-radius: var(--radius-pill); border: 1px solid transparent;
+  background: #4f46e5; color: #ffffff;
   font-family: var(--font-body); font-size: var(--text-body-sm-size);
   font-weight: 600; letter-spacing: -0.2px; cursor: pointer;
   text-decoration: none; white-space: nowrap; user-select: none;
-  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
-.btn-primary:hover  { background-color: rgba(255,255,255,0.88); transform: translateY(-1px); }
-.btn-primary:active { transform: scale(0.97); }
+.btn-primary:hover  { background-color: #4338ca; transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2); }
+.btn-primary:active { transform: scale(0.98); }
 
 /* btn-secondary */
 .btn-secondary {
-  display: inline-flex; align-items: center; gap: var(--space-3xs);
-  padding: 9px 18px; border-radius: var(--radius-pill); border: 1px solid var(--color-hairline);
-  background: transparent; color: var(--color-ink-muted);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3xs);
+  padding: 9px 20px; border-radius: var(--radius-pill); border: 1px solid var(--color-hairline);
+  background: #ffffff; color: var(--color-ink);
   font-family: var(--font-body); font-size: var(--text-body-sm-size);
   font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; user-select: none;
-  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.btn-secondary:hover  { border-color: var(--color-ink-muted); color: var(--color-ink); }
-.btn-secondary:active { transform: scale(0.97); }
+.btn-secondary:hover  { border-color: #cbd5e1; background-color: #f8fafc; color: #0f172a; transform: translateY(-1px); }
+.btn-secondary:active { transform: scale(0.98); }
 
 /* btn-translucent */
 .btn-translucent {
@@ -1086,7 +1112,7 @@ html, body { overflow-x: hidden; max-width: 100vw; }
 .admin-content .text-slate-300 { color: #555 !important; }
 .admin-content .text-slate-700,
 .admin-content .text-slate-800,
-.admin-content .text-slate-900 { color: var(--color-ink) !important; }
+.admin-content .text-slate-900 { color: #f8fafc !important; }
 
 /* Alert text — keep semantic colors but brighten them */
 .admin-content .text-blue-700  { color: #60b4ff !important; }

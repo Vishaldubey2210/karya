@@ -1,440 +1,475 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useState, useEffect, useMemo, Suspense } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import PageCTABanner from '@/components/PageCTABanner'
 
-
-interface Service {
-  id: number
+interface ServiceItem {
+  id: string
   title: string
   slug: string
-  category: string
-  short_description: string
-  price_min: number | null
-  price_max: number | null
-  delivery_days: number
-  featured_image: string | null
-  rating: number
-  total_orders: number
-  is_featured: boolean
-  tags: string[]
-  expert: { id: number; fullname: string; avatar_url: string | null } | null
+  category: 'academic' | 'technical' | 'marketing' | 'xpress' | 'enterprise'
+  categoryLabel: string
+  shortDescription: string
+  deliverables: string[]
+  technologies: string[]
+  deliveryDays: string
+  badge?: string
+  icon: string
 }
 
-const CATEGORIES = [
-  { key: 'all',        label: 'All Services',   icon: '🏷️' },
-  { key: 'academic',   label: 'Academic',       icon: '🎓' },
-  { key: 'technical',  label: 'Technical',      icon: '💻' },
-  { key: 'business',   label: 'Business',       icon: '💼' },
-  { key: 'government', label: 'Government',     icon: '🏛️' },
-  { key: 'design',     label: 'Design',         icon: '🎨' },
-  { key: 'marketing',  label: 'Marketing',      icon: '📣' },
-  { key: 'legal',      label: 'Legal',          icon: '⚖️' },
-  { key: 'other',      label: 'Other',          icon: '📁' },
+const VERIFIED_SERVICES: ServiceItem[] = [
+  // ── Academic & Research Support ──
+  {
+    id: 'acad-thesis',
+    title: 'Master’s & Doctoral Thesis Guidance',
+    slug: 'thesis-guidance',
+    category: 'academic',
+    categoryLabel: 'Academic & Research',
+    shortDescription: 'Comprehensive chapter structuring, theoretical framing, hypothesis formulation, and defense preparation with qualified domain academics.',
+    deliverables: ['Thesis chapter roadmap', 'Methodological framing', 'Literature synthesis', '1-on-1 walkthrough session'],
+    technologies: ['LaTeX', 'IEEE / APA Formatting', 'Zotero', 'Mendeley'],
+    deliveryDays: '10–25 days',
+    badge: 'Popular',
+    icon: '🎓',
+  },
+  {
+    id: 'acad-research',
+    title: 'Research Paper Methodology & Systematic Review',
+    slug: 'research-methodology',
+    category: 'academic',
+    categoryLabel: 'Academic & Research',
+    shortDescription: 'Formulate robust quantitative or qualitative research protocols, peer-review citation matrices, and statistical validation models.',
+    deliverables: ['Literature search matrix', 'PRISMA review protocol', 'Statistical methodology review', 'Citation audit'],
+    technologies: ['Python (Pandas / SciPy)', 'R Studio', 'SPSS', 'LaTeX'],
+    deliveryDays: '7–15 days',
+    icon: '🔬',
+  },
+  {
+    id: 'acad-stats',
+    title: 'Statistical Data Modeling & Simulation',
+    slug: 'data-modeling-simulation',
+    category: 'academic',
+    categoryLabel: 'Academic & Research',
+    shortDescription: 'Dataset cleaning, exploratory data analysis, hypothesis testing (ANOVA, regression, chi-square), and reproducible computational notebooks.',
+    deliverables: ['Documented Jupyter notebook', 'Data visualizations', 'Summary statistical tables', 'Interpretation report'],
+    technologies: ['Python', 'R', 'MATLAB', 'NumPy / Seaborn'],
+    deliveryDays: '5–12 days',
+    icon: '📊',
+  },
+
+  // ── Software & Web Development ──
+  {
+    id: 'tech-web',
+    title: 'Full-Stack Web Application Engineering',
+    slug: 'fullstack-web-app',
+    category: 'technical',
+    categoryLabel: 'Software & Web',
+    shortDescription: 'Architect and deploy high-performance web applications with server components, relational databases, authentication, and responsive design.',
+    deliverables: ['Clean Next.js source code', 'PostgreSQL schema & RLS', 'Responsive UI components', 'Vercel / Cloud deployment'],
+    technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    deliveryDays: '14–30 days',
+    badge: 'Core Service',
+    icon: '💻',
+  },
+  {
+    id: 'tech-api',
+    title: 'Custom API & Backend Architecture',
+    slug: 'custom-api-backend',
+    category: 'technical',
+    categoryLabel: 'Software & Web',
+    shortDescription: 'Build scalable RESTful and GraphQL APIs, third-party webhook integrations, payment gateways, and role-based access control (RBAC).',
+    deliverables: ['REST API endpoints', 'Swagger / Postman collection', 'Authentication middleware', 'Webhook listeners'],
+    technologies: ['Node.js', 'Express', 'PostgreSQL', 'Redis', 'Docker'],
+    deliveryDays: '7–20 days',
+    icon: '⚡',
+  },
+  {
+    id: 'tech-uiux',
+    title: 'Modern UI/UX Design & Interactive Prototypes',
+    slug: 'ui-ux-design-prototyping',
+    category: 'technical',
+    categoryLabel: 'Software & Web',
+    shortDescription: 'Content-first digital interface design with design tokens, accessible components, micro-interactions, and Figma design system handoffs.',
+    deliverables: ['Figma design system', 'Interactive click prototype', 'Responsive mobile layouts', 'Developer token specs'],
+    technologies: ['Figma', 'Design Systems', 'WCAG 2.1 AA', 'Tailwind Tokens'],
+    deliveryDays: '5–14 days',
+    icon: '🎨',
+  },
+
+  // ── Digital Growth & SEO ──
+  {
+    id: 'mkt-seo',
+    title: 'International Technical SEO & Architecture',
+    slug: 'international-technical-seo',
+    category: 'marketing',
+    categoryLabel: 'Digital Growth',
+    shortDescription: 'Establish search presence across international markets (US, UK, CA, AU, IN) using semantic Schema.org, hreflang, and speed tuning.',
+    deliverables: ['Technical audit report', 'Schema.org JSON-LD scripts', 'XML sitemap optimization', 'Core Web Vitals remediation'],
+    technologies: ['Google Search Console', 'Schema.org', 'Hreflang', 'Lighthouse'],
+    deliveryDays: '7–14 days',
+    badge: 'High Impact',
+    icon: '📈',
+  },
+  {
+    id: 'mkt-content',
+    title: 'Technical Content & Domain Authority Strategy',
+    slug: 'content-authority-strategy',
+    category: 'marketing',
+    categoryLabel: 'Digital Growth',
+    shortDescription: 'Authoritative engineering whitepapers, in-depth documentation guides, and topical authority clusters designed for organic discoverability.',
+    deliverables: ['Content cluster roadmap', '4–8 authoritative articles', 'Internal linking graph', 'Meta tag architecture'],
+    technologies: ['Content Clusters', 'Semantic Search', 'Markdown / MDX', 'Ahrefs'],
+    deliveryDays: '10–21 days',
+    icon: '📝',
+  },
+
+  // ── Saarthi Xpress ──
+  {
+    id: 'xpress-bugfix',
+    title: 'Saarthi Xpress Critical Bug & Build Resolution',
+    slug: 'xpress-bug-resolution',
+    category: 'xpress',
+    categoryLabel: 'Saarthi Xpress ⚡',
+    shortDescription: 'Fast-track emergency technical intervention for compilation errors, database lockups, deployment failures, or urgent thesis formatting.',
+    deliverables: ['Root-cause analysis', 'Verified git patch / commit', 'Pre-flight compilation check', 'Live deployment test'],
+    technologies: ['Next.js / React', 'Node.js', 'SQL / Supabase', 'TypeScript'],
+    deliveryDays: '24–48 hours',
+    badge: 'Urgent Sprints',
+    icon: '⚡',
+  },
+  {
+    id: 'xpress-review',
+    title: 'Saarthi Xpress Rapid Milestone Verification',
+    slug: 'xpress-milestone-verification',
+    category: 'xpress',
+    categoryLabel: 'Saarthi Xpress ⚡',
+    shortDescription: 'Accelerated verification sprint to evaluate code quality, security posture, and academic formatting before submission deadlines.',
+    deliverables: ['Code audit checklist', 'Performance assessment', 'Actionable remediation plan', 'Direct 1-on-1 debrief'],
+    technologies: ['Static Analysis', 'ESLint / Prettier', 'Turnitin / Similarity', 'Git'],
+    deliveryDays: '24–72 hours',
+    icon: '🚀',
+  },
+
+  // ── Enterprise & Institutional ──
+  {
+    id: 'ent-retainer',
+    title: 'Enterprise Dedicated Technical Retainer',
+    slug: 'enterprise-technical-retainer',
+    category: 'enterprise',
+    categoryLabel: 'Enterprise',
+    shortDescription: 'Dedicated specialist squad for startups and institutional departments requiring continuous development, code reviews, and technical SLAs.',
+    deliverables: ['Designated tech lead', 'Bi-weekly sprint roadmaps', 'Priority turnaround SLAs', 'Weekly progress review'],
+    technologies: ['Full-Stack', 'Enterprise Architecture', 'NDA Protected', 'Dedicated Slack / Teams'],
+    deliveryDays: 'Monthly Retainer',
+    badge: 'Enterprise SLA',
+    icon: '🏢',
+  },
 ]
 
-// Audience filter labels
-const AUDIENCE_TABS = [
-  { key: 'all',           label: 'All Services',      icon: '🌐' },
-  { key: 'student',       label: 'For Students',      icon: '🎓' },
-  { key: 'professional',  label: 'For Professionals', icon: '👨‍💼' },
-  { key: 'business',      label: 'For Businesses',    icon: '🏢' },
-  { key: 'government',    label: 'For Government',    icon: '🏛️' },
-] as const
-
-const SORT_OPTIONS = [
-  { key: 'featured', label: 'Featured' },
-  { key: 'popular', label: 'Most Popular' },
-  { key: 'rating', label: 'Top Rated' },
-  { key: 'delivery', label: 'Fastest Delivery' },
+const CATEGORY_TABS = [
+  { key: 'all', label: 'All Services', icon: '🌐' },
+  { key: 'academic', label: 'Academic & Research', icon: '🎓' },
+  { key: 'technical', label: 'Software & Web Development', icon: '💻' },
+  { key: 'marketing', label: 'Digital Growth & SEO', icon: '📈' },
+  { key: 'xpress', label: 'Saarthi Xpress (Fast Track)', icon: '⚡' },
+  { key: 'enterprise', label: 'Enterprise Retainers', icon: '🏢' },
 ]
 
-const CAT_COLORS: Record<string, string> = {
-  academic: '#3B82F6',
-  technical: '#8B5CF6',
-  business: '#10B981',
-  government: '#F59E0B',
-  design: '#EC4899',
-  marketing: '#EF4444',
-  legal: '#6B7280',
-  other: '#64748B',
-}
+function ServicesPageContent() {
+  const [activeCategory, setActiveCategory] = useState<string>('all')
+  const [search, setSearch] = useState<string>('')
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null)
+  const [estimateModalOpen, setEstimateModalOpen] = useState(false)
 
-// Normalize category for comparison (handles both 'Academic' and 'academic')
-function normCat(cat: string) { return cat.toLowerCase() }
+  // Auto-detect URL hash or hash change (e.g. /services#academic, /services#technical)
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash.toLowerCase().replace(/#/g, '')
+      if (hash.includes('academic') || hash.includes('research')) {
+        setActiveCategory('academic')
+      } else if (hash.includes('technical') || hash.includes('software') || hash.includes('web')) {
+        setActiveCategory('technical')
+      } else if (hash.includes('marketing') || hash.includes('seo') || hash.includes('growth')) {
+        setActiveCategory('marketing')
+      } else if (hash.includes('xpress') || hash.includes('urgent') || hash.includes('fast')) {
+        setActiveCategory('xpress')
+      } else if (hash.includes('enterprise')) {
+        setActiveCategory('enterprise')
+      }
+    }
 
-function StarRating({ value }: { value: number }) {
+    handleHash()
+    window.addEventListener('hashchange', handleHash)
+    return () => window.removeEventListener('hashchange', handleHash)
+  }, [])
+
+  const filteredServices = useMemo(() => {
+    return VERIFIED_SERVICES.filter((svc) => {
+      const matchesCat = activeCategory === 'all' || svc.category === activeCategory
+      const matchesSearch =
+        !search.trim() ||
+        svc.title.toLowerCase().includes(search.toLowerCase()) ||
+        svc.shortDescription.toLowerCase().includes(search.toLowerCase()) ||
+        svc.technologies.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+      return matchesCat && matchesSearch
+    })
+  }, [activeCategory, search])
+
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-      {[1, 2, 3, 4, 5].map(s => (
-        <span key={s} style={{ fontSize: 11, color: s <= Math.round(value) ? '#f59e0b' : 'var(--color-hairline)' }}>★</span>
-      ))}
-      <span style={{ fontSize: 11, color: 'var(--color-ink-muted)', marginLeft: 4 }}>({value > 0 ? value.toFixed(1) : 'New'})</span>
-    </div>
-  )
-}
+    <main className="min-h-screen bg-white text-slate-900 pt-28 md:pt-36 pb-24 relative overflow-hidden">
+      {/* ── Ambient Radial Atmosphere (Apple / Linear style) ─────────────── */}
+      <div
+        aria-hidden="true"
+        className="absolute top-12 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-indigo-50/70 rounded-full blur-3xl pointer-events-none -z-10"
+      />
 
-function ServiceCard({ service, wishlisted, onWishlist, onEnquire }: {
-  service: Service
-  wishlisted: boolean
-  onWishlist: (id: number) => void
-  onEnquire: (s: Service) => void
-}) {
-  const catColor = CAT_COLORS[normCat(service.category)] || CAT_COLORS.other
-
-  return (
-    <div
-      style={{
-        backgroundColor: 'var(--color-surface-1)',
-        border: '1px solid var(--color-hairline-soft)',
-        borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        transition: 'border-color 0.15s, transform 0.15s',
-      }}
-      className="svc-card"
-    >
-      {/* Image / Placeholder — portrait aspect for poster-style images */}
-      <div className="relative overflow-hidden flex items-center justify-center"
-        style={{
-          aspectRatio: '3/4',
-          background: `linear-gradient(135deg, ${catColor}15, ${catColor}05)`
-        }}>
-        {service.featured_image ? (
-          <Image src={service.featured_image} alt={service.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-contain" />
-        ) : (
-          <span className="text-5xl opacity-30">
-            {CATEGORIES.find(c => c.key === normCat(service.category))?.icon || '📁'}
-          </span>
-        )}
-
-        {service.is_featured && (
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold text-white"
-            style={{ background: '#FF6B35' }}>
-            ⭐ Featured
+      <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ── Header Banner (Centered) ─────────────────────────────────── */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700 shadow-xs mb-4">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
+            </span>
+            Karya Saarthi Solutions Catalog
           </div>
-        )}
 
-        {/* Wishlist btn */}
-        <button
-          onClick={() => onWishlist(service.id)}
-          style={{
-            position: 'absolute', top: 10, right: 10,
-            width: 32, height: 32, borderRadius: '50%',
-            backgroundColor: 'var(--color-surface-1)',
-            border: '1px solid var(--color-hairline)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 13, cursor: 'pointer',
-            transition: 'transform 0.15s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.15)')}
-          onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
-        >
-          {wishlisted ? '❤️' : '🤍'}
-        </button>
-      </div>
+          <h1
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-4"
+            style={{ color: '#0f172a' }}
+          >
+            Professional Project Solutions &amp; Engineering
+          </h1>
 
-      <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        {/* Category + delivery */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-          <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'capitalize', padding: '2px 8px', borderRadius: 'var(--radius-pill)', background: `${catColor}18`, color: catColor }}>{service.category}</span>
-          <span style={{ fontSize: 10, color: 'var(--color-ink-muted)' }}>🕐 {service.delivery_days}d</span>
-        </div>
-        <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', marginBottom: 6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{service.title}</h3>
-        <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', flex: 1, marginBottom: 10, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{service.short_description}</p>
-        {service.expert && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--color-hairline-soft)' }}>
-            <div style={{ width: 22, height: 22, borderRadius: '50%', backgroundColor: 'var(--color-surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 700, color: 'var(--color-accent-blue)', flexShrink: 0 }}>{service.expert.fullname.charAt(0)}</div>
-            <span style={{ fontSize: 11, color: 'var(--color-ink-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{service.expert.fullname}</span>
-          </div>
-        )}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--color-hairline-soft)' }}>
-          <button onClick={() => onEnquire(service)} style={{ width: '100%', padding: '8px 16px', borderRadius: 'var(--radius-sm)', fontSize: 13, fontWeight: 700, backgroundColor: 'var(--color-accent-blue)', color: '#fff', cursor: 'pointer', border: 'none' }}>Enquire Now</button>
-        </div>
-      </div>    </div>
-  )
-}
+          <p
+            className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
+            style={{ color: '#475569' }}
+          >
+            From postgraduate academic research synthesis to production-grade software development and international SEO — inspected, verified, and delivered by domain specialists.
+          </p>
 
-
-function EnquiryModal({ service, onClose }: { service: Service; onClose: () => void }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', budget: '' })
-  const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState(false)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setSending(true)
-    try {
-      await fetch('/api/services/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service_id: service.id, ...form }),
-      })
-      setSent(true)
-    } catch {} finally { setSending(false) }
-  }
-
-  const mInp: React.CSSProperties = { display: 'block', width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-2)', color: 'var(--color-ink)', fontSize: 13, outline: 'none' }
-  return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 50, backgroundColor: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline)', borderRadius: 'var(--radius-xl)', padding: 28, width: '100%', maxWidth: 440, maxHeight: '90vh', overflowY: 'auto' }}>
-        {sent ? (
-          <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
-            <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', marginBottom: 8 }}>Enquiry Sent!</h3>
-            <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 20 }}>We&apos;ll get back to you within 24 hours.</p>
-            <button onClick={onClose} style={{ padding: '10px 24px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-blue)', color: '#fff', fontWeight: 600, fontSize: 13, border: 'none', cursor: 'pointer' }}>Close</button>
-          </div>
-        ) : (
-          <>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)' }}>📩 Send Enquiry</h3>
-              <button onClick={onClose} style={{ fontSize: 18, color: 'var(--color-ink-muted)', background: 'none', border: 'none', cursor: 'pointer' }}>✕</button>
-            </div>
-            <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', backgroundColor: 'var(--color-surface-2)', borderRadius: 'var(--radius-md)', padding: '8px 12px', marginBottom: 16 }}>{service.title}</p>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { key: 'name', label: 'Full Name', type: 'text', placeholder: 'Your name', required: true },
-                { key: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com', required: true },
-                { key: 'phone', label: 'Phone', type: 'tel', placeholder: '+91 XXXXX XXXXX', required: false },
-                { key: 'budget', label: 'Budget (₹)', type: 'text', placeholder: 'e.g. 5000 – 10000', required: false },
-              ].map(f => (
-                <div key={f.key}>
-                  <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--color-ink-muted)', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{f.label}</label>
-                  <input type={f.type} placeholder={f.placeholder} required={f.required} value={form[f.key as keyof typeof form]} onChange={e => setForm(prev => ({ ...prev, [f.key]: e.target.value }))} style={mInp} />
-                </div>
-              ))}
-              <div>
-                <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--color-ink-muted)', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Message</label>
-                <textarea rows={3} placeholder="Describe your requirements…" value={form.message} onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))} style={{ ...mInp, resize: 'none' }} />
-              </div>
-              <button type="submit" disabled={sending} style={{ padding: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-blue)', color: '#fff', fontWeight: 700, fontSize: 13, border: 'none', cursor: 'pointer', opacity: sending ? 0.6 : 1 }}>
-                {sending ? '⏳ Sending…' : '🚀 Send Enquiry'}
+          {/* Search Bar */}
+          <div className="mt-8 max-w-md mx-auto relative">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+              🔍
+            </span>
+            <input
+              type="text"
+              placeholder="Search services (e.g. Next.js, Thesis, SEO, Python)..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-xs"
+            />
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
+              >
+                ✕
               </button>
-            </form>
-          </>
+            )}
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 pt-2">
+            {CATEGORY_TABS.map((tab) => {
+              const isActive = activeCategory === tab.key
+              return (
+                <button
+                  key={tab.key}
+                  onClick={() => {
+                    setActiveCategory(tab.key)
+                    if (tab.key !== 'all') {
+                      window.location.hash = tab.key
+                    } else {
+                      history.replaceState(null, '', window.location.pathname)
+                    }
+                  }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer border ${
+                    isActive
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/25 scale-[1.02]'
+                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90 hover:border-slate-300'
+                  }`}
+                >
+                  <span>{tab.icon}</span>
+                  <span>{tab.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* ── Services Grid ────────────────────────────────────────────── */}
+        {filteredServices.length === 0 ? (
+          <div className="text-center py-20 bg-slate-50 rounded-3xl border border-slate-200 p-8 max-w-xl mx-auto">
+            <span className="text-4xl block mb-3">🔍</span>
+            <h3 className="text-lg font-bold text-slate-900 mb-1">No services matched &quot;{search}&quot;</h3>
+            <p className="text-xs text-slate-600 mb-4">
+              We frequently handle custom and cross-disciplinary requirements. Share your brief directly with our specialists.
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                onClick={() => {
+                  setSearch('')
+                  setActiveCategory('all')
+                }}
+                className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50"
+              >
+                Clear Filters
+              </button>
+              <Link
+                href="/contact?type=custom"
+                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+              >
+                Request Custom Service →
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {filteredServices.map((svc) => (
+              <div
+                key={svc.id}
+                className="group relative bg-white rounded-3xl border border-slate-200/90 hover:border-indigo-300 p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out overflow-hidden text-left"
+              >
+                {/* Subtle top edge glow on hover */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
+
+                <div>
+                  {/* Category + Timeline */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-2.5 py-1 rounded-md">
+                      <span>{svc.icon}</span>
+                      <span>{svc.categoryLabel}</span>
+                    </span>
+
+                    <span className="text-[11px] text-slate-500 font-mono font-medium">
+                      ⏱ {svc.deliveryDays}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-indigo-950 transition-colors leading-snug mb-3"
+                    style={{ color: '#0f172a' }}
+                  >
+                    {svc.title}
+                  </h3>
+
+                  {/* Short Description */}
+                  <p
+                    className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6"
+                    style={{ color: '#475569' }}
+                  >
+                    {svc.shortDescription}
+                  </p>
+
+                  {/* Deliverables Checklist */}
+                  <div className="mb-6 p-4 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-700 block mb-2">
+                      Verified Deliverables:
+                    </span>
+                    <ul className="space-y-1.5 text-xs text-slate-600">
+                      {svc.deliverables.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="text-emerald-500 font-bold flex-shrink-0">✓</span>
+                          <span className="leading-tight">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Technologies / Methods */}
+                  <div className="mb-6">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-2">
+                      Tools &amp; Frameworks:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {svc.technologies.map((t, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 group-hover:bg-indigo-50/60 group-hover:border-indigo-200/60 transition-colors"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Action Row */}
+                <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <Link
+                    href={`/contact?type=${svc.category}`}
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs text-center shadow-xs transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Request Estimate</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+
+                  <a
+                    href={`https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20am%20interested%20in%20${encodeURIComponent(svc.title)}.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-semibold transition-colors flex items-center justify-center"
+                    title="Direct WhatsApp Chat"
+                  >
+                    <span>💬</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
+
+        {/* ── Bottom Custom Scope Banner ───────────────────────────────── */}
+        <div className="mt-16 p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <div className="max-w-xl">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-indigo-300 bg-white/10 px-3 py-1 rounded-full inline-block mb-2">
+              Cross-Disciplinary Requirements
+            </span>
+            <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Don’t see your exact project listed?
+            </h4>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1 font-normal leading-relaxed">
+              We routinely craft custom solutions across computer science, engineering, business data, and academic research. Tell our technical leads what you need.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <Link
+              href="/contact?type=custom"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs sm:text-sm shadow-md transition-all hover:scale-105 whitespace-nowrap text-center"
+            >
+              Consult with an Expert →
+            </Link>
+            <a
+              href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20have%20a%20custom%20project%20requirement."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm transition-all whitespace-nowrap text-center"
+            >
+              WhatsApp Desk
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
+    </main>
   )
 }
 
 export default function ServicesPage() {
-  const [services, setServices] = useState<Service[]>([])
-  const [loading, setLoading] = useState(true)
-  const [total, setTotal] = useState(0)
-  const [category, setCategory] = useState('all')
-  const [sort, setSort] = useState('featured')
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
-  const [wishlist, setWishlist] = useState<Set<number>>(new Set())
-  const [enquireService, setEnquireService] = useState<Service | null>(null)
-  const [showFilters, setShowFilters] = useState(false)
-  const [audience, setAudience] = useState<'all' | 'student' | 'professional' | 'business' | 'government'>('all')
-
-
-  const fetchServices = useCallback(async () => {
-    setLoading(true)
-    const params = new URLSearchParams({
-      category, sort, page: page.toString(), limit: '12',
-      ...(search ? { q: search } : {}),
-      ...(audience !== 'all' ? { audience } : {}),
-    })
-    try {
-      const res = await fetch(`/api/services?${params}`)
-      const data = await res.json()
-      setServices(data.services || [])
-      setTotal(data.total || 0)
-    } catch {} finally { setLoading(false) }
-  }, [category, sort, search, page, audience])
-
-  useEffect(() => { fetchServices() }, [fetchServices])
-
-  // Load wishlist
-  useEffect(() => {
-    fetch('/api/services/wishlist')
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d?.wishlist) setWishlist(new Set(d.wishlist)) })
-      .catch(() => {})
-  }, [])
-
-  const toggleWishlist = async (serviceId: number) => {
-    const res = await fetch('/api/services/wishlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service_id: serviceId }),
-    })
-    if (res.ok) {
-      const data = await res.json()
-      setWishlist(prev => {
-        const next = new Set(prev)
-        data.added ? next.add(serviceId) : next.delete(serviceId)
-        return next
-      })
-    }
-  }
-
-  const totalPages = Math.ceil(total / 12)
-
   return (
     <>
       <Navbar />
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 72 }}>
-        {/* Hero */}
-        <div style={{ backgroundColor: 'var(--color-surface-1)', borderBottom: '1px solid var(--color-hairline-soft)', padding: '52px 32px 56px', textAlign: 'center' }}>
-          <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '4px 12px', borderRadius: 'var(--radius-pill)', backgroundColor: 'rgba(0,153,255,0.1)', color: 'var(--color-accent-blue)', border: '1px solid rgba(0,153,255,0.2)', marginBottom: 16 }}>🛍️ Service Marketplace</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 700, color: 'var(--color-ink)', letterSpacing: '-2px', marginBottom: 12 }}>Professional <span style={{ color: 'var(--color-accent-blue)' }}>Services</span></h1>
-          <p style={{ fontSize: 15, color: 'var(--color-ink-muted)', maxWidth: 480, margin: '0 auto 28px' }}>Thesis Writing, Web Development, Digital Marketing &amp; More — All Under One Platform</p>
-
-          {/* ── Audience Toggle — 5 tabs ── */}
-          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
-            {AUDIENCE_TABS.map(opt => (
-              <button
-                key={opt.key}
-                onClick={() => { setAudience(opt.key as typeof audience); setPage(1) }}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  padding: '9px 18px', borderRadius: 'var(--radius-pill)',
-                  fontSize: 13, fontWeight: 600, border: `1px solid ${audience === opt.key ? 'var(--color-accent-blue)' : 'var(--color-hairline)'}`,
-                  cursor: 'pointer',
-                  transition: 'all 0.22s cubic-bezier(0.16,1,0.3,1)',
-                  background: audience === opt.key
-                    ? (opt.key === 'student'      ? 'linear-gradient(135deg,#3B82F6,#6366f1)'
-                      : opt.key === 'professional' ? 'linear-gradient(135deg,#8B5CF6,#6366f1)'
-                      : opt.key === 'business'     ? 'linear-gradient(135deg,#10B981,#059669)'
-                      : opt.key === 'government'   ? 'linear-gradient(135deg,#F59E0B,#D97706)'
-                      : 'linear-gradient(135deg,var(--color-accent-blue),#6366f1)')
-                    : 'var(--color-surface-2)',
-                  color: audience === opt.key ? '#fff' : 'var(--color-ink-muted)',
-                  boxShadow: audience === opt.key ? '0 4px 16px rgba(0,0,0,0.25)' : 'none',
-                  transform: audience === opt.key ? 'scale(1.04)' : 'scale(1)',
-                }}
-              >
-                <span style={{ fontSize: 15 }}>{opt.icon}</span>
-                {opt.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Audience context badge */}
-          {audience !== 'all' && (
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 20,
-              padding: '6px 16px', borderRadius: 'var(--radius-pill)',
-              background: 'rgba(0,153,255,0.08)',
-              border: '1px solid rgba(0,153,255,0.2)',
-              fontSize: 12, fontWeight: 600, color: 'var(--color-accent-blue)',
-            }}>
-              {AUDIENCE_TABS.find(t => t.key === audience)?.icon} Showing services curated for {AUDIENCE_TABS.find(t => t.key === audience)?.label.replace('For ', '')}
-              <button onClick={() => { setAudience('all'); setPage(1) }} style={{ fontSize: 12, color: 'inherit', background: 'none', border: 'none', cursor: 'pointer', opacity: 0.7, marginLeft: 4 }}>✕</button>
-            </div>
-          )}
-
-          <div style={{ position: 'relative', maxWidth: 520, margin: '0 auto' }}>
-            <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-ink-muted)', fontSize: 15 }}>🔍</span>
-            <input type="text" placeholder="Search — thesis, website, business plan…" value={search} onChange={e => { setSearch(e.target.value); setPage(1) }}
-              style={{ width: '100%', boxSizing: 'border-box', paddingLeft: 44, paddingRight: 16, paddingTop: 14, paddingBottom: 14, borderRadius: 'var(--radius-pill)', border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-2)', color: 'var(--color-ink)', fontSize: 14, outline: 'none' }} />
-          </div>
-        </div>
-
-
-
-        <div style={{ maxWidth: 1199, margin: '0 auto', padding: '32px 32px' }}>
-          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }} className="svc-layout">
-            {/* Filters sidebar */}
-            <div style={{ width: 200, flexShrink: 0, position: 'sticky', top: 88 }} className={`svc-sidebar ${showFilters ? '' : 'svc-sidebar-hidden'}`}>
-              <div style={{ backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline-soft)', borderRadius: 'var(--radius-lg)', padding: 20 }}>
-                <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-ink)', marginBottom: 14 }}>Categories</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                  {CATEGORIES.map(cat => (
-                    <button key={cat.key} onClick={() => { setCategory(cat.key); setPage(1) }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 'var(--radius-md)', fontSize: 12, fontWeight: 500, border: 'none', cursor: 'pointer', backgroundColor: category === cat.key ? 'var(--color-accent-blue)' : 'transparent', color: category === cat.key ? '#fff' : 'var(--color-ink-muted)', textAlign: 'left' }}>
-                      <span>{cat.icon}</span> {cat.label}
-                    </button>
-                  ))}
-                </div>
-                <div style={{ marginTop: 20 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-ink)', marginBottom: 10 }}>Sort By</p>
-                  <select value={sort} onChange={e => { setSort(e.target.value); setPage(1) }} style={{ width: '100%', padding: '8px 10px', borderRadius: 'var(--radius-md)', fontSize: 12, border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-2)', color: 'var(--color-ink)', outline: 'none' }}>
-                    {SORT_OPTIONS.map(o => <option key={o.key} value={o.key}>{o.label}</option>)}
-                  </select>
-                </div>
-                <div style={{ marginTop: 16, padding: '14px 12px', borderRadius: 'var(--radius-md)', border: '1px solid rgba(0,153,255,0.2)', backgroundColor: 'rgba(0,153,255,0.06)', textAlign: 'center' }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-accent-blue)', marginBottom: 8 }}>Need a Custom Quote?</p>
-                  <Link href="/contact?type=quote" style={{ display: 'block', padding: '8px 12px', borderRadius: 'var(--radius-sm)', fontSize: 11, fontWeight: 700, backgroundColor: 'var(--color-accent-blue)', color: '#fff', textDecoration: 'none' }}>Get Free Quote →</Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Main content */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, flexWrap: 'wrap', gap: 10 }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)' }}>{total.toLocaleString()} Services{search && <span style={{ fontWeight: 400, color: 'var(--color-ink-muted)' }}> for &quot;{search}&quot;</span>}</span>
-                <button onClick={() => setShowFilters(v => !v)} style={{ display: 'none', padding: '8px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-1)', color: 'var(--color-ink)', fontSize: 13, cursor: 'pointer' }} className="svc-filter-toggle">🔧 Filters</button>
-              </div>
-              {/* Category pills */}
-              <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 8, marginBottom: 20 }}>
-                {CATEGORIES.map(cat => (
-                  <button key={cat.key} onClick={() => { setCategory(cat.key); setPage(1) }}
-                    style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 'var(--radius-pill)', fontSize: 12, fontWeight: 600, border: `1px solid ${category === cat.key ? 'var(--color-accent-blue)' : 'var(--color-hairline)'}`, backgroundColor: category === cat.key ? 'var(--color-accent-blue)' : 'var(--color-surface-1)', color: category === cat.key ? '#fff' : 'var(--color-ink-muted)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                    {cat.icon} {cat.label}
-                  </button>
-                ))}
-              </div>
-              {/* Grid */}
-              {loading ? (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="svc-grid">
-                  {Array.from({ length: 6 }).map((_, i) => <div key={i} style={{ height: 260, borderRadius: 'var(--radius-lg)', backgroundColor: 'var(--color-surface-1)' }} className="skeleton" />)}
-                </div>
-              ) : services.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '60px 24px', backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline-soft)', borderRadius: 'var(--radius-xl)' }}>
-                  <span style={{ fontSize: 48, display: 'block', marginBottom: 16 }}>🔍</span>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', marginBottom: 8 }}>No services found</h3>
-                  <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 20 }}>Try a different category or search term</p>
-                  <button onClick={() => { setCategory('all'); setSearch(''); setPage(1) }} style={{ padding: '10px 24px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-blue)', color: '#fff', fontWeight: 600, fontSize: 13, border: 'none', cursor: 'pointer' }}>View All Services</button>
-                </div>
-              ) : (
-                <>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="svc-grid">
-                    {services.map(service => (
-                      <ServiceCard key={service.id} service={service} wishlisted={wishlist.has(service.id)} onWishlist={toggleWishlist} onEnquire={setEnquireService} />
-                    ))}
-                  </div>
-                  {totalPages > 1 && (
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 40 }}>
-                      <button disabled={page === 1} onClick={() => setPage(p => p - 1)} style={{ padding: '8px 16px', borderRadius: 'var(--radius-md)', fontSize: 13, border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-1)', color: 'var(--color-ink)', cursor: 'pointer', opacity: page === 1 ? 0.4 : 1 }}>← Prev</button>
-                      {Array.from({ length: Math.min(totalPages, 5) }).map((_, i) => { const pg = i + 1; return (<button key={pg} onClick={() => setPage(pg)} style={{ width: 38, height: 38, borderRadius: 'var(--radius-md)', fontSize: 13, fontWeight: 700, border: `1px solid ${page === pg ? 'var(--color-accent-blue)' : 'var(--color-hairline)'}`, backgroundColor: page === pg ? 'var(--color-accent-blue)' : 'var(--color-surface-1)', color: page === pg ? '#fff' : 'var(--color-ink)', cursor: 'pointer' }}>{pg}</button>) })}
-                      <button disabled={page === totalPages} onClick={() => setPage(p => p + 1)} style={{ padding: '8px 16px', borderRadius: 'var(--radius-md)', fontSize: 13, border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-surface-1)', color: 'var(--color-ink)', cursor: 'pointer', opacity: page === totalPages ? 0.4 : 1 }}>Next →</button>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-
-      {/* Enquiry Modal */}
-      {enquireService && (
-        <EnquiryModal service={enquireService} onClose={() => setEnquireService(null)} />
-      )}
-
-      <PageCTABanner
-        headline="Can't Find What You Need?"
-        subtext="Tell us your requirements and we'll match you with the perfect expert. 500+ services available across 50+ categories."
-        primaryLabel="Request a Custom Service →"
-        primaryHref="/contact?type=custom"
-        secondaryLabel="💬 Chat on WhatsApp"
-        secondaryHref="https://wa.me/918595025753"
-        variant="orange"
-      />
+      <Suspense fallback={<div className="min-h-screen bg-white pt-36 text-center text-slate-500 text-sm">Loading Services Catalog...</div>}>
+        <ServicesPageContent />
+      </Suspense>
       <Footer />
     </>
   )

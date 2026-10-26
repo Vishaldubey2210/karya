@@ -1,13 +1,37 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-export async function createClient() {
-  const cookieStore = await cookies()
+function createSafeDummyClient() {
+  const handler: ProxyHandler<any> = {
+    get(target, prop) {
+      if (prop === 'then') {
+        return (resolve: (val: any) => void) => resolve({ data: [], error: null })
+      }
+      if (prop === 'auth') {
+        return {
+          getUser: async () => ({ data: { user: null }, error: null }),
+          getSession: async () => ({ data: { session: null }, error: null }),
+          onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+        }
+      }
+      return () => new Proxy({}, handler)
+    },
+  }
+  return new Proxy({}, handler)
+}
 
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
+export async function createClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!url || !key || url.includes('placeholder')) {
+    return createSafeDummyClient()
+  }
+
+  try {
+    const cookieStore = await cookies()
+
+    return createServerClient(url, key, {
       cookies: {
         get(name: string) {
           return cookieStore.get(name)?.value
@@ -27,6 +51,8 @@ export async function createClient() {
           }
         },
       },
-    }
-  )
+    })
+  } catch {
+    return createSafeDummyClient()
+  }
 }

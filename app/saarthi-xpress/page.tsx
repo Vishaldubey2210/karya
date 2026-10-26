@@ -259,7 +259,7 @@ export default function SaarthiXpressPage() {
         </div>
 
         {/* ── Category Pills ──────────────────── */}
-        <div style={{ padding: '20px 32px 0', maxWidth: 1199, margin: '0 auto' }}>
+        <div style={{ padding: '20px 32px 0', maxWidth: 1360, width: '100%', margin: '0 auto' }}>
           <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
             {CATEGORY_PILLS.map(cat => (
               <button
@@ -281,7 +281,7 @@ export default function SaarthiXpressPage() {
         </div>
 
         {/* ── Main Content ────────────────────── */}
-        <div style={{ maxWidth: 1199, margin: '0 auto', padding: '24px 32px 48px' }}>
+        <div style={{ maxWidth: 1360, width: '100%', margin: '0 auto', padding: '24px 32px 48px' }}>
           <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }} className="sx-layout">
 
             {/* Cards Grid */}

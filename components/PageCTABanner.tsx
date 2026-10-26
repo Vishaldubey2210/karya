@@ -41,7 +41,8 @@ export default function PageCTABanner({
         /* spotlight-breathe animation (#13) */
         animation: 'spotlight-breathe 4s ease-in-out infinite',
         margin: 'var(--space-xl)',
-        maxWidth: 1199,
+        maxWidth: 1360,
+        width: '100%',
         marginLeft: 'auto',
         marginRight: 'auto',
       }}
@@ -67,7 +68,7 @@ export default function PageCTABanner({
           className="text-display-lg"
           style={{
             fontFamily: 'var(--font-display)',
-            color: 'var(--color-ink)',
+            color: '#ffffff',
             marginBottom: 16,
           }}
         >
