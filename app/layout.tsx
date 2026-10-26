@@ -33,59 +33,59 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#090909',
+  themeColor: '#ffffff',
 }
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Karya Saarthi - Project Solutions With Education',
+    default: 'Karya Saarthi — Technology Solutions, Expert Guidance & Project Execution',
     template: '%s | Karya Saarthi',
   },
   description:
-    'Transform your academic success. Get expert thesis writing, web development, and study abroad help. We teach while we complete. 500+ projects completed. 98% satisfaction.',
+    'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes through structured execution and expert guidance.',
   keywords: [
-    'thesis writing',
-    'research paper help',
+    'technology solutions',
+    'project execution',
     'web development services',
-    'digital marketing',
-    'SEO services',
-    'academic writing',
-    'AI automation',
-    'campus ambassador',
+    'software engineering',
+    'academic research support',
+    'technical documentation',
+    'thesis guidance',
+    'digital growth and marketing',
+    'saarthi xpress',
+    'quick turnaround technical support',
     'karya saarthi',
-    'professional services India',
-    'dissertation help',
-    'mobile app development',
+    'international technology consulting',
   ],
   authors: [{ name: 'Karya Saarthi', url: BASE_URL }],
   creator: 'Karya Saarthi',
   publisher: 'Karya Saarthi',
-  category: 'Education & Professional Services',
+  category: 'Technology Solutions & Education',
 
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
+    locale: 'en_US',
     url: BASE_URL,
     siteName: 'Karya Saarthi',
-    title: 'Karya Saarthi - Project Solutions With Education',
+    title: 'Karya Saarthi — Technology Solutions, Expert Guidance & Project Execution',
     description:
-      'India\'s first project solutions company where education meets execution. Expert thesis writing, web development, digital marketing & AI solutions. 500+ projects completed.',
+      'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes through structured execution and expert guidance.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Karya Saarthi — Your Digital Growth Partner',
+        alt: 'Karya Saarthi — Technology Solutions & Expert Guidance',
       },
     ],
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Karya Saarthi - Project Solutions With Education',
+    title: 'Karya Saarthi — Technology Solutions, Expert Guidance & Project Execution',
     description:
-      'Transform your academic success. Get expert thesis writing, web development, and study abroad help. 500+ projects completed. 98% satisfaction.',
+      'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes.',
     images: ['/og-image.png'],
     creator: '@karyasaarthi',
     site: '@karyasaarthi',
@@ -93,6 +93,14 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: BASE_URL,
+    languages: {
+      'en-US': `${BASE_URL}/?lang=en-US`,
+      'en-GB': `${BASE_URL}/?lang=en-GB`,
+      'en-CA': `${BASE_URL}/?lang=en-CA`,
+      'en-AU': `${BASE_URL}/?lang=en-AU`,
+      'en-IN': `${BASE_URL}/?lang=en-IN`,
+      'x-default': BASE_URL,
+    },
   },
 
   icons: {
@@ -129,7 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans", geist.variable)}
-      style={{ backgroundColor: '#090909', colorScheme: 'dark' }}
+      style={{ backgroundColor: '#ffffff', colorScheme: 'light' }}
     >
       <head>
         {/* Favicons */}
@@ -181,49 +189,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
-        <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-        <meta httpEquiv="Pragma" content="no-cache" />
-        <meta httpEquiv="Expires" content="0" />
-        {/* Force client to sync with latest server build and unregister stale workers */}
-        <Script
-          id="cache-bust-sync"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var BUILD_SIG = 'ks_v20261024_neon_final';
-                try {
-                  if ('serviceWorker' in navigator) {
-                    navigator.serviceWorker.getRegistrations().then(function(regs) {
-                      for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
-                    });
-                  }
-                  if ('caches' in window) {
-                    caches.keys().then(function(names) {
-                      for (var i = 0; i < names.length; i++) { caches.delete(names[i]); }
-                    });
-                  }
-                  var current = localStorage.getItem('__ks_build_sig');
-                  if (current && current !== BUILD_SIG) {
-                    localStorage.setItem('__ks_build_sig', BUILD_SIG);
-                    sessionStorage.clear();
-                    var url = new URL(window.location.href);
-                    url.searchParams.set('_v', Date.now().toString());
-                    window.location.replace(url.toString());
-                  } else if (!current) {
-                    localStorage.setItem('__ks_build_sig', BUILD_SIG);
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
       </head>
       <body
-        className="antialiased"
+        className="antialiased bg-white text-slate-900"
         style={{
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
-          color: 'var(--color-ink)',
+          backgroundColor: '#ffffff',
+          color: '#0f172a',
         }}
         suppressHydrationWarning
       >

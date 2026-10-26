@@ -13,33 +13,55 @@
 
 import { createClient } from '@supabase/supabase-js'
 
-// Module-level singleton — shared across requests in the same warm instance.
-// Each cold-start gets a fresh instance (that's fine — connections pool at
-// the Supabase Supavisor level, not here).
+function createSafeDummyClient() {
+  const handler: ProxyHandler<any> = {
+    get(target, prop) {
+      if (prop === 'then') {
+        return (resolve: (val: any) => void) => resolve({ data: [], error: null })
+      }
+      if (prop === 'auth') {
+        return {
+          admin: {
+            getUserById: async () => ({ data: { user: null }, error: null }),
+            listUsers: async () => ({ data: { users: [] }, error: null }),
+          },
+          getUser: async () => ({ data: { user: null }, error: null }),
+          getSession: async () => ({ data: { session: null }, error: null }),
+        }
+      }
+      return () => new Proxy({}, handler)
+    },
+  }
+  return new Proxy({}, handler)
+}
+
 let _client: ReturnType<typeof createClient> | null = null
 
 export function getSupabaseAdmin() {
   if (_client) return _client
 
-  const url  = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key  = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
 
-  if (!url || !key) {
-    throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY')
+  if (!url || !key || url.includes('placeholder')) {
+    return createSafeDummyClient() as any
   }
 
-  _client = createClient(url, key, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-      detectSessionInUrl: false,
-    },
-    global: {
-      headers: { 'x-client-info': 'karyasaarthi-server' },
-    },
-  })
-
-  return _client
+  try {
+    _client = createClient(url, key, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+        detectSessionInUrl: false,
+      },
+      global: {
+        headers: { 'x-client-info': 'karyasaarthi-server' },
+      },
+    })
+    return _client
+  } catch {
+    return createSafeDummyClient() as any
+  }
 }
 
 // Convenience re-export — matches the createClient() call pattern in existing routes

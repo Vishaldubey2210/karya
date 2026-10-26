@@ -40,24 +40,24 @@ export default function NewsletterSection() {
       position: 'relative',
       overflow: 'hidden',
     }}>
-      {/* Ambient multi-color glows */}
-      <div aria-hidden="true" suppressHydrationWarning style={{
-        position: 'absolute', top: -80, right: -80, width: 380, height: 380,
-        borderRadius: '50%', backgroundColor: 'rgba(0,240,255,0.12)', filter: 'blur(60px)', pointerEvents: 'none',
+      {/* Ambient glows */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', top: -80, right: -80, width: 360, height: 360,
+        borderRadius: '50%', backgroundColor: 'rgba(0,153,255,0.05)', pointerEvents: 'none',
       }} />
-      <div aria-hidden="true" suppressHydrationWarning style={{
-        position: 'absolute', bottom: -80, left: -80, width: 360, height: 360,
-        borderRadius: '50%', backgroundColor: 'rgba(255,0,128,0.12)', filter: 'blur(60px)', pointerEvents: 'none',
+      <div aria-hidden="true" style={{
+        position: 'absolute', bottom: -80, left: -80, width: 280, height: 280,
+        borderRadius: '50%', backgroundColor: 'rgba(106,76,245,0.05)', pointerEvents: 'none',
       }} />
 
       <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
 
         {/* Icon */}
-        <div className="rainbow-glow-card" style={{
-          width: 68, height: 68, margin: '0 auto 24px',
+        <div style={{
+          width: 64, height: 64, margin: '0 auto 24px',
           borderRadius: 'var(--radius-xl)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 30,
+          fontSize: 28,
           backgroundColor: 'var(--color-surface-1)',
           border: '1px solid var(--color-hairline)',
           animation: 'nl-icon-bounce 3s ease-in-out infinite',
@@ -67,13 +67,13 @@ export default function NewsletterSection() {
 
         <h2 style={{
           fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(28px, 4.5vw, 48px)',
-          fontWeight: 800,
+          fontSize: 'clamp(26px, 4vw, 44px)',
+          fontWeight: 700,
           color: 'var(--color-ink)',
           letterSpacing: '-1.5px',
           marginBottom: 14,
         }}>
-          Stay in the <span className="text-gradient-supernova">Loop</span>
+          Stay in the <span style={{ color: 'var(--color-accent-blue)' }}>Loop</span>
         </h2>
 
         <p style={{
@@ -115,8 +115,8 @@ export default function NewsletterSection() {
                 type="submit"
                 disabled={status === 'loading'}
                 id="newsletter-subscribe-btn"
-                className="btn-cyber-laser"
-                style={{ flexShrink: 0, opacity: status === 'loading' ? 0.6 : 1, padding: '12px 28px' }}
+                className="btn-primary"
+                style={{ flexShrink: 0, opacity: status === 'loading' ? 0.6 : 1 }}
               >
                 {status === 'loading' ? '⏳ Subscribing…' : 'Subscribe →'}
               </button>

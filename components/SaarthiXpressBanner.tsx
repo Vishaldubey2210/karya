@@ -48,7 +48,6 @@ export default function SaarthiXpressBanner() {
           src={imageSrc}
           alt="Saarthi Xpress — Fast Delivery"
           fill
-          sizes="(max-width: 768px) 100vw, 320px"
           style={{ objectFit: 'cover', objectPosition: 'center center', opacity: 0.4 }}
           priority
           loading="eager"
@@ -61,21 +60,10 @@ export default function SaarthiXpressBanner() {
       </div>
 
       {/* Orange glow */}
-      <div aria-hidden="true" suppressHydrationWarning style={{
+      <div aria-hidden="true" style={{
         position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none',
         background: 'radial-gradient(ellipse 60% 80% at 80% 120%, rgba(255,122,61,0.18) 0%, transparent 70%)',
       }} />
-
-      {/* Cyber Dense Grid */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute', inset: 0, opacity: 0.35, zIndex: 1,
-          pointerEvents: 'none',
-        }}
-      />
 
       {/* Content */}
       <div className="sxb-inner" style={{ position: 'relative', zIndex: 2, padding: '28px 32px' }}>
@@ -84,17 +72,14 @@ export default function SaarthiXpressBanner() {
           {/* Left: Branding */}
           <div className="sxb-left" style={{ flex: 1, minWidth: 280 }}>
             <div className="sxb-brand-row" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
-              {/* Lightning bolt with electric glow */}
-              <div
-                className="electric-badge"
-                style={{
-                  width: 52, height: 52, borderRadius: 14,
-                  background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 26, flexShrink: 0,
-                  boxShadow: '0 0 24px rgba(255,122,61,0.5)',
-                }}
-              >
+              {/* Lightning bolt */}
+              <div style={{
+                width: 52, height: 52, borderRadius: 14,
+                background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 26, flexShrink: 0,
+                boxShadow: '0 0 24px rgba(255,122,61,0.5)',
+              }}>
                 ⚡
               </div>
               <div>
@@ -104,7 +89,7 @@ export default function SaarthiXpressBanner() {
                     fontFamily: 'var(--font-display)', letterSpacing: '-0.8px',
                     margin: 0,
                   }}>
-                    Saarthi <span className="text-gradient-supernova">Express</span>
+                    Saarthi <span style={{ color: '#f59e0b' }}>Express</span>
                   </h2>
                   <span style={{
                     fontSize: 10, fontWeight: 800, letterSpacing: '0.08em',

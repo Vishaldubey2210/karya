@@ -1,425 +1,335 @@
+'use client'
+
 import Link from 'next/link'
 import Image from 'next/image'
-import FooterNewsletter from './FooterNewsletter'
 
-/* ── Data ──────────────────────────────────────────────────────── */
-const FOOTER_LINKS = [
-  {
-    heading: 'Services',
-    color: '#00d2ff',
-    links: [
-      { label: 'Thesis & Research Paper', href: '/services' },
-      { label: 'Web & App Development',   href: '/services' },
-      { label: 'Digital Marketing & SEO', href: '/services' },
-      { label: '3D Design & Video VFX',   href: '/services' },
-      { label: 'AI & Automation Agents',  href: '/services' },
-      { label: 'All 50+ Services →',      href: '/services' },
-    ],
-  },
-  {
-    heading: 'Platforms',
-    color: '#c084fc',
-    links: [
-      { label: '🎓 Campus Saarthi',      href: '/login?pillar=campus'     },
-      { label: '💻 Digital Saarthi',     href: '/login?pillar=digital'    },
-      { label: '📞 Calling Saarthi',     href: '/login?pillar=calling'    },
-      { label: '🏛️ Govt Saarthi',        href: '/login?pillar=government' },
-      { label: '🗺️ Market Saarthi',      href: '/login?pillar=market'     },
-    ],
-  },
-  {
-    heading: 'Company',
-    color: '#ffb703',
-    links: [
-      { label: 'About Our Mission', href: '/about' },
-      { label: 'Articles & Blogs',  href: '/blogs' },
-      { label: 'Upcoming Events',   href: '/events' },
-      { label: 'Audio Podcasts',    href: '/podcasts' },
-      { label: 'Contact Specialists', href: '/contact' },
-      { label: 'Career Portal ↗',    href: 'https://career.karyasaarthi.com' },
-    ],
-  },
-  {
-    heading: 'Legal',
-    color: '#10b981',
-    links: [
-      { label: 'Terms of Service',  href: '/terms'       },
-      { label: 'Privacy Policy',    href: '/privacy'     },
-      { label: 'Disclaimer',        href: '/disclaimer'  },
-      { label: 'Refund Policy',     href: '/refund'      },
-    ],
-  },
-  {
-    heading: 'KS Portals',
-    color: '#ff5577',
-    links: [
-      { label: '💼 Career Portal',  href: 'https://career.karyasaarthi.com' },
-      { label: '🌐 KsHub Platform', href: 'https://karyasaarthi.in'         },
-      { label: '⚡ Saarthi Xpress',  href: '/saarthi-xpress'                },
-    ],
-  },
+const SOCIAL_LINKS = [
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/karya-saarthi-693a01369', icon: '💼' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@KaryaSaarthi', icon: '🎥' },
+  { name: 'Instagram', href: 'https://www.instagram.com/karyasaarthi/', icon: '📸' },
+  { name: 'X / Twitter', href: 'https://x.com/karyasaarthi', icon: '🐦' },
+  { name: 'Telegram', href: 'https://t.me/karyasaarthi', icon: '✈️' },
 ]
 
-const SOCIALS = [
-  { label: 'Instagram',    href: 'https://www.instagram.com/karyasaarthi/',             icon: <InstagramIcon /> },
-  { label: 'LinkedIn',     href: 'https://linkedin.com/in/karya-saarthi-693a01369',     icon: <LinkedInIcon />  },
-  { label: 'YouTube',      href: 'https://www.youtube.com/@KaryaSaarthi',               icon: <YouTubeIcon />   },
-  { label: 'X / Twitter',  href: 'https://x.com/karyasaarthi',                         icon: <XIcon />         },
-  { label: 'Telegram',     href: 'https://t.me/karyasaarthi',                           icon: <TelegramIcon />  },
-]
-
-const BADGES = ['MCA Registered 🇮🇳', 'GST Compliant 📜', 'ISO 9001:2015 Ready', 'Turnitin <5% Guaranteed', '24/7 Global Delivery']
-
-/* ── Component ─────────────────────────────────────────────────── */
 export default function Footer() {
+  const currentYear = new Date().getFullYear()
+
   return (
     <footer
       aria-label="Site footer"
-      style={{
-        backgroundColor: 'var(--color-canvas)',
-        borderTop: '1px solid var(--color-hairline-soft)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+      className="bg-[#f5f5f7] text-[#6e6e73] border-t border-[#d2d2d7]/70 text-xs leading-relaxed"
+      style={{ backgroundColor: '#f5f5f7', color: '#6e6e73' }}
     >
-      {/* Top rainbow laser accent line */}
-      <div
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          height: 3,
-          background: 'linear-gradient(90deg, #00f0ff 0%, #7928ca 25%, #ff007f 50%, #ff7a3d 75%, #00f0ff 100%)',
-          backgroundSize: '200% auto',
-          boxShadow: '0 0 16px rgba(0, 240, 255, 0.7), 0 0 24px rgba(255, 0, 127, 0.4)',
-          animation: 'rainbow-border-rotate 6s linear infinite',
-        }}
-      />
+      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+        {/* Normalized Top Disclaimers / Footnotes */}
+        <div className="pb-5 mb-8 border-b border-[#d2d2d7]/60 space-y-2 text-xs text-slate-500 leading-relaxed font-normal">
+          <p>
+            1. Karya Saarthi operates as an international project solutions provider and academic methodology advisory. All guidance, codebase walkthroughs, and research documentation are delivered for legitimate educational and implementation purposes under institutional fair-use standards.
+          </p>
+          <p>
+            2. Saarthi Xpress fast-track deliverables are subject to preliminary technical feasibility evaluation and specialist availability. Transparent milestone quotes are provided in advance without undisclosed charges.
+          </p>
+          <p>
+            3. All client code repositories, intellectual property, proprietary data, and research materials remain 100% confidential and client-owned under standard non-disclosure terms.
+          </p>
+        </div>
 
-      {/* Background Cyber Dense Grid */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.35,
-          maskImage: 'radial-gradient(ellipse 90% 70% at 50% 50%, black 20%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 90% 70% at 50% 50%, black 20%, transparent 90%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Ambient multi-color glowing aurora mesh orbs */}
-      <div
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute',
-          top: '-15%',
-          left: '-10%',
-          width: 500,
-          height: 400,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 210, 255, 0.12) 0%, transparent 70%)',
-          filter: 'blur(70px)',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute',
-          bottom: '-15%',
-          right: '-10%',
-          width: 550,
-          height: 450,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(217, 70, 239, 0.12) 0%, transparent 70%)',
-          filter: 'blur(70px)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      <div style={{ maxWidth: 1199, margin: '0 auto', padding: '64px 32px 0', position: 'relative', zIndex: 1 }}>
-
-        {/* ── Main grid ─────────────────────────────────────────── */}
-        <div className="footer-main-grid">
-
-          {/* Brand column */}
-          <div style={{ gridColumn: 'span 2' }} className="footer-brand-col">
-            <Link href="/" className="hover-icon-pop" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 20 }}>
-              <div style={{
-                padding: 2,
-                borderRadius: 8,
-                background: 'linear-gradient(135deg, #00f0ff, #7928ca, #ff007f)',
-                boxShadow: '0 0 16px rgba(0, 240, 255, 0.4)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-                <Image
-                  src="/images/karyasaarthi.png"
-                  alt="Karya Saarthi"
-                  width={30} height={30}
-                  style={{ width: '30px', height: '30px', borderRadius: 6, display: 'block' }}
-                />
-              </div>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 800, color: '#ffffff', letterSpacing: '-0.5px' }}>
-                Karya <span className="text-gradient-hyperdrive">Saarthi</span>
+        {/* Footer Brand Identity Strip */}
+        <div className="flex items-center gap-2.5 pb-6 mb-8 border-b border-[#d2d2d7]/60">
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Karya Saarthi homepage">
+            <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform">
+              <Image
+                src="/images/karyasaarthi.png"
+                alt="Karya Saarthi Logo"
+                width={32}
+                height={32}
+                className="object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-semibold text-sm tracking-tight text-[#1d1d1f] leading-tight">
+                Karya Saarthi
               </span>
-            </Link>
+              <span className="text-[10px] text-slate-500 font-medium tracking-wide">
+                Global Project Solutions &amp; Technical Execution
+              </span>
+            </div>
+          </Link>
+        </div>
 
-            <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, maxWidth: 280, marginBottom: 22 }}>
-              India&apos;s pioneering project solutions ecosystem where education meets execution — empowering students, researchers, and enterprises across 25+ countries.
-            </p>
+        {/* Directory Navigation Columns */}
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 pb-10 text-xs">
+          {/* Column 1: Solutions */}
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
+              Solutions &amp; Services
+            </h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/services#academic" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Academic &amp; Research Support
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#technical" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Web &amp; Software Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#marketing" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Digital Growth &amp; Technical SEO
+                </Link>
+              </li>
+              <li>
+                <Link href="/saarthi-xpress" className="hover:text-[#1d1d1f] text-amber-600 font-semibold hover:underline transition-colors flex items-center gap-1">
+                  <span>⚡ Saarthi Xpress</span>
+                  <span className="text-[9px] bg-amber-100 text-amber-800 px-1 py-0.2 rounded font-bold">Fast Track</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Browse All Services
+                </Link>
+              </li>
+            </ul>
 
-            {/* Contact quick-links with glowing icons */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 26 }}>
-              {[
-                { icon: '📞', text: '+91 8595025753', href: 'tel:+918595025753', color: '#00d2ff' },
-                { icon: '✉️', text: 'support@karyasaarthi.com', href: 'mailto:support@karyasaarthi.com', color: '#ffb703' },
-                { icon: '💬', text: 'Instant WhatsApp Support (24/7)', href: 'https://wa.me/918595025753', color: '#25D366' },
-              ].map(c => (
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
+              Global Delivery
+            </h4>
+            <ul className="space-y-1.5 text-[11px] text-slate-500">
+              <li>United States &amp; Canada</li>
+              <li>United Kingdom &amp; Europe</li>
+              <li>Australia &amp; New Zealand</li>
+              <li>India &amp; Regional Hubs</li>
+            </ul>
+          </div>
+
+          {/* Column 2: Learning & Knowledge Hub */}
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
+              Learning &amp; Resources
+            </h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/blogs" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Engineering &amp; Research Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/#portfolio" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Verified Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/blogs" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Technical Project Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/podcasts" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Karya Saarthi Podcasts
+                </Link>
+              </li>
+              <li>
+                <Link href="/events" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Workshops &amp; Events
+                </Link>
+              </li>
+            </ul>
+
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
+              Methodology
+            </h4>
+            <ul className="space-y-1.5 text-[11px] text-slate-500">
+              <li>Structured Sprint Roadmaps</li>
+              <li>Code Architecture Reviews</li>
+              <li>Interactive Viva Defense Prep</li>
+            </ul>
+          </div>
+
+          {/* Column 3: Company */}
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
+              About Karya Saarthi
+            </h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  About Us &amp; Mission
+                </Link>
+              </li>
+              <li>
+                <Link href="/about#team" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Our Core Team
+                </Link>
+              </li>
+              <li>
+                <a href="https://career.karyasaarthi.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Career Opportunities
+                </a>
+              </li>
+              <li>
+                <Link href="/vendor-apply" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Become a Domain Specialist
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Contact &amp; Inquiries
+                </Link>
+              </li>
+            </ul>
+
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
+              Connect Online
+            </h4>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              {SOCIAL_LINKS.map((s) => (
                 <a
-                  key={c.href}
-                  href={c.href}
-                  target={c.href.startsWith('http') ? '_blank' : undefined}
-                  rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    fontSize: 12.5,
-                    color: 'rgba(255,255,255,0.8)',
-                    textDecoration: 'none',
-                    transition: 'all 0.2s ease',
-                  }}
-                  className="footer-contact-item"
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-6 h-6 rounded-md bg-white border border-[#d2d2d7] flex items-center justify-center text-[10px] text-[#1d1d1f] hover:bg-slate-100 transition-colors shadow-2xs"
+                  title={s.name}
+                  aria-label={s.name}
                 >
-                  <span style={{
-                    width: 26, height: 26, borderRadius: '50%',
-                    backgroundColor: `${c.color}15`,
-                    border: `1px solid ${c.color}40`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 12, flexShrink: 0,
-                    boxShadow: `0 0 10px ${c.color}25`,
-                  }}>{c.icon}</span>
-                  <span>{c.text}</span>
+                  <span>{s.icon}</span>
                 </a>
               ))}
             </div>
-
-            {/* Social icons with individual branded colorful glows */}
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              {SOCIALS.map(s => {
-                const glowClass = `social-glow-${s.label.toLowerCase().replace(/[^a-z]/g, '')}`
-                return (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    style={{
-                      width: 40, height: 40, borderRadius: '50%',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      backgroundColor: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      color: 'rgba(255,255,255,0.85)',
-                      textDecoration: 'none',
-                      transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                    }}
-                    className={`footer-social-icon ${glowClass}`}
-                  >
-                    {s.icon}
-                  </a>
-                )
-              })}
-            </div>
           </div>
 
-          {/* Link columns with category-specific colored accents */}
-          {FOOTER_LINKS.map(group => (
-            <div key={group.heading}>
-              <p style={{
-                fontSize: 12, fontWeight: 800, color: '#ffffff',
-                textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 18,
-                display: 'flex', alignItems: 'center', gap: 7,
-              }}>
-                <span style={{
-                  width: 7, height: 7, borderRadius: '50%',
-                  backgroundColor: group.color,
-                  boxShadow: `0 0 10px ${group.color}, 0 0 4px ${group.color}`,
-                }} />
-                {group.heading}
-              </p>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {group.links.map(link => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="footer-link">
-                      <span className="footer-link-bullet">&rsaquo;</span>
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* ── Newsletter strip with animated rainbow border ────────────────── */}
-        <div className="card-colorful-border" style={{
-          marginTop: 64,
-          padding: '30px 36px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 24, flexWrap: 'wrap',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-        }}>
+          {/* Column 4: Trust, Security & Compliance */}
           <div>
-            <span className="glass-pill" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontSize: 10, fontWeight: 800, letterSpacing: '0.08em',
-              textTransform: 'uppercase', padding: '3px 12px',
-              color: '#00f0ff', border: '1px solid rgba(0,240,255,0.4)',
-              boxShadow: '0 0 12px rgba(0,240,255,0.2)', marginBottom: 8,
-            }}>
-              ⚡ WEEKLY UPDATES
-            </span>
-            <p style={{ fontSize: 18, fontWeight: 800, color: '#ffffff', marginBottom: 4, fontFamily: 'var(--font-display)' }}>
-              Stay Ahead With <span className="text-color-changing">Karya Saarthi</span>
-            </p>
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>
-              Exclusive thesis tips, tech hackathon invites, and student project discounts in your inbox.
-            </p>
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
+              Trust &amp; Policies
+            </h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/privacy" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclaimer" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Academic &amp; Fair Use Disclaimer
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact?topic=refund" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Refund &amp; Scope Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/#faq" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Confidentiality Standards
+                </Link>
+              </li>
+              <li>
+                <Link href="/sitemap.xml" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                  Site Map
+                </Link>
+              </li>
+            </ul>
           </div>
-          <FooterNewsletter />
+
+          {/* Column 5: Direct Contact */}
+          <div className="col-span-1 xs:col-span-2 sm:col-span-1">
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
+              Direct Contact
+            </h4>
+            <div className="space-y-2.5 text-xs">
+              <p>
+                <a
+                  href="tel:+918595025753"
+                  className="hover:text-[#1d1d1f] font-medium text-[#1d1d1f] hover:underline transition-colors flex items-center gap-1.5"
+                >
+                  <span>📞</span>
+                  <span>+91-8595025753</span>
+                </a>
+              </p>
+              <p>
+                <a
+                  href="mailto:support@karyasaarthi.com"
+                  className="hover:text-[#1d1d1f] hover:underline transition-colors flex items-center gap-1.5"
+                >
+                  <span>✉️</span>
+                  <span>support@karyasaarthi.com</span>
+                </a>
+              </p>
+              <p className="text-[11px] text-slate-500 pt-1 leading-relaxed">
+                Mon – Sat: 9:00 AM – 7:00 PM IST<br />
+                Global Inquiries Welcome
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* ── Bottom bar ────────────────────────────────────────── */}
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          marginTop: 48, padding: '28px 0 36px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 20, flexWrap: 'wrap',
-        }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 650 }}>
-            <p style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)' }}>
-              <strong style={{ color: '#ffffff' }}>Karya Saarthi</strong> &mdash; A flagship brand of Karyanex Private Limited
-            </p>
-            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)' }}>
-              <strong>CIN:</strong> U85500BR2026PTC085054 &nbsp;&middot;&nbsp; <strong>GSTIN:</strong> 10AAMCK8870B1ZN
-            </p>
-            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>
-              Karya Saarthi is the official registered trade name operated by Karyanex Private Limited, incorporated under the Indian Companies Act, 2013.
-            </p>
-            <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>
-              &copy; 2026 Karyanex Private Limited. All rights reserved. Made with ❤️ in India for the World.
-            </p>
+        {/* Corporate Registration & Tax Strip — Moved to Bottom */}
+        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="font-semibold text-[#1d1d1f]">Karyanex Private Limited</span>
+          <span className="text-slate-300">•</span>
+          <span>Operating Brand: <strong className="text-[#1d1d1f]">Karya Saarthi</strong></span>
+          <span className="text-slate-300">•</span>
+          <span>CIN: <strong className="text-[#1d1d1f] font-mono">U85500BR2026PTC085054</strong></span>
+          <span className="text-slate-300">•</span>
+          <span>GSTIN: <strong className="text-[#1d1d1f] font-mono">10AAMCK8870B1ZN</strong></span>
+          <span className="text-slate-300">•</span>
+          <span>Corporate Office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India</span>
+        </div>
+
+        {/* Apple-style "More ways to connect" Section */}
+        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-500">
+          More ways to connect:{' '}
+          <a href="tel:+918595025753" className="text-indigo-600 hover:underline">
+            Call +91-8595025753
+          </a>{' '}
+          or{' '}
+          <a href="mailto:support@karyasaarthi.com" className="text-indigo-600 hover:underline">
+            email our solutions desk
+          </a>
+          . Serving clients across the US, UK, Canada, Australia, and India.
+        </div>
+
+        {/* Bottom Row: Copyright + Inline Legal Links + Region */}
+        <div className="pt-4 border-t border-[#d2d2d7]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <div className="relative w-5 h-5 rounded-md overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-2xs flex-shrink-0">
+              <Image
+                src="/images/karyasaarthi.png"
+                alt="Karya Saarthi"
+                width={20}
+                height={20}
+                className="object-contain"
+              />
+            </div>
+            <span>Copyright © {currentYear} Karyanex Private Limited (Karya Saarthi). All rights reserved.</span>
           </div>
 
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {BADGES.map(b => (
-              <span key={b} style={{
-                fontSize: 10.5, fontWeight: 700, color: 'rgba(255,255,255,0.8)',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.12)', borderRadius: 'var(--radius-pill)',
-                padding: '5px 12px', letterSpacing: '0.04em', whiteSpace: 'nowrap',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
-              }}>
-                {b}
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <Link href="/privacy" className="hover:text-[#1d1d1f] hover:underline">Privacy Policy</Link>
+            <span className="text-slate-300">|</span>
+            <Link href="/terms" className="hover:text-[#1d1d1f] hover:underline">Terms of Use</Link>
+            <span className="text-slate-300">|</span>
+            <Link href="/contact?topic=refund" className="hover:text-[#1d1d1f] hover:underline">Sales &amp; Refunds</Link>
+            <span className="text-slate-300">|</span>
+            <Link href="/disclaimer" className="hover:text-[#1d1d1f] hover:underline">Legal &amp; Fair Use</Link>
+            <span className="text-slate-300">|</span>
+            <Link href="/sitemap.xml" className="hover:text-[#1d1d1f] hover:underline">Site Map</Link>
+          </div>
+
+          <div className="flex items-center gap-1.5 font-medium text-[#1d1d1f]">
+            <span>🌐</span>
+            <span>Global Project Solutions</span>
           </div>
         </div>
       </div>
-
-      <style>{`
-        .footer-main-grid {
-          display: grid;
-          grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1fr;
-          gap: 36px;
-        }
-        .footer-link {
-          font-size: 13px;
-          color: rgba(255, 255, 255, 0.65);
-          text-decoration: none;
-          transition: all 0.2s ease;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          line-height: 1.3;
-        }
-        .footer-link-bullet {
-          color: rgba(255, 255, 255, 0.3);
-          font-size: 15px;
-          transition: transform 0.2s ease, color 0.2s ease;
-        }
-        .footer-link:hover {
-          color: #ffffff;
-          transform: translateX(4px);
-        }
-        .footer-link:hover .footer-link-bullet {
-          color: #00f0ff;
-          transform: translateX(2px);
-        }
-        .footer-contact-item:hover {
-          color: #ffffff !important;
-          transform: translateX(4px);
-        }
-        @media (max-width: 1200px) {
-          .footer-main-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
-          .footer-brand-col { grid-column: span 2 !important; }
-        }
-        @media (max-width: 900px) {
-          .footer-main-grid { grid-template-columns: 1fr 1fr 1fr; }
-          .footer-brand-col { grid-column: span 1 !important; }
-        }
-        @media (max-width: 680px) {
-          .footer-main-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-        }
-        @media (max-width: 440px) {
-          .footer-main-grid { grid-template-columns: 1fr; }
-        }
-      `}</style>
     </footer>
-  )
-}
-
-/* ── SVG Icons ─────────────────────────────────────────────────── */
-function InstagramIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-    </svg>
-  )
-}
-function LinkedInIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
-    </svg>
-  )
-}
-function YouTubeIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-2-1.94C18.88 4 12 4 12 4s-6.88 0-8.54.48a2.78 2.78 0 0 0-2 1.94A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.46 19.5C5.12 20 12 20 12 20s6.88 0 8.54-.48a2.78 2.78 0 0 0 2-1.94A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="black"/>
-    </svg>
-  )
-}
-function XIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-  )
-}
-function TelegramIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-    </svg>
   )
 }

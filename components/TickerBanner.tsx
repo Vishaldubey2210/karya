@@ -91,15 +91,11 @@ export default function TickerBanner({
             paddingLeft: '100%',
           }}
         >
-          <span
-            className="text-color-changing"
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              fontFamily: 'var(--font-inter, "Inter", sans-serif)',
-              letterSpacing: '0.02em',
-            }}
-          >
+          <span style={{
+            fontSize: 12, fontWeight: 600, color,
+            fontFamily: 'var(--font-inter, "Inter", sans-serif)',
+            letterSpacing: '0.01em',
+          }}>
             {repeated}
           </span>
         </div>

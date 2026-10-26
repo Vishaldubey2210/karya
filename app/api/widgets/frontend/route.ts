@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+﻿export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 import { NextResponse } from 'next/server'
@@ -7,9 +7,9 @@ import { createClient } from '@/lib/supabase/server'
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const type = searchParams.get('type')
+  const supabase = await createClient()
 
   try {
-    const supabase = await createClient()
     if (type === 'stats') {
       // Fetch completed projects
       const { count: completedProjects } = await supabase
@@ -98,33 +98,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ error: 'Valid type parameter required (stats, testimonial, podcast)' }, { status: 400 })
   } catch (error: any) {
-    if (type === 'podcast') {
-      return NextResponse.json({
-        title: "AI Agents & Modern Web Systems with Silicon Valley Leads",
-        guest: "Arvind K. (Ex-Google / Senior AI Architect)",
-        date: new Date().toISOString(),
-        listen_link: "/podcasts",
-        subscribe_youtube: "https://www.youtube.com/@KaryaSaarthi",
-        embed_url: "https://open.spotify.com/embed/show/4rOoJ6Egrf8K2IrywzwOMk",
-      })
-    }
-    if (type === 'testimonial') {
-      return NextResponse.json({
-        rating: 5,
-        review: "Working with Karya Saarthi has been a phenomenal experience. Their multi-pillar setup made operations seamless and highly professional.",
-        customer: { fullname: "Priya Sharma", profile_image: null },
-        project: { service_type: "Academic Consulting" }
-      })
-    }
-    if (type === 'stats') {
-      return NextResponse.json({
-        completed_projects: 500,
-        active_projects: 24,
-        happy_clients: 2000,
-        active_pillars: 5
-      })
-    }
-    return NextResponse.json({ error: error.message }, { status: 200 })
+    return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 

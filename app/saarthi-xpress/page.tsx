@@ -70,49 +70,47 @@ function XServiceCard({ svc, onEnquire }: { svc: XService; onEnquire: (s: XServi
   return (
     <div
       style={{
-        background: 'linear-gradient(145deg, rgba(24, 20, 22, 0.85) 0%, rgba(12, 10, 12, 0.95) 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        borderRadius: 'var(--radius-xl)',
+        backgroundColor: 'var(--color-surface-1)',
+        border: '1px solid var(--color-hairline-soft)',
+        borderRadius: 'var(--radius-lg)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        backdropFilter: 'blur(10px)',
       }}
-      className="sx-card glass-card hover:border-orange-500/50 hover:shadow-[0_0_28px_rgba(249,115,22,0.3)] hover:-translate-y-1.5"
+      className="sx-card"
     >
-      <div style={{ position: 'relative', aspectRatio: '16/9', background: 'linear-gradient(135deg, rgba(255,122,61,0.15), rgba(245,158,11,0.05))' }}>
+      <div style={{ position: 'relative', aspectRatio: '16/9', background: 'linear-gradient(135deg, rgba(255,122,61,0.08), rgba(245,158,11,0.04))' }}>
         {svc.featured_image ? (
-          <Image src={svc.featured_image} alt={svc.title} fill style={{ objectFit: 'cover' }} sizes="400px" className="transition-transform duration-500 group-hover:scale-105" />
+          <Image src={svc.featured_image} alt={svc.title} fill style={{ objectFit: 'cover' }} sizes="400px" />
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44, opacity: 0.5, filter: 'drop-shadow(0 0 10px rgba(245,158,11,0.5))' }}>⚡</div>
+          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, opacity: 0.4 }}>⚡</div>
         )}
         <div style={{
           position: 'absolute', top: 10, left: 10,
           background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-          color: '#fff', fontSize: 10.5, fontWeight: 800,
-          padding: '3px 10px', borderRadius: 'var(--radius-pill)',
+          color: '#fff', fontSize: 10, fontWeight: 800,
+          padding: '3px 8px', borderRadius: 'var(--radius-pill)',
           letterSpacing: '0.04em',
-          boxShadow: '0 0 12px rgba(255,122,61,0.6)',
         }}>
-          ⚡ Fast 1–24h
+          ⚡ Saarthi Express
         </div>
       </div>
 
-      <div style={{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <h3 style={{ fontSize: 14.5, fontWeight: 700, color: '#ffffff', marginBottom: 6, lineHeight: 1.4 }}>{svc.title}</h3>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', flex: 1, marginBottom: 14, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', lineHeight: 1.5 }}>
-          {svc.short_description}
-        </p>
+      <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <h3 style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 6 }}>{svc.title}</h3>
+        <p style={{ fontSize: 11, color: 'var(--color-ink-muted)', flex: 1, marginBottom: 10, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{svc.short_description}</p>
         <button
           onClick={() => onEnquire(svc)}
-          className="btn-neon-glow"
+          className="sx-btn"
           style={{
-            width: '100%', padding: '9px 16px', borderRadius: 'var(--radius-md)',
-            fontSize: 12.5, fontWeight: 700, cursor: 'pointer', textAlign: 'center',
+            width: '100%', padding: '8px 16px', borderRadius: 'var(--radius-sm)',
+            fontSize: 13, fontWeight: 700,
+            background: 'var(--color-surface-2)',
+            color: 'var(--color-ink)', border: '1px solid var(--color-hairline)', cursor: 'pointer',
+            transition: 'all 0.2s',
           }}
         >
-          Get Started Now →
+          Get Started <span className="sx-btn-arrow">→</span>
         </button>
       </div>
     </div>
@@ -204,155 +202,110 @@ export default function SaarthiXpressPage() {
   return (
     <>
       <Navbar />
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 72, position: 'relative', overflow: 'hidden' }}>
-
-        {/* High-density cyber grid overlay */}
-        <div
-          className="bg-grid-cyber-dense"
-          aria-hidden="true"
-          suppressHydrationWarning
-          style={{
-            position: 'absolute',
-            inset: 0,
-            opacity: 0.45,
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 95%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 95%)',
-            pointerEvents: 'none',
-          }}
-        />
-
-        {/* Ambient Aurora Orbs */}
-        <div aria-hidden="true" suppressHydrationWarning className="aurora-orb-magenta" style={{ position: 'absolute', top: '20px', left: '-10%', width: '550px', height: '550px', pointerEvents: 'none' }} />
-        <div aria-hidden="true" suppressHydrationWarning className="aurora-orb-cyan" style={{ position: 'absolute', top: '500px', right: '-10%', width: '550px', height: '550px', pointerEvents: 'none' }} />
-
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 72 }}>
         {/* ── Hero ─────────────────────────────── */}
         <div style={{
-          background: 'linear-gradient(180deg, rgba(26, 12, 6, 0.7) 0%, transparent 100%)',
-          borderBottom: '1px solid rgba(255, 122, 61, 0.2)',
-          padding: '60px 32px 52px',
+          background: 'linear-gradient(135deg, #0d0d0d 0%, #1a0800 50%, #0d0d0d 100%)',
+          borderBottom: '1px solid rgba(255,122,61,0.2)',
+          padding: '56px 32px 48px',
           textAlign: 'center',
           position: 'relative',
-          zIndex: 1,
+          overflow: 'hidden',
         }}>
+          <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,122,61,0.12) 0%, transparent 70%)' }} />
+          
+          {/* Animated Orbs */}
+          <div style={{ position: 'absolute', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,122,61,0.15), transparent)', top: '-50px', right: '10%', animation: 'floatOrb 6s ease-in-out infinite' }} />
+          <div style={{ position: 'absolute', width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(245,158,11,0.1), transparent)', bottom: '20px', left: '5%', animation: 'floatOrb 8s ease-in-out infinite 2s' }} />
+
           <div style={{ position: 'relative', zIndex: 1 }} className="fade-in-up">
-            <div className="badge-color-flow" style={{ width: 'fit-content', margin: '0 auto 18px' }}>
-              <span>⚡</span>
-              <span>1–24 HOUR RAPID EXECUTION</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 16 }}>
+              <div style={{ width: 56, height: 56, borderRadius: 16, background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, boxShadow: '0 0 32px rgba(255,122,61,0.5)', animation: 'pulseGlow 3s infinite' }}>⚡</div>
+              <div style={{ textAlign: 'left' }}>
+                <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#f59e0b' }}>⚡ QUICK SERVICES</span>
+                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 52px)', fontWeight: 800, color: '#fff', letterSpacing: '-2px', margin: 0, lineHeight: 1 }}>
+                  Saarthi <span style={{ color: '#f59e0b' }}>Express</span>
+                </h1>
+              </div>
             </div>
-
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 5vw, 60px)', fontWeight: 800, color: '#fff', letterSpacing: '-2px', margin: '0 0 12px 0', lineHeight: 1.1 }}>
-              Saarthi <span className="text-gradient-supernova">Express</span>
-            </h1>
-
-            <p style={{ fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 8 }}>Need it completed immediately? We&apos;ve got you covered.</p>
-            <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', maxWidth: 540, margin: '0 auto 32px', lineHeight: 1.6 }}>
-              On-demand professional execution delivered directly to your inbox within 1 to 24 hours.
-            </p>
-
-            <div style={{ position: 'relative', maxWidth: 560, margin: '0 auto' }}>
-              <span style={{ position: 'absolute', left: 18, top: '50%', transform: 'translateY(-50%)', color: '#f59e0b', fontSize: 16, zIndex: 2 }}>🔍</span>
+            <p style={{ fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 8 }}>Need it done? Don&apos;t wait.</p>
+            <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.55)', maxWidth: 480, margin: '0 auto 28px' }}>Fast, professional help for the things you need right now — within 1 to 24 hours.</p>
+            <div style={{ position: 'relative', maxWidth: 520, margin: '0 auto' }}>
+              <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-ink-muted)', fontSize: 15, zIndex: 2 }}>🔍</span>
               <input
                 type="text"
-                placeholder="Search express services — PPT, Resume, Reel, Thesis…"
+                placeholder="Search express services — PPT, Resume, Reel…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="sx-search"
-                style={{
-                  position: 'relative', zIndex: 1, width: '100%', boxSizing: 'border-box',
-                  paddingLeft: 48, paddingRight: 18, paddingTop: 15, paddingBottom: 15,
-                  borderRadius: 'var(--radius-pill)',
-                  border: '1px solid rgba(245, 158, 11, 0.35)',
-                  backgroundColor: 'rgba(255,255,255,0.05)',
-                  color: '#fff', fontSize: 14.5, outline: 'none',
-                  backdropFilter: 'blur(12px)',
-                  transition: 'all 0.3s ease',
-                }}
+                style={{ position: 'relative', zIndex: 1, width: '100%', boxSizing: 'border-box', paddingLeft: 44, paddingRight: 16, paddingTop: 14, paddingBottom: 14, borderRadius: 'var(--radius-pill)', border: '1px solid rgba(255,122,61,0.3)', backgroundColor: 'rgba(255,255,255,0.04)', color: '#fff', fontSize: 14, outline: 'none', transition: 'all 0.3s ease' }}
               />
             </div>
           </div>
         </div>
 
         {/* ── Stats Bar ────────────────────────── */}
-        <div style={{
-          background: 'linear-gradient(90deg, #ff7a3d, #f59e0b)',
-          padding: '18px 32px',
-          display: 'flex',
-          justifyContent: 'center',
-          gap: 56,
-          flexWrap: 'wrap',
-          boxShadow: '0 0 30px rgba(255, 122, 61, 0.4)',
-          position: 'relative',
-          zIndex: 1,
-        }}>
+        <div style={{ background: 'linear-gradient(90deg, #ff7a3d, #f59e0b)', padding: '16px 32px', display: 'flex', justifyContent: 'center', gap: 48, flexWrap: 'wrap' }}>
           {[
             ['500+', 'Orders Delivered'],
             ['1–24 Hr', 'Turnaround'],
-            ['100%', 'Satisfaction Guarantee']
+            ['100%', 'Satisfaction']
           ].map(([n, l], i) => (
-            <div key={n} style={{ textAlign: 'center', color: '#fff', opacity: 1 }}>
-              <p style={{ fontSize: 24, fontWeight: 900, margin: 0, textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>{n}</p>
-              <p style={{ fontSize: 11.5, opacity: 0.95, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '2px 0 0' }}>{l}</p>
+            <div key={n} style={{ textAlign: 'center', color: '#fff', animation: `countUp 0.6s ease forwards ${i * 0.1}s`, opacity: 0, transform: 'translateY(10px)' }}>
+              <p style={{ fontSize: 22, fontWeight: 800 }}>{n}</p>
+              <p style={{ fontSize: 11, opacity: 0.85, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{l}</p>
             </div>
           ))}
         </div>
 
         {/* ── Category Pills ──────────────────── */}
-        <div style={{ padding: '24px 32px 0', maxWidth: 1199, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 6, scrollbarWidth: 'none' }}>
-            {CATEGORY_PILLS.map(cat => {
-              const isSelected = catFilter === cat
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setCatFilter(cat)}
-                  className="glass-card"
-                  style={{
-                    flexShrink: 0, padding: '8px 18px', borderRadius: 'var(--radius-pill)',
-                    fontSize: 12.5, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
-                    border: `1px solid ${isSelected ? '#f59e0b' : 'rgba(255,255,255,0.1)'}`,
-                    backgroundColor: isSelected ? 'rgba(245,158,11,0.2)' : 'rgba(255,255,255,0.04)',
-                    color: isSelected ? '#f59e0b' : 'rgba(255,255,255,0.7)',
-                    boxShadow: isSelected ? '0 0 16px rgba(245,158,11,0.5)' : 'none',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {cat}
-                </button>
-              )
-            })}
+        <div style={{ padding: '20px 32px 0', maxWidth: 1360, width: '100%', margin: '0 auto' }}>
+          <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4, scrollbarWidth: 'none' }}>
+            {CATEGORY_PILLS.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setCatFilter(cat)}
+                style={{
+                  flexShrink: 0, padding: '6px 14px', borderRadius: 'var(--radius-pill)',
+                  fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
+                  border: `1px solid ${catFilter === cat ? '#f59e0b' : 'var(--color-hairline)'}`,
+                  backgroundColor: catFilter === cat ? 'rgba(245,158,11,0.12)' : 'var(--color-surface-1)',
+                  color: catFilter === cat ? '#f59e0b' : 'var(--color-ink-muted)',
+                  transition: 'all 0.2s',
+                }}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* ── Main Content ────────────────────── */}
-        <div style={{ maxWidth: 1199, margin: '0 auto', padding: '24px 32px 48px' }}>
+        <div style={{ maxWidth: 1360, width: '100%', margin: '0 auto', padding: '24px 32px 48px' }}>
           <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }} className="sx-layout">
 
             {/* Cards Grid */}
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-                <h2 style={{ fontSize: 22, fontWeight: 800, color: '#ffffff', fontFamily: 'var(--font-display)', letterSpacing: '-0.5px' }}>
-                  ⚡ Saarthi <span className="text-color-changing-fire">Express</span> — Quick Delivery
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--color-ink)', fontFamily: 'var(--font-display)' }}>
+                  <span style={{ color: '#f59e0b' }}>⚡ Saarthi Express</span> — Quick Services
                 </h2>
-                <Link href="/services" style={{ fontSize: 13, color: '#06b6d4', textDecoration: 'none', fontWeight: 700 }} className="hover:underline">
-                  View Full Catalog →
-                </Link>
+                <Link href="/services" style={{ fontSize: 12, color: 'var(--color-accent-blue)', textDecoration: 'none', fontWeight: 600 }}>View All Services →</Link>
               </div>
 
               {loading ? (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }} className="sx-grid">
-                  {Array.from({ length: 6 }).map((_, i) => <div key={i} style={{ height: 280, borderRadius: 'var(--radius-xl)', backgroundColor: 'rgba(255,255,255,0.04)' }} className="skeleton" />)}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="sx-grid">
+                  {Array.from({ length: 6 }).map((_, i) => <div key={i} style={{ height: 280, borderRadius: 'var(--radius-lg)', backgroundColor: 'var(--color-surface-1)' }} className="skeleton" />)}
                 </div>
               ) : filteredServices.length === 0 ? (
-                <div className="card-colorful-border" style={{ textAlign: 'center', padding: '60px 24px', borderRadius: 'var(--radius-xl)', maxWidth: 500, margin: '20px auto' }}>
-                  <span style={{ fontSize: 52, display: 'block', marginBottom: 16, filter: 'drop-shadow(0 0 16px rgba(245,158,11,0.5))' }}>⚡</span>
-                  <h3 style={{ fontSize: 20, fontWeight: 800, color: '#ffffff', marginBottom: 10 }}>No Express Services Found</h3>
-                  <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.7)', marginBottom: 24 }}>Try a different category filter or message our emergency dispatch line directly.</p>
-                  <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="btn-neon-glow" style={{ display: 'inline-flex', padding: '12px 28px', textDecoration: 'none' }}>
-                    📱 Emergency WhatsApp Dispatch
-                  </a>
+                <div style={{ textAlign: 'center', padding: '60px 24px', backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-hairline-soft)', borderRadius: 'var(--radius-xl)' }}>
+                  <span style={{ fontSize: 48, display: 'block', marginBottom: 16 }}>⚡</span>
+                  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 8 }}>No express services found</h3>
+                  <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 20 }}>Try a different filter or contact us directly</p>
+                  <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '10px 24px', borderRadius: 'var(--radius-pill)', background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)', color: '#fff', fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>📱 WhatsApp Us</a>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }} className="sx-grid">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="sx-grid">
                   {filteredServices.map((svc, i) => (
                     <AnimatedCard key={svc.id} delay={i * 50}>
                       <XServiceCard svc={svc} onEnquire={setEnquireSvc} />
@@ -363,41 +316,45 @@ export default function SaarthiXpressPage() {
             </div>
 
             {/* Why Saarthi Xpress Sidebar */}
-            <div style={{ width: 240, flexShrink: 0, position: 'sticky', top: 88 }} className="sx-sidebar">
-              <div className="glass-card" style={{ border: '1px solid rgba(245,158,11,0.3)', borderRadius: 'var(--radius-xl)', padding: 22, boxShadow: '0 0 25px rgba(245,158,11,0.15)' }}>
-                <p style={{ fontSize: 13.5, fontWeight: 800, color: '#f59e0b', marginBottom: 18, fontFamily: 'var(--font-display)', letterSpacing: '0.04em' }}>Why Saarthi Express?</p>
+            <div style={{ width: 220, flexShrink: 0, position: 'sticky', top: 88 }} className="sx-sidebar">
+              <div style={{ backgroundColor: 'var(--color-surface-1)', border: '1px solid rgba(255,122,61,0.2)', borderRadius: 'var(--radius-lg)', padding: 20 }}>
+                <p style={{ fontSize: 13, fontWeight: 800, color: '#f59e0b', marginBottom: 16, fontFamily: 'var(--font-display)' }}>Why Saarthi Express?</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {WHY_REASONS.map(r => (
                     <div key={r.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }} className="sx-why-item">
-                      <div style={{ width: 34, height: 34, borderRadius: 10, background: 'linear-gradient(135deg, rgba(255,122,61,0.2), rgba(245,158,11,0.15))', color: '#ff7a3d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0, border: '1px solid rgba(255,122,61,0.35)', boxShadow: '0 0 10px rgba(255,122,61,0.25)' }} className="sx-why-icon">
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg, rgba(255,122,61,0.1), rgba(245,158,11,0.1))', color: '#ff7a3d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, border: '1px solid rgba(255,122,61,0.2)' }} className="sx-why-icon">
                         {r.icon}
                       </div>
                       <div>
-                        <p style={{ fontSize: 12.5, fontWeight: 700, color: '#ffffff', marginBottom: 2 }}>{r.title}</p>
-                        <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', lineHeight: 1.45, margin: 0 }}>{r.desc}</p>
+                        <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 2 }}>{r.title}</p>
+                        <p style={{ fontSize: 11, color: 'var(--color-ink-muted)', lineHeight: 1.4 }}>{r.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-                <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="btn-neon-glow" style={{ display: 'block', textAlign: 'center', padding: '10px 16px', borderRadius: 'var(--radius-pill)', color: '#fff', fontWeight: 700, fontSize: 12, textDecoration: 'none' }}>
+                <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--color-hairline-soft)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', padding: '10px 16px', borderRadius: 'var(--radius-pill)', background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)', color: '#fff', fontWeight: 700, fontSize: 12, textDecoration: 'none', transition: 'box-shadow 0.2s', boxShadow: '0 4px 12px rgba(255,122,61,0.3)' }} className="sx-talk-btn">
                     💬 Talk to Saarthi
                   </a>
                   <a
                     href="https://discord.gg/7radnduAQ"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-card"
+                    className="sx-discord-sidebar-btn"
                     style={{
                       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                       padding: '10px 16px', borderRadius: 'var(--radius-pill)',
                       fontSize: 12, fontWeight: 700, textDecoration: 'none',
-                      background: 'rgba(88,101,242,0.15)',
-                      color: '#99aab5',
-                      border: '1px solid rgba(88,101,242,0.35)',
+                      background: 'rgba(88,101,242,0.12)',
+                      color: '#7289da',
+                      border: '1px solid rgba(88,101,242,0.3)',
+                      transition: 'all 0.2s',
                     }}
                   >
-                    🎮 Join Community
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
+                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                    </svg>
+                    Join Discord Community
                   </a>
                 </div>
               </div>

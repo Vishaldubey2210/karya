@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+﻿export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 import { NextResponse } from 'next/server'
@@ -14,75 +14,38 @@ export async function GET(request: Request) {
   const page = parseInt(searchParams.get('page') || '1')
   const offset = (page - 1) * limit
 
-  try {
-    const supabase = await createClient()
+  const supabase = await createClient()
 
-    // Full column select - gracefully handles missing optional columns
-    const fullSelect = 'id, title, slug, type, short_description, featured_image, event_date, end_date, venue, is_online, max_participants, prize_pool, registration_fee, status, tags, created_at'
-    const extendedSelect = `${fullSelect}, guest_name, audio_url`
+  // Full column select - gracefully handles missing optional columns
+  const fullSelect = 'id, title, slug, type, short_description, featured_image, event_date, end_date, venue, is_online, max_participants, prize_pool, registration_fee, status, tags, created_at'
+  const extendedSelect = `${fullSelect}, guest_name, audio_url`
 
-    const buildQuery = (selectStr: string) => {
-      let query = supabase
-        .from('events')
-        .select(selectStr, { count: 'exact' })
-        .order('event_date', { ascending: true })
-        .range(offset, offset + limit - 1)
-      if (type) query = query.eq('type', type)
-      if (status) query = query.eq('status', status)
-      else query = query.neq('status', 'draft')
-      return query
-    }
-
-    // Try with extended columns first, fall back to base columns
-    let { data, error, count } = await buildQuery(extendedSelect)
-
-    if (error && (error.code === '42703' || error.message?.includes('column'))) {
-      // Column doesn't exist yet - fall back to base columns
-      const fallback = await buildQuery(fullSelect)
-      data = fallback.data
-      error = fallback.error
-      count = fallback.count
-    }
-
-    if (error) throw error
-
-    return NextResponse.json({ events: data || [], total: count || 0, page, limit })
-  } catch {
-    const mockEvents = [
-      {
-        id: 1,
-        title: 'Global AI & Web Architecture Hackathon 2026',
-        slug: 'global-ai-hackathon-2026',
-        type: 'hackathon',
-        short_description: 'Build production AI workflows & full-stack apps. 1,450+ participants from 18 countries registered.',
-        event_date: new Date(Date.now() + 86400000 * 5).toISOString(),
-        prize_pool: '₹50,000',
-        registration_fee: 0,
-        max_participants: 200,
-        is_online: true,
-        venue: 'Online Virtual Hall',
-        status: 'upcoming',
-        tags: ['AI', 'Next.js', 'Hackathon'],
-      },
-      {
-        id: 2,
-        title: 'Publishing Scopus & IEEE Papers with 0% Plagiarism',
-        slug: 'scopus-ieee-masterclass',
-        type: 'seminar',
-        short_description: 'Interactive workshop on literature review, scientific methodology and Turnitin report optimization.',
-        event_date: new Date(Date.now() + 86400000 * 3).toISOString(),
-        prize_pool: null,
-        registration_fee: 0,
-        max_participants: 100,
-        is_online: true,
-        venue: 'Online Webinar',
-        status: 'upcoming',
-        tags: ['Research', 'Scopus', 'Academic'],
-      },
-    ]
-    const filtered = type ? mockEvents.filter(e => e.type === type) : mockEvents
-    return NextResponse.json({ events: filtered, total: filtered.length, page, limit })
+  const buildQuery = (selectStr: string) => {
+    let query = supabase
+      .from('events')
+      .select(selectStr, { count: 'exact' })
+      .order('event_date', { ascending: true })
+      .range(offset, offset + limit - 1)
+    if (type) query = query.eq('type', type)
+    if (status) query = query.eq('status', status)
+    else query = query.neq('status', 'draft')
+    return query
   }
+
+  // Try with extended columns first, fall back to base columns
+  let { data, error, count } = await buildQuery(extendedSelect)
+
+  if (error && (error.code === '42703' || error.message?.includes('column'))) {
+    // Column doesn't exist yet - fall back to base columns
+    const fallback = await buildQuery(fullSelect)
+    data = fallback.data
+    error = fallback.error
+    count = fallback.count
+  }
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  return NextResponse.json({ events: data || [], total: count || 0, page, limit })
 }
 
 // POST /api/events — create event (admin only)

@@ -23,11 +23,11 @@ export default function PartnersMarquee({ partners }: { partners: Partner[] }) {
       {/* Label */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <p style={{
-          fontSize: 12, fontWeight: 800,
-          textTransform: 'uppercase', letterSpacing: '0.12em',
-          color: 'rgba(255,255,255,0.7)',
+          fontSize: 11, fontWeight: 700,
+          textTransform: 'uppercase', letterSpacing: '0.1em',
+          color: 'var(--color-ink-muted)',
         }}>
-          Trusted by <span className="text-gradient-hyperdrive">Industry Leaders &amp; Global Partners</span>
+          Trusted by Industry Leaders &amp; Partners
         </p>
       </div>
 
@@ -100,20 +100,12 @@ export default function PartnersMarquee({ partners }: { partners: Partner[] }) {
           0%   { transform: translateX(0); }
           100% { transform: translateX(-33.333%); }
         }
-        .partner-card {
-          transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        }
         .partner-card:hover {
-          border-color: rgba(0, 153, 255, 0.4) !important;
-          background-color: rgba(255, 255, 255, 0.06) !important;
-          transform: translateY(-3px) scale(1.02);
-          box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 153, 255, 0.15) !important;
+          border-color: rgba(0,153,255,0.25) !important;
+          background-color: rgba(0,153,255,0.04) !important;
         }
         .partner-card:hover .partner-logo {
           filter: grayscale(0) brightness(1) !important;
-        }
-        .partner-card:hover span {
-          color: #ffffff !important;
         }
       `}</style>
     </div>

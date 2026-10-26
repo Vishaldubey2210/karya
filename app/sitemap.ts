@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
+import { FALLBACK_BLOGS } from '@/lib/blogData'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karyasaarthi.vercel.app'
 
@@ -11,10 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE_URL, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/services`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/saarthi-xpress`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/blogs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
-    { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/events`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/hackathons`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/hackathons`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/podcasts`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/privacy`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/terms`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
@@ -23,6 +25,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/signup`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
   ]
 
+  // Fallback blog pages if DB is unpopulated
+  const defaultBlogPages: MetadataRoute.Sitemap = FALLBACK_BLOGS.map((b) => ({
+    url: `${BASE_URL}/blogs/${b.slug}`,
+    lastModified: new Date(b.published_at),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   try {
     const supabase = await createClient()
 
@@ -30,16 +40,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data: blogs } = await supabase
       .from('blogs')
       .select('slug, updated_at, created_at')
-      .eq('status', 'published')
+      .eq('is_published', true)
       .order('created_at', { ascending: false })
       .limit(200)
 
-    const blogPages: MetadataRoute.Sitemap = (blogs || []).map(blog => ({
-      url: `${BASE_URL}/blogs/${blog.slug}`,
-      lastModified: new Date(blog.updated_at || blog.created_at),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }))
+    const dbBlogPages: MetadataRoute.Sitemap = (blogs && blogs.length > 0)
+      ? blogs.map(blog => ({
+          url: `${BASE_URL}/blogs/${blog.slug}`,
+          lastModified: new Date(blog.updated_at || blog.created_at),
+          changeFrequency: 'monthly' as const,
+          priority: 0.7,
+        }))
+      : defaultBlogPages
 
     // Fetch active services
     const { data: services } = await supabase
@@ -71,9 +83,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }))
 
-    return [...staticPages, ...blogPages, ...servicePages, ...eventPages]
+    return [...staticPages, ...dbBlogPages, ...servicePages, ...eventPages]
   } catch {
-    // If DB is unreachable, return just the static pages
-    return staticPages
+    // If DB is unreachable, return static pages + curated fallback blogs
+    return [...staticPages, ...defaultBlogPages]
   }
 }

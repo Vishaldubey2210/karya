@@ -321,7 +321,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
                         </div>
                       )}
 
-                      {Array.isArray(h.tags) && h.tags.length > 0 && (
+                      {h.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mb-4">
                           {h.tags.map(t => (
                             <span key={t} className="px-2 py-0.5 rounded-full text-[10px] text-orange-400" style={{ background: 'rgba(255,107,53,0.1)' }}>#{t}</span>

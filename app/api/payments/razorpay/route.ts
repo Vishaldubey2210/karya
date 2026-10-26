@@ -3,11 +3,12 @@ import Razorpay from 'razorpay'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-export const dynamic = 'force-dynamic'
-
-function getRazorpayClient() {
-  const key_id = process.env.RAZORPAY_KEY_ID || 'mock_key_id'
-  const key_secret = process.env.RAZORPAY_KEY_SECRET || 'mock_key_secret'
+function getRazorpay() {
+  const key_id = process.env.RAZORPAY_KEY_ID
+  const key_secret = process.env.RAZORPAY_KEY_SECRET
+  if (!key_id || !key_secret) {
+    return null
+  }
   return new Razorpay({ key_id, key_secret })
 }
 
@@ -15,6 +16,11 @@ function getRazorpayClient() {
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const razorpay = getRazorpay()
+  if (!razorpay) {
+    return NextResponse.json({ error: 'Payment gateway configuration pending.' }, { status: 503 })
+  }
 
   try {
     const { amount, currency = 'INR', invoice_id, service_id, description } = await request.json()
@@ -26,7 +32,6 @@ export async function POST(request: Request) {
     // Amount must be in paise (smallest currency unit)
     const amountInPaise = Math.round(amount * 100)
 
-    const razorpay = getRazorpayClient()
     const order = await razorpay.orders.create({
       amount: amountInPaise,
       currency,

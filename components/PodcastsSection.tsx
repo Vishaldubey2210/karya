@@ -44,25 +44,21 @@ export default function PodcastsSection() {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 44, flexWrap: 'wrap', gap: 16 }}>
           <div>
-            <span className="glass-pill" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontSize: 11, fontWeight: 700, letterSpacing: '0.1em',
-              textTransform: 'uppercase', padding: '6px 16px',
+            <span style={{
+              display: 'inline-block', fontSize: 11, fontWeight: 700,
+              letterSpacing: '0.1em', textTransform: 'uppercase',
+              padding: '4px 12px', borderRadius: 'var(--radius-pill)',
               backgroundColor: `${ACCENT}14`, color: ACCENT,
-              border: `1px solid ${ACCENT}35`,
-              boxShadow: `0 2px 14px ${ACCENT}25`, marginBottom: 14,
-            }}>
-              <span className="radar-live-dot" style={{ backgroundColor: ACCENT, boxShadow: `0 0 0 0 ${ACCENT}70` }} />
-              🎤 Podcasts
-            </span>
+              border: `1px solid ${ACCENT}30`, marginBottom: 14,
+            }}>🎤 Podcasts</span>
             <Link href="/podcasts" style={{ display: 'block', textDecoration: 'none' }}>
               <h2 style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(28px, 4vw, 46px)',
-                fontWeight: 800, color: 'var(--color-ink)',
+                fontSize: 'clamp(26px, 3.5vw, 42px)',
+                fontWeight: 700, color: 'var(--color-ink)',
                 letterSpacing: '-1.5px',
               }}>
-                Listen &amp; <span className="text-gradient-hyperdrive">Learn from Experts</span> →
+                Listen &amp; <span style={{ color: ACCENT }}>Learn</span> →
               </h2>
             </Link>
             <p style={{ fontSize: 14, color: 'var(--color-ink-muted)', marginTop: 8 }}>

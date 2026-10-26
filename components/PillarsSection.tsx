@@ -75,44 +75,29 @@ export default function PillarsSection() {
         overflow: 'hidden',
       }}
     >
-      {/* High-density cyber grid overlay */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute', inset: 0, opacity: 0.45,
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          pointerEvents: 'none',
-        }}
-      />
-      {/* Multi-color ambient aurora mesh orbs */}
-      <div aria-hidden="true" suppressHydrationWarning style={{ position: 'absolute', top: '-10%', left: '-5%', width: 550, height: 550, borderRadius: '50%', background: 'radial-gradient(circle, rgba(168,85,247,0.14) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} />
-      <div aria-hidden="true" suppressHydrationWarning style={{ position: 'absolute', bottom: '-10%', right: '-5%', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,240,255,0.14) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} />
-      <div aria-hidden="true" suppressHydrationWarning style={{ position: 'absolute', top: '40%', right: '25%', width: 350, height: 350, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,183,3,0.08) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
+      {/* Decorative blobs */}
+      <div aria-hidden="true" style={{ position: 'absolute', top: '-15%', left: '-5%', width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(106,76,245,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
+      <div aria-hidden="true" style={{ position: 'absolute', bottom: '-15%', right: '-5%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,153,255,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
       <div style={{ maxWidth: 1199, margin: '0 auto', position: 'relative' }}>
 
         {/* Header */}
         <div className="reveal why-header" style={{ textAlign: 'center', marginBottom: 60 }}>
-          <span className="glass-pill" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em',
-            textTransform: 'uppercase', padding: '6px 16px',
-            color: '#a855f7',
-            border: '1px solid rgba(168,85,247,0.3)', marginBottom: 18,
-            boxShadow: '0 2px 14px rgba(168,85,247,0.2)'
+          <span style={{
+            display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em',
+            textTransform: 'uppercase', padding: '5px 14px', borderRadius: 'var(--radius-pill)',
+            backgroundColor: 'rgba(106,76,245,0.1)', color: '#6a4cf5',
+            border: '1px solid rgba(106,76,245,0.2)', marginBottom: 18,
           }}>
-            <span className="radar-live-dot" style={{ backgroundColor: '#a855f7', boxShadow: '0 0 0 0 rgba(168,85,247,0.7)' }} />
-            Why Choose Us
+            Why Us
           </span>
           <h2 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(28px, 4vw, 50px)',
-            fontWeight: 800, color: 'var(--color-ink)',
+            fontSize: 'clamp(26px, 4vw, 48px)',
+            fontWeight: 700, color: 'var(--color-ink)',
             letterSpacing: '-1.5px', marginBottom: 14,
           }}>
-            Why Choose <span className="text-gradient-hyperdrive">Karya Saarthi</span>?
+            Why Choose <span style={{ color: '#6a4cf5' }}>Karya Saarthi</span>?
           </h2>
           <p style={{
             fontSize: 'var(--text-body-size)', color: 'var(--color-ink-muted)',

@@ -63,21 +63,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // ── React ──────────────────────────────────────────────────────────────────
   reactStrictMode: true,
-  devIndicators: false,
 
   // ── Security headers on all routes ────────────────────────────────────────
   async headers() {
     return [
-      ...(isDev ? [
-        {
-          source: '/:path*',
-          headers: [
-            { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate, proxy-revalidate' },
-            { key: 'Pragma', value: 'no-cache' },
-            { key: 'Expires', value: '0' },
-          ],
-        },
-      ] : []),
       {
         source: '/(.*)',
         headers: securityHeaders,
@@ -97,6 +86,15 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
         ],
       },
+      ...(!isDev ? [{
+        source: '/_next/static/:path*',
+        headers: [
+          // Hashed filenames guarantee uniqueness — immutable is safe here.
+          // BUT chunks without content-hash use must-revalidate so browsers
+          // don't serve stale modules after deploys.
+          { key: 'Cache-Control', value: 'public, max-age=31536000, must-revalidate' },
+        ],
+      }] : []),
     ]
   },
 

@@ -296,7 +296,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                       )}
                       <p className="text-white/40 text-xs mb-4 line-clamp-2">{ep.short_description}</p>
 
-                      {Array.isArray(ep.tags) && ep.tags.length > 0 && (
+                      {ep.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mb-4">
                           {ep.tags.slice(0, 3).map(t => (
                             <span key={t} className="px-2 py-0.5 rounded-full text-[10px] text-purple-400" style={{ background: 'rgba(139,92,246,0.15)' }}>#{t}</span>

@@ -79,314 +79,378 @@ function LoginContent() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', display: 'flex', alignItems: 'stretch', position: 'relative', overflow: 'hidden' }}>
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row items-stretch">
+      {/* ── Left Showcase Panel (Rich, High-Tech & Visual) ───────────────── */}
+      <div className="hidden lg:flex lg:w-[55%] xl:w-[58%] bg-slate-950 text-white relative overflow-hidden flex-col justify-between p-10 xl:p-14 border-r border-slate-800">
+        {/* Ambient atmospheric radial glows */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-32 -left-32 w-[550px] h-[550px] bg-gradient-to-br from-indigo-600/25 via-purple-600/20 to-transparent rounded-full blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-32 -right-32 w-[450px] h-[450px] bg-gradient-to-tl from-amber-500/15 via-indigo-600/15 to-transparent rounded-full blur-3xl pointer-events-none"
+        />
 
-      {/* Cyber Grid Background */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.45,
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          pointerEvents: 'none',
-        }}
-      />
+        {/* Dot pattern background */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(#6366f1 1.4px, transparent 1.4px)`,
+            backgroundSize: '24px 24px',
+            opacity: 0.16,
+          }}
+        />
 
-      {/* Ambient Aurora Glows */}
-      <div
-        aria-hidden="true"
-        suppressHydrationWarning
-        className="aurora-orb-cyan"
-        style={{
-          position: 'absolute',
-          top: '-15%',
-          left: '-10%',
-          width: '550px',
-          height: '550px',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        suppressHydrationWarning
-        className="aurora-orb-magenta"
-        style={{
-          position: 'absolute',
-          bottom: '-20%',
-          right: '-10%',
-          width: '600px',
-          height: '600px',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* ── Left panel: brand / headline ───────────────────── */}
-      <div className="login-left" style={{
-        flex: 1,
-        padding: '64px 56px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-        position: 'relative',
-        zIndex: 1,
-        backdropFilter: 'blur(8px)',
-      }}>
-        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 12, textDecoration: 'none', marginBottom: 48, width: 'fit-content' }}>
-          <div style={{ filter: 'drop-shadow(0 0 14px rgba(6, 182, 212, 0.5))' }}>
-            <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={32} height={32} style={{ borderRadius: 8 }} />
-          </div>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.4px' }}>
-            Karya <span className="text-color-changing-cyan">Saarthi</span>
-          </span>
-        </Link>
-
-        <div className="badge-color-flow" style={{ width: 'fit-content', marginBottom: 24 }}>
-          <span>⚡</span>
-          <span>SECURE ACCESS PORTAL</span>
-        </div>
-
-        {cfg ? (
-          <>
-            <p style={{ fontSize: 44, marginBottom: 20 }}>{cfg.icon}</p>
-            <h1 className="text-display-lg" style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 16 }}>
-              <span className="text-color-changing">{cfg.title}</span>
-            </h1>
-            <p className="text-body-lg" style={{ color: 'rgba(255, 255, 255, 0.7)', maxWidth: 420, lineHeight: 1.7 }}>
-              {cfg.subtitle} — sign in to access your specialized Saarthi dashboard.
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 className="text-display-lg" style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 16 }}>
-              Welcome <span className="text-gradient-hyperdrive">Back</span>
-            </h1>
-            <p className="text-body-lg" style={{ color: 'rgba(255, 255, 255, 0.7)', maxWidth: 420, lineHeight: 1.7 }}>
-              Sign in to monitor live project milestones, collaborate with verified specialists, and manage your tasks.
-            </p>
-          </>
-        )}
-
-        <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {[
-            { label: '500+ Active Client Projects', dotColor: '#06b6d4', shadow: 'rgba(6, 182, 212, 0.6)' },
-            { label: '98% On-Time Delivery Rate', dotColor: '#10b981', shadow: 'rgba(16, 185, 129, 0.6)' },
-            { label: '24/7 Verified Support Specialists', dotColor: '#ec4899', shadow: 'rgba(236, 72, 153, 0.6)' },
-          ].map(item => (
-            <div
-              key={item.label}
-              className="glass-card"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 12,
-                padding: '10px 18px',
-                borderRadius: 'var(--radius-pill)',
-                width: 'fit-content',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-              }}
-            >
-              <div
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: '50%',
-                  backgroundColor: item.dotColor,
-                  boxShadow: `0 0 10px ${item.shadow}`,
-                  flexShrink: 0,
-                }}
+        {/* Top Bar: Brand & Back to Home */}
+        <div className="relative z-10 flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center gap-2.5 group" aria-label="Karya Saarthi Homepage">
+            <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 p-1 flex items-center justify-center backdrop-blur-md group-hover:scale-105 transition-transform shadow-xs">
+              <Image
+                src="/images/karyasaarthi.png"
+                alt="Karya Saarthi"
+                width={28}
+                height={28}
+                className="object-contain"
               />
-              <span style={{ fontSize: 13, fontWeight: 500, color: 'rgba(255, 255, 255, 0.85)' }}>
-                {item.label}
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-base tracking-tight text-white leading-tight">
+                Karya Saarthi
+              </span>
+              <span className="text-[10px] text-slate-400 font-medium tracking-wide">
+                Global Project Solutions
               </span>
             </div>
-          ))}
-        </div>
+          </Link>
 
-        <div style={{ marginTop: 44, padding: '16px 20px', borderRadius: 12, border: '1px dashed rgba(6, 182, 212, 0.3)', backgroundColor: 'rgba(6, 182, 212, 0.04)', maxWidth: 420 }}>
-          <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.75)', fontStyle: 'italic', margin: 0 }}>
-            &ldquo;Where Education Meets Execution — From Academic Writing to Enterprise Digital Transformations.&rdquo;
-          </p>
-        </div>
-      </div>
-
-      {/* ── Right panel: form ───────────────────────────────── */}
-      <div className="login-right" style={{
-        width: 500,
-        flexShrink: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        padding: '48px 48px',
-        position: 'relative',
-        zIndex: 1,
-      }}>
-        <div className="mobile-logo">
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 28 }}>
-            <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={28} height={28} style={{ borderRadius: 6 }} />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.4px' }}>
-              Karya <span className="text-color-changing-cyan">Saarthi</span>
-            </span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-all hover:-translate-x-0.5"
+          >
+            <span>←</span>
+            <span>Back to Website</span>
           </Link>
         </div>
 
-        <div className="card-colorful-border" style={{ padding: '36px 32px', borderRadius: 'var(--radius-xl)' }}>
-          <div style={{ marginBottom: 28 }}>
-            <h2 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: 6 }}>
-              Sign <span className="text-color-changing-cyan">In</span>
+        {/* Center Content: Headline & Technical Workspace Showcase Card */}
+        <div className="relative z-10 my-auto py-8 max-w-xl">
+          {/* Eyebrow badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 text-xs font-semibold mb-6 shadow-xs backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
+            </span>
+            <span>{cfg ? `${cfg.icon} ${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
+          </div>
+
+          <h1
+            className="text-3xl xl:text-4xl 2xl:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-4"
+            style={{ color: '#ffffff' }}
+          >
+            {cfg ? (
+              cfg.title
+            ) : (
+              <>
+                Manage Your Projects with{' '}
+                <span className="bg-gradient-to-r from-indigo-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">
+                  Complete Clarity.
+                </span>
+              </>
+            )}
+          </h1>
+
+          <p className="text-sm xl:text-base text-slate-300 leading-relaxed mb-8 font-normal" style={{ color: '#cbd5e1' }}>
+            {cfg ? (
+              `${cfg.subtitle} — sign in to access your Saarthi dashboard.`
+            ) : (
+              'Sign in to track real-time milestone progress, inspect verified deliverables, and collaborate directly with vetted domain specialists.'
+            )}
+          </p>
+
+          {/* Interactive Workspace Visual Mockup (Makes the page visually attractive) */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/90 backdrop-blur-md p-5 shadow-2xl relative overflow-hidden mb-8">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-800/80 mb-4 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                <span className="ml-1 text-[11px] font-mono text-slate-400">workspace.karyasaarthi.com</span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800/60 px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                LIVE WORKSPACE
+              </span>
+            </div>
+
+            {/* Simulated Live Milestones */}
+            <div className="space-y-2.5 text-xs">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-slate-200 font-medium">1. Project Architecture & Scope</span>
+                </div>
+                <span className="text-[11px] text-emerald-400 font-semibold">Approved</span>
+              </div>
+
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-800/60">
+                <div className="flex items-center gap-2">
+                  <span className="text-indigo-400 font-bold animate-pulse">⚡</span>
+                  <span className="text-white font-medium">2. Implementation & Code Quality Audit</span>
+                </div>
+                <span className="text-[11px] text-indigo-300 font-semibold">In Sprint</span>
+              </div>
+
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/40 border border-slate-800/50 opacity-80">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500">🔒</span>
+                  <span className="text-slate-400 font-medium">3. 1-on-1 Guided Walkthrough & Handoff</span>
+                </div>
+                <span className="text-[11px] text-slate-500">Scheduled</span>
+              </div>
+            </div>
+
+            {/* Progress meter */}
+            <div className="mt-4 pt-3 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Overall Deliverable Completion</span>
+              <span className="font-bold text-indigo-300">75% Complete</span>
+            </div>
+            <div className="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-indigo-500 via-indigo-400 to-amber-400 rounded-full w-[75%]" />
+            </div>
+          </div>
+
+          {/* 3 Quick Value Stats */}
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
+              <p className="text-lg xl:text-xl font-bold text-white">500+</p>
+              <p className="text-[11px] text-slate-400">Projects Delivered</p>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
+              <p className="text-lg xl:text-xl font-bold text-amber-400">98.6%</p>
+              <p className="text-[11px] text-slate-400">Client Rating</p>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
+              <p className="text-lg xl:text-xl font-bold text-emerald-400">100%</p>
+              <p className="text-[11px] text-slate-400">NDA Protected</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Corporate Accreditation Ribbon */}
+        <div className="relative z-10 pt-4 border-t border-slate-800/80 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <span>Entity: <strong>Karyanex Private Limited</strong></span>
+          <span className="text-slate-600">•</span>
+          <span>CIN: <strong className="font-mono text-slate-300">U85500BR2026PTC085054</strong></span>
+          <span className="text-slate-600">•</span>
+          <span>GSTIN: <strong className="font-mono text-slate-300">10AAMCK8870B1ZN</strong></span>
+        </div>
+      </div>
+
+      {/* ── Right Panel: Form (Clean, Modern & Inviting) ─────────────────── */}
+      <div className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-12 xl:px-16 py-10 lg:py-14 bg-white">
+        <div className="max-w-md w-full mx-auto">
+          {/* Mobile Top Brand & Return Link */}
+          <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={28} height={28} />
+              <span className="font-bold text-sm text-slate-900">Karya Saarthi</span>
+            </Link>
+            <Link href="/" className="text-xs font-semibold text-indigo-600">
+              ← Home
+            </Link>
+          </div>
+
+          {/* Form Header */}
+          <div className="mb-8">
+            <h2
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight mb-2"
+              style={{ color: '#0f172a' }}
+            >
+              Sign in to Karya Saarthi
             </h2>
-            <p className="text-body-sm" style={{ color: 'rgba(255, 255, 255, 0.65)' }}>
+            <p className="text-sm text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
               Don&apos;t have an account?{' '}
-              <Link href={`/signup${pillar ? `?pillar=${pillar}` : ''}`} style={{ color: '#06b6d4', textDecoration: 'none', fontWeight: 600 }}>
-                Create one now →
+              <Link
+                href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
+                className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
+              >
+                Create one for free →
               </Link>
             </p>
-            <p className="text-body-sm" style={{ color: 'rgba(255, 255, 255, 0.55)', marginTop: 4 }}>
-              Applying as a Vendor?{' '}
-              <Link href="/vendor-apply" style={{ color: '#ec4899', textDecoration: 'none', fontWeight: 600 }}>
-                Complete Application →
+            <p className="text-xs text-slate-500 mt-2">
+              Applying as a Specialist?{' '}
+              <Link href="/vendor-apply" className="text-indigo-600 hover:underline font-semibold">
+                Complete Expert Application →
               </Link>
             </p>
           </div>
 
-          {/* Alerts */}
+          {/* Error Banner */}
           {error && (
-            <div style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: 20 }}>
-              <p className="text-body-sm" style={{ color: '#fca5a5', margin: 0 }}>⚠ {error}</p>
-            </div>
-          )}
-          {pending && (
-            <div style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: 20 }}>
-              <p className="text-body-sm" style={{ color: '#fde68a', margin: 0 }}>⏳ Your registration is pending approval. You&apos;ll be notified by email.</p>
+            <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
+              <span className="text-rose-600 font-bold text-sm">⚠</span>
+              <p className="text-xs font-medium text-rose-700">{error}</p>
             </div>
           )}
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          {/* Pending Approval Banner */}
+          {pending && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
+              <span className="text-amber-600 font-bold text-sm">⏳</span>
+              <p className="text-xs font-medium text-amber-800">
+                Your registration is pending administrator approval. You will receive an email once approved.
+              </p>
+            </div>
+          )}
+
+          {/* Login Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="email" className="text-body-sm" style={{ color: 'rgba(255, 255, 255, 0.8)', display: 'block', marginBottom: 6, fontWeight: 500 }}>
+              <label
+                htmlFor="email"
+                className="block text-xs font-semibold text-slate-700 mb-1.5"
+                style={{ color: '#334155' }}
+              >
                 Email Address
               </label>
-              <input
-                id="email" type="email" name="email" required autoFocus
-                placeholder="name@example.com"
-                className="ks-input"
-                autoComplete="email"
-                style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                  borderColor: 'rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
-                }}
-              />
+              <div className="relative">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">
+                  ✉️
+                </span>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  required
+                  autoFocus
+                  placeholder="name@example.com"
+                  autoComplete="email"
+                  className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all bg-white"
+                />
+              </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="text-body-sm" style={{ color: 'rgba(255, 255, 255, 0.8)', display: 'block', marginBottom: 6, fontWeight: 500 }}>
-                Password
-              </label>
-              <div style={{ position: 'relative' }}>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor="password"
+                  className="block text-xs font-semibold text-slate-700"
+                  style={{ color: '#334155' }}
+                >
+                  Password
+                </label>
+                <Link
+                  href="/forgot-password"
+                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+              <div className="relative">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">
+                  🔒
+                </span>
                 <input
-                  id="password" type={showPw ? 'text' : 'password'} name="password" required
+                  id="password"
+                  type={showPw ? 'text' : 'password'}
+                  name="password"
+                  required
                   placeholder="Enter your password"
-                  className="ks-input"
-                  style={{
-                    paddingRight: 48,
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    borderColor: 'rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
-                  }}
                   autoComplete="current-password"
+                  className="w-full pl-9 pr-11 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all bg-white"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPw(v => !v)}
-                  style={{
-                    position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)',
-                    background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.5)',
-                    fontSize: 16, lineHeight: 1,
-                  }}
+                  onClick={() => setShowPw((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 text-sm focus:outline-none"
                   aria-label={showPw ? 'Hide password' : 'Show password'}
                 >
-                  {showPw ? '🙈' : '👁'}
+                  {showPw ? '🙈' : '👁️'}
                 </button>
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
-                <input type="checkbox" name="remember" style={{ accentColor: '#06b6d4', width: 14, height: 14 }} />
-                <span className="text-body-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Remember me</span>
+            <div className="flex items-center justify-between pt-1">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  name="remember"
+                  className="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                />
+                <span className="text-xs text-slate-600 font-medium">Remember me on this device</span>
               </label>
-              <Link href="/forgot-password" className="text-body-sm" style={{ color: '#06b6d4', textDecoration: 'none', fontWeight: 500 }}>
-                Forgot password?
-              </Link>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="btn-neon-glow"
-              style={{
-                justifyContent: 'center',
-                marginTop: 6,
-                width: '100%',
-                opacity: loading ? 0.6 : 1,
-                cursor: loading ? 'not-allowed' : 'pointer',
-                padding: '14px 24px',
-                fontSize: 15,
-                fontWeight: 700,
-              }}
+              className="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60"
             >
-              {loading ? 'Authenticating…' : 'Sign in to Dashboard →'}
+              {loading ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Signing in…</span>
+                </>
+              ) : (
+                <>
+                  <span>Sign in to Workspace</span>
+                  <span aria-hidden="true">→</span>
+                </>
+              )}
             </button>
           </form>
 
           {/* Divider */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0' }}>
-            <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(255, 255, 255, 0.1)' }} />
-            <span className="text-micro" style={{ color: 'rgba(255, 255, 255, 0.45)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>or quick reach</span>
-            <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(255, 255, 255, 0.1)' }} />
+          <div className="flex items-center gap-3 my-6">
+            <div className="flex-1 h-px bg-slate-200" />
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              Need Direct Assistance?
+            </span>
+            <div className="flex-1 h-px bg-slate-200" />
           </div>
 
-          <div style={{ display: 'flex', gap: 10 }}>
-            <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer"
-              className="glass-card" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#10b981', padding: '10px 14px', borderRadius: 10, textDecoration: 'none', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-              💬 WhatsApp
+          {/* Quick Help Channels */}
+          <div className="grid grid-cols-2 gap-3">
+            <a
+              href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20need%20help%20logging%20in."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <span className="text-[#25D366]">💬</span>
+              <span>WhatsApp Desk</span>
             </a>
-            <a href="tel:+918595025753"
-              className="glass-card" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 13, fontWeight: 600, color: '#06b6d4', padding: '10px 14px', borderRadius: 10, textDecoration: 'none', border: '1px solid rgba(6, 182, 212, 0.3)' }}>
-              📞 Call Us
+            <a
+              href="tel:+918595025753"
+              className="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>📞</span>
+              <span>Call Solutions</span>
             </a>
           </div>
+
+          {/* Legal Footnote */}
+          <p className="text-[11px] text-slate-400 text-center mt-8">
+            Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.
+          </p>
         </div>
-
       </div>
-
-      <style>{`
-        .mobile-logo { display: none; }
-        @media (max-width: 860px) {
-          .login-left { display: none !important; }
-          .login-right { width: 100% !important; max-width: 480px; margin: 0 auto; padding: 40px 20px !important; }
-          .mobile-logo { display: block; }
-        }
-      `}</style>
     </div>
   )
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div className="skeleton" style={{ width: 320, height: 400, borderRadius: 'var(--radius-xl)' }} />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white flex items-center justify-center">
+          <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+        </div>
+      }
+    >
       <LoginContent />
     </Suspense>
   )
 }
-

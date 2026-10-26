@@ -75,7 +75,8 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ blogs: data || [], debug: { originalError: (error as any)?.message, fallbackUsed: !!error } })
   } catch (err: any) {
-    return NextResponse.json({ blogs: [] })
+    console.error('[blogs GET] Unhandled error:', err)
+    return NextResponse.json({ blogs: [], debug: 'catch block', error: String(err) })
   }
 }
 

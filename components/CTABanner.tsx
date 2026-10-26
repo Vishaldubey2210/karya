@@ -1,134 +1,94 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
+import EstimateModal from './EstimateModal'
 
 export default function CTABanner() {
+  const [estimateOpen, setEstimateOpen] = useState(false)
+
   return (
-    <section style={{
-      padding: 'var(--space-section) var(--space-xl)',
-      backgroundColor: 'var(--color-surface-1)',
-      borderTop: '1px solid var(--color-hairline-soft)',
-      borderBottom: '1px solid var(--color-hairline-soft)',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      {/* Background multi-color ambient aurora mesh orbs */}
-      <div aria-hidden="true" suppressHydrationWarning style={{
-        position: 'absolute', top: '-30%', left: '15%', width: 500, height: 350,
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255, 0, 128, 0.18) 0%, transparent 70%)',
-        filter: 'blur(60px)', pointerEvents: 'none',
-      }} />
-      <div aria-hidden="true" suppressHydrationWarning style={{
-        position: 'absolute', bottom: '-30%', right: '15%', width: 480, height: 350,
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, transparent 70%)',
-        filter: 'blur(60px)', pointerEvents: 'none',
-      }} />
-      <div aria-hidden="true" suppressHydrationWarning style={{
-        position: 'absolute', top: '20%', right: '35%', width: 320, height: 260,
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255, 183, 3, 0.14) 0%, transparent 70%)',
-        filter: 'blur(50px)', pointerEvents: 'none',
-      }} />
+    <>
+      <section
+        aria-label="Final Call to Action"
+        className="relative py-20 md:py-28 bg-white text-center border-b border-slate-200 overflow-hidden"
+      >
+        {/* Ambient radial glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          style={{
+            backgroundImage: `radial-gradient(#0f172a 1px, transparent 1px)`,
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-indigo-100/50 via-purple-100/30 to-pink-50/20 blur-3xl pointer-events-none rounded-full"
+        />
 
-      {/* Background Cyber Dense Grid */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute', inset: 0, opacity: 0.5,
-          maskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 80%)',
-          pointerEvents: 'none',
-        }}
+        <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50/90 border border-indigo-100 px-3.5 py-1 rounded-full shadow-2xs backdrop-blur-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+              <span>Begin Your Journey</span>
+            </span>
+
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-5 mb-4 leading-tight"
+              style={{ color: '#0f172a' }}
+            >
+              Ready to Move Your Project Forward?
+            </h2>
+
+            <p
+              className="text-base sm:text-lg text-slate-700 leading-relaxed mb-10 font-normal max-w-xl mx-auto"
+              style={{ color: '#334155' }}
+            >
+              Share your requirements and let our team help you explore the right next steps with structured execution.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => setEstimateOpen(true)}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+              >
+                <span>Get a Project Estimate</span>
+                <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+              </button>
+
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm border border-slate-300 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
+              >
+                <span style={{ color: '#0f172a' }}>Contact Our Team</span>
+              </Link>
+            </div>
+
+            <div className="mt-12 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Transparent Milestone Pricing
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                NDA Protected
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Global Delivery Capabilities
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <EstimateModal
+        isOpen={estimateOpen}
+        onClose={() => setEstimateOpen(false)}
       />
-
-      <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-
-        {/* Badge */}
-        <span className="glass-pill" style={{
-          display: 'inline-flex', alignItems: 'center', gap: 6,
-          fontSize: 11, fontWeight: 700,
-          letterSpacing: '0.1em', textTransform: 'uppercase',
-          padding: '6px 16px',
-          color: '#00f0ff',
-          marginBottom: 24,
-          border: '1px solid rgba(0, 240, 255, 0.35)',
-          boxShadow: '0 2px 14px rgba(0, 240, 255, 0.25)',
-        }}>
-          <span className="radar-live-dot" style={{ backgroundColor: '#00f0ff', boxShadow: '0 0 0 0 rgba(0,240,255,0.7)' }} />
-          Get Started Today
-        </span>
-
-        <h2 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(30px, 4.5vw, 54px)',
-          fontWeight: 800,
-          letterSpacing: '-2px',
-          marginBottom: 16,
-          lineHeight: 1.08,
-          color: '#ffffff',
-        }}>
-          Ready to <span className="text-gradient-hyperdrive">Transform Your Work?</span>
-        </h2>
-
-        <p style={{
-          fontSize: 16, color: 'var(--color-ink-muted)',
-          maxWidth: 480, margin: '0 auto 40px',
-          lineHeight: 1.65,
-        }}>
-          Join 500+ satisfied clients who trust Karya Saarthi for their academic and professional needs. Get your free quote today.
-        </p>
-
-        {/* CTA buttons */}
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/contact" className="btn-cyber-laser shimmer-sweep" style={{ minWidth: 220, justifyContent: 'center', padding: '16px 38px', fontSize: 16, borderRadius: 'var(--radius-pill)', textDecoration: 'none' }}>
-            Get Free Quote Now &rarr;
-          </Link>
-          <a
-            href="https://wa.me/918595025753"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-wa-btn glass-card"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '13px 28px', minWidth: 180, justifyContent: 'center',
-              borderRadius: 'var(--radius-pill)',
-              color: 'var(--color-ink)',
-              fontSize: 15, fontWeight: 600, textDecoration: 'none',
-              transition: 'border-color 0.2s, background-color 0.2s, transform 0.2s',
-            }}
-          >
-            💬 WhatsApp Us
-          </a>
-        </div>
-
-        {/* Colorful Trust Strip */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          gap: 14, marginTop: 44, flexWrap: 'wrap',
-        }}>
-          {[
-            { text: '⚡ 2-hr response', color: '#ffb703' },
-            { text: '🔒 100% secure', color: '#00f0ff' },
-            { text: '✅ 2000+ clients', color: '#00ff88' },
-            { text: '⭐ 98% satisfaction', color: '#ff007f' },
-          ].map(t => (
-            <span key={t.text} className="glass-pill" style={{
-              fontSize: 12,
-              color: t.color,
-              fontWeight: 600,
-              padding: '6px 14px',
-              border: `1px solid color-mix(in srgb, ${t.color} 35%, transparent)`,
-              boxShadow: `0 2px 10px color-mix(in srgb, ${t.color} 15%, transparent)`,
-            }}>{t.text}</span>
-          ))}
-        </div>
-      </div>
-
-      <style>{`.cta-wa-btn:hover { border-color: rgba(34,197,94,0.4) !important; background-color: rgba(34,197,94,0.06) !important; }`}</style>
-    </section>
+    </>
   )
 }

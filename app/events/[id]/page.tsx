@@ -163,7 +163,7 @@ export default function EventDetailPage() {
               )}
 
               {/* Tags */}
-              {Array.isArray(event.tags) && event.tags.length > 0 && (
+              {event.tags.length > 0 && (
                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
                   <h2 className="font-bold text-navy text-base font-heading mb-3">Tags</h2>
                   <div className="flex flex-wrap gap-2">

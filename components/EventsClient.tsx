@@ -301,7 +301,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                       <p className="text-[var(--color-ink-muted)] text-xs mb-3 line-clamp-2">{event.short_description}</p>
 
                       {/* Tags */}
-                      {Array.isArray(event.tags) && event.tags.length > 0 && (
+                      {event.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mb-3">
                           {event.tags.slice(0, 3).map(tag => (
                             <span key={tag} className="px-2 py-0.5 rounded-full text-[10px] bg-[var(--color-surface-2)] text-[var(--color-ink-muted)]">#{tag}</span>

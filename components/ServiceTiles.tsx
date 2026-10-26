@@ -8,84 +8,17 @@ export interface ServiceTile {
   color: string
   icon: string
   audience: string[]
-  badge?: string
-  subtitle?: string
-  cardClass?: string
 }
 
 const DEFAULT_TILES: ServiceTile[] = [
-  {
-    title: 'Website & App Development',
-    color: '#00d2ff',
-    icon: '💻',
-    audience: ['all', 'students', 'professionals', 'businesses'],
-    badge: 'POPULAR ⚡',
-    subtitle: 'Next.js • React • Full Stack • Native iOS/Android Apps',
-    cardClass: 'card-cyber-cyan',
-  },
-  {
-    title: 'Research Paper & Thesis Writing',
-    color: '#10b981',
-    icon: '📄',
-    audience: ['all', 'students', 'professionals'],
-    badge: 'TOP RATED 🌟',
-    subtitle: 'IEEE • Scopus • Turnitin <5% • Fast Publication & Viva Prep',
-    cardClass: 'card-cyber-emerald',
-  },
-  {
-    title: 'Assignment Help & Handmade Projects',
-    color: '#f59e0b',
-    icon: '✍️',
-    audience: ['all', 'students'],
-    badge: 'EXPRESS ⚡',
-    subtitle: 'Handmade Models • Code Submissions • On-Time Guaranteed',
-    cardClass: 'card-cyber-amber',
-  },
-  {
-    title: 'SEO & Digital Marketing',
-    color: '#ff5577',
-    icon: '📣',
-    audience: ['all', 'businesses', 'professionals'],
-    badge: 'HIGH ROI 📈',
-    subtitle: 'Google #1 Ranking • Meta Ads • Organic Lead Generation',
-    cardClass: 'card-cyber-fire',
-  },
-  {
-    title: '3D Design & Video Editing',
-    color: '#d946ef',
-    icon: '🎨',
-    audience: ['all', 'businesses', 'professionals'],
-    badge: 'TRENDING 🎬',
-    subtitle: 'Blender 3D • 4K Motion Graphics • VFX • Viral Content',
-    cardClass: 'card-cyber-magenta',
-  },
-  {
-    title: 'AI Integration & Automation',
-    color: '#8b5cf6',
-    icon: '🤖',
-    audience: ['all', 'businesses', 'professionals'],
-    badge: 'NEW AI 🚀',
-    subtitle: 'Custom LLM Agents • Chatbots • Python Cloud Workflows',
-    cardClass: 'card-cyber-violet',
-  },
-  {
-    title: 'Government & Business Solutions',
-    color: '#f97316',
-    icon: '🏛️',
-    audience: ['all', 'businesses', 'government'],
-    badge: 'VERIFIED 🏛️',
-    subtitle: 'MSME • GeM Tenders • Startup Pitch Decks • Compliance',
-    cardClass: 'card-cyber-orange',
-  },
-  {
-    title: 'Study Abroad & Visa Consulting',
-    color: '#06b6d4',
-    icon: '🌍',
-    audience: ['all', 'students', 'professionals'],
-    badge: 'GLOBAL 🌍',
-    subtitle: 'SOP • LOR • Visa Filings • Top 100 Global Universities',
-    cardClass: 'card-cyber-teal',
-  },
+  { title: 'Website & App Development',           color: '#0099ff', icon: '💻', audience: ['all', 'students', 'professionals', 'businesses'] },
+  { title: 'Research Paper & Thesis Writing',     color: '#22c55e', icon: '📄', audience: ['all', 'students', 'professionals'] },
+  { title: 'Assignment Help & Handmade Projects', color: '#f59e0b', icon: '✍️', audience: ['all', 'students'] },
+  { title: 'SEO & Digital Marketing',             color: '#ff7a3d', icon: '📣', audience: ['all', 'businesses', 'professionals'] },
+  { title: '3D Design & Video Editing',           color: '#d44df0', icon: '🎨', audience: ['all', 'businesses', 'professionals'] },
+  { title: 'API Integration & Automation',        color: '#6a4cf5', icon: '⚙️', audience: ['all', 'businesses', 'professionals'] },
+  { title: 'Government & Business Solutions',     color: '#FF6B35', icon: '🏛️', audience: ['all', 'businesses', 'government'] },
+  { title: 'Study Abroad & Visa Consulting',      color: '#06b6d4', icon: '🌍', audience: ['all', 'students', 'professionals'] },
 ]
 
 const AUDIENCE_FILTERS = [
@@ -96,134 +29,52 @@ const AUDIENCE_FILTERS = [
   { key: 'government',    label: 'For Government',      emoji: '🏛️' },
 ]
 
-const CYBER_CLASSES = [
-  'card-cyber-cyan',
-  'card-cyber-emerald',
-  'card-cyber-amber',
-  'card-cyber-fire',
-  'card-cyber-magenta',
-  'card-cyber-violet',
-  'card-cyber-orange',
-  'card-cyber-teal',
-]
-
 function CategoryCard({ tile, index }: { tile: ServiceTile; index: number }) {
   const [hovered, setHovered] = useState(false)
-  const cardClassName = tile.cardClass || CYBER_CLASSES[index % CYBER_CLASSES.length]
 
   return (
     <Link
       href="/services"
-      suppressHydrationWarning
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`${cardClassName} shimmer-sweep`}
       style={{
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between',
-        padding: '24px 16px 20px',
-        borderRadius: 'var(--radius-xl)',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        padding: '24px 14px',
+        borderRadius: 'var(--radius-lg)',
+        border: `1px solid ${hovered ? tile.color + '40' : 'var(--color-hairline-soft)'}`,
+        backgroundColor: hovered ? `${tile.color}0d` : 'var(--color-surface-1)',
         textDecoration: 'none',
         cursor: 'pointer',
-        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        transform: hovered ? 'translateY(-7px) scale(1.025)' : 'translateY(0) scale(1)',
+        transition: 'border-color 0.2s, background-color 0.2s, transform 0.2s',
+        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
         opacity: 0,
-        animation: `tile-fade-in 0.5s var(--ease-out) ${index * 50}ms forwards`,
-        position: 'relative',
-        overflow: 'hidden',
-        minHeight: 220,
+        animation: `tile-fade-in 0.5s var(--ease-out) ${index * 60}ms forwards`,
       }}
     >
-      {/* Top Badge */}
-      {tile.badge && (
-        <span style={{
-          fontSize: 9.5,
-          fontWeight: 800,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          padding: '3px 10px',
-          borderRadius: 999,
-          backgroundColor: `${tile.color}22`,
-          color: tile.color,
-          border: `1px solid ${tile.color}50`,
-          marginBottom: 14,
-          boxShadow: `0 0 12px ${tile.color}30`,
-        }}>
-          {tile.badge}
-        </span>
-      )}
-
-      {/* Glowing Icon Container */}
       <div style={{
-        width: 58,
-        height: 58,
-        borderRadius: 'var(--radius-lg)',
-        backgroundColor: `${tile.color}18`,
-        border: `1.5px solid ${tile.color}60`,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         fontSize: 28,
-        boxShadow: `0 0 20px ${tile.color}40`,
         marginBottom: 12,
-        transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s',
-        transform: hovered ? 'scale(1.15) rotate(-3deg)' : 'scale(1)',
+        transition: 'transform 0.2s',
+        transform: hovered ? 'scale(1.15)' : 'scale(1)',
       }}>
         {tile.icon}
       </div>
-
-      {/* Title */}
-      <h3 style={{
-        fontSize: 14,
-        fontWeight: 800,
-        color: '#ffffff',
-        textAlign: 'center',
-        lineHeight: 1.3,
-        marginBottom: 6,
-        fontFamily: 'var(--font-display)',
-        textShadow: hovered ? `0 0 12px ${tile.color}` : 'none',
+      <span style={{
+        fontSize: 11.5, fontWeight: 600,
+        color: hovered ? 'var(--color-ink)' : 'var(--color-ink-muted)',
+        textAlign: 'center', lineHeight: 1.35,
+        transition: 'color 0.2s',
       }}>
         {tile.title}
-      </h3>
-
-      {/* Subtitle / Deliverables */}
-      <p style={{
-        fontSize: 11,
-        color: 'rgba(255, 255, 255, 0.75)',
-        textAlign: 'center',
-        lineHeight: 1.45,
-        marginBottom: 14,
-        padding: '0 4px',
-      }}>
-        {tile.subtitle}
-      </p>
-
-      {/* Action Prompt with arrow */}
-      <div style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 5,
-        fontSize: 11.5,
-        fontWeight: 700,
-        color: tile.color,
-        transition: 'gap 0.2s ease',
-      }}>
-        <span>Explore Solution</span>
-        <span style={{ transition: 'transform 0.2s ease', transform: hovered ? 'translateX(4px)' : 'none' }}>&rarr;</span>
-      </div>
-
-      {/* Accent bottom glow line */}
-      <div style={{
-        position: 'absolute',
-        bottom: 0,
-        left: '15%',
-        right: '15%',
-        height: 2.5,
-        borderRadius: 2,
-        backgroundColor: tile.color,
-        boxShadow: `0 0 14px ${tile.color}`,
-        opacity: hovered ? 1 : 0.4,
-        transition: 'opacity 0.25s ease',
-      }} />
+      </span>
+      {/* Accent underline on hover */}
+      {hovered && (
+        <div style={{
+          marginTop: 8, height: 2, width: 24, borderRadius: 2,
+          backgroundColor: tile.color,
+          transition: 'width 0.2s',
+        }} />
+      )}
     </Link>
   )
 }
@@ -234,75 +85,39 @@ interface ServiceTilesProps {
 
 export default function ServiceTiles({ tiles = DEFAULT_TILES }: ServiceTilesProps) {
   const [activeAudience, setActiveAudience] = useState('all')
-  const baseTiles = tiles.length > 0 ? tiles : DEFAULT_TILES
-
-  const allTiles = baseTiles.map((t, idx) => {
-    const match = DEFAULT_TILES.find(d => d.title.toLowerCase().trim() === t.title.toLowerCase().trim()) || DEFAULT_TILES[idx % DEFAULT_TILES.length]
-    return {
-      ...match,
-      ...t,
-      cardClass: t.cardClass || match.cardClass || CYBER_CLASSES[idx % CYBER_CLASSES.length],
-      badge: t.badge || match.badge,
-      subtitle: t.subtitle || match.subtitle,
-      color: t.color || match.color,
-    }
-  })
+  const allTiles = tiles.length > 0 ? tiles : DEFAULT_TILES
 
   const filtered = activeAudience === 'all'
     ? allTiles
     : allTiles.filter(t => t.audience.includes(activeAudience))
 
   return (
-    <section className="tiles-section" suppressHydrationWarning style={{
+    <section className="tiles-section" style={{
       padding: 'var(--space-section) var(--space-xl)',
       backgroundColor: 'var(--color-canvas)',
       borderBottom: '1px solid var(--color-hairline-soft)',
-      position: 'relative',
       overflowX: 'hidden',
     }}>
-      {/* High-density cyber grid overlay */}
-      <div
-        className="bg-grid-cyber-dense"
-        aria-hidden="true"
-        suppressHydrationWarning
-        style={{
-          position: 'absolute', inset: 0, opacity: 0.5,
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 90%)',
-          pointerEvents: 'none',
-        }}
-      />
-      {/* Ambient glowing orbs */}
-      <div aria-hidden="true" className="aurora-orb-cyan" style={{ top: '-10%', left: '10%', width: 450, height: 450, opacity: 0.6 }} suppressHydrationWarning />
-      <div aria-hidden="true" className="aurora-orb-magenta" style={{ bottom: '-10%', right: '10%', width: 450, height: 450, opacity: 0.6 }} suppressHydrationWarning />
+      <div style={{ maxWidth: 1199, margin: '0 auto' }}>
 
-      <div style={{ maxWidth: 1199, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-
-        {/* Header with animated color-changing text */}
+        {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <span className="glass-pill badge-color-flow" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            fontSize: 11, fontWeight: 700, letterSpacing: '0.1em',
-            textTransform: 'uppercase', padding: '7px 18px',
-            color: '#00d2ff',
-            marginBottom: 16,
+          <span style={{
+            display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em',
+            textTransform: 'uppercase', padding: '4px 12px', borderRadius: 'var(--radius-pill)',
+            backgroundColor: 'rgba(0,153,255,0.08)', color: 'var(--color-accent-blue)',
+            border: '1px solid rgba(0,153,255,0.18)', marginBottom: 16,
           }}>
-            <span className="radar-live-dot" style={{ backgroundColor: '#00d2ff', boxShadow: '0 0 0 0 rgba(0,210,255,0.7)' }} />
-            Worldwide Capabilities • 50+ Domains
+            Popular Categories
           </span>
           <h2 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(26px, 4vw, 46px)',
-            fontWeight: 800,
+            fontSize: 'clamp(24px, 3.5vw, 42px)',
+            fontWeight: 700, color: 'var(--color-ink)',
             letterSpacing: '-1.5px',
           }}>
-            Comprehensive <span className="text-gradient-hyperdrive">Services We Offer</span>
+            Services We Offer
           </h2>
-          <p style={{
-            fontSize: 15, color: 'var(--color-ink-muted)', maxWidth: 560, margin: '10px auto 0', lineHeight: 1.6
-          }}>
-            From PhD thesis and IEEE research to full-stack web platforms and global SEO — we deliver to international academic and industry standards.
-          </p>
         </div>
 
         {/* Audience Filter Tabs */}
@@ -313,20 +128,19 @@ export default function ServiceTiles({ tiles = DEFAULT_TILES }: ServiceTilesProp
           {AUDIENCE_FILTERS.map(filter => (
             <button
               key={filter.key}
-              suppressHydrationWarning
               onClick={() => setActiveAudience(filter.key)}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '7px 16px', borderRadius: 'var(--radius-pill)',
                 fontSize: 12, fontWeight: 600, cursor: 'pointer',
                 transition: 'all 0.2s cubic-bezier(0.16,1,0.3,1)',
-                border: activeAudience === filter.key ? '1px solid rgba(0,240,255,0.7)' : '1px solid rgba(255,255,255,0.1)',
-                background: activeAudience === filter.key
-                  ? 'linear-gradient(90deg, #00c6ff, #0072ff)'
-                  : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${activeAudience === filter.key ? 'var(--color-accent-blue)' : 'var(--color-hairline)'}`,
+                backgroundColor: activeAudience === filter.key
+                  ? 'var(--color-accent-blue)'
+                  : 'var(--color-surface-1)',
                 color: activeAudience === filter.key ? '#fff' : 'var(--color-ink-muted)',
-                transform: activeAudience === filter.key ? 'scale(1.05)' : 'scale(1)',
-                boxShadow: activeAudience === filter.key ? '0 4px 20px rgba(0,198,255,0.45)' : 'none',
+                transform: activeAudience === filter.key ? 'scale(1.04)' : 'scale(1)',
+                boxShadow: activeAudience === filter.key ? '0 4px 16px rgba(0,153,255,0.25)' : 'none',
               }}
             >
               <span style={{ fontSize: 15 }}>{filter.emoji}</span>
@@ -340,7 +154,7 @@ export default function ServiceTiles({ tiles = DEFAULT_TILES }: ServiceTilesProp
           <div style={{
             display: 'grid',
             gridTemplateColumns: `repeat(${Math.min(filtered.length, 4)}, 1fr)`,
-            gap: 16,
+            gap: 14,
           }} className="tiles-grid">
             {filtered.map((tile, i) => (
               <CategoryCard key={tile.title} tile={tile} index={i} />
@@ -353,19 +167,9 @@ export default function ServiceTiles({ tiles = DEFAULT_TILES }: ServiceTilesProp
         )}
 
         {/* CTA */}
-        <div style={{ textAlign: 'center', marginTop: 44 }}>
-          <Link href="/services" className="btn-cyber-laser" style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '14px 36px',
-            borderRadius: 'var(--radius-pill)',
-            textDecoration: 'none',
-            fontSize: 14,
-            fontWeight: 800,
-            letterSpacing: '0.02em',
-          }}>
-            Explore All 50+ Global Solutions &rarr;
+        <div style={{ textAlign: 'center', marginTop: 40 }}>
+          <Link href="/services" className="btn-secondary" style={{ display: 'inline-block' }}>
+            View All Services →
           </Link>
         </div>
       </div>
