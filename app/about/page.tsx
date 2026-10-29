@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageCTABanner from '@/components/PageCTABanner'
+import WhyKaryaSaarthiGraphic from '@/components/WhyKaryaSaarthiGraphic'
 
 interface TimelineItem {
   id: number
@@ -66,7 +67,7 @@ const FALLBACK_MEMBERS: Member[] = [
     image_url: '/images/team/Pawandeep.jpg',
     vision: 'To build the most efficient, transparent, and student-friendly milestone execution engine globally.',
     mission: 'To ensure 100% on-time milestone delivery with strict quality audits and 98%+ client satisfaction.',
-    statement: "Project management is not just about tracking deadlines — it's about people. Every thesis, software build, or business plan has an ambitious student or founder behind it.",
+    statement: "Project management is not just about tracking deadlines - it's about people. Every thesis, software build, or business plan has an ambitious student or founder behind it.",
     expertise: ['Agile Sprints', 'Client Workflows', 'Milestone Assurance', 'Multi-Stack Delivery'],
   },
   {
@@ -76,7 +77,7 @@ const FALLBACK_MEMBERS: Member[] = [
     image_url: '/images/team/Bhawna.jpeg',
     vision: 'To curate India’s most rigorous network of verified subject matter experts across technical and academic domains.',
     mission: 'To recruit, audit, and support 1,000+ verified specialists with continuous skill enhancements by 2027.',
-    statement: 'Specialists are our core foundation. Every vendor we audit, every PhD mentor we onboard — they all uphold the strict quality standards of the Karya Saarthi platform.',
+    statement: 'Specialists are our core foundation. Every vendor we audit, every PhD mentor we onboard - they all uphold the strict quality standards of the Karya Saarthi platform.',
     expertise: ['Talent Sourcing', 'Expert Vetting', 'Quality Audits', 'Vendor Relations'],
   },
   {
@@ -135,7 +136,7 @@ const COMPARISON_POINTS = [
     feature: '1-on-1 Teaching & Viva Preparation',
     karyaSaarthi: 'Included with every project (6-8 sessions)',
     freelancers: 'Rarely available / Extra charge',
-    agencies: 'No — file handover only',
+    agencies: 'No - file handover only',
   },
   {
     feature: 'Originality & Plagiarism Proof',
@@ -192,7 +193,7 @@ export default function AboutPage() {
       story:
         'Karya Saarthi was founded with a vision to bridge the gap between academic theory and industry engineering standards through hands-on guidance.',
       tagline:
-        "From a small idea to India's most trusted project companion — powered by passion, driven by purpose.",
+        "From a small idea to India's most trusted project companion - powered by passion, driven by purpose.",
     },
     timeline: [
       {
@@ -224,7 +225,7 @@ export default function AboutPage() {
         year: '2025',
         title: 'International Reach & Multi-Currency Platform',
         description:
-          'Launched global platform serving clients across the US, UK, Australia, Canada, and India with localized scoping and 24/7 support.',
+          'Launched global platform globally providing services across 195 countries with localized scoping and 24/7 support.',
         sort_order: 4,
       },
     ],
@@ -269,7 +270,7 @@ export default function AboutPage() {
         <section className="relative px-4 sm:px-6 lg:px-8 pt-14 pb-16 text-center border-b border-slate-200/80 bg-linear-to-b from-slate-50 via-indigo-50/20 to-white">
           <div className="max-w-5xl mx-auto">
             {/* Top Corporate Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-indigo-700 shadow-2xs mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50/90 border border-teal-200 text-teal-900 shadow-2xs mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Official Company Profile • Karyanex Private Limited</span>
             </div>
@@ -279,7 +280,7 @@ export default function AboutPage() {
               style={{ color: '#0f172a' }}
             >
               Real Work. Real Learning. <br className="hidden sm:inline" />
-              <span className="bg-linear-to-r from-indigo-600 via-indigo-700 to-violet-700 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-teal-600 via-slate-800 to-amber-600 bg-clip-text text-transparent">
                 Real Career &amp; Business Growth.
               </span>
             </h1>
@@ -288,7 +289,7 @@ export default function AboutPage() {
               className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-10 font-normal"
               style={{ color: '#475569' }}
             >
-              Karya Saarthi bridges the gap between academic theory and production-grade engineering. We deliver verified project solutions across full-stack development, postgraduate research, and digital growth — paired with direct 1-on-1 walkthroughs so you master your work.
+              Karya Saarthi bridges the gap between academic theory and production-grade engineering. We deliver verified project solutions across full-stack development, postgraduate research, and digital growth - paired with direct 1-on-1 walkthroughs so you master your work.
             </p>
 
             {/* Legal Credentials Ribbon */}
@@ -313,21 +314,28 @@ export default function AboutPage() {
 
             {/* 4 Hero KPI Bento Cards (Fills Width Elegantly) */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-              {data.achievements.slice(0, 4).map((a) => (
-                <div
-                  key={a.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all"
-                >
-                  <div className="text-2xl mb-2">{a.icon}</div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>
-                    {a.value}
+              {data.achievements.slice(0, 4).map((a, idx) => {
+                const isGold = idx === 1
+                const isTeal = idx === 0 || idx === 2
+                const valColor = isGold ? 'text-amber-600' : isTeal ? 'text-teal-600' : 'text-[#00163d]'
+                const hoverBorder = isGold ? 'hover:border-amber-300' : isTeal ? 'hover:border-teal-300' : 'hover:border-slate-400'
+
+                return (
+                  <div
+                    key={a.id}
+                    className={`bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md ${hoverBorder} transition-all`}
+                  >
+                    <div className="text-2xl mb-2">{a.icon}</div>
+                    <div className={`text-2xl sm:text-3xl font-extrabold ${valColor} tracking-tight`}>
+                      {a.value}
+                    </div>
+                    <div className="text-xs font-bold text-slate-800 mt-1">{a.label}</div>
+                    {a.sublabel && (
+                      <div className="text-[11px] text-slate-500 mt-0.5">{a.sublabel}</div>
+                    )}
                   </div>
-                  <div className="text-xs font-bold text-slate-800 mt-1">{a.label}</div>
-                  {a.sublabel && (
-                    <div className="text-[11px] text-slate-500 mt-0.5">{a.sublabel}</div>
-                  )}
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>
@@ -337,7 +345,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Story Column */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 border border-teal-200 text-teal-800">
                 <span>🚀</span>
                 <span>The Karya Saarthi Story</span>
               </div>
@@ -355,7 +363,7 @@ export default function AboutPage() {
               </p>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
-                We built <strong>Karya Saarthi (Your Project Companion)</strong> on a fundamental principle: <em>Execution without comprehension is useless</em>. We pair qualified domain experts — from legal scholars and PhD researchers to full-stack engineers — directly with you. You receive guaranteed deliverables alongside hands-on walkthrough sessions so you master the methodology.
+                We built <strong>Karya Saarthi (Your Project Companion)</strong> on a fundamental principle: <em>Execution without comprehension is useless</em>. We pair qualified domain experts - from legal scholars and PhD researchers to full-stack engineers - directly with you. You receive guaranteed deliverables alongside hands-on walkthrough sessions so you master the methodology.
               </p>
 
               {/* 4 Feature Checklist Items */}
@@ -391,26 +399,9 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Video / Visual Column */}
+            {/* Right Graphic / Interactive Comparison Visual Column */}
             <div className="lg:col-span-6">
-              <div className="bg-slate-50 rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-                <div className="rounded-2xl overflow-hidden border border-slate-300/80 bg-slate-950 shadow-md relative">
-                  <video
-                    src="/images/karyasaarthi.mp4"
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="metadata"
-                    className="w-full aspect-video object-cover"
-                  />
-                </div>
-
-                <div className="mt-4 flex items-center justify-between px-2 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-800">🎥 Inside Karya Saarthi Workspaces</span>
-                  <span className="text-emerald-600 font-medium">● Production Verification Lab</span>
-                </div>
-              </div>
+              <WhyKaryaSaarthiGraphic />
             </div>
           </div>
         </section>
@@ -775,7 +766,7 @@ export default function AboutPage() {
       {/* ── 10. Call to Action Banner ────────────────────────── */}
       <PageCTABanner
         headline="Ready to Work with Verified Specialists?"
-        subtext="Whether you're preparing a doctoral thesis, prototyping an MVP, or scaling enterprise workflows — Karya Saarthi is your dedicated project partner."
+        subtext="Whether you're preparing a doctoral thesis, prototyping an MVP, or scaling enterprise workflows - Karya Saarthi is your dedicated project partner."
         primaryLabel="Get Free Project Estimate →"
         primaryHref="/contact"
         secondaryLabel="💬 Chat on WhatsApp"

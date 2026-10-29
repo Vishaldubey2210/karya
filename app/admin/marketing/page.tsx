@@ -543,7 +543,7 @@ export default function MarketingPage() {
                         {s.is_featured && <span className="text-[9px] text-orange-500 font-bold">⭐ Featured</span>}
                       </td>
                       <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold capitalize">{s.category}</span></td>
-                      <td className="px-4 py-3 text-slate-600">{s.price_min ? `₹${s.price_min}+` : '—'}</td>
+                      <td className="px-4 py-3 text-slate-600">{s.price_min ? `₹${s.price_min}+` : '-'}</td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${s.is_active ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'}`}>{s.is_active ? 'Active' : 'Hidden'}</span></td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
@@ -618,16 +618,16 @@ export default function MarketingPage() {
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h4 className="font-bold text-navy mb-4 text-base flex items-center gap-2">
                   {editingBlogId ? '✏️ Edit Blog Post' : 'âœï¸ Create Blog Post'}
-                  <span className="text-xs font-normal text-slate-400 ml-2">Rich Text Editor — headings, tables, images, charts, links, code blocks &amp; more</span>
+                  <span className="text-xs font-normal text-slate-400 ml-2">Rich Text Editor - headings, tables, images, charts, links, code blocks &amp; more</span>
                 </h4>
                 <form onSubmit={saveBlog} className="space-y-3">
                   <input required value={blogForm.title} onChange={e => setBlogForm(p => ({ ...p, title: e.target.value }))} placeholder="Blog title *" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-navy font-semibold" />
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     <select value={blogForm.category_id} onChange={e => setBlogForm(p => ({ ...p, category_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                      <option value="">— Category —</option>
+                      <option value=""> - Category - </option>
                       {blogCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
-                    {/* Featured Image — URL + Upload */}
+                    {/* Featured Image - URL + Upload */}
                     <div className="col-span-2 space-y-1.5">
                       <div className="flex gap-2">
                         <input value={blogForm.featured_image} onChange={e => setBlogForm(p => ({ ...p, featured_image: e.target.value }))} placeholder="Featured image URL (paste or upload →)" className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -682,7 +682,7 @@ export default function MarketingPage() {
                         <div className="truncate">{b.title}</div>
                         {b.is_featured && <span className="text-[9px] text-orange-500 font-bold">⭐ Featured</span>}
                       </td>
-                      <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-bold">{b.category?.name || '—'}</span></td>
+                      <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-bold">{b.category?.name || '-'}</span></td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${b.is_published ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>{b.is_published ? 'Published' : 'Draft'}</span></td>
                       <td className="px-4 py-3 text-slate-500">{b.views || 0}</td>
                       <td className="px-4 py-3">
@@ -763,7 +763,7 @@ export default function MarketingPage() {
                     <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold">💻 Hackathon</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-xs font-bold text-orange-500">{h.prize_pool || '—'}</p><p className="text-[10px] text-slate-400">Prize</p></div>
+                    <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-xs font-bold text-orange-500">{h.prize_pool || '-'}</p><p className="text-[10px] text-slate-400">Prize</p></div>
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-xs font-bold text-navy">{h.max_participants || 'âˆž'}</p><p className="text-[10px] text-slate-400">Seats</p></div>
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-xs font-bold text-navy">{new Date(h.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p><p className="text-[10px] text-slate-400">Date</p></div>
                   </div>
@@ -956,7 +956,7 @@ export default function MarketingPage() {
                         <td className="px-4 py-3 font-semibold text-navy">{item.title}</td>
                         <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-600 text-[10px] font-bold">{item.type}</span></td>
                         <td className="px-4 py-3 text-slate-500">{item.platform}</td>
-                        <td className="px-4 py-3 text-slate-500">{item.date ? new Date(item.date).toLocaleDateString('en-IN') : '—'}</td>
+                        <td className="px-4 py-3 text-slate-500">{item.date ? new Date(item.date).toLocaleDateString('en-IN') : '-'}</td>
                         <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isPast ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>{isPast ? 'Published' : 'Scheduled'}</span></td>
                         <td className="px-4 py-3"><button onClick={() => deleteItem('calendar', item.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button></td>
                       </tr>
@@ -1171,7 +1171,7 @@ export default function MarketingPage() {
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
               <span className="text-5xl block mb-3">🤝</span>
               <p className="font-semibold">No partnered companies added yet.</p>
-              <p className="text-xs mt-1">Add above — logos will scroll on the homepage marquee.</p>
+              <p className="text-xs mt-1">Add above - logos will scroll on the homepage marquee.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">

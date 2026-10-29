@@ -731,7 +731,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
         <div className="fixed inset-0 z-40" onClick={() => { setShowColorPicker(false); setShowHighlightPicker(false); setShowLinkInput(false); setShowImageInput(false) }} />
       )}
 
-      {/* Editor wrapper — fullscreen or normal */}
+      {/* Editor wrapper - fullscreen or normal */}
       <div
         ref={containerRef}
         className={`border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm transition-all ${
@@ -745,7 +745,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
           <div className={`${isFullscreen ? 'flex-1 overflow-y-auto' : ''}`}>
             <div className="px-5 py-3 bg-amber-50 border-b border-amber-200 flex items-center gap-2">
               <span className="text-amber-600 text-xs font-bold">👁️ PREVIEW MODE</span>
-              <span className="text-amber-500 text-xs">— This is how your blog will appear. Click ✏️ to resume editing.</span>
+              <span className="text-amber-500 text-xs"> - This is how your blog will appear. Click ✏️ to resume editing.</span>
             </div>
             <div
               className="prose prose-sm sm:prose lg:prose-lg max-w-none px-8 py-6"

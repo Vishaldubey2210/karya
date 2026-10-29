@@ -83,7 +83,7 @@ export default function ServicesSection() {
             Popular Services
           </h2>
           <p className="text-body-lg" style={{ color: 'var(--color-ink-muted)', maxWidth: 520, margin: '0 auto' }}>
-            Choose from our most-requested professional services — no hidden fees, no surprises.
+            Choose from our most-requested professional services - no hidden fees, no surprises.
           </p>
         </div>
 

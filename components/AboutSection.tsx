@@ -52,12 +52,12 @@ export default function AboutSection() {
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-8 lg:p-10">
             <div className="text-4xl mb-4">🎯</div>
             <h3 className="text-2xl font-bold text-navy mb-4 font-heading">Our Vision</h3>
-            <p className="text-slate-600 leading-relaxed">To become India&apos;s most trusted work companion platform where every student, professional, and business owner finds not just a service provider — but a mentor, guide, and Saarthi for their success journey.</p>
+            <p className="text-slate-600 leading-relaxed">To become India&apos;s most trusted work companion platform where every student, professional, and business owner finds not just a service provider - but a mentor, guide, and Saarthi for their success journey.</p>
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-8 lg:p-10">
             <div className="text-4xl mb-4">🚀</div>
             <h3 className="text-2xl font-bold text-navy mb-4 font-heading">Our Mission</h3>
-            <p className="text-slate-600 leading-relaxed">To empower people with affordable, high-quality professional services while teaching and building skills. We believe in collaborative growth — we don&apos;t just do the work, we help you learn and grow.</p>
+            <p className="text-slate-600 leading-relaxed">To empower people with affordable, high-quality professional services while teaching and building skills. We believe in collaborative growth - we don&apos;t just do the work, we help you learn and grow.</p>
           </motion.div>
         </div>
 

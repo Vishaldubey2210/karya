@@ -136,7 +136,7 @@ function WorkspaceContent() {
                 <option value="">All Departments (visible to everyone)</option>
                 {['operations','marketing','digital','hr','finance','campus','calling','government','market'].map(d => <option key={d} value={d}>{d}</option>)}
               </select>
-              <textarea value={form.content} onChange={e => setForm(p => ({ ...p, content: e.target.value }))} placeholder="Document content / description (optional — useful if not linking externally)" rows={3} className="md:col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
+              <textarea value={form.content} onChange={e => setForm(p => ({ ...p, content: e.target.value }))} placeholder="Document content / description (optional - useful if not linking externally)" rows={3} className="md:col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.is_pinned} onChange={e => setForm(p => ({ ...p, is_pinned: e.target.checked }))} className="w-4 h-4 accent-navy" />
                 <span className="text-sm text-slate-600 font-medium">📌 Pin this document</span>

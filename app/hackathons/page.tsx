@@ -8,7 +8,7 @@ import PageCTABanner from '@/components/PageCTABanner'
 export const revalidate = 3600
 
 export const metadata = {
-  title: 'Hackathons — Build, Compete & Win Big | Karya Saarthi',
+  title: 'Hackathons - Build, Compete & Win Big | Karya Saarthi',
   description: 'India\'s most challenging hackathons by Karya Saarthi. Compete, innovate, and take home exciting prizes.',
 }
 

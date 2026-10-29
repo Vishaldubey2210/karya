@@ -7,7 +7,7 @@ const reasons = [
   {
     icon: '🎓',
     title: 'Learn While We Deliver',
-    description: 'We don\'t just complete your project — we teach you the concepts behind it, so you grow with every service.',
+    description: 'We don\'t just complete your project - we teach you the concepts behind it, so you grow with every service.',
     accent: '#6a4cf5',
     stat: '1000+',
     statLabel: 'Students Mentored',
@@ -34,7 +34,7 @@ const reasons = [
   {
     icon: '👨‍💼',
     title: 'Expert Professionals',
-    description: 'Every project is handled by domain experts — engineers, researchers, designers, and digital marketers.',
+    description: 'Every project is handled by domain experts - engineers, researchers, designers, and digital marketers.',
     accent: '#0099ff',
     stat: '50+',
     statLabel: 'Expert Professionals',
@@ -52,7 +52,7 @@ const reasons = [
   {
     icon: '🌍',
     title: 'All-in-One Platform',
-    description: 'From academics to business — web development, research, SEO, video editing, and more under one roof.',
+    description: 'From academics to business - web development, research, SEO, video editing, and more under one roof.',
     accent: '#e11d48',
     stat: '100+',
     statLabel: 'Services Available',
@@ -103,7 +103,7 @@ export default function PillarsSection() {
             fontSize: 'var(--text-body-size)', color: 'var(--color-ink-muted)',
             maxWidth: 520, margin: '0 auto', lineHeight: 1.65,
           }}>
-            We&apos;re not just a service provider — we&apos;re your growth partner.
+            We&apos;re not just a service provider - we&apos;re your growth partner.
             Here&apos;s what sets us apart.
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function PillarsSection() {
             0 0 0 1px var(--accent) inset;
         }
 
-        /* Gradient bg overlay — reveals on hover */
+        /* Gradient bg overlay - reveals on hover */
         .why-card__bg {
           position: absolute;
           inset: 0;

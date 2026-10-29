@@ -77,7 +77,7 @@ export default function ProjectGroupChat({ messages, tasks, newMsg, uploading, u
         {/* Chat */}
         <div style={{ flex:1,display:'flex',flexDirection:'column',minWidth:0 }}>
           <div style={{ flex:1,overflowY:'auto',padding:'12px 14px',display:'flex',flexDirection:'column',gap:8 }} className="scrollbar-none">
-            {messages.length===0 && <p style={{ fontSize:12,color:'rgba(255,255,255,0.25)',textAlign:'center',padding:'20px 0' }}>No messages yet — start the conversation!</p>}
+            {messages.length===0 && <p style={{ fontSize:12,color:'rgba(255,255,255,0.25)',textAlign:'center',padding:'20px 0' }}>No messages yet - start the conversation!</p>}
             {messages.map(m=>{
               if(m.file_type==='system') return (
                 <div key={m.id} style={{ textAlign:'center' }}>

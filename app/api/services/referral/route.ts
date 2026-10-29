@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// POST /api/services/referral — validate and apply a referral code
+// POST /api/services/referral - validate and apply a referral code
 export async function POST(request: Request) {
   const { code, service_id } = await request.json()
   if (!code) return NextResponse.json({ error: 'Code required' }, { status: 400 })
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
   })
 }
 
-// PATCH /api/services/referral — increment usage after conversion
+// PATCH /api/services/referral - increment usage after conversion
 export async function PATCH(request: Request) {
   const { code } = await request.json()
   if (!code) return NextResponse.json({ error: 'Code required' }, { status: 400 })
@@ -53,7 +53,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-// GET /api/services/referral — admin: list all codes
+// GET /api/services/referral - admin: list all codes
 export async function GET() {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin', 'board_member'].includes(user.role)) {

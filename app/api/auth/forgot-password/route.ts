@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       .single()
 
     if (!user) {
-      // Don't reveal if email exists — return success anyway
+      // Don't reveal if email exists - return success anyway
       return NextResponse.json({ message: 'If the email is registered, you will receive an OTP.' })
     }
 

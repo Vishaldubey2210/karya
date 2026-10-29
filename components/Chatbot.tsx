@@ -10,7 +10,7 @@ interface Message {
 }
 
 /* ────────────────────────────────────────────────────────
-   FAQ knowledge base — keyword → response + next actions
+   FAQ knowledge base - keyword → response + next actions
    ──────────────────────────────────────────────────────── */
 interface FaqEntry {
   keywords: string[]
@@ -65,14 +65,14 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['teach', 'understand', 'learn', 'explain', 'viva', 'presentation', 'doubt', 'session', 'teaching'],
     response:
-      'Don\'t worry! We teach until you understand. 📚\n\n✅ Unlimited teaching sessions included\n✅ We adapt to YOUR learning style — diagrams, examples, videos\n✅ After completion, reach out anytime with doubts\n✅ Lifetime support!\n\nSo when you present, you explain everything confidently! 💪\n\nReady to start?',
+      'Don\'t worry! We teach until you understand. 📚\n\n✅ Unlimited teaching sessions included\n✅ We adapt to YOUR learning style - diagrams, examples, videos\n✅ After completion, reach out anytime with doubts\n✅ Lifetime support!\n\nSo when you present, you explain everything confidently! 💪\n\nReady to start?',
     suggestions: ['How to start?', 'How much does it cost?', 'Talk to support'],
   },
   // Professor suspicion
   {
     keywords: ['professor', 'suspect', 'caught', 'viva', 'defend', 'presentation worry'],
     response:
-      'Smart question! Here\'s why they won\'t suspect:\n\n1️⃣ You\'ll understand EVERYTHING (teaching sessions!)\n2️⃣ You can explain every concept & data point\n3️⃣ In viva, you\'ll answer confidently\n4️⃣ Writing style matches your level\n\nProfessors suspect when students CAN\'T explain. Since you CAN — no suspicion! 💯',
+      'Smart question! Here\'s why they won\'t suspect:\n\n1️⃣ You\'ll understand EVERYTHING (teaching sessions!)\n2️⃣ You can explain every concept & data point\n3️⃣ In viva, you\'ll answer confidently\n4️⃣ Writing style matches your level\n\nProfessors suspect when students CAN\'T explain. Since you CAN - no suspicion! 💯',
     suggestions: ['How does teaching work?', 'Is it plagiarism-free?', 'How to start?'],
   },
   // Revision
@@ -86,14 +86,14 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['start', 'begin', 'process', 'how to', 'step', 'order', 'book', 'get started', 'procedure'],
     response:
-      'Super simple! 🚀\n\n1️⃣ Message us your topic, deadline & pages\n2️⃣ Get FREE quote within 1 hour\n3️⃣ Pay (multiple options available)\n4️⃣ We start immediately — daily updates\n5️⃣ Deliver 2-3 days before deadline\n6️⃣ Teaching sessions begin\n7️⃣ Submit with confidence! 🎉\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com',
+      'Super simple! 🚀\n\n1️⃣ Message us your topic, deadline & pages\n2️⃣ Get FREE quote within 1 hour\n3️⃣ Pay (multiple options available)\n4️⃣ We start immediately - daily updates\n5️⃣ Deliver 2-3 days before deadline\n6️⃣ Teaching sessions begin\n7️⃣ Submit with confidence! 🎉\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com',
     suggestions: ['How much does it cost?', 'Services we offer', 'Talk to support'],
   },
   // Services
   {
     keywords: ['service', 'offer', 'what do you do', 'help with', 'work', 'category', 'provide'],
     response:
-      'We offer a wide range of services! 🛠️\n\n🎓 Academic — Thesis, Research Papers, Assignments, Data Analysis\n💻 Technical — Website Dev, App Dev, UI/UX Design\n📊 Business — Business Plans, Digital Marketing, Consulting\n✍️ Writing — Content Writing, Translation, Documentation\n\nAll services include teaching sessions so you understand everything!',
+      'We offer a wide range of services! 🛠️\n\n🎓 Academic - Thesis, Research Papers, Assignments, Data Analysis\n💻 Technical - Website Dev, App Dev, UI/UX Design\n📊 Business - Business Plans, Digital Marketing, Consulting\n✍️ Writing - Content Writing, Translation, Documentation\n\nAll services include teaching sessions so you understand everything!',
     suggestions: ['I need thesis help', 'Website development', 'How much does it cost?', 'How to start?'],
   },
   // Thesis help
@@ -141,7 +141,7 @@ const FAQ_DB: FaqEntry[] = [
 ]
 
 /* ────────────────────────────────────────────────────────
-   Matching logic — fuzzy keyword matching
+   Matching logic - fuzzy keyword matching
    ──────────────────────────────────────────────────────── */
 function findFaqResponse(input: string): FaqEntry | null {
   const lower = input.toLowerCase().trim()
@@ -169,7 +169,7 @@ function findFaqResponse(input: string): FaqEntry | null {
 
 const FALLBACK_RESPONSE: Message = {
   role: 'bot',
-  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n\nOr tell me more about what you need — I might be able to help differently!',
+  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n\nOr tell me more about what you need - I might be able to help differently!',
   suggestions: ['Services we offer', 'How much does it cost?', 'How to start?', 'Talk to support'],
 }
 
@@ -198,9 +198,12 @@ export default function Chatbot() {
     msgEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, typing])
 
-  // Focus input when chat opens
+  // Focus input when chat opens & notify global UI
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 300)
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('ks-chatbot-toggle', { detail: { open } }))
+    }
   }, [open])
 
   const send = useCallback(async (text: string) => {
@@ -270,9 +273,10 @@ export default function Chatbot() {
         onClick={() => setOpen(!open)}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl cursor-pointer transition-colors"
         style={{
-          background: open ? 'var(--color-surface-2, #1f2937)' : 'linear-gradient(135deg, #FF6B35, #e85d2a)',
+          backgroundColor: '#0B2545',
           color: '#fff',
-          border: '1px solid rgba(255,255,255,0.1)',
+          border: '2px solid rgba(14, 158, 131, 0.5)',
+          boxShadow: '0 8px 24px -2px rgba(11, 37, 69, 0.5)',
         }}
         aria-label={open ? 'Close chat' : 'Open chat'}
       >
@@ -317,9 +321,10 @@ export default function Chatbot() {
             }}>
               <div style={{
                 width: 40, height: 40, borderRadius: '50%',
-                background: 'linear-gradient(135deg, #FF6B35, #e85d2a)',
+                background: 'linear-gradient(135deg, #0B2545, #0E9E83)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 20, flexShrink: 0,
+                border: '1px solid rgba(255, 184, 40, 0.4)',
               }}>🤝</div>
               <div style={{ flex: 1 }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi</p>
@@ -430,7 +435,7 @@ export default function Chatbot() {
               <div ref={msgEndRef} />
             </div>
 
-            {/* Suggestion chips — show from last bot message */}
+            {/* Suggestion chips - show from last bot message */}
             {currentSuggestions.length > 0 && !typing && (
               <div style={{
                 padding: '8px 16px 4px',

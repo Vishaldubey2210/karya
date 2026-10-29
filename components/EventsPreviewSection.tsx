@@ -65,7 +65,7 @@ export default function EventsPreviewSection() {
                 Upcoming <span style={{ color: '#FF6B35' }}>Events</span> →
               </h2>
             </Link>
-            <p className="text-slate-500 mt-2">Podcasts, hackathons, seminars — all in one place</p>
+            <p className="text-slate-500 mt-2">Podcasts, hackathons, seminars - all in one place</p>
           </div>
           <div className="flex gap-3 flex-wrap">
             <Link href="/podcasts" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-purple-600 border-purple-200 hover:bg-purple-600 hover:text-white transition-all">🎙️ Podcasts</Link>

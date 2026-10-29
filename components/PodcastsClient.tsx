@@ -119,7 +119,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                 Listen, Learn<br />& <span style={{ color: '#A78BFA' }}>Grow</span>
               </h1>
               <p className="text-white/50 text-lg max-w-lg mb-8">
-                Expert conversations, industry insights, and inspiring stories — curated for ambitious professionals
+                Expert conversations, industry insights, and inspiring stories - curated for ambitious professionals
               </p>
 
               <div className="flex gap-6 justify-center lg:justify-start mb-8">

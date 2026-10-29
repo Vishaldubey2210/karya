@@ -2,13 +2,13 @@
  * Supabase admin client for API routes.
  *
  * KEY DIFFERENCE from lib/supabase/server.ts:
- * - Uses SERVICE_ROLE_KEY (bypasses RLS) — for server-side only
- * - Does NOT use cookies() — safe for API routes and background tasks
+ * - Uses SERVICE_ROLE_KEY (bypasses RLS) - for server-side only
+ * - Does NOT use cookies() - safe for API routes and background tasks
  * - Singleton pattern: reuses the same client across requests in the same
  *   serverless function instance (avoids creating a new TCP connection per request)
  *
  * USAGE: import { supabaseAdmin } from '@/lib/supabase/admin'
- * DO NOT use this on the client side — SERVICE_ROLE_KEY must never be exposed.
+ * DO NOT use this on the client side - SERVICE_ROLE_KEY must never be exposed.
  */
 
 import { createClient } from '@supabase/supabase-js'
@@ -64,5 +64,5 @@ export function getSupabaseAdmin() {
   }
 }
 
-// Convenience re-export — matches the createClient() call pattern in existing routes
+// Convenience re-export - matches the createClient() call pattern in existing routes
 export const supabaseAdmin = getSupabaseAdmin()

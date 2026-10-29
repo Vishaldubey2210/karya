@@ -255,8 +255,8 @@ export default function CRMPage() {
       </head><body>
       <h1>Invoice ${inv.invoice_number}</h1>
       <p><b>Client:</b> ${inv.client_name} ${inv.client_email ? `&lt;${inv.client_email}&gt;` : ''}</p>
-      <p><b>Pillar:</b> ${inv.pillar || '—'} | <b>Service:</b> ${inv.service || '—'}</p>
-      <p><b>Status:</b> ${inv.status} | <b>Due:</b> ${inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '—'}</p>
+      <p><b>Pillar:</b> ${inv.pillar || '-'} | <b>Service:</b> ${inv.service || '-'}</p>
+      <p><b>Status:</b> ${inv.status} | <b>Due:</b> ${inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'}</p>
       <table><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
       ${items.map(i => `<tr><td>${i.description}</td><td>${i.qty}</td><td>₹${i.rate.toLocaleString('en-IN')}</td><td>₹${i.amount.toLocaleString('en-IN')}</td></tr>`).join('')}
       </table>
@@ -298,7 +298,7 @@ export default function CRMPage() {
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">🔗 CRM — Customer Relations</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading">🔗 CRM - Customer Relations</h1>
         <p className="text-slate-500 text-sm">Leads · Clients · Invoices · Revenue Reports · Segments</p>
       </div>
 
@@ -477,14 +477,14 @@ export default function CRMPage() {
                             {lead.pillar && <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-500 capitalize text-[9px] font-bold">{lead.pillar}</span>}
                           </td>
                           <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full font-bold text-[10px] whitespace-nowrap" style={{ background: sc.bg, color: sc.color }}>{sc.icon} {sc.label}</span></td>
-                          <td className="px-3 py-3 font-bold text-navy">{lead.expected_value ? `₹${Number(lead.expected_value).toLocaleString('en-IN')}` : '—'}</td>
+                          <td className="px-3 py-3 font-bold text-navy">{lead.expected_value ? `₹${Number(lead.expected_value).toLocaleString('en-IN')}` : '-'}</td>
                           <td className="px-3 py-3"><LeadScore lead={lead} /></td>
                           <td className="px-3 py-3">
                             {lead.next_followup ? (
                               <span className={`font-bold text-[10px] ${isToday ? 'text-blue-600' : isOverdue ? 'text-red-500' : 'text-slate-400'}`}>
                                 {isOverdue && !isToday ? '⚠️ ' : isToday ? '📞 ' : ''}{new Date(lead.next_followup).toLocaleDateString('en-IN')}
                               </span>
-                            ) : <span className="text-slate-300">—</span>}
+                            ) : <span className="text-slate-300"> - </span>}
                           </td>
                           <td className="px-3 py-3">
                             {updatingLead === lead.id ? <div className="w-4 h-4 border-2 border-navy/20 border-t-navy rounded-full animate-spin" /> : (
@@ -580,10 +580,10 @@ export default function CRMPage() {
                             </button>
                           </td>
                           <td className="px-3 py-3">
-                            <p className="text-slate-500">{client.phone || '—'}</p>
+                            <p className="text-slate-500">{client.phone || '-'}</p>
                             <p className="text-[10px] text-slate-400 truncate max-w-[120px]">{client.email}</p>
                           </td>
-                          <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-600 capitalize">{client.segment || '—'}</span></td>
+                          <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-600 capitalize">{client.segment || '-'}</span></td>
                           <td className="px-3 py-3"><span className={`font-bold ${isHighValue ? 'text-green-600' : 'text-navy'}`}>₹{client.totalRevenue.toLocaleString('en-IN')}</span></td>
                           <td className="px-3 py-3 font-bold text-navy text-center">{client.totalProjects}</td>
                           <td className="px-3 py-3 text-slate-400">{new Date(client.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</td>
@@ -650,7 +650,7 @@ export default function CRMPage() {
                   <input value={invForm.client_email} onChange={e => setInvForm(p => ({ ...p, client_email: e.target.value }))} placeholder="Client email" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   <input value={invForm.client_phone} onChange={e => setInvForm(p => ({ ...p, client_phone: e.target.value }))} placeholder="Client phone" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   <select value={invForm.pillar} onChange={e => setInvForm(p => ({ ...p, pillar: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                    <option value="">— Pillar (optional) —</option>
+                    <option value=""> - Pillar (optional) - </option>
                     {PILLARS.map(pl => <option key={pl} value={pl}>{pl}</option>)}
                   </select>
                   <input value={invForm.service} onChange={e => setInvForm(p => ({ ...p, service: e.target.value }))} placeholder="Service / product" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -709,10 +709,10 @@ export default function CRMPage() {
                           <p className="font-medium text-navy">{inv.client_name}</p>
                           {inv.client_email && <p className="text-[10px] text-slate-400">{inv.client_email}</p>}
                         </td>
-                        <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-500 capitalize">{inv.pillar || '—'}</span></td>
+                        <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-500 capitalize">{inv.pillar || '-'}</span></td>
                         <td className="px-4 py-3 font-bold text-navy">₹{inv.total_amount?.toLocaleString('en-IN')}</td>
                         <td className="px-4 py-3"><Badge status={inv.status} cfg={INV_STATUS_CFG} /></td>
-                        <td className="px-4 py-3"><span className={isOverdue ? 'text-red-500 font-bold' : 'text-slate-400'}>{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '—'} {isOverdue && '⚠️'}</span></td>
+                        <td className="px-4 py-3"><span className={isOverdue ? 'text-red-500 font-bold' : 'text-slate-400'}>{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'} {isOverdue && '⚠️'}</span></td>
                         <td className="px-4 py-3">
                           <div className="flex gap-1 flex-wrap">
                             {inv.status === 'draft' && <button onClick={() => updateInvStatus(inv.id, 'sent')} className="px-2 py-1 rounded-lg bg-blue-100 text-blue-600 font-bold text-[10px] cursor-pointer">📤 Send</button>}
@@ -903,13 +903,13 @@ export default function CRMPage() {
                   { label: 'Source', value: selectedLead.source?.replace(/_/g, ' ') },
                   { label: 'Segment', value: selectedLead.segment },
                   { label: 'Service Interest', value: selectedLead.service_interest },
-                  { label: 'Expected Value', value: selectedLead.expected_value ? `₹${Number(selectedLead.expected_value).toLocaleString('en-IN')}` : '—' },
-                  { label: 'Next Follow-up', value: selectedLead.next_followup ? new Date(selectedLead.next_followup).toLocaleDateString('en-IN') : '—' },
+                  { label: 'Expected Value', value: selectedLead.expected_value ? `₹${Number(selectedLead.expected_value).toLocaleString('en-IN')}` : '-' },
+                  { label: 'Next Follow-up', value: selectedLead.next_followup ? new Date(selectedLead.next_followup).toLocaleDateString('en-IN') : '-' },
                   { label: 'Added', value: new Date(selectedLead.created_at).toLocaleDateString('en-IN') },
                 ].map(r => (
                   <div key={r.label} className="flex justify-between p-3 rounded-xl bg-slate-50">
                     <span className="text-xs text-slate-400">{r.label}</span>
-                    <span className="text-xs font-semibold text-navy capitalize">{r.value || '—'}</span>
+                    <span className="text-xs font-semibold text-navy capitalize">{r.value || '-'}</span>
                   </div>
                 ))}
               </div>
@@ -991,12 +991,12 @@ export default function CRMPage() {
                   { label: 'Email', value: selectedInvoice.client_email },
                   { label: 'Pillar', value: selectedInvoice.pillar },
                   { label: 'Service', value: selectedInvoice.service },
-                  { label: 'Due Date', value: selectedInvoice.due_date ? new Date(selectedInvoice.due_date).toLocaleDateString('en-IN') : '—' },
-                  { label: 'Paid Date', value: selectedInvoice.paid_date ? new Date(selectedInvoice.paid_date).toLocaleDateString('en-IN') : '—' },
+                  { label: 'Due Date', value: selectedInvoice.due_date ? new Date(selectedInvoice.due_date).toLocaleDateString('en-IN') : '-' },
+                  { label: 'Paid Date', value: selectedInvoice.paid_date ? new Date(selectedInvoice.paid_date).toLocaleDateString('en-IN') : '-' },
                 ].map(r => (
                   <div key={r.label} className="flex justify-between p-3 rounded-xl bg-slate-50">
                     <span className="text-xs text-slate-400">{r.label}</span>
-                    <span className="text-xs font-semibold text-navy capitalize">{r.value || '—'}</span>
+                    <span className="text-xs font-semibold text-navy capitalize">{r.value || '-'}</span>
                   </div>
                 ))}
               </div>

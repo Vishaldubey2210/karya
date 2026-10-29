@@ -51,7 +51,7 @@ export default function TickerBanner({
 
   return (
     <>
-      {/* Fixed ticker at the very top — z-index 52 (above navbar z-50) */}
+      {/* Fixed ticker at the very top - z-index 52 (above navbar z-50) */}
       <div
         role="marquee"
         aria-label="News and promotions ticker"
@@ -129,7 +129,7 @@ export default function TickerBanner({
         </button>
       </div>
 
-      {/* Spacer — pushes page content down so nothing is hidden behind fixed ticker */}
+      {/* Spacer - pushes page content down so nothing is hidden behind fixed ticker */}
       <div style={{ height: TICKER_HEIGHT, flexShrink: 0 }} aria-hidden />
 
       <style>{`

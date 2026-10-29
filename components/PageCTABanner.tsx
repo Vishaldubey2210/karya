@@ -7,7 +7,7 @@ interface PageCTABannerProps {
   primaryHref?:   string
   secondaryLabel?: string
   secondaryHref?:  string
-  /** 'magenta' | 'violet' | 'orange' — gradient spotlight card variant */
+  /** 'magenta' | 'violet' | 'orange' - gradient spotlight card variant */
   variant?: 'magenta' | 'violet' | 'orange'
 }
 

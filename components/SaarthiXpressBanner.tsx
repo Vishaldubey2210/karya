@@ -33,9 +33,9 @@ export default function SaarthiXpressBanner() {
         background: 'linear-gradient(135deg, #0d0d0d 0%, #1a0a00 40%, #0d0d0d 100%)',
         border: '1px solid rgba(255, 122, 61, 0.25)',
       }}
-      aria-label="Saarthi Xpress — Quick Services Banner"
+      aria-label="Saarthi Xpress - Quick Services Banner"
     >
-      {/* Poster image — right-aligned, hidden on mobile */}
+      {/* Poster image - right-aligned, hidden on mobile */}
       <div className="sxb-poster" style={{
         position: 'absolute',
         top: 0, right: 0, bottom: 0,
@@ -46,7 +46,7 @@ export default function SaarthiXpressBanner() {
       }}>
         <Image
           src={imageSrc}
-          alt="Saarthi Xpress — Fast Delivery"
+          alt="Saarthi Xpress - Fast Delivery"
           fill
           style={{ objectFit: 'cover', objectPosition: 'center center', opacity: 0.4 }}
           priority
@@ -183,7 +183,7 @@ export default function SaarthiXpressBanner() {
       </div>
 
       <style>{`
-        /* ── Saarthi Xpress Banner — Mobile Responsive ──────────────── */
+        /* ── Saarthi Xpress Banner - Mobile Responsive ──────────────── */
         @media (max-width: 768px) {
           .sxb-wrap   { margin: 0 16px !important; border-radius: 20px !important; }
           .sxb-poster { display: none !important; }

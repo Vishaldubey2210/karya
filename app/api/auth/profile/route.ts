@@ -22,7 +22,7 @@ export async function GET() {
   }
 }
 
-// PATCH — update profile fields
+// PATCH - update profile fields
 export async function PATCH(request: Request) {
   try {
     const user = await requireAuth()

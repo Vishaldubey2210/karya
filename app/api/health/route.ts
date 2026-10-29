@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 export const dynamic   = 'force-dynamic'
 export const revalidate = 0
 
-// Lightweight health check — used by:
+// Lightweight health check - used by:
 // 1. Uptime monitors (UptimeRobot, Vercel deployment checks)
 // 2. Load balancers / CDN health probes
 // 3. Your own monitoring dashboards
@@ -15,7 +15,7 @@ export async function GET() {
   const start = Date.now()
 
   try {
-    // Quick DB ping — just check if Supabase is reachable
+    // Quick DB ping - just check if Supabase is reachable
     // We use the anon key (no auth needed for health checks)
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/`,
@@ -24,7 +24,7 @@ export async function GET() {
           apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
           Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''}`,
         },
-        // 5s timeout — if DB takes longer than this, we're degraded
+        // 5s timeout - if DB takes longer than this, we're degraded
         signal: AbortSignal.timeout(5000),
       }
     )

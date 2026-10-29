@@ -1,11 +1,46 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 
 export default function CompanyVideoSection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [isPlaying, setIsPlaying] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
+
+  // IntersectionObserver: Lazy-play video ONLY when scrolled into viewport; pause when out of view
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (videoRef.current) {
+              videoRef.current.muted = true
+              videoRef.current
+                .play()
+                .then(() => setIsPlaying(true))
+                .catch(() => {
+                  // Autoplay blocked without user interaction; fallback safely
+                  setIsPlaying(false)
+                })
+            }
+          } else {
+            if (videoRef.current && !videoRef.current.paused) {
+              videoRef.current.pause()
+              setIsPlaying(false)
+            }
+          }
+        })
+      },
+      { threshold: 0.25 }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const togglePlay = () => {
     if (!videoRef.current) return
@@ -13,8 +48,7 @@ export default function CompanyVideoSection() {
       videoRef.current.pause()
       setIsPlaying(false)
     } else {
-      videoRef.current.play()
-      setIsPlaying(true)
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {})
     }
   }
 
@@ -26,6 +60,7 @@ export default function CompanyVideoSection() {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Company Overview Video"
       className="py-20 md:py-28 bg-slate-50/60 border-y border-slate-200/80 relative overflow-hidden"
     >
@@ -37,8 +72,8 @@ export default function CompanyVideoSection() {
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
             How We Deliver &amp; Teach
           </span>
           <h2
@@ -60,7 +95,7 @@ export default function CompanyVideoSection() {
           {/* Subtle backdrop ambient glow */}
           <div
             aria-hidden="true"
-            className="absolute -inset-1 bg-gradient-to-r from-indigo-500/15 via-purple-500/15 to-indigo-500/15 rounded-3xl blur-xl opacity-70 pointer-events-none -z-10"
+            className="absolute -inset-1 bg-gradient-to-r from-teal-500/20 via-amber-400/15 to-teal-500/20 rounded-3xl blur-xl opacity-70 pointer-events-none -z-10"
           />
 
           <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden transition-all duration-300">
@@ -87,10 +122,10 @@ export default function CompanyVideoSection() {
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-indigo-50 border border-indigo-200/80 text-indigo-700 hover:bg-indigo-100 transition-colors text-[11px] sm:text-xs font-semibold cursor-pointer shadow-xs"
+                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-teal-50 border border-teal-200/80 text-teal-800 hover:bg-teal-100 transition-colors text-[11px] sm:text-xs font-semibold cursor-pointer shadow-xs"
                   aria-label={isMuted ? 'Unmute video' : 'Mute video'}
                 >
-                  {isMuted ? '🔇 Unmute' : '🔊 Sound'}
+                  {isMuted ? '🔇 Muted' : '🔊 Sound'}
                 </button>
               </div>
             </div>
@@ -99,10 +134,10 @@ export default function CompanyVideoSection() {
             <div className="relative aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/8] bg-slate-950 flex items-center justify-center group overflow-hidden w-full">
               <video
                 ref={videoRef}
-                src="/images/karyasaarthi.mp4"
-                autoPlay
+                src="/images/karyasaarthi_v2.mp4"
+                preload="metadata"
                 playsInline
-                muted={isMuted}
+                muted
                 loop
                 controls
                 onPlay={() => setIsPlaying(true)}
@@ -116,20 +151,20 @@ export default function CompanyVideoSection() {
 
             {/* Video Chapters / Topics */}
             <div className="p-4 sm:p-5 bg-white border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-              <div className="border-l-2 border-indigo-600 pl-3">
-                <span className="font-semibold text-slate-900 block">0:00 — Challenges</span>
+              <div className="border-l-2 border-[#0B2545] pl-3">
+                <span className="font-semibold text-slate-900 block">0:00 - Challenges</span>
                 <span className="text-[11px] text-slate-500">Academic &amp; development bottlenecks</span>
               </div>
-              <div className="border-l-2 border-indigo-400 pl-3">
-                <span className="font-semibold text-slate-900 block">0:20 — Execution</span>
+              <div className="border-l-2 border-[#0E9E83] pl-3">
+                <span className="font-semibold text-slate-900 block">0:20 - Execution</span>
                 <span className="text-[11px] text-slate-500">Domain-matched specialist teams</span>
               </div>
-              <div className="border-l-2 border-indigo-400 pl-3">
-                <span className="font-semibold text-slate-900 block">0:50 — Walkthrough</span>
+              <div className="border-l-2 border-teal-500 pl-3">
+                <span className="font-semibold text-slate-900 block">0:50 - Walkthrough</span>
                 <span className="text-[11px] text-slate-500">Mentorship &amp; code comprehension</span>
               </div>
               <div className="border-l-2 border-emerald-500 pl-3">
-                <span className="font-semibold text-slate-900 block">1:15 — Outcomes</span>
+                <span className="font-semibold text-slate-900 block">1:15 - Outcomes</span>
                 <span className="text-[11px] text-slate-500">Complete, verified deliverable handoff</span>
               </div>
             </div>

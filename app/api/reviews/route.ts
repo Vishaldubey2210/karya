@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-// Static fallback reviews — same data used by TestimonialsSection as FALLBACK_REVIEWS
+// Static fallback reviews - same data used by TestimonialsSection as FALLBACK_REVIEWS
 // This route exists to prevent 404 console errors. In future, replace with real Google
 // Reviews API integration when a Places API key is configured.
 const FALLBACK_REVIEWS = [
@@ -18,7 +18,7 @@ export async function GET() {
     { reviews: FALLBACK_REVIEWS },
     {
       headers: {
-        // Cache for 24h on CDN — reviews don't change frequently
+        // Cache for 24h on CDN - reviews don't change frequently
         'Cache-Control': 'public, max-age=86400, stale-while-revalidate=3600',
       },
     }

@@ -85,7 +85,7 @@ export default function FAQSection() {
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+          <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full font-semibold">
             Answers & Clarifications
           </span>
           <h2
@@ -125,7 +125,7 @@ export default function FAQSection() {
                     className={`text-sm sm:text-base font-bold pr-4 transition-colors ${
                       isOpen ? 'text-indigo-600' : 'text-slate-900 group-hover:text-indigo-600'
                     }`}
-                    style={{ color: isOpen ? '#4f46e5' : '#0f172a' }}
+                    style={{ color: isOpen ? '#00163d' : '#0f172a' }}
                   >
                     {faq.q}
                   </span>
@@ -165,14 +165,14 @@ export default function FAQSection() {
           Have an unlisted question? Reach our team directly at{' '}
           <a
             href="mailto:support@karyasaarthi.com"
-            className="text-indigo-600 font-semibold hover:underline"
+            className="text-teal-700 hover:text-teal-800 font-semibold hover:underline"
           >
             support@karyasaarthi.com
           </a>{' '}
           or call{' '}
           <a
             href="tel:+918595025753"
-            className="text-indigo-600 font-semibold hover:underline"
+            className="text-teal-700 hover:text-teal-800 font-semibold hover:underline"
           >
             +91-8595025753
           </a>

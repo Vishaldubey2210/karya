@@ -93,7 +93,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
               Learn, Compete &amp; <span style={{ color: '#FF6B35' }}>Grow</span>
             </h1>
             <p className="text-white/50 max-w-2xl mx-auto text-lg">
-              Podcasts, hackathons, seminars, webinars &amp; workshops — curated for your success
+              Podcasts, hackathons, seminars, webinars &amp; workshops - curated for your success
             </p>
           </motion.div>
 
@@ -156,7 +156,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90"
                     style={{ background: '#FF6B35' }}>
-                    🚀 Register Now {featured.registration_fee > 0 ? `— ₹${featured.registration_fee}` : '(Free)'}
+                    🚀 Register Now {featured.registration_fee > 0 ? ` - ₹${featured.registration_fee}` : '(Free)'}
                   </Link>
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-white/60 text-sm hover:text-white transition-colors">

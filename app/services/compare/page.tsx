@@ -126,13 +126,13 @@ function CompareContent() {
                 {/* Category */}
                 <CompareRow label="📂 Category" values={services.map(s => s.category)} />
                 {/* Expert */}
-                <CompareRow label="👤 Expert" values={services.map(s => s.vendor?.fullname || '—')} />
+                <CompareRow label="👤 Expert" values={services.map(s => s.vendor?.fullname || '-')} />
                 {/* Description */}
-                <CompareRow label="📝 About" values={services.map(s => s.description || '—')} isLong />
+                <CompareRow label="📝 About" values={services.map(s => s.description || '-')} isLong />
                 {/* Features */}
                 {allFeatures.map(feat => (
                   <CompareRow key={feat} label={feat}
-                    values={services.map(s => (s.features || []).includes(feat) ? '✅ Included' : '—')}
+                    values={services.map(s => (s.features || []).includes(feat) ? '✅ Included' : '-')}
                     isFeatureCheck
                     rawValues={services.map(s => (s.features || []).includes(feat) ? 1 : 0)}
                   />
@@ -190,7 +190,7 @@ function CompareRow({
       <td className="px-5 py-3.5 text-xs font-bold text-slate-500">{label}</td>
       {values.map((val, i) => {
         const isBest = best !== null && rawValues && rawValues[i] === best
-        const isNA = val === '—'
+        const isNA = val === '-'
         return (
           <td key={i} className={`px-5 py-3.5 border-l border-slate-50 text-center ${isLong ? 'align-top' : 'align-middle'}`}>
             <span className={`text-sm ${

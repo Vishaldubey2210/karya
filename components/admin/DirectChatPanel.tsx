@@ -226,7 +226,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
   )
 
   // ════════════════════════════════════════════════════════════════════════════
-  // USER MODE (customer / vendor) — direct chat with ops team, no contact picker
+  // USER MODE (customer / vendor) - direct chat with ops team, no contact picker
   // ════════════════════════════════════════════════════════════════════════════
   if (mode === 'user') {
     return (
@@ -269,7 +269,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
   }
 
   // ════════════════════════════════════════════════════════════════════════════
-  // OPS MODE — two tabs (Customers / Vendors) + contact list + chat thread
+  // OPS MODE - two tabs (Customers / Vendors) + contact list + chat thread
   // ════════════════════════════════════════════════════════════════════════════
   return (
     <motion.div

@@ -1,5 +1,5 @@
 /**
- * lib/motion.tsx — Framer Motion drop-in replacement using native CSS.
+ * lib/motion.tsx - Framer Motion drop-in replacement using native CSS.
  *
  * Exports `motion` and `AnimatePresence` with the same API surface as
  * framer-motion but implemented with CSS transitions. This eliminates
@@ -23,7 +23,7 @@ import React, {
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-/** Matches framer-motion's TargetAndTransition — any CSS-animatable property */
+/** Matches framer-motion's TargetAndTransition - any CSS-animatable property */
 type MotionValues = {
   opacity?: number | string
   y?: number | string
@@ -166,7 +166,7 @@ export function AnimatePresence({
   onExitComplete?: () => void
   [key: string]: unknown
 }) {
-  // Passthrough — exit animations handled per-element via CSS transitions
+  // Passthrough - exit animations handled per-element via CSS transitions
   return <>{children}</>
 }
 
@@ -219,7 +219,7 @@ function MotionElement(tag: string, props: Record<string, unknown>) {
 
   const mergedStyle: React.CSSProperties = { ...baseStyle, ...hoverStyle, ...tapStyle }
 
-  // Build clean props — strip any remaining framer-only keys before DOM render
+  // Build clean props - strip any remaining framer-only keys before DOM render
   const domProps: Record<string, unknown> = {}
   for (const key of Object.keys(rest)) {
     if (!FRAMER_PROPS.has(key)) domProps[key] = (rest as Record<string, unknown>)[key]

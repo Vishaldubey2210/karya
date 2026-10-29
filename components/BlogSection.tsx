@@ -56,7 +56,7 @@ export default function BlogSection() {
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full">
               Editorial & Engineering Insights
             </span>
             <h2
@@ -75,7 +75,7 @@ export default function BlogSection() {
 
           <Link
             href="/blogs"
-            className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+            className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-800 font-semibold flex items-center gap-1"
           >
             <span>View All Articles</span>
             <span aria-hidden="true">→</span>

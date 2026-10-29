@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   if (minPrice) query = query.gte('price_min', parseFloat(minPrice))
   if (maxPrice) query = query.lte('price_max', parseFloat(maxPrice))
 
-  // Audience filter via tags — services tagged 'student' appear in Student view,
+  // Audience filter via tags - services tagged 'student' appear in Student view,
   // 'business' in Business view. Untagged services appear in ALL views.
   if (audience === 'student') {
     query = query.contains('tags', ['student'])

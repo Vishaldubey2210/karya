@@ -224,7 +224,7 @@ export default function InvoicesPage() {
                           amount={inv.total}
                           invoiceId={inv.id}
                           label={`Pay ₹${inv.total.toLocaleString('en-IN')}`}
-                          description={`Invoice ${inv.invoice_number} — ${inv.project?.service_type || 'Service'}`}
+                          description={`Invoice ${inv.invoice_number} - ${inv.project?.service_type || 'Service'}`}
                           onSuccess={() => fetchInvoices()}
                         />
                       )}

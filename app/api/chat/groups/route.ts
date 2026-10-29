@@ -3,7 +3,7 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/chat/groups — list group chats the user is a member of
+// GET /api/chat/groups - list group chats the user is a member of
 export async function GET() {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -29,7 +29,7 @@ export async function GET() {
   return NextResponse.json({ groups, _debugError: error?.message })
 }
 
-// POST /api/chat/groups — create group
+// POST /api/chat/groups - create group
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {

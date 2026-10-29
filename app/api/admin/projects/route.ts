@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST /api/admin/projects — create a new project request
+// POST /api/admin/projects - create a new project request
 export async function POST(request: Request) {
   try {
     await requireRole('super_admin', 'admin')

@@ -1,4 +1,4 @@
-// app/loading.tsx — shown during page transitions & initial load
+// app/loading.tsx - shown during page transitions & initial load
 // Dark skeleton prevents white flash during Next.js route navigation
 export default function Loading() {
   return (

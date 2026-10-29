@@ -154,7 +154,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
     })
   }
 
-  // ── Staff Management (Super Admin only — replaces HR) ────
+  // ── Staff Management (Super Admin only - replaces HR) ────
   if (isSuperAdmin || isBoard) {
     all.push({
       title: 'Staff Management',
@@ -196,7 +196,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
     })
   }
 
-  // ── My Profile — visible to ALL staff ──────────────
+  // ── My Profile - visible to ALL staff ──────────────
   all.push({
     title: 'My Account',
     items: [
@@ -206,7 +206,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
     ],
   })
 
-  // ── Shared Workspace — visible to ALL staff ──────────
+  // ── Shared Workspace - visible to ALL staff ──────────
   all.push({
     title: 'Shared Tools',
     items: [
@@ -270,7 +270,7 @@ export default function AdminSidebar({ user }: { user: UserData }) {
     return pathname === hrefPath || pathname.startsWith(hrefPath + '/')
   }
 
-  // Handle navigation — for same-pathname links (tab switches), use router.push without full remount
+  // Handle navigation - for same-pathname links (tab switches), use router.push without full remount
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     const hrefPath = href.split('?')[0]
     // If we're already on this base path, prevent Link default and use push

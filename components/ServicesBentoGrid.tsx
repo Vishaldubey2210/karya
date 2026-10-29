@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { useLanguage } from '@/context/LanguageContext'
 
 interface ServiceCard {
   id: string
@@ -13,71 +16,73 @@ interface ServiceCard {
   icon: string
 }
 
-const SERVICES_DATA: ServiceCard[] = [
-  {
-    id: 'academic',
-    title: 'Academic and Research Support',
-    category: 'Research & Methodology',
-    description: 'Methodologically rigorous guidance for students, researchers, and academicians across quantitative and qualitative domains.',
-    features: [
-      'Research assistance & literature reviews',
-      'Technical documentation & formatting',
-      'Thesis & dissertation guidance',
-      'Simulation, modeling & data analysis',
-    ],
-    href: '/services#academic',
-    icon: '📚',
-    colSpan: 'md:col-span-2',
-  },
-  {
-    id: 'software',
-    title: 'Software and Web Development',
-    category: 'Engineering & Architecture',
-    description: 'Production-ready digital products built with modern frameworks, high security, and scalable cloud architectures.',
-    features: [
-      'Modern responsive website development',
-      'Full-stack web applications & portals',
-      'REST & GraphQL API integrations',
-      'Cloud setup, database design & CI/CD',
-    ],
-    href: '/services#technical',
-    icon: '💻',
-    colSpan: 'md:col-span-1',
-  },
-  {
-    id: 'digital',
-    title: 'Digital Growth and Marketing',
-    category: 'Search & Acquisition',
-    description: 'Data-driven visibility strategies designed to build organic international traffic and verifiable customer acquisition.',
-    features: [
-      'Technical & International SEO architecture',
-      'Conversion-focused content marketing',
-      'Analytics setup & user flow reporting',
-      'Targeted campaign management',
-    ],
-    href: '/services#marketing',
-    icon: '📈',
-    colSpan: 'md:col-span-1',
-  },
-  {
-    id: 'xpress',
-    title: 'Saarthi Xpress (Fast Track)',
-    category: 'Accelerated Turnaround',
-    description: 'Fast-track execution for time-critical needs, with feasibility verification before any work commences.',
-    features: [
-      'Eligible quick-turnaround technical tasks',
-      'Urgent code debugging & bug fixes',
-      'Rapid deck & presentation formatting',
-      'Time-sensitive requests subject to availability',
-    ],
-    href: '/saarthi-xpress',
-    tag: 'Quick Delivery',
-    icon: '⚡',
-    colSpan: 'md:col-span-2',
-  },
-]
-
 export default function ServicesBentoGrid() {
+  const { t } = useLanguage()
+
+  const servicesData: ServiceCard[] = [
+    {
+      id: 'academic',
+      title: t('service.academic.title', 'Academic and Research Support'),
+      category: t('service.academic.category', 'Research & Methodology'),
+      description: t('service.academic.desc', 'Methodologically rigorous guidance for students, researchers, and academicians across quantitative and qualitative domains.'),
+      features: [
+        'Research assistance & literature reviews',
+        'Technical documentation & formatting',
+        'Thesis & dissertation guidance',
+        'Simulation, modeling & data analysis',
+      ],
+      href: '/services#academic',
+      icon: '📚',
+      colSpan: 'md:col-span-2',
+    },
+    {
+      id: 'software',
+      title: t('service.software.title', 'Software and Web Development'),
+      category: t('service.software.category', 'Engineering & Architecture'),
+      description: t('service.software.desc', 'Production-ready digital products built with modern frameworks, high security, and scalable cloud architectures.'),
+      features: [
+        'Modern responsive website development',
+        'Full-stack web applications & portals',
+        'REST & GraphQL API integrations',
+        'Cloud setup, database design & CI/CD',
+      ],
+      href: '/services#technical',
+      icon: '💻',
+      colSpan: 'md:col-span-1',
+    },
+    {
+      id: 'digital',
+      title: t('service.digital.title', 'Digital Growth and Marketing'),
+      category: t('service.digital.category', 'Search & Acquisition'),
+      description: t('service.digital.desc', 'Data-driven visibility strategies designed to build organic international traffic and verifiable customer acquisition.'),
+      features: [
+        'Technical & International SEO architecture',
+        'Conversion-focused content marketing',
+        'Analytics setup & user flow reporting',
+        'Targeted campaign management',
+      ],
+      href: '/services#marketing',
+      icon: '📈',
+      colSpan: 'md:col-span-1',
+    },
+    {
+      id: 'xpress',
+      title: t('service.xpress.title', 'Saarthi Xpress (Fast Track)'),
+      category: t('service.xpress.category', 'Accelerated Turnaround'),
+      description: t('service.xpress.desc', 'Fast-track execution for time-critical needs, with feasibility verification before any work commences.'),
+      features: [
+        'Eligible quick-turnaround technical tasks',
+        'Urgent code debugging & bug fixes',
+        'Rapid deck & presentation formatting',
+        'Time-sensitive requests subject to availability',
+      ],
+      href: '/saarthi-xpress',
+      tag: 'Quick Delivery',
+      icon: '⚡',
+      colSpan: 'md:col-span-2',
+    },
+  ]
+
   return (
     <section
       id="services"
@@ -86,21 +91,21 @@ export default function ServicesBentoGrid() {
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
-            Structured Solutions
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
+            {t('services.badge', 'Structured Solutions')}
           </span>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
             style={{ color: '#0f172a' }}
           >
-            Services Built for Real Outcomes
+            {t('services.heading', 'Services Built for Real Outcomes')}
           </h2>
           <p
             className="text-base sm:text-lg text-slate-700 mt-3 max-w-2xl mx-auto font-normal leading-relaxed"
             style={{ color: '#334155' }}
           >
-            From in-depth academic frameworks to scalable web infrastructure, explore our specialized service divisions.
+            {t('services.subheading', 'From in-depth academic frameworks to scalable web infrastructure, explore our specialized service divisions.')}
           </p>
 
           <div className="mt-4 flex items-center justify-center">
@@ -116,14 +121,20 @@ export default function ServicesBentoGrid() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SERVICES_DATA.map((card) => {
+          {servicesData.map((card) => {
             const isXpress = card.id === 'xpress'
+            const isAcademic = card.id === 'academic'
+            const isDigital = card.id === 'digital'
             return (
               <div
                 key={card.id}
                 className={`${card.colSpan} relative rounded-2xl bg-white border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 ${
                   isXpress
                     ? 'hover:border-amber-300 bg-gradient-to-br from-white via-white to-amber-50/20'
+                    : isAcademic
+                    ? 'hover:border-teal-300/90 bg-gradient-to-br from-white via-white to-teal-50/20'
+                    : isDigital
+                    ? 'hover:border-amber-300/80 bg-gradient-to-br from-white via-white to-amber-50/15'
                     : 'hover:border-indigo-300/80 bg-gradient-to-br from-white via-white to-slate-50/30'
                 } transition-all duration-300 group focus-within:ring-2 focus-within:ring-indigo-600`}
               >
@@ -162,7 +173,9 @@ export default function ServicesBentoGrid() {
                   <ul className="space-y-2.5 mb-8">
                     {card.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2.5 text-xs text-slate-700">
-                        <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isXpress ? 'bg-amber-500' : 'bg-indigo-600'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                          isXpress || isDigital ? 'bg-amber-500' : isAcademic ? 'bg-teal-600' : 'bg-indigo-600'
+                        }`} />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -173,9 +186,11 @@ export default function ServicesBentoGrid() {
                   <Link
                     href={card.href}
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold focus:outline-none transition-colors ${
-                      isXpress
-                        ? 'text-amber-600 hover:text-amber-700'
-                        : 'text-indigo-600 hover:text-indigo-700'
+                      isXpress || isDigital
+                        ? 'text-amber-700 hover:text-amber-800 font-semibold'
+                        : isAcademic
+                        ? 'text-teal-700 hover:text-teal-800 font-semibold'
+                        : 'text-indigo-600 hover:text-indigo-700 font-semibold'
                     }`}
                   >
                     <span>Explore Service</span>

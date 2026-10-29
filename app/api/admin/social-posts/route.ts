@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ posts: data || [] })
 }
 
-// POST /api/admin/social-posts — schedule a post
+// POST /api/admin/social-posts - schedule a post
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ post: data }, { status: 201 })
 }
 
-// PATCH /api/admin/social-posts — update/publish post
+// PATCH /api/admin/social-posts - update/publish post
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

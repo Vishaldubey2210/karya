@@ -21,7 +21,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
     id: 1,
     title: 'How to Structure and Write a Master’s or Doctoral Research Paper',
     slug: 'how-to-write-a-winning-research-paper',
-    excerpt: 'A comprehensive, step-by-step methodology guide for university researchers — from formulating testable hypotheses to defending technical literature citations.',
+    excerpt: 'A comprehensive, step-by-step methodology guide for university researchers - from formulating testable hypotheses to defending technical literature citations.',
     content: `
       <h2>1. The Foundation: Formulating an Actionable Research Problem</h2>
       <p>A rigorous academic research paper begins with a well-delimited research question. Avoid broad generalities; focus instead on an identified gap within existing scholarly literature.</p>

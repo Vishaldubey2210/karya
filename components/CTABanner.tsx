@@ -29,8 +29,8 @@ export default function CTABanner() {
 
         <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50/90 border border-indigo-100 px-3.5 py-1 rounded-full shadow-2xs backdrop-blur-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50/90 border border-teal-200 px-3.5 py-1 rounded-full shadow-2xs backdrop-blur-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
               <span>Begin Your Journey</span>
             </span>
 
@@ -52,7 +52,7 @@ export default function CTABanner() {
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#00163d] hover:bg-[#07214f] border border-amber-400/40 text-white font-semibold text-sm shadow-md hover:shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
               >
                 <span>Get a Project Estimate</span>
                 <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
@@ -60,7 +60,7 @@ export default function CTABanner() {
 
               <Link
                 href="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm border border-slate-300 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm border border-slate-300 hover:border-teal-400 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
                 style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
               >
                 <span style={{ color: '#0f172a' }}>Contact Our Team</span>
@@ -69,15 +69,15 @@ export default function CTABanner() {
 
             <div className="mt-12 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500">
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                 Transparent Milestone Pricing
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                 NDA Protected
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                 Global Delivery Capabilities
               </span>
             </div>

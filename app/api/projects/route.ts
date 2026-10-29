@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getCurrentUser, requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — list projects for current user (customer sees theirs, admin/super_admin sees all)
+// GET - list projects for current user (customer sees theirs, admin/super_admin sees all)
 export async function GET() {
   try {
     const user = await requireAuth()
@@ -44,7 +44,7 @@ export async function GET() {
   }
 }
 
-// POST — create a new project (customer only)
+// POST - create a new project (customer only)
 export async function POST(request: Request) {
   try {
     const user = await requireAuth()

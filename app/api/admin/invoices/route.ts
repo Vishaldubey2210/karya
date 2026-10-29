@@ -43,7 +43,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ invoices: data || [], total: count || 0, summary })
 }
 
-// POST /api/admin/invoices — create invoice
+// POST /api/admin/invoices - create invoice
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -108,7 +108,7 @@ export async function POST(request: Request) {
   }
 }
 
-// PATCH /api/admin/invoices — update status
+// PATCH /api/admin/invoices - update status
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {

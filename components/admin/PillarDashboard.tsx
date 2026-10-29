@@ -96,7 +96,7 @@ export default function PillarDashboard({ pillar }: { pillar: PillarKey }) {
           <motion.div key={kpi.key} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
             className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
             <span className="text-2xl">{kpi.icon}</span>
-            <p className="text-2xl font-extrabold font-heading mt-2" style={{ color: cfg.color }}>—</p>
+            <p className="text-2xl font-extrabold font-heading mt-2" style={{ color: cfg.color }}> - </p>
             <p className="text-xs text-slate-400">{kpi.label}</p>
           </motion.div>
         ))}

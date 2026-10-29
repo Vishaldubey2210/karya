@@ -94,7 +94,7 @@ const CASE_STUDIES: CaseStudy[] = [
     filterKey: 'digital',
     type: 'Technical SEO & Performance',
     objective:
-      'Establish organic search presence across target international markets including the US, UK, Canada, and India without low-quality doorway pages.',
+      'Establish organic search presence globally providing services across international markets without low-quality doorway pages.',
     solution:
       'Implemented semantic Schema.org structured data, dynamic XML sitemaps, localized hreflang tags, and Core Web Vitals performance tuning.',
     technologies: ['Schema.org JSON-LD', 'Hreflang', 'Next.js App Router', 'Google Search Console'],

@@ -212,10 +212,10 @@ export default function CallingSaarthiPage() {
                         <tr key={l.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                           <td className="px-3 py-3 font-semibold text-navy">{l.caller_name}</td>
                           <td className="px-3 py-3 text-slate-600">{l.prospect_name}</td>
-                          <td className="px-3 py-3 text-slate-400">{l.prospect_phone || '—'}</td>
-                          <td className="px-3 py-3 text-slate-400">{l.duration || '—'}</td>
+                          <td className="px-3 py-3 text-slate-400">{l.prospect_phone || '-'}</td>
+                          <td className="px-3 py-3 text-slate-400">{l.duration || '-'}</td>
                           <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: oc.bg, color: oc.color }}>{oc.label}</span></td>
-                          <td className="px-3 py-3 text-slate-400 max-w-[120px] truncate">{l.notes || '—'}</td>
+                          <td className="px-3 py-3 text-slate-400 max-w-[120px] truncate">{l.notes || '-'}</td>
                           <td className="px-3 py-3 text-slate-400 whitespace-nowrap">{new Date(l.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} {new Date(l.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</td>
                         </tr>
                       )
@@ -265,7 +265,7 @@ export default function CallingSaarthiPage() {
             <button onClick={saveScript} disabled={scriptSaving} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{scriptSaving ? '⏳' : '+ Add Script'}</button>
           </div>
           {scriptsLoading ? <div className="h-24 bg-white rounded-2xl animate-pulse border border-slate-100" /> :
-            scripts.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📝</span><p>No scripts yet. 2 sample scripts were seeded — check if the SQL migration has been run.</p></div> :
+            scripts.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📝</span><p>No scripts yet. 2 sample scripts were seeded - check if the SQL migration has been run.</p></div> :
               scripts.map(s => (
                 <div key={s.id} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                   <div className="flex items-center justify-between mb-3">

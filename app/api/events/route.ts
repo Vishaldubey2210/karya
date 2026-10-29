@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/events — list events (public)
+// GET /api/events - list events (public)
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const type = searchParams.get('type')
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ events: data || [], total: count || 0, page, limit })
 }
 
-// POST /api/events — create event (admin only)
+// POST /api/events - create event (admin only)
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE /api/events — delete event (admin only)
+// DELETE /api/events - delete event (admin only)
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin', 'board_member'].includes(user.role)) {

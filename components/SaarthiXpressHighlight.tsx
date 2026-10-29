@@ -53,7 +53,7 @@ export default function SaarthiXpressHighlight() {
                 style={{ color: '#ffffff' }}
               >
                 Working Against a Tight Deadline?{' '}
-                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-indigo-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-teal-300 bg-clip-text text-transparent">
                   Get Rapid Specialist Delivery.
                 </span>
               </h2>
@@ -69,7 +69,7 @@ export default function SaarthiXpressHighlight() {
                 <button
                   type="button"
                   onClick={() => setEstimateOpen(true)}
-                  className="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-indigo-600/30 cursor-pointer text-center flex items-center justify-center gap-2 group"
+                  className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-amber-500/25 cursor-pointer text-center flex items-center justify-center gap-2 group"
                 >
                   <span>Request Urgent Support</span>
                   <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>

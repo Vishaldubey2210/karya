@@ -4,7 +4,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
-/* ===== Hexagonal 3D Grid Background — Optimized ===== */
+/* ===== Hexagonal 3D Grid Background - Optimized ===== */
 function HexGrid() {
   const groupRef = useRef<THREE.Group>(null)
   const meshRef = useRef<THREE.InstancedMesh>(null)
@@ -64,7 +64,7 @@ function HexGrid() {
   )
 }
 
-/* ===== 3D Wireframe Wave — Optimized with lower resolution ===== */
+/* ===== 3D Wireframe Wave - Optimized with lower resolution ===== */
 function WaveGrid() {
   const meshRef = useRef<THREE.Mesh>(null)
   // Reduced from 64x64 to 32x32 segments
@@ -97,7 +97,7 @@ function WaveGrid() {
   )
 }
 
-/* ===== Floating Objects: Simplified — only 4 objects instead of 8 ===== */
+/* ===== Floating Objects: Simplified - only 4 objects instead of 8 ===== */
 function FloatingBook({ position }: { position: [number, number, number] }) {
   const ref = useRef<THREE.Group>(null)
   useFrame(() => {
@@ -149,7 +149,7 @@ function FloatingGradCap({ position }: { position: [number, number, number] }) {
   )
 }
 
-/* ===== Floating Particles — Reduced count ===== */
+/* ===== Floating Particles - Reduced count ===== */
 function FloatingParticles() {
   const pointsRef = useRef<THREE.Points>(null)
   const count = 150  // Reduced from 300
@@ -179,7 +179,7 @@ function FloatingParticles() {
   )
 }
 
-/* ===== Main Scene — Optimized ===== */
+/* ===== Main Scene - Optimized ===== */
 export default function Scene3D() {
   return (
     <Canvas
@@ -197,7 +197,7 @@ export default function Scene3D() {
       <WaveGrid />
       <FloatingParticles />
 
-      {/* Floating 3D objects — reduced from 8 to 3 */}
+      {/* Floating 3D objects - reduced from 8 to 3 */}
       <FloatingBook position={[-4, 2, -2]} />
       <FloatingLaptop position={[3.5, 2.5, -1]} />
       <FloatingGradCap position={[-2, 3.5, 0]} />

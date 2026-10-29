@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — single project with messages count
+// GET - single project with messages count
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()
@@ -39,7 +39,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
 }
 
-// PATCH — update project (status, progress, assign vendor)
+// PATCH - update project (status, progress, assign vendor)
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()
@@ -173,7 +173,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         await supabase.from('messages').insert({
           project_id: Number(id),
           sender_id: user.userId,
-          content: `🟢 Project group chat started — ${newVendorData?.fullname || 'Vendor'} has been assigned. Client, Vendor, and Project Manager are now connected here.`,
+          content: `🟢 Project group chat started - ${newVendorData?.fullname || 'Vendor'} has been assigned. Client, Vendor, and Project Manager are now connected here.`,
           file_type: 'system',
         })
         const { data: newVendor } = await supabase.from('users').select('fullname, email').eq('id', updates.assigned_to).single()

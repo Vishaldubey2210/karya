@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 import { sendEmail, approvedEmail, rejectedEmail } from '@/lib/email'
 
-// GET /api/admin/staff-requests — list pending staff registrations
+// GET /api/admin/staff-requests - list pending staff registrations
 export async function GET() {
   const user = await getCurrentUser()
   if (!user || user.role !== 'super_admin') {
@@ -50,7 +50,7 @@ export async function GET() {
   })
 }
 
-// PATCH /api/admin/staff-requests — approve or reject a pending staff member
+// PATCH /api/admin/staff-requests - approve or reject a pending staff member
 export async function PATCH(req: Request) {
   const user = await getCurrentUser()
   if (!user || user.role !== 'super_admin') {

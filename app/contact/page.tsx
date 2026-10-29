@@ -35,7 +35,7 @@ const CONTACT_CHANNELS = [
   {
     icon: '📍',
     label: 'Registered Office',
-    value: 'Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi — 110084, IN',
+    value: 'Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi - 110084, IN',
     link: null,
     actionText: null,
     desc: 'Corporate operations and technical coordination center',
@@ -49,6 +49,22 @@ const TRUST_POINTS = [
   { icon: '🛡️', title: 'Revision Support', desc: 'Structured post-delivery walkthroughs and agreed revision policies.' },
 ]
 
+const DIAL_CODES = [
+  { code: '+1', country: 'US / Canada', flag: '🇺🇸' },
+  { code: '+44', country: 'United Kingdom', flag: '🇬🇧' },
+  { code: '+91', country: 'India', flag: '🇮🇳' },
+  { code: '+61', country: 'Australia', flag: '🇦🇺' },
+  { code: '+971', country: 'UAE', flag: '🇦🇪' },
+  { code: '+49', country: 'Germany', flag: '🇩🇪' },
+  { code: '+65', country: 'Singapore', flag: '🇸🇬' },
+  { code: '+33', country: 'France', flag: '🇫🇷' },
+  { code: '+966', country: 'Saudi Arabia', flag: '🇸🇦' },
+  { code: '+81', country: 'Japan', flag: '🇯🇵' },
+  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
+  { code: '+86', country: 'China', flag: '🇨🇳' },
+  { code: '+64', country: 'New Zealand', flag: '🇳🇿' },
+]
+
 function ContactForm() {
   const searchParams = useSearchParams()
   const typeParam = searchParams.get('type')
@@ -56,11 +72,13 @@ function ContactForm() {
   const [form, setForm] = useState({
     name: '',
     email: '',
+    dialCode: '+1',
     phone: '',
     country: 'United States',
     service: 'Enterprise & Institutional Consulting',
     message: '',
   })
+  const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [msg, setMsg] = useState('')
 
@@ -86,11 +104,32 @@ function ContactForm() {
     setStatus('loading')
     setMsg('')
 
+    // Honeypot spam bot check
+    if (honeypot) {
+      setStatus('success')
+      setMsg('Thank you for reaching out! Our team will get back to you shortly.')
+      return
+    }
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus('error')
+      setMsg('Please fill in all required fields (Name, Email, and Project Brief).')
+      return
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+    if (!emailRegex.test(form.email.trim())) {
+      setStatus('error')
+      setMsg('Please enter a valid email address (e.g. name@domain.com).')
+      return
+    }
+
     try {
+      const fullPhone = form.phone.trim() ? `${form.dialCode} ${form.phone.trim()}` : null
       const payload = {
         name: form.name.trim(),
         email: form.email.trim(),
-        phone: form.phone ? form.phone.trim().slice(0, 20) : null,
+        phone: fullPhone,
         service: form.service || 'General Inquiry',
         message: `[Country: ${form.country}]\n\n${form.message.trim()}`,
       }
@@ -107,11 +146,13 @@ function ContactForm() {
         setForm({
           name: '',
           email: '',
+          dialCode: '+1',
           phone: '',
           country: 'United States',
           service: 'Enterprise & Institutional Consulting',
           message: '',
         })
+        setHoneypot('')
       } else {
         const d = await res.json().catch(() => ({}))
         setStatus('error')
@@ -278,6 +319,18 @@ function ContactForm() {
                   </div>
                 </div>
 
+                {/* Anti-spam honeypot (hidden from human users) */}
+                <div style={{ display: 'none' }} aria-hidden="true">
+                  <input
+                    type="text"
+                    name="contact_verification_hp"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 {/* Country + Phone Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -305,13 +358,27 @@ function ContactForm() {
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Phone / WhatsApp <span className="text-slate-400 font-normal">(Optional)</span>
                     </label>
-                    <input
-                      type="tel"
-                      placeholder="+1 (555) 000-0000"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
-                    />
+                    <div className="flex gap-2">
+                      <select
+                        value={form.dialCode}
+                        onChange={(e) => setForm({ ...form, dialCode: e.target.value })}
+                        className="px-2.5 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 cursor-pointer shrink-0"
+                        aria-label="Country calling code"
+                      >
+                        {DIAL_CODES.map((d) => (
+                          <option key={`${d.code}-${d.country}`} value={d.code}>
+                            {d.flag} {d.code}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="tel"
+                        placeholder="(555) 000-0000"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="flex-1 px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                      />
+                    </div>
                   </div>
                 </div>
 

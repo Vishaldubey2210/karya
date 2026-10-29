@@ -1,17 +1,96 @@
 'use client'
 
 import Link from 'next/link'
+import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 
-const SOCIAL_LINKS = [
-  { name: 'LinkedIn', href: 'https://linkedin.com/in/karya-saarthi-693a01369', icon: '💼' },
-  { name: 'YouTube', href: 'https://www.youtube.com/@KaryaSaarthi', icon: '🎥' },
-  { name: 'Instagram', href: 'https://www.instagram.com/karyasaarthi/', icon: '📸' },
-  { name: 'X / Twitter', href: 'https://x.com/karyasaarthi', icon: '🐦' },
-  { name: 'Telegram', href: 'https://t.me/karyasaarthi', icon: '✈️' },
+function LinkedInIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  )
+}
+
+function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+function YouTubeIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  )
+}
+
+function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.167 8.167 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23m-4.52 3.65c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.76 2.69 4.27 3.77.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.09.15-1.19-.06-.11-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.82-.23-.08-.4-.13-.57.12-.17.26-.66.82-.81.99-.15.17-.3.19-.55.07-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.24.25-.4.08-.17.04-.32-.02-.45-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.43-.57-.43z" />
+    </svg>
+  )
+}
+
+function TwitterXIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+const SOCIAL_MEDIA_ITEMS = [
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/in/karya-saarthi-693a01369',
+    ariaLabel: 'Connect with Karya Saarthi on LinkedIn (opens in new tab)',
+    hoverBg: 'hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+    icon: <LinkedInIcon className="w-5 h-5" />,
+    iconSmall: <LinkedInIcon className="w-4 h-4" />,
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/karyasaarthi/',
+    ariaLabel: 'Follow Karya Saarthi on Instagram (opens in new tab)',
+    hoverBg: 'hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white hover:border-transparent',
+    icon: <InstagramIcon className="w-5 h-5" />,
+    iconSmall: <InstagramIcon className="w-4 h-4" />,
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@KaryaSaarthi',
+    ariaLabel: 'Subscribe to Karya Saarthi YouTube channel (opens in new tab)',
+    hoverBg: 'hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]',
+    icon: <YouTubeIcon className="w-5 h-5" />,
+    iconSmall: <YouTubeIcon className="w-4 h-4" />,
+  },
+  {
+    name: 'WhatsApp',
+    href: 'https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project.',
+    ariaLabel: 'Chat with Karya Saarthi on WhatsApp (opens in new tab)',
+    hoverBg: 'hover:bg-[#25D366] hover:text-white hover:border-[#25D366]',
+    icon: <WhatsAppIcon className="w-5 h-5" />,
+    iconSmall: <WhatsAppIcon className="w-4 h-4" />,
+  },
+  {
+    name: 'Twitter / X',
+    href: 'https://x.com/karyasaarthi',
+    ariaLabel: 'Follow Karya Saarthi on X / Twitter (opens in new tab)',
+    hoverBg: 'hover:bg-black hover:text-white hover:border-black',
+    icon: <TwitterXIcon className="w-4.5 h-4.5" />,
+    iconSmall: <TwitterXIcon className="w-3.5 h-3.5" />,
+  },
 ]
 
 export default function Footer() {
+  const { country, setIsCountryModalOpen, t } = useLanguage()
   const currentYear = new Date().getFullYear()
 
   return (
@@ -34,27 +113,47 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Footer Brand Identity Strip */}
-        <div className="flex items-center gap-2.5 pb-6 mb-8 border-b border-[#d2d2d7]/60">
-          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Karya Saarthi homepage">
-            <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform">
+        {/* Footer Brand Identity & Social Media Strip */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 mb-8 border-b border-[#d2d2d7]/60">
+          <Link href="/" className="flex items-center gap-3 group shrink-0" aria-label="Karya Saarthi homepage">
+            <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-xs group-hover:scale-105 transition-transform">
               <Image
                 src="/images/karyasaarthi.png"
                 alt="Karya Saarthi Logo"
-                width={32}
-                height={32}
+                width={36}
+                height={36}
                 className="object-contain"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-sm tracking-tight text-[#1d1d1f] leading-tight">
+              <span className="font-bold text-base tracking-tight text-[#1d1d1f] leading-tight">
                 Karya Saarthi
               </span>
-              <span className="text-[10px] text-slate-500 font-medium tracking-wide">
+              <span className="text-xs text-slate-500 font-medium tracking-wide">
                 Global Project Solutions &amp; Technical Execution
               </span>
             </div>
           </Link>
+
+          {/* Cleanly Designed, Highly Visible Social Media Badges */}
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <span className="text-xs font-semibold text-slate-700 tracking-tight mr-1 hidden sm:inline">
+              Connect with Us:
+            </span>
+            {SOCIAL_MEDIA_ITEMS.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.ariaLabel}
+                title={item.name}
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#d2d2d7] text-slate-800 shadow-xs hover:shadow-md hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer ${item.hoverBg}`}
+              >
+                {item.icon}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Directory Navigation Columns */}
@@ -93,14 +192,18 @@ export default function Footer() {
               </li>
             </ul>
 
-            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
-              Global Delivery
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs flex items-center gap-1.5">
+              <span>🌐</span>
+              <span>{t('footer.globalHeading', 'Globally Providing Services')}</span>
             </h4>
             <ul className="space-y-1.5 text-[11px] text-slate-500">
-              <li>United States &amp; Canada</li>
-              <li>United Kingdom &amp; Europe</li>
-              <li>Australia &amp; New Zealand</li>
-              <li>India &amp; Regional Hubs</li>
+              <li className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
+                <span className="font-semibold text-slate-700">{t('footer.global195', '195 Countries Supported')}</span>
+              </li>
+              <li>{t('footer.globalRemote', 'Worldwide Remote Delivery')}</li>
+              <li>{t('footer.globalSupport', '24/7 Multi-Timezone Technical Support')}</li>
+              <li>{t('footer.globalMilestone', 'Structured Milestone Execution')}</li>
             </ul>
           </div>
 
@@ -180,21 +283,23 @@ export default function Footer() {
               </li>
             </ul>
 
-            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
-              Connect Online
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2.5 text-xs">
+              Official Channels
             </h4>
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              {SOCIAL_LINKS.map((s) => (
+              {SOCIAL_MEDIA_ITEMS.map((item) => (
                 <a
-                  key={s.name}
-                  href={s.href}
+                  key={item.name}
+                  href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-6 h-6 rounded-md bg-white border border-[#d2d2d7] flex items-center justify-center text-[10px] text-[#1d1d1f] hover:bg-slate-100 transition-colors shadow-2xs"
-                  title={s.name}
-                  aria-label={s.name}
+                  className={`w-8 h-8 rounded-lg bg-white border border-[#d2d2d7] text-slate-700 hover:shadow-xs hover:scale-105 active:scale-95 transition-all duration-150 flex items-center justify-center shadow-2xs ${item.hoverBg}`}
+                  title={item.name}
+                  aria-label={item.ariaLabel}
                 >
-                  <span>{s.icon}</span>
+                  <span className="w-4 h-4 flex items-center justify-center">
+                    {item.iconSmall}
+                  </span>
                 </a>
               ))}
             </div>
@@ -248,19 +353,27 @@ export default function Footer() {
               <p>
                 <a
                   href="tel:+918595025753"
-                  className="hover:text-[#1d1d1f] font-medium text-[#1d1d1f] hover:underline transition-colors flex items-center gap-1.5"
+                  className="hover:text-[#0E9E83] font-medium text-slate-800 hover:underline transition-colors flex items-center gap-2 group"
                 >
-                  <span>📞</span>
+                  <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 shadow-2xs">
+                    <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
                   <span>+91-8595025753</span>
                 </a>
               </p>
               <p>
                 <a
                   href="mailto:support@karyasaarthi.com"
-                  className="hover:text-[#1d1d1f] hover:underline transition-colors flex items-center gap-1.5"
+                  className="hover:text-[#0E9E83] hover:underline transition-colors flex items-center gap-2 group text-slate-700"
                 >
-                  <span>✉️</span>
-                  <span>support@karyasaarthi.com</span>
+                  <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 shadow-2xs">
+                    <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                  </span>
+                  <span className="font-medium">support@karyasaarthi.com</span>
                 </a>
               </p>
               <p className="text-[11px] text-slate-500 pt-1 leading-relaxed">
@@ -271,7 +384,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Corporate Registration & Tax Strip — Moved to Bottom */}
+        {/* Corporate Registration & Tax Strip - Moved to Bottom */}
         <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <span className="font-semibold text-[#1d1d1f]">Karyanex Private Limited</span>
           <span className="text-slate-300">•</span>
@@ -287,14 +400,14 @@ export default function Footer() {
         {/* Apple-style "More ways to connect" Section */}
         <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-500">
           More ways to connect:{' '}
-          <a href="tel:+918595025753" className="text-indigo-600 hover:underline">
+          <a href="tel:+918595025753" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
             Call +91-8595025753
           </a>{' '}
           or{' '}
-          <a href="mailto:support@karyasaarthi.com" className="text-indigo-600 hover:underline">
+          <a href="mailto:support@karyasaarthi.com" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
             email our solutions desk
           </a>
-          . Serving clients across the US, UK, Canada, Australia, and India.
+          . {t('footer.servingAcross', 'Globally Providing Services across 195 countries with 24/7 dedicated support.')}
         </div>
 
         {/* Bottom Row: Copyright + Inline Legal Links + Region */}
@@ -324,10 +437,16 @@ export default function Footer() {
             <Link href="/sitemap.xml" className="hover:text-[#1d1d1f] hover:underline">Site Map</Link>
           </div>
 
-          <div className="flex items-center gap-1.5 font-medium text-[#1d1d1f]">
-            <span>🌐</span>
-            <span>Global Project Solutions</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsCountryModalOpen(true)}
+            className="flex items-center gap-1.5 font-medium text-[#1d1d1f] hover:text-teal-700 transition-colors cursor-pointer group"
+            title="Choose from 195 countries"
+          >
+            <span className="group-hover:scale-110 transition-transform">🌐</span>
+            <span>Globally Providing Services ({country.flag} {country.name})</span>
+            <span className="text-xs text-teal-600">▾</span>
+          </button>
         </div>
       </div>
     </footer>

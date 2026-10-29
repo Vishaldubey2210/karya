@@ -8,8 +8,8 @@ import PageCTABanner from '@/components/PageCTABanner'
 export const revalidate = 3600
 
 export const metadata = {
-  title: 'Podcasts — Listen, Learn & Grow | Karya Saarthi',
-  description: 'Expert conversations, industry insights, and inspiring stories — curated by Karya Saarthi for ambitious professionals.',
+  title: 'Podcasts - Listen, Learn & Grow | Karya Saarthi',
+  description: 'Expert conversations, industry insights, and inspiring stories - curated by Karya Saarthi for ambitious professionals.',
 }
 
 const FALLBACK_PODCASTS = [

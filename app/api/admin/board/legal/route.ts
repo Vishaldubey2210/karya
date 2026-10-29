@@ -30,7 +30,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ docs: data || [] })
 }
 
-// POST /api/admin/board/legal — create document
+// POST /api/admin/board/legal - create document
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ doc: data }, { status: 201 })
 }
 
-// PATCH /api/admin/board/legal — update status
+// PATCH /api/admin/board/legal - update status
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'board_member', 'admin'].includes(user.role)) {
@@ -78,7 +78,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-// DELETE /api/admin/board/legal — delete document
+// DELETE /api/admin/board/legal - delete document
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin'].includes(user.role)) {

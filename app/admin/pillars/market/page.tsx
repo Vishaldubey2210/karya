@@ -264,7 +264,7 @@ export default function MarketSaarthiPage() {
                         </div>
                         <div>
                           <p className="font-bold text-navy text-sm">{a.fullname}</p>
-                          <p className="text-[10px] text-slate-400">{a.territory || '—'} · {a.city || '—'}</p>
+                          <p className="text-[10px] text-slate-400">{a.territory || '-'} · {a.city || '-'}</p>
                         </div>
                       </div>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${a.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-500'}`}>
@@ -334,7 +334,7 @@ export default function MarketSaarthiPage() {
                     setWalkinForm(p => ({ ...p, agent_id: e.target.value, agent_name: ag?.fullname || '' }))
                   }} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
                     <option value="">Select Agent (optional)</option>
-                    {agents.map(a => <option key={a.id} value={a.id}>{a.fullname} — {a.city}</option>)}
+                    {agents.map(a => <option key={a.id} value={a.id}>{a.fullname} - {a.city}</option>)}
                   </select>
                   <input required value={walkinForm.name} onChange={e => setWalkinForm(p => ({ ...p, name: e.target.value }))}
                     placeholder="Lead Name *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -378,9 +378,9 @@ export default function MarketSaarthiPage() {
                     <tr key={w.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="px-3 py-3 font-semibold text-navy">{w.name}</td>
                       <td className="px-3 py-3 text-slate-500">{w.phone}</td>
-                      <td className="px-3 py-3 text-slate-500">{w.service_interest || '—'}</td>
-                      <td className="px-3 py-3 text-slate-500">{w.agent_name || '—'}</td>
-                      <td className="px-3 py-3 text-slate-500">{w.city || '—'}</td>
+                      <td className="px-3 py-3 text-slate-500">{w.service_interest || '-'}</td>
+                      <td className="px-3 py-3 text-slate-500">{w.agent_name || '-'}</td>
+                      <td className="px-3 py-3 text-slate-500">{w.city || '-'}</td>
                       <td className="px-3 py-3">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${w.status === 'new' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}`}>
                           {w.status}
@@ -457,7 +457,7 @@ export default function MarketSaarthiPage() {
                         <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: cfg.bg }}>📍</div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-bold text-navy">{v.area}{v.city ? `, ${v.city}` : ''}</p>
-                          <p className="text-xs text-slate-500 mt-0.5">Agent: {v.agent_name || '—'} · {new Date(v.visit_date).toLocaleDateString('en-IN')}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">Agent: {v.agent_name || '-'} · {new Date(v.visit_date).toLocaleDateString('en-IN')}</p>
                           {v.contact_name && <p className="text-xs text-slate-400 mt-0.5">Met: {v.contact_name} {v.contact_phone ? `(${v.contact_phone})` : ''}</p>}
                           {v.notes && <p className="text-xs text-slate-500 mt-1 bg-slate-50 rounded-lg px-2 py-1">{v.notes}</p>}
                         </div>
@@ -530,8 +530,8 @@ export default function MarketSaarthiPage() {
                     <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">🎪</div>
                     <div>
                       <p className="font-bold text-navy text-sm">{st.event_name}</p>
-                      <p className="text-[10px] text-slate-400">{st.location || '—'} · {st.city || '—'}</p>
-                      <p className="text-[10px] text-slate-400">{new Date(st.stall_date).toLocaleDateString('en-IN')} · Agent: {st.agent_name || '—'}</p>
+                      <p className="text-[10px] text-slate-400">{st.location || '-'} · {st.city || '-'}</p>
+                      <p className="text-[10px] text-slate-400">{new Date(st.stall_date).toLocaleDateString('en-IN')} · Agent: {st.agent_name || '-'}</p>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -592,7 +592,7 @@ export default function MarketSaarthiPage() {
               <p className="text-xs text-slate-400 mt-1">Total Visits</p>
             </div>
             <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm text-center">
-              <p className="text-2xl font-extrabold text-orange-600">{coverageEntries[0]?.[0] || '—'}</p>
+              <p className="text-2xl font-extrabold text-orange-600">{coverageEntries[0]?.[0] || '-'}</p>
               <p className="text-xs text-slate-400 mt-1">Top City</p>
             </div>
             <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm text-center">

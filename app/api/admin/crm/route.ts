@@ -4,7 +4,7 @@ import { getCurrentUser } from '@/lib/auth/middleware'
 
 const ALLOWED_ROLES = ['super_admin', 'admin', 'board_member']
 
-// GET /api/admin/crm — leads list
+// GET /api/admin/crm - leads list
 export async function GET(request: Request) {
   const user = await getCurrentUser()
   if (!user || !ALLOWED_ROLES.includes(user.role)) {
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ leads: data || [], total: count || 0, stageCounts: counts })
 }
 
-// POST /api/admin/crm — create lead
+// POST /api/admin/crm - create lead
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !ALLOWED_ROLES.includes(user.role)) {
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
       else if (phone) dupQuery = dupQuery.eq('phone', phone)
       const { data: dup } = await dupQuery.single()
       if (dup) {
-        return NextResponse.json({ error: `Duplicate lead — existing record: ${dup.name} (ID: ${dup.id})`, duplicate: true }, { status: 409 })
+        return NextResponse.json({ error: `Duplicate lead - existing record: ${dup.name} (ID: ${dup.id})`, duplicate: true }, { status: 409 })
       }
     }
 
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
   }
 }
 
-// PATCH /api/admin/crm — update lead stage (quick update)
+// PATCH /api/admin/crm - update lead stage (quick update)
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !ALLOWED_ROLES.includes(user.role)) {

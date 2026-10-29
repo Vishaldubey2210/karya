@@ -147,7 +147,7 @@ export function projectProgressEmail({
     : ''
 
   return {
-    subject: `Project Update: "${projectName}" — Karya Saarthi`,
+    subject: `Project Update: "${projectName}" - Karya Saarthi`,
     html: emailWrapper(`
       <h2 style="color:#1B3A6B;margin-top:0;">🔄 Project Update</h2>
       <p style="color:#64748b;">Hi <strong>${recipientName}</strong>,</p>
@@ -175,7 +175,7 @@ export function newProjectMessageEmail({
   projectUrl: string
 }) {
   return {
-    subject: `New Message in "${projectName}" — Karya Saarthi`,
+    subject: `New Message in "${projectName}" - Karya Saarthi`,
     html: emailWrapper(`
       <h2 style="color:#1B3A6B;margin-top:0;">💬 New Message</h2>
       <p style="color:#64748b;">Hi <strong>${recipientName}</strong>,</p>

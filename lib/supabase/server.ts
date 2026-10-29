@@ -40,14 +40,14 @@ export async function createClient() {
           try {
             cookieStore.set({ name, value, ...options })
           } catch {
-            // Called from Server Component — can be ignored
+            // Called from Server Component - can be ignored
           }
         },
         remove(name: string, options: CookieOptions) {
           try {
             cookieStore.set({ name, value: '', ...options })
           } catch {
-            // Called from Server Component — can be ignored
+            // Called from Server Component - can be ignored
           }
         },
       },

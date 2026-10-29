@@ -113,7 +113,7 @@ export default function DigitalPage() {
   // ── Computed SEO stats from real keyword data ─────────────────────────────
   const computedSeo = (() => {
     if (keywords.length === 0) return { traffic: 0, avgPos: 0, ctr: 0, indexed: 0, trafficChange: null }
-    // Estimated organic traffic: sum(volume * (0.316 / position)) — standard CTR curve
+    // Estimated organic traffic: sum(volume * (0.316 / position)) - standard CTR curve
     const traffic = Math.round(keywords.reduce((acc, kw) => {
       const pos = Number(kw.position) || 50
       const vol = Number(kw.volume) || 0
@@ -325,7 +325,7 @@ export default function DigitalPage() {
     setCalendar(p => p.map(e => e.id === id ? { ...e, status } : e))
   }
 
-  // Funnel / overview stats — computed from real data
+  // Funnel / overview stats - computed from real data
   const funnelStages = computedFunnel
   const maxFunnel = funnelStages[0]?.count || 1
 
@@ -363,19 +363,19 @@ export default function DigitalPage() {
       {activeTab === 'overview' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="👥" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString() || '—'} color="#8B5CF6" />
-            <MetricCard icon="📥" label="Pending Submissions" value={submissions.filter(s => s.status === 'pending').length.toString() || '—'} color="#F59E0B" />
-            <MetricCard icon="📡" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString() || '—'} color="#3B82F6" />
-            <MetricCard icon="💰" label="Revenue Attributed" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}` || '—'} color="#10B981" />
+            <MetricCard icon="👥" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString() || '-'} color="#8B5CF6" />
+            <MetricCard icon="📥" label="Pending Submissions" value={submissions.filter(s => s.status === 'pending').length.toString() || '-'} color="#F59E0B" />
+            <MetricCard icon="📡" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString() || '-'} color="#3B82F6" />
+            <MetricCard icon="💰" label="Revenue Attributed" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}` || '-'} color="#10B981" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="🔍" label="Organic Traffic" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : '—'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
+            <MetricCard icon="🔍" label="Organic Traffic" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
             <MetricCard icon="💰" label="Ad Spend" value={`₹${adCampaigns.reduce((a, b) => a + b.spend, 0).toLocaleString('en-IN')}`} color="#EF4444" />
             <MetricCard icon="✅" label="Conversions" value={adCampaigns.reduce((a, b) => a + b.conversions, 0).toString()} color="#10B981" />
             <MetricCard icon="🎨" label="Pending Creatives" value={creatives.filter(c => c.status === 'pending').length.toString()} color="#8B5CF6" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">📅 Content Calendar — This Month</h3>
+            <h3 className="font-bold text-navy font-heading mb-4">📅 Content Calendar - This Month</h3>
             <div className="grid grid-cols-7 gap-1 text-center text-xs text-slate-400 mb-2">
               {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="font-bold">{d}</div>)}
             </div>
@@ -404,10 +404,10 @@ export default function DigitalPage() {
       {activeTab === 'seo' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="🔍" label="Organic Traffic (est.)" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : keywords.length > 0 ? '< 100' : '—'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
-            <MetricCard icon="🏆" label="Avg. Position" value={keywords.length > 0 ? `#${computedSeo.avgPos.toFixed(1)}` : '—'} color="#8B5CF6" />
-            <MetricCard icon="🖱️" label="Est. Click-Through Rate" value={keywords.length > 0 ? `${computedSeo.ctr.toFixed(1)}%` : '—'} color="#10B981" />
-            <MetricCard icon="📈" label="Keywords Tracked" value={keywords.length > 0 ? keywords.length.toString() : '—'} color="#FF6B35" />
+            <MetricCard icon="🔍" label="Organic Traffic (est.)" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : keywords.length > 0 ? '< 100' : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
+            <MetricCard icon="🏆" label="Avg. Position" value={keywords.length > 0 ? `#${computedSeo.avgPos.toFixed(1)}` : '-'} color="#8B5CF6" />
+            <MetricCard icon="🖱️" label="Est. Click-Through Rate" value={keywords.length > 0 ? `${computedSeo.ctr.toFixed(1)}%` : '-'} color="#10B981" />
+            <MetricCard icon="📈" label="Keywords Tracked" value={keywords.length > 0 ? keywords.length.toString() : '-'} color="#FF6B35" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
             <div className="flex items-center justify-between mb-4">
@@ -449,7 +449,7 @@ export default function DigitalPage() {
             <MetricCard icon="💵" label="Avg. CPC" value={adCampaigns.length > 0 ? `₹${(adCampaigns.reduce((a, b) => a + b.cpc, 0) / adCampaigns.length).toFixed(2)}` : '₹0'} color="#F59E0B" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">Ad Campaigns — ROI Tracker</h3>
+            <h3 className="font-bold text-navy font-heading mb-4">Ad Campaigns - ROI Tracker</h3>
             <div className="bg-slate-50 rounded-xl p-4 mb-4 grid grid-cols-2 md:grid-cols-5 gap-3">
               <input value={newAd.name} onChange={e => setNewAd(p => ({ ...p, name: e.target.value }))} placeholder="Campaign name" className="col-span-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none" />
               <select value={newAd.platform} onChange={e => setNewAd(p => ({ ...p, platform: e.target.value }))} className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none">
@@ -698,7 +698,7 @@ export default function DigitalPage() {
             <h4 className="font-bold text-navy mb-4">📥 Submit Content for Review</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={subForm.creator_id} onChange={e => setSubForm(p => ({ ...p, creator_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Select Creator —</option>
+                <option value=""> - Select Creator - </option>
                 {creators.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <input value={subForm.title} onChange={e => setSubForm(p => ({ ...p, title: e.target.value }))} placeholder="Content title *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -854,9 +854,9 @@ export default function DigitalPage() {
                       <tr key={l.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                         <td className="px-4 py-3 text-slate-500">{new Date(l.date).toLocaleDateString('en-IN')}</td>
                         <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-600 font-bold capitalize">{l.channel.replace('_',' ')}</span></td>
-                        <td className="px-4 py-3 text-slate-500">{l.platform || '—'}</td>
+                        <td className="px-4 py-3 text-slate-500">{l.platform || '-'}</td>
                         <td className="px-4 py-3 font-bold text-navy">{l.lead_count.toLocaleString()}</td>
-                        <td className="px-4 py-3 text-slate-400 truncate max-w-[200px]">{l.notes || '—'}</td>
+                        <td className="px-4 py-3 text-slate-400 truncate max-w-[200px]">{l.notes || '-'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -883,7 +883,7 @@ export default function DigitalPage() {
               <input value={revForm.campaign_name} onChange={e => setRevForm(p => ({ ...p, campaign_name: e.target.value }))} placeholder="Campaign name *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={revForm.channel} onChange={e => setRevForm(p => ({ ...p, channel: e.target.value }))} placeholder="Channel (Social, SEO...)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <select value={revForm.creator_id} onChange={e => setRevForm(p => ({ ...p, creator_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Creator (optional) —</option>
+                <option value=""> - Creator (optional) - </option>
                 {creators.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <input type="number" value={revForm.revenue_amount} onChange={e => setRevForm(p => ({ ...p, revenue_amount: e.target.value }))} placeholder="Revenue Amount (₹) *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -905,12 +905,12 @@ export default function DigitalPage() {
                   {revenue.map(r => (
                     <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="px-4 py-3 font-semibold text-navy max-w-[160px] truncate">{r.campaign_name}</td>
-                      <td className="px-4 py-3 text-slate-500">{r.channel || '—'}</td>
-                      <td className="px-4 py-3 text-slate-500">{r.creator?.name || '—'}</td>
+                      <td className="px-4 py-3 text-slate-500">{r.channel || '-'}</td>
+                      <td className="px-4 py-3 text-slate-500">{r.creator?.name || '-'}</td>
                       <td className="px-4 py-3 font-bold text-green-600">₹{r.revenue_amount?.toLocaleString('en-IN')}</td>
                       <td className="px-4 py-3 text-slate-500">{r.leads_generated}</td>
                       <td className="px-4 py-3 text-slate-500">{r.conversions}</td>
-                      <td className="px-4 py-3 text-slate-400">{r.period_start ? `${new Date(r.period_start).toLocaleDateString('en-IN')} → ${r.period_end ? new Date(r.period_end).toLocaleDateString('en-IN') : '?'}` : '—'}</td>
+                      <td className="px-4 py-3 text-slate-400">{r.period_start ? `${new Date(r.period_start).toLocaleDateString('en-IN')} → ${r.period_end ? new Date(r.period_end).toLocaleDateString('en-IN') : '?'}` : '-'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -960,7 +960,7 @@ export default function DigitalPage() {
             </div>
           )}
 
-          {/* Chat panel placeholder — note about integration */}
+          {/* Chat panel placeholder - note about integration */}
           {selectedCreatorChat && (
             <div className="bg-purple-50 border border-purple-200 rounded-2xl p-5">
               <p className="text-sm font-bold text-purple-700 mb-1">💬 Chatting with: {selectedCreatorChat.name}</p>
@@ -969,7 +969,7 @@ export default function DigitalPage() {
                 Click <strong>Open Chat</strong> on any card above to launch the chat panel (uses the Direct Chat system already in the topbar).
               </p>
               {ChatComp && (
-                <div className="mt-3 text-xs text-purple-600 font-medium">✅ Chat component loaded — use the "Open Chat" button on each creator card.</div>
+                <div className="mt-3 text-xs text-purple-600 font-medium">✅ Chat component loaded - use the "Open Chat" button on each creator card.</div>
               )}
             </div>
           )}
@@ -1059,7 +1059,7 @@ export default function DigitalPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <input value={calForm.title} onChange={e => setCalForm(p => ({ ...p, title: e.target.value }))} placeholder="Content title *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <select value={calForm.creator_id} onChange={e => setCalForm(p => ({ ...p, creator_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Assign Creator —</option>
+                <option value=""> - Assign Creator - </option>
                 {creators.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <select value={calForm.platform} onChange={e => setCalForm(p => ({ ...p, platform: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
@@ -1098,7 +1098,7 @@ export default function DigitalPage() {
                                 const nextStatus = e.status === 'planned' ? 'in_progress' : e.status === 'in_progress' ? 'submitted' : e.status === 'submitted' ? 'published' : 'planned'
                                 updateCalStatus(e.id, nextStatus)
                               }}
-                              title={`${e.title} (${e.status}) — click to advance status`}>
+                              title={`${e.title} (${e.status}) - click to advance status`}>
                               {e.title.slice(0, 12)}{e.title.length > 12 ? '…' : ''}
                               {e.status === 'published' && ' ✓'}
                             </div>
@@ -1130,7 +1130,7 @@ export default function DigitalPage() {
                       <td className="px-4 py-3 font-semibold text-navy max-w-[160px] truncate">{e.title}</td>
                       <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style={{ background: PLATFORM_COLORS[e.platform] || '#6B7280' }}>{e.platform}</span></td>
                       <td className="px-4 py-3 text-slate-500 capitalize">{e.content_type}</td>
-                      <td className="px-4 py-3 text-slate-500">{e.creator?.name || '—'}</td>
+                      <td className="px-4 py-3 text-slate-500">{e.creator?.name || '-'}</td>
                       <td className="px-4 py-3"><Badge status={e.status} /></td>
                     </tr>
                   ))}

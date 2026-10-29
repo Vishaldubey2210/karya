@@ -68,7 +68,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE — delete a file from storage
+// DELETE - delete a file from storage
 export async function DELETE(request: Request) {
   try {
     await requireAuth()

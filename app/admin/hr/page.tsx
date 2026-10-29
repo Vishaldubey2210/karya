@@ -233,7 +233,7 @@ export default function HRPage() {
               <span className="text-5xl block mb-4">📅</span>
               <h3 className="text-xl font-bold text-navy font-heading mb-2">Attendance Module</h3>
               <p className="text-slate-400 text-sm mb-2">Today: <strong className="text-green-600">{data?.attendance.present} Present</strong> · <strong className="text-red-500">{data?.attendance.absent} Absent</strong></p>
-              <p className="text-xs text-slate-400">Full attendance tracking module — check-in/out coming in next update</p>
+              <p className="text-xs text-slate-400">Full attendance tracking module - check-in/out coming in next update</p>
             </div>
           )}
         </>

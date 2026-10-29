@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/admin/meetings — list meetings for current user
+// GET /api/admin/meetings - list meetings for current user
 export async function GET() {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -33,7 +33,7 @@ export async function GET() {
   }
 }
 
-// POST /api/admin/meetings — create a meeting
+// POST /api/admin/meetings - create a meeting
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
   }
 }
 
-// DELETE /api/admin/meetings — delete a meeting (creator only)
+// DELETE /api/admin/meetings - delete a meeting (creator only)
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useCurrency } from '@/context/CurrencyContext'
 
 interface EstimateModalProps {
   isOpen: boolean
@@ -22,18 +23,27 @@ const TIMELINE_OPTIONS = [
 ]
 
 const CURRENCIES = [
-  { code: 'USD', symbol: '$', label: 'USD ($)' },
-  { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-  { code: 'CAD', symbol: 'C$', label: 'CAD (C$)' },
-  { code: 'AUD', symbol: 'A$', label: 'AUD (A$)' },
-  { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-  { code: 'INR', symbol: '₹', label: 'INR (₹)' },
+  { code: 'INR', symbol: '₹', label: '🇮🇳 INR (₹) - Indian Rupee' },
+  { code: 'USD', symbol: '$', label: '🇺🇸 USD ($) - US Dollar' },
+  { code: 'GBP', symbol: '£', label: '🇬🇧 GBP (£) - British Pound' },
+  { code: 'EUR', symbol: '€', label: '🇪🇺 EUR (€) - Euro' },
+  { code: 'CAD', symbol: 'C$', label: '🇨🇦 CAD (C$) - Canadian Dollar' },
+  { code: 'AUD', symbol: 'A$', label: '🇦🇺 AUD (A$) - Australian Dollar' },
+  { code: 'AED', symbol: 'AED', label: '🇦🇪 AED - UAE Dirham' },
+  { code: 'SAR', symbol: 'SAR', label: '🇸🇦 SAR - Saudi Riyal' },
+  { code: 'SGD', symbol: 'S$', label: '🇸🇬 SGD (S$) - Singapore Dollar' },
+  { code: 'JPY', symbol: '¥', label: '🇯🇵 JPY (¥) - Japanese Yen' },
 ]
 
 export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
+  const { currencyCode, setCurrency: setGlobalCurrency } = useCurrency()
   const [service, setService] = useState('software')
   const [timeline, setTimeline] = useState('1 to 2 weeks')
-  const [currency, setCurrency] = useState('USD')
+  const [currency, setCurrency] = useState(currencyCode || 'USD')
+
+  useEffect(() => {
+    if (currencyCode) setCurrency(currencyCode)
+  }, [currencyCode])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -199,8 +209,11 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 </label>
                 <select
                   value={currency}
-                  onChange={e => setCurrency(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  onChange={e => {
+                    setCurrency(e.target.value)
+                    setGlobalCurrency(e.target.value)
+                  }}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 >
                   {CURRENCIES.map(c => (
                     <option key={c.code} value={c.code}>{c.label}</option>

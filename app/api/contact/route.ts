@@ -6,7 +6,7 @@ const getSupabase = () => createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY!
 )
 
-// POST /api/contact — public, saves contact form submission
+// POST /api/contact - public, saves contact form submission
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// GET /api/contact — admin only, returns all submissions
+// GET /api/contact - admin only, returns all submissions
 export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url)
@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// PATCH /api/contact — update status
+// PATCH /api/contact - update status
 export async function PATCH(req: NextRequest) {
   try {
     const { id, status, notes } = await req.json()

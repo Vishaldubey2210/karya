@@ -180,14 +180,14 @@ export default function MarketingOutreachPage() {
               <span>{integrationStatus.email ? '✅' : '❌'}</span>
               <span>Email (SMTP)</span>
               {!integrationStatus.email && (
-                <span className="text-[10px] font-normal opacity-80">— Add SMTP_HOST, SMTP_USER, SMTP_PASS to .env.local</span>
+                <span className="text-[10px] font-normal opacity-80"> - Add SMTP_HOST, SMTP_USER, SMTP_PASS to .env.local</span>
               )}
             </div>
             <div className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${integrationStatus.whatsapp ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
               <span>{integrationStatus.whatsapp ? '✅' : '❌'}</span>
               <span>WhatsApp (Meta API)</span>
               {!integrationStatus.whatsapp && (
-                <span className="text-[10px] font-normal opacity-80">— Add WHATSAPP_ACCESS_TOKEN & WHATSAPP_PHONE_NUMBER_ID to .env.local</span>
+                <span className="text-[10px] font-normal opacity-80"> - Add WHATSAPP_ACCESS_TOKEN & WHATSAPP_PHONE_NUMBER_ID to .env.local</span>
               )}
             </div>
           </div>

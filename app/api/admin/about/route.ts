@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/admin/about — fetches all about page content
+// GET /api/admin/about - fetches all about page content
 // Public callers get only active members; admins get all
 export async function GET(request: Request) {
   const supabase = await createClient()
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     isAdmin = !!(user && ['super_admin', 'board_member', 'admin'].includes(user.role))
   }
 
-  // Build members query — admins see all, public sees only active
+  // Build members query - admins see all, public sees only active
   const membersQuery = supabase
     .from('about_members')
     .select('*')
@@ -38,7 +38,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ company, timeline, achievements, members })
 }
 
-// POST /api/admin/about — create items
+// POST /api/admin/about - create items
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'board_member', 'admin'].includes(user.role)) {
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ record: created }, { status: 201 })
 }
 
-// PATCH /api/admin/about — update items
+// PATCH /api/admin/about - update items
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'board_member', 'admin'].includes(user.role)) {

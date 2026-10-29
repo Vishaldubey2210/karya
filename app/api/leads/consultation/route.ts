@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// POST /api/leads/consultation — book a free consultation slot
+// POST /api/leads/consultation - book a free consultation slot
 export async function POST(request: Request) {
   const body = await request.json()
   const { name, email, phone, service_interest, preferred_date, preferred_time, message } = body
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ success: true, id: data.id }, { status: 201 })
 }
 
-// GET /api/leads/consultation — admin: list all bookings
+// GET /api/leads/consultation - admin: list all bookings
 export async function GET(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -60,7 +60,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ bookings: data || [] })
 }
 
-// PATCH /api/leads/consultation — update booking status
+// PATCH /api/leads/consultation - update booking status
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

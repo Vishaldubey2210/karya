@@ -48,7 +48,7 @@ interface Subscriber { id: number; email: string; status: string; created_at: st
 function MessageCell({ message }: { message: string }) {
   const [expanded, setExpanded] = React.useState(false)
   const LIMIT = 120
-  if (!message) return <span className="text-slate-300">—</span>
+  if (!message) return <span className="text-slate-300"> - </span>
   if (message.length <= LIMIT) {
     return <p style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: 11 }}>{message}</p>
   }
@@ -607,9 +607,9 @@ export default function OperationsPage() {
                       <tr key={item.id} className={`border-b border-slate-50 hover:bg-slate-50/60 ${isExpiringSoon ? 'bg-amber-50/40' : ''}`}>
                         <td className="px-3 py-3 font-semibold text-navy">{item.name} {isExpiringSoon && '⚠️'}</td>
                         <td className="px-3 py-3 capitalize text-slate-500">{item.type}</td>
-                        <td className="px-3 py-3 text-slate-500">{item.vendor || '—'}</td>
-                        <td className="px-3 py-3 font-bold text-navy">{item.cost ? `₹${item.cost.toLocaleString('en-IN')}` : '—'}</td>
-                        <td className="px-3 py-3 text-slate-500">{item.renewal_date ? new Date(item.renewal_date).toLocaleDateString('en-IN') : '—'}</td>
+                        <td className="px-3 py-3 text-slate-500">{item.vendor || '-'}</td>
+                        <td className="px-3 py-3 font-bold text-navy">{item.cost ? `₹${item.cost.toLocaleString('en-IN')}` : '-'}</td>
+                        <td className="px-3 py-3 text-slate-500">{item.renewal_date ? new Date(item.renewal_date).toLocaleDateString('en-IN') : '-'}</td>
                         <td className="px-3 py-3">
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'}`}>{item.status}</span>
                         </td>
@@ -1048,8 +1048,8 @@ export default function OperationsPage() {
                         <tr key={lead.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                           <td className="px-3 py-3 font-semibold text-navy whitespace-nowrap">{lead.name}</td>
                           <td className="px-3 py-3 text-blue-600"><a href={`mailto:${lead.email}`}>{lead.email}</a></td>
-                          <td className="px-3 py-3 text-slate-500">{lead.phone ? <a href={`tel:${lead.phone}`} className="text-green-600 font-medium">{lead.phone}</a> : '—'}</td>
-                          <td className="px-3 py-3 text-slate-500 max-w-[100px] truncate">{lead.service || '—'}</td>
+                          <td className="px-3 py-3 text-slate-500">{lead.phone ? <a href={`tel:${lead.phone}`} className="text-green-600 font-medium">{lead.phone}</a> : '-'}</td>
+                          <td className="px-3 py-3 text-slate-500 max-w-[100px] truncate">{lead.service || '-'}</td>
                           <td className="px-3 py-3 text-slate-500" style={{ maxWidth: 260 }}>
                             <MessageCell message={lead.message} /></td>
                           <td className="px-3 py-3">
