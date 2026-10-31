@@ -71,12 +71,12 @@ export default function BlogsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white pt-28 md:pt-36 pb-24">
+      <main className="min-h-screen bg-white pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24">
         {/* Header Banner */}
-        <section className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <section className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 pt-2 sm:pt-4">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-3.5 py-1.5 rounded-full shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-teal-50 border border-teal-200/90 font-bold px-3.5 py-1.5 rounded-full shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] animate-pulse" />
               Knowledge Base &amp; Insights
             </span>
             <h1
@@ -105,7 +105,7 @@ export default function BlogsPage() {
                 placeholder="Search articles by title or keyword..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all shadow-2xs"
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
               />
             </div>
 
@@ -117,7 +117,7 @@ export default function BlogsPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     activeCategory === cat
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-[#0B2545] text-white shadow-xs font-bold'
                       : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/80'
                   }`}
                 >
@@ -138,7 +138,7 @@ export default function BlogsPage() {
                   setActiveCategory('All')
                   setSearch('')
                 }}
-                className="mt-3 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+                className="mt-3 px-4 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-bold hover:bg-[#13315C]"
               >
                 Clear Filters
               </button>
@@ -149,22 +149,22 @@ export default function BlogsPage() {
               {featured && (
                 <Link
                   href={`/blogs/${featured.slug}`}
-                  className="group relative block rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white p-7 sm:p-10 transition-all duration-300 ease-out shadow-xs hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5 hover:border-indigo-300/80 overflow-hidden"
+                  className="group relative block rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white p-7 sm:p-10 transition-all duration-300 ease-out shadow-xs hover:shadow-xl hover:shadow-[#0B2545]/5 hover:-translate-y-1.5 hover:border-[#0E9E83]/60 overflow-hidden"
                 >
                   {/* Subtle top edge shimmer */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#0E9E83] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   />
 
                   <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full shadow-xs">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 font-semibold px-3 py-1 rounded-full shadow-xs">
                       {featured.category.name}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
                       ⏱ {featured.readingTime}
                     </span>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-xs text-slate-700 font-semibold font-mono">
                       {new Date(featured.published_at).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'short',
@@ -174,7 +174,7 @@ export default function BlogsPage() {
                   </div>
 
                   <h2
-                    className="text-2xl sm:text-3xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-3"
+                    className="text-2xl sm:text-3xl font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors leading-snug mb-3"
                     style={{ color: '#0f172a' }}
                   >
                     {featured.title}
@@ -194,7 +194,7 @@ export default function BlogsPage() {
                     >
                       Author: {featured.author.fullname}
                     </span>
-                    <span className="font-semibold text-indigo-600 flex items-center gap-1.5 group-hover:text-indigo-700">
+                    <span className="font-semibold text-[#0E9E83] font-bold flex items-center gap-1.5 group-hover:text-[#0B826B]">
                       <span>Read Full Article</span>
                       <span aria-hidden="true" className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
                     </span>
@@ -209,26 +209,26 @@ export default function BlogsPage() {
                     <Link
                       key={post.id}
                       href={`/blogs/${post.slug}`}
-                      className="group relative bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300/80 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
+                      className="group relative bg-white rounded-2xl border border-slate-200/90 hover:border-teal-300 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-teal-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
                     >
                       {/* Subtle top edge shimmer */}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#0E9E83] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       />
 
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 font-semibold px-2 py-0.5 rounded-full">
                             {post.category.name}
                           </span>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-slate-700 font-semibold">
                             {post.readingTime}
                           </span>
                         </div>
 
                         <h3
-                          className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-2 line-clamp-2"
+                          className="text-base font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors leading-snug mb-2 line-clamp-2"
                           style={{ color: '#0f172a' }}
                         >
                           {post.title}
@@ -244,7 +244,7 @@ export default function BlogsPage() {
 
                       <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                         <span>{post.author.fullname}</span>
-                        <span className="text-indigo-600 font-semibold flex items-center gap-1 group-hover:text-indigo-700">
+                        <span className="text-[#0E9E83] font-bold flex items-center gap-1 group-hover:text-[#0B826B]">
                           <span>Read</span>
                           <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                         </span>

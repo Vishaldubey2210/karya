@@ -7,13 +7,15 @@ interface PageCTABannerProps {
   primaryHref?:   string
   secondaryLabel?: string
   secondaryHref?:  string
-  /** 'magenta' | 'violet' | 'orange' - gradient spotlight card variant */
-  variant?: 'magenta' | 'violet' | 'orange'
+  /** 'navy' | 'teal' | 'orange' | 'magenta' | 'violet' - gradient spotlight card variant */
+  variant?: 'navy' | 'teal' | 'orange' | 'magenta' | 'violet'
 }
 
 const GRADIENT_BG: Record<string, string> = {
-  magenta: 'linear-gradient(135deg, #d44df0 0%, #8b2fc9 100%)',
-  violet:  'linear-gradient(135deg, #6a4cf5 0%, #4a2cd5 100%)',
+  navy:    'linear-gradient(135deg, #0B2545 0%, #13315C 100%)',
+  teal:    'linear-gradient(135deg, #0E9E83 0%, #0A6C59 100%)',
+  magenta: 'linear-gradient(135deg, #0B2545 0%, #13315C 100%)',
+  violet:  'linear-gradient(135deg, #0B2545 0%, #13315C 100%)',
   orange:  'linear-gradient(135deg, #ff7a3d 0%, #e05a1d 100%)',
 }
 
@@ -24,9 +26,9 @@ export default function PageCTABanner({
   primaryHref   = '/contact',
   secondaryLabel = 'WhatsApp Us',
   secondaryHref  = 'https://wa.me/918595025753',
-  variant        = 'magenta',
+  variant        = 'navy',
 }: PageCTABannerProps) {
-  const bg = GRADIENT_BG[variant] ?? GRADIENT_BG.magenta
+  const bg = GRADIENT_BG[variant] ?? GRADIENT_BG.navy
   const isExternalSecondary = secondaryHref.startsWith('http')
 
   return (

@@ -21,7 +21,7 @@ const TESTIMONIALS: Testimonial[] = [
     id: 't-1',
     name: 'Dr. Priya Sharma',
     initials: 'PS',
-    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#1E3A8A] text-white ring-2 ring-[#0B2545]/15',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Postdoctoral Researcher',
     location: 'London, UK',
     countryFlag: '🇬🇧',
@@ -37,7 +37,7 @@ const TESTIMONIALS: Testimonial[] = [
     id: 't-2',
     name: 'Alex Chen',
     initials: 'AC',
-    avatarBg: 'bg-gradient-to-br from-[#0E9E83] to-[#0A7B66] text-white ring-2 ring-[#0E9E83]/15',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'CTO & Co-Founder',
     location: 'San Francisco, CA',
     countryFlag: '🇺🇸',
@@ -53,7 +53,7 @@ const TESTIMONIALS: Testimonial[] = [
     id: 't-3',
     name: 'Kavya Raman',
     initials: 'KR',
-    avatarBg: 'bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0E9E83] text-amber-200 ring-2 ring-teal-900/15',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Graduate Scholar',
     location: 'Sydney, Australia',
     countryFlag: '🇦🇺',
@@ -69,7 +69,7 @@ const TESTIMONIALS: Testimonial[] = [
     id: 't-4',
     name: 'Marcus Vance',
     initials: 'MV',
-    avatarBg: 'bg-gradient-to-br from-slate-800 to-[#0B2545] text-white ring-2 ring-slate-800/15',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Growth Director',
     location: 'Berlin, Germany',
     countryFlag: '🇩🇪',
@@ -115,17 +115,14 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 xl:gap-12">
           {TESTIMONIALS.map((item, idx) => {
-            const isGold = idx % 2 === 1
-            const pillClass = isGold
-              ? 'text-amber-800 bg-amber-50 border-amber-200'
-              : 'text-teal-800 bg-teal-50 border-teal-200'
+            const pillClass = 'text-teal-950 bg-teal-100/90 border border-teal-300 font-semibold'
 
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#0E9E83]/60 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+                className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#0E9E83]/60 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
               >
                 {/* Subtle elegant typographic double quote watermark */}
                 <div

@@ -167,11 +167,11 @@ function ContactForm() {
   return (
     <div className="w-full max-w-6xl mx-auto">
       {/* ── Page Hero Header (Centered) ─────────────────────────── */}
-      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700 shadow-xs mb-4">
+      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 pt-2 sm:pt-4">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50 border border-teal-200 text-teal-800 shadow-xs mb-4">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600" />
           </span>
           Global Scoping & Technical Inquiries
         </div>
@@ -197,7 +197,7 @@ function ContactForm() {
             Strict NDA Confidentiality
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-indigo-500 font-bold">✓</span>
+            <span className="text-[#0E9E83] font-bold">✓</span>
             Guaranteed Response &lt; 24h
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -213,12 +213,12 @@ function ContactForm() {
         <div className="w-full lg:w-[58%] flex flex-col">
           <form
             onSubmit={handleSubmit}
-            className="group relative h-full bg-white rounded-3xl border border-slate-200/90 hover:border-indigo-200 shadow-xl shadow-slate-200/40 p-7 sm:p-10 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+            className="group relative h-full bg-white rounded-3xl border border-slate-200/90 hover:border-teal-300 shadow-xl shadow-slate-200/40 p-7 sm:p-10 flex flex-col justify-between transition-all duration-300 overflow-hidden"
           >
             {/* Top accent light bar */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0B2545] via-[#0E9E83] to-[#0B2545]"
             />
 
             <div>
@@ -274,7 +274,7 @@ function ContactForm() {
                         onClick={() => setForm({ ...form, service: cat.name })}
                         className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer border ${
                           isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/25 scale-[1.02]'
+                            ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-sm shadow-[#0B2545]/25 scale-[1.02]'
                             : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80 hover:border-slate-300'
                         }`}
                       >
@@ -292,7 +292,7 @@ function ContactForm() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Your Full Name <span className="text-indigo-600">*</span>
+                      Your Full Name <span className="text-[#0E9E83] font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -300,13 +300,13 @@ function ContactForm() {
                       placeholder="e.g. Jordan Lee"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Email Address <span className="text-indigo-600">*</span>
+                      Email Address <span className="text-[#0E9E83] font-bold">*</span>
                     </label>
                     <input
                       type="email"
@@ -314,7 +314,7 @@ function ContactForm() {
                       placeholder="jordan@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -340,7 +340,7 @@ function ContactForm() {
                     <select
                       value={form.country}
                       onChange={(e) => setForm({ ...form, country: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs cursor-pointer"
+                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs cursor-pointer"
                     >
                       <option value="United States">🇺🇸 United States (US)</option>
                       <option value="United Kingdom">🇬🇧 United Kingdom (UK)</option>
@@ -362,7 +362,7 @@ function ContactForm() {
                       <select
                         value={form.dialCode}
                         onChange={(e) => setForm({ ...form, dialCode: e.target.value })}
-                        className="px-2.5 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 cursor-pointer shrink-0"
+                        className="px-2.5 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] cursor-pointer shrink-0"
                         aria-label="Country calling code"
                       >
                         {DIAL_CODES.map((d) => (
@@ -376,7 +376,7 @@ function ContactForm() {
                         placeholder="(555) 000-0000"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="flex-1 px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs"
+                        className="flex-1 px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
                       />
                     </div>
                   </div>
@@ -386,7 +386,7 @@ function ContactForm() {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-xs font-semibold text-slate-700">
-                      Project Scope, Requirements &amp; Target Deadlines <span className="text-indigo-600">*</span>
+                      Project Scope, Requirements &amp; Target Deadlines <span className="text-[#0E9E83] font-bold">*</span>
                     </label>
                     <span className="text-[10px] text-slate-400">Be as specific as possible</span>
                   </div>
@@ -396,7 +396,7 @@ function ContactForm() {
                     placeholder="Describe your technical requirements, methodology guidelines, target completion date, tech stack preferences, or specific deliverables..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-2xs resize-y"
+                    className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs resize-y"
                   />
                 </div>
               </div>
@@ -412,7 +412,7 @@ function ContactForm() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs sm:text-sm shadow-md shadow-indigo-500/20 hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] active:bg-[#081B33] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#0B2545]/20 hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <span>{status === 'loading' ? 'Transmitting Requirements...' : 'Submit Project Inquiry'}</span>
                 <span aria-hidden="true">→</span>
@@ -478,10 +478,10 @@ function ContactForm() {
                 {CONTACT_CHANNELS.map((ch) => (
                   <div
                     key={ch.label}
-                    className="group/ch p-3.5 rounded-2xl bg-slate-50/70 hover:bg-indigo-50/40 border border-slate-200/70 hover:border-indigo-200 transition-all duration-200"
+                    className="group/ch p-3.5 rounded-2xl bg-slate-50/70 hover:bg-teal-50/40 border border-slate-200/70 hover:border-teal-200 transition-all duration-200"
                   >
                     <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs group-hover/ch:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-teal-50/80 border border-teal-200/90 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs text-[#0E9E83] group-hover/ch:scale-105 transition-transform">
                         {ch.icon}
                       </div>
 
@@ -494,7 +494,7 @@ function ContactForm() {
                           <div className="flex items-center justify-between gap-2 mt-0.5">
                             <a
                               href={ch.link}
-                              className="text-xs sm:text-sm font-bold text-slate-900 hover:text-indigo-600 truncate transition-colors"
+                              className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#0E9E83] truncate transition-colors"
                               style={{ color: '#0f172a' }}
                             >
                               {ch.value}
@@ -502,7 +502,7 @@ function ContactForm() {
                             {ch.actionText && (
                               <a
                                 href={ch.link}
-                                className="text-[10px] font-bold text-indigo-600 bg-white border border-indigo-200 px-2.5 py-1 rounded-md hover:bg-indigo-600 hover:text-white transition-all whitespace-nowrap flex-shrink-0"
+                                className="text-[10px] font-bold text-[#0E9E83] bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md hover:bg-[#0E9E83] hover:text-white transition-all whitespace-nowrap flex-shrink-0"
                               >
                                 {ch.actionText} →
                               </a>
@@ -532,7 +532,7 @@ function ContactForm() {
               <span>Looking for Institutional Retainers?</span>
               <Link
                 href="/services#technical"
-                className="font-semibold text-indigo-600 hover:text-indigo-700"
+                className="font-semibold text-[#0E9E83] hover:text-[#0B826B]"
               >
                 Learn More →
               </Link>
@@ -548,7 +548,7 @@ function ContactForm() {
               {TRUST_POINTS.map((tp) => (
                 <div key={tp.title} className="text-xs">
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 mb-0.5">
-                    <span>{tp.icon}</span>
+                    <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 text-xs shadow-2xs">{tp.icon}</span>
                     <span className="truncate">{tp.title}</span>
                   </div>
                   <p className="text-[11px] text-slate-500 leading-snug">
@@ -568,11 +568,11 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-slate-50/40 pt-28 md:pt-36 pb-24 relative overflow-hidden">
+      <main className="min-h-screen bg-slate-50/40 pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden">
         {/* Ambient Top Glow (Linear / Stripe style) */}
         <div
           aria-hidden="true"
-          className="absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-indigo-100/50 rounded-full blur-3xl pointer-events-none -z-10"
+          className="absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-teal-50/40 rounded-full blur-3xl pointer-events-none -z-10"
         />
 
         <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">

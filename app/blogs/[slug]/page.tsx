@@ -133,7 +133,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   return (
     <>
       <Navbar />
-      <main className="pt-28 md:pt-36 pb-20 bg-white min-h-screen">
+      <main className="pt-40 sm:pt-44 md:pt-48 lg:pt-52 pb-20 bg-white min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -146,16 +146,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         <article className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb nav */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-            <Link href="/" className="hover:text-indigo-600 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#0E9E83] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/blogs" className="hover:text-indigo-600 transition-colors">Blog</Link>
+            <Link href="/blogs" className="hover:text-[#0E9E83] transition-colors">Blog</Link>
             <span>/</span>
             <span className="text-slate-800 font-medium truncate max-w-xs">{blog.category.name}</span>
           </nav>
 
           {/* Category Pill */}
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
               {blog.category.name}
             </span>
             <span className="text-xs text-slate-500 font-medium">
@@ -218,7 +218,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               prose-headings:text-slate-900 prose-headings:font-bold prose-headings:tracking-tight
               prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
               prose-p:mb-5 prose-p:leading-relaxed
-              prose-a:text-indigo-600 prose-a:underline hover:prose-a:text-indigo-700
+              prose-a:text-[#0E9E83] prose-a:underline hover:prose-a:text-[#0B826B]
               prose-strong:text-slate-900
               prose-ul:list-disc prose-ul:pl-5 prose-li:mb-2"
             dangerouslySetInnerHTML={{ __html: blog.content }}
@@ -253,7 +253,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 href={`https://x.com/intent/tweet?text=${encodeURIComponent(blog.title)}&url=${encodeURIComponent(`https://karyasaarthi.vercel.app/blogs/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-indigo-600 font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-[#0E9E83] font-medium transition-colors"
               >
                 Share on X
               </a>
@@ -261,7 +261,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://karyasaarthi.vercel.app/blogs/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-indigo-600 font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-[#0E9E83] font-medium transition-colors"
               >
                 Share on LinkedIn
               </a>
@@ -278,7 +278,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               </h3>
               <Link
                 href="/blogs"
-                className="text-xs font-semibold text-indigo-600 hover:underline"
+                className="text-xs font-semibold text-[#0E9E83] hover:underline"
               >
                 View all articles →
               </Link>
@@ -292,10 +292,10 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                   className="group bg-slate-50 hover:bg-slate-100/80 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between transition-all"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full inline-block mb-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full inline-block mb-3">
                       {item.category.name}
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2 line-clamp-2">
+                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors mb-2 line-clamp-2">
                       {item.title}
                     </h4>
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -304,7 +304,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                   </div>
                   <div className="pt-4 mt-4 border-t border-slate-200/60 text-xs text-slate-500 flex items-center justify-between">
                     <span>{item.readingTime}</span>
-                    <span className="text-indigo-600 font-semibold group-hover:underline">Read →</span>
+                    <span className="text-[#0E9E83] font-semibold group-hover:underline">Read →</span>
                   </div>
                 </Link>
               ))}

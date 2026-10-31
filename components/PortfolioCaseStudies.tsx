@@ -94,9 +94,9 @@ const CASE_STUDIES: CaseStudy[] = [
     filterKey: 'digital',
     type: 'Technical SEO & Performance',
     objective:
-      'Establish organic search presence globally providing services across international markets without low-quality doorway pages.',
+      'Establish a strong organic search presence globally, driving high-quality traffic across international markets through white-hat SEO strategies.',
     solution:
-      'Implemented semantic Schema.org structured data, dynamic XML sitemaps, localized hreflang tags, and Core Web Vitals performance tuning.',
+      'Implemented semantic Schema.org structured data, dynamic XML sitemaps, localized hreflang tags, and optimized Core Web Vitals for maximum search visibility.',
     technologies: ['Schema.org JSON-LD', 'Hreflang', 'Next.js App Router', 'Google Search Console'],
     deliverables: ['Search audit', 'Structured data architecture', 'Content clusters', 'Core Web Vitals tuning'],
     link: '/services#marketing',
@@ -129,19 +129,19 @@ export default function PortfolioCaseStudies() {
     <section
       id="portfolio"
       aria-label="Portfolio and Case Studies"
-      className="py-20 md:py-28 bg-slate-50/50 border-b border-slate-200 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 border-b border-slate-200 relative overflow-hidden"
     >
       {/* Ambient background decoration */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-indigo-50/60 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-slate-100/70 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── Centered Header ("Beech me") ───────────────────── */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
             Real Work &amp; Transparent Solutions
           </span>
           <h2
@@ -157,11 +157,11 @@ export default function PortfolioCaseStudies() {
             Inspect how we approach complex challenges across live production platforms, engineering, academic research, and international digital growth.
           </p>
 
-          {/* Centered Legal NDA Badge */}
+          {/* Clean Subtle NDA Trust Badge */}
           <div className="mt-4 flex items-center justify-center">
-            <span className="inline-flex items-center gap-2 text-xs text-slate-600 bg-white border border-slate-200/90 px-4 py-1.5 rounded-full shadow-2xs">
-              <span>🔒</span>
-              <span className="font-medium">Client anonymity protected under strict NDA</span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-600 bg-slate-100/90 border border-slate-200 px-3 py-1 rounded-full font-medium shadow-2xs">
+              <span className="text-xs">🔒</span>
+              <span>Client anonymity protected under strict NDA</span>
             </span>
           </div>
         </div>
@@ -177,8 +177,8 @@ export default function PortfolioCaseStudies() {
                 onClick={() => setActiveTab(cat.id)}
                 className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20 scale-105'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-indigo-300 hover:text-slate-900 shadow-2xs'
+                    ? 'bg-[#0B2545] text-white shadow-md shadow-[#0B2545]/20 scale-105'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0E9E83] hover:text-[#0B2545] shadow-2xs'
                 }`}
               >
                 {cat.label}
@@ -197,17 +197,17 @@ export default function PortfolioCaseStudies() {
                 key={study.id}
                 className={`group relative bg-white rounded-3xl border ${
                   isFeatured
-                    ? 'md:col-span-2 border-indigo-200/90 bg-linear-to-br from-white via-indigo-50/25 to-white shadow-md hover:border-indigo-400 p-7 sm:p-9'
-                    : 'border-slate-200/90 hover:border-indigo-300 p-7 sm:p-8 shadow-xs'
-                } flex flex-col justify-between hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden`}
+                    ? 'md:col-span-2 border-slate-300 bg-gradient-to-br from-white via-slate-50/50 to-white shadow-md hover:border-[#0E9E83] p-7 sm:p-9'
+                    : 'border-slate-200/90 hover:border-[#0B2545]/40 p-7 sm:p-8 shadow-xs'
+                } flex flex-col justify-between hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden`}
               >
                 {/* Subtle top edge shimmer */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${
                     isFeatured
-                      ? 'from-emerald-400 via-indigo-500 to-emerald-400 opacity-90'
-                      : 'from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100'
+                      ? 'from-[#0E9E83] via-[#0B2545] to-[#0E9E83] opacity-90'
+                      : 'from-transparent via-[#0E9E83] to-transparent opacity-0 group-hover:opacity-100'
                   } transition-opacity duration-300`}
                 />
 
@@ -215,12 +215,12 @@ export default function PortfolioCaseStudies() {
                   {/* Category Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] sm:text-xs font-semibold text-indigo-700 uppercase tracking-wider bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-md">
+                      <span className="text-[10px] sm:text-xs font-bold text-[#0B2545] uppercase tracking-wider bg-teal-50 border border-teal-200 px-3 py-1 rounded-md shadow-2xs">
                         {study.category}
                       </span>
                       {study.badge && (
-                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full shadow-2xs">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           {study.badge}
                         </span>
                       )}
@@ -232,7 +232,7 @@ export default function PortfolioCaseStudies() {
 
                   {/* Title */}
                   <h3
-                    className={`font-bold text-slate-900 group-hover:text-indigo-950 transition-colors mb-5 ${
+                    className={`font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors mb-5 ${
                       isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'
                     }`}
                     style={{ color: '#0f172a' }}
@@ -252,23 +252,23 @@ export default function PortfolioCaseStudies() {
                     <div
                       className={
                         isFeatured
-                          ? 'lg:col-span-7 space-y-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal'
-                          : 'space-y-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal'
+                          ? 'lg:col-span-7 space-y-3.5 text-xs sm:text-sm text-gray-800 leading-relaxed font-normal'
+                          : 'space-y-3.5 text-xs sm:text-sm text-gray-800 leading-relaxed font-normal'
                       }
                     >
-                      <div className="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                        <span className="font-bold text-slate-900 block mb-1">
+                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
+                        <span className="font-bold text-slate-900 block mb-1.5 text-xs sm:text-sm">
                           Objective:
                         </span>
-                        <p className="text-slate-600 font-normal">
+                        <p className="text-gray-800 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.objective}
                         </p>
                       </div>
-                      <div className="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-                        <span className="font-bold text-slate-900 block mb-1">
+                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
+                        <span className="font-bold text-slate-900 block mb-1.5 text-xs sm:text-sm">
                           Solution:
                         </span>
-                        <p className="text-slate-600 font-normal">
+                        <p className="text-gray-800 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.solution}
                         </p>
                       </div>
@@ -284,14 +284,14 @@ export default function PortfolioCaseStudies() {
                     >
                       {/* Tech Pills */}
                       <div>
-                        <span className="text-xs font-semibold text-slate-700 block mb-2">
+                        <span className="text-xs font-semibold text-slate-800 block mb-2">
                           Technologies &amp; Architecture:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {study.technologies.map((t, idx) => (
                             <span
                               key={idx}
-                              className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100/90 text-slate-700 border border-slate-200/80 group-hover:bg-indigo-50/60 group-hover:border-indigo-200 transition-colors"
+                              className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-300 shadow-2xs hover:border-slate-400 hover:bg-slate-200/80 transition-colors"
                             >
                               {t}
                             </span>
@@ -300,11 +300,11 @@ export default function PortfolioCaseStudies() {
                       </div>
 
                       {/* Deliverables Checklist */}
-                      <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80">
-                        <span className="text-xs font-semibold text-slate-700 block mb-2">
+                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
+                        <span className="text-xs font-semibold text-slate-800 block mb-2">
                           Verified Deliverables:
                         </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 font-medium">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
                           {study.deliverables.map((d, idx) => (
                             <div key={idx} className="flex items-center gap-1.5">
                               <span className="text-emerald-600 font-bold">✓</span>
@@ -324,7 +324,7 @@ export default function PortfolioCaseStudies() {
                       href={study.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E9E83] hover:bg-[#0B826B] text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all hover:scale-[1.02] cursor-pointer"
                     >
                       <span>🌐 Visit Live Platform (karyasaarthi.net)</span>
                       <span
@@ -337,7 +337,7 @@ export default function PortfolioCaseStudies() {
                   ) : (
                     <Link
                       href={study.link}
-                      className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700 inline-flex items-center gap-1.5 group-hover:text-indigo-700"
+                      className="text-xs sm:text-sm font-bold text-[#0E9E83] hover:text-[#0B826B] group-hover:text-[#0B826B] inline-flex items-center gap-1.5 transition-colors"
                     >
                       <span>Explore Relevant Capabilities</span>
                       <span
@@ -349,7 +349,7 @@ export default function PortfolioCaseStudies() {
                     </Link>
                   )}
 
-                  <span className="text-[11px] text-slate-500 font-medium">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#0B2545]">
                     {study.isExternal
                       ? 'Live Production Deployment'
                       : 'Verified Blueprint'}
@@ -364,7 +364,7 @@ export default function PortfolioCaseStudies() {
         <div className="mt-14 text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white border border-indigo-200 text-indigo-700 font-bold text-sm shadow-xs hover:shadow-md hover:border-indigo-400 hover:bg-indigo-50/50 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white border-2 border-[#0B2545] text-[#0B2545] font-bold text-sm shadow-xs hover:shadow-md hover:bg-[#0B2545] hover:text-white transition-all cursor-pointer"
           >
             <span>Have a specific project or thesis requirement? Request an Estimate</span>
             <span>→</span>

@@ -87,7 +87,7 @@ export default function ServicesBentoGrid() {
     <section
       id="services"
       aria-label="Core Services Bento Grid"
-      className="py-20 md:py-28 bg-slate-50 border-b border-slate-200"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50 border-b border-slate-200"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-14">
@@ -111,7 +111,7 @@ export default function ServicesBentoGrid() {
           <div className="mt-4 flex items-center justify-center">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100/70 px-4 py-1.5 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2545] hover:text-[#0E9E83] bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/80 px-4 py-1.5 rounded-full transition-colors"
             >
               <span>View All Service Categories</span>
               <span aria-hidden="true">→</span>
@@ -135,12 +135,12 @@ export default function ServicesBentoGrid() {
                     ? 'hover:border-teal-300/90 bg-gradient-to-br from-white via-white to-teal-50/20'
                     : isDigital
                     ? 'hover:border-amber-300/80 bg-gradient-to-br from-white via-white to-amber-50/15'
-                    : 'hover:border-indigo-300/80 bg-gradient-to-br from-white via-white to-slate-50/30'
-                } transition-all duration-300 group focus-within:ring-2 focus-within:ring-indigo-600`}
+                    : 'hover:border-[#0B2545]/40 bg-gradient-to-br from-white via-white to-slate-50/30'
+                } transition-all duration-300 group focus-within:ring-2 focus-within:ring-[#0E9E83]`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-3xl p-3 rounded-2xl bg-slate-50 border border-slate-100/80 inline-block group-hover:scale-110 group-hover:bg-indigo-50/60 group-hover:border-indigo-100 transition-all duration-300 shadow-2xs">
+                    <span className="text-3xl p-3 rounded-2xl bg-slate-50 border border-slate-100/80 inline-block group-hover:scale-110 group-hover:bg-teal-50 group-hover:border-teal-200 transition-all duration-300 shadow-2xs">
                       {card.icon}
                     </span>
                     {card.tag && (
@@ -158,7 +158,7 @@ export default function ServicesBentoGrid() {
                     {card.category}
                   </span>
                   <h3
-                    className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors duration-200"
+                    className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 group-hover:text-[#0B2545] transition-colors duration-200"
                     style={{ color: '#0f172a' }}
                   >
                     {card.title}
@@ -174,7 +174,7 @@ export default function ServicesBentoGrid() {
                     {card.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2.5 text-xs text-slate-700">
                         <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                          isXpress || isDigital ? 'bg-amber-500' : isAcademic ? 'bg-teal-600' : 'bg-indigo-600'
+                          isXpress || isDigital ? 'bg-amber-500' : isAcademic ? 'bg-teal-600' : 'bg-[#0B2545]'
                         }`} />
                         <span>{feat}</span>
                       </li>
@@ -190,10 +190,10 @@ export default function ServicesBentoGrid() {
                         ? 'text-amber-700 hover:text-amber-800 font-semibold'
                         : isAcademic
                         ? 'text-teal-700 hover:text-teal-800 font-semibold'
-                        : 'text-indigo-600 hover:text-indigo-700 font-semibold'
+                        : 'text-[#0B2545] hover:text-[#0E9E83] font-semibold'
                     }`}
                   >
-                    <span>Explore Service</span>
+                    <span>Explore Services</span>
                     <span aria-hidden="true" className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
                   </Link>
 

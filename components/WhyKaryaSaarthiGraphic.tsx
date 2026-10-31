@@ -125,7 +125,7 @@ export default function WhyKaryaSaarthiGraphic() {
               </div>
 
               <div className="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-indigo-100 text-[#0B2545] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-teal-50 border border-teal-200 text-[#0E9E83] flex items-center justify-center shrink-0">
                   <Code2 className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0">

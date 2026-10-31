@@ -140,7 +140,7 @@ export default async function PodcastsPage() {
         primaryHref="/contact"
         secondaryLabel="💬 WhatsApp Host"
         secondaryHref="https://wa.me/918595025753"
-        variant="magenta"
+        variant="navy"
       />
       <Footer />
     </>

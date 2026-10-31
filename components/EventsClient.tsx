@@ -22,10 +22,10 @@ interface Event {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; label: string; color: string; bg: string; grad: string }> = {
-  podcast:   { icon: '🎙️', label: 'Podcast',   color: '#8B5CF6', bg: '#EDE9FE', grad: 'from-violet-600 to-purple-800' },
+  podcast:   { icon: '🎙️', label: 'Podcast',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-[#0B2545] to-[#13315C]' },
   hackathon: { icon: '💻', label: 'Hackathon', color: '#FF6B35', bg: '#FFF0EB', grad: 'from-orange-500 to-red-700' },
   seminar:   { icon: '🎓', label: 'Seminar',   color: '#10B981', bg: '#D1FAE5', grad: 'from-emerald-500 to-teal-700' },
-  webinar:   { icon: '🌐', label: 'Webinar',   color: '#3B82F6', bg: '#DBEAFE', grad: 'from-blue-500 to-indigo-700' },
+  webinar:   { icon: '🌐', label: 'Webinar',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-blue-600 to-[#0B2545]' },
   workshop:  { icon: '🔧', label: 'Workshop',  color: '#F59E0B', bg: '#FEF3C7', grad: 'from-amber-500 to-orange-700' },
   other:     { icon: '🎉', label: 'Event',     color: '#6B7280', bg: '#F3F4F6', grad: 'from-slate-500 to-slate-700' },
 }
@@ -77,7 +77,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
   )
 
   return (
-    <div className="min-h-screen bg-[var(--color-canvas)] pt-20">
+    <div className="min-h-screen bg-[var(--color-canvas)] pt-36 sm:pt-40 md:pt-44 lg:pt-48">
 
       {/* ── Hero ── */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1B3A6B 60%, #1e3a5f 100%)' }}>

@@ -74,7 +74,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
     id: 3,
     title: 'International Technical SEO: Structuring Web Platforms for Global Audiences',
     slug: 'international-technical-seo-strategy',
-    excerpt: 'Best practices for multi-region search optimization, structured data schemas, canonical URL hygiene, and avoiding artificial doorway penalties.',
+    excerpt: 'Best practices for multi-region search optimization, structured data schemas, canonical URL hygiene, and avoiding SEO penalties.',
     content: `
       <h2>1. Beyond Superficial Keyword Stuffing</h2>
       <p>International SEO requires clear semantic structure, correct hreflang annotations, and genuine regional relevance rather than generating dozens of thin duplicate pages.</p>

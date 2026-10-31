@@ -173,7 +173,8 @@ export default function OperationsPage() {
   const [showServiceForm, setShowServiceForm] = useState(false)
   const [editingServiceId, setEditingServiceId] = useState<number|null>(null)
   const [savingService, setSavingService] = useState(false)
-  const [serviceForm, setServiceForm] = useState({ title: '', category: 'Academic', short_description: '', price_min: '', price_max: '', delivery_days: '3', featured_image: '', tags: '', audience: 'both' as 'student'|'business'|'both', is_featured: false, is_active: true })
+  const [seedingCatalog, setSeedingCatalog] = useState(false)
+  const [serviceForm, setServiceForm] = useState({ title: '', category: 'AI & Machine Learning', short_description: '', price_min: '', price_max: '', delivery_days: '3', featured_image: '', tags: '', audience: 'both' as 'student'|'business'|'both', is_featured: false, is_active: true })
   // Chat/meetings
   const [showDMChat, setShowDMChat] = useState(false)
   const [showMeetings, setShowMeetings] = useState(false)
@@ -231,7 +232,7 @@ export default function OperationsPage() {
     }
     if (activeTab === 'services') {
       setServicesLoading(true)
-      fetch('/api/admin/services?limit=200').then(r => r.json()).then(d => setServices(d.services || [])).catch(() => {}).finally(() => setServicesLoading(false))
+      fetch('/api/admin/services?limit=2000').then(r => r.json()).then(d => setServices(d.services || [])).catch(() => {}).finally(() => setServicesLoading(false))
     }
     if (activeTab === 'contact_leads') {
       setContactLoading(true)
@@ -672,14 +673,49 @@ export default function OperationsPage() {
 
       {/* ── SERVICES TAB ── */}
       {activeTab === 'services' && (() => {
-        const SERVICE_CATEGORIES = ['Academic', 'Technical', 'Business', 'Government', 'Design', 'Marketing', 'Legal', 'Other']
+        const SERVICE_CATEGORIES = [
+          'AI & Machine Learning',
+          'Data Science & Analytics',
+          'Cybersecurity & Ethical Hacking',
+          'Quantum Computing',
+          'Web3, Blockchain & Crypto',
+          'Software & Web Development',
+          'Academic & Research',
+          'Technical & Engineering',
+          'Business & Corporate Strategy',
+          'Technical',
+          'Business',
+          'Government',
+          'Design',
+          'Marketing',
+          'Legal',
+          'Other'
+        ]
         const filteredServices = services.filter(s => {
           const catMatch = servicesCatFilter === 'all' || s.category.toLowerCase() === servicesCatFilter.toLowerCase()
           const searchMatch = !servicesSearch.trim() || s.title.toLowerCase().includes(servicesSearch.toLowerCase())
           const audienceMatch = servicesAudienceFilter === 'all' || s.tags?.includes(servicesAudienceFilter)
           return catMatch && searchMatch && audienceMatch
         })
-        const CAT_COLORS: Record<string,string> = { Academic:'#8B5CF6', Technical:'#3B82F6', Business:'#10B981', Government:'#F59E0B', Design:'#EC4899', Marketing:'#EF4444', Legal:'#6B7280', Other:'#FF6B35' }
+        const CAT_COLORS: Record<string,string> = {
+          'AI & Machine Learning': '#0E9E83',
+          'Data Science & Analytics': '#0B2545',
+          'Cybersecurity & Ethical Hacking': '#0E9E83',
+          'Quantum Computing': '#0284C7',
+          'Web3, Blockchain & Crypto': '#D97706',
+          'Software & Web Development': '#0B2545',
+          'Academic & Research': '#0E9E83',
+          'Technical & Engineering': '#3B82F6',
+          'Business & Corporate Strategy': '#0E9E83',
+          Academic: '#0E9E83',
+          Technical: '#3B82F6',
+          Business: '#10B981',
+          Government: '#F59E0B',
+          Design: '#EC4899',
+          Marketing: '#EF4444',
+          Legal: '#6B7280',
+          Other: '#FF6B35'
+        }
 
         // Helper: get audience from tags
         const getAudienceFromTags = (tags: string[]) => {
@@ -700,7 +736,24 @@ export default function OperationsPage() {
           return baseTags
         }
 
-        const BLANK_FORM = { title: '', category: 'Academic', short_description: '', price_min: '', price_max: '', delivery_days: '3', featured_image: '', tags: '', audience: 'both' as 'student'|'business'|'both', is_featured: false, is_active: true }
+        const BLANK_FORM = { title: '', category: 'AI & Machine Learning', short_description: '', price_min: '', price_max: '', delivery_days: '3', featured_image: '', tags: '', audience: 'both' as 'student'|'business'|'both', is_featured: false, is_active: true }
+
+        const handleSeedCatalog = async () => {
+          if (!confirm('This will load all 1,209 official services into your database. Continue?')) return
+          setSeedingCatalog(true)
+          try {
+            const res = await fetch('/api/admin/services/seed', { method: 'POST' })
+            const data = await res.json()
+            if (!res.ok) throw new Error(data.error || 'Seed failed')
+            alert(`✅ Successfully synced ${data.count || 1209} official services to your database!`)
+            const d = await fetch('/api/admin/services?limit=2000').then(r => r.json())
+            setServices(d.services || [])
+          } catch (err: unknown) {
+            alert(`❌ Error seeding catalog: ${err instanceof Error ? err.message : String(err)}`)
+          } finally {
+            setSeedingCatalog(false)
+          }
+        }
 
         const saveService = async () => {
           setSavingService(true)
@@ -716,7 +769,7 @@ export default function OperationsPage() {
               alert(`❌ Error saving service:\n${result.error || 'Unknown error'}${result.details ? '\n' + result.details : ''}`)
               return
             }
-            const d = await fetch('/api/admin/services?limit=200').then(r => r.json())
+            const d = await fetch('/api/admin/services?limit=2000').then(r => r.json())
             setServices(d.services || [])
             setShowServiceForm(false); setEditingServiceId(null)
             setServiceForm(BLANK_FORM)
@@ -747,11 +800,25 @@ export default function OperationsPage() {
                 <h2 className="text-xl font-bold text-navy font-heading">🛒 Services Manager</h2>
                 <p className="text-slate-400 text-sm mt-0.5">{services.length} services total · {filteredServices.length} shown · {services.filter(s=>s.is_active).length} active</p>
               </div>
-              <button onClick={() => { setShowServiceForm(true); setEditingServiceId(null); setServiceForm(BLANK_FORM) }}
-                className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90 flex items-center gap-2 self-start sm:self-auto"
-                style={{ background: '#ff7a3d' }}>
-                <span>+</span> Add New Service
-              </button>
+              <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+                <button
+                  type="button"
+                  onClick={handleSeedCatalog}
+                  disabled={seedingCatalog}
+                  className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90 flex items-center gap-2 border border-teal-600 bg-[#0E9E83] disabled:opacity-50 transition-all shadow-sm"
+                  title="Populate Supabase database with all 1,209 official services from the pricing catalog"
+                >
+                  <span>⚡</span> {seedingCatalog ? 'Seeding Catalog...' : 'Seed 1,209 Services'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShowServiceForm(true); setEditingServiceId(null); setServiceForm(BLANK_FORM) }}
+                  className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90 flex items-center gap-2 transition-all shadow-sm"
+                  style={{ background: '#0B2545' }}
+                >
+                  <span>+</span> Add New Service
+                </button>
+              </div>
             </div>
 
             {/* Bulk select toolbar */}
@@ -862,9 +929,9 @@ export default function OperationsPage() {
                       <p className="text-xs font-bold text-slate-500 mb-2 uppercase tracking-wider">Who is this service for? *</p>
                       <div className="flex gap-3 flex-wrap">
                         {([
-                          { key: 'student',  icon: '🎓', label: 'Students',    color: '#3B82F6', bg: 'rgba(59,130,246,0.1)',  border: 'rgba(59,130,246,0.3)'  },
-                          { key: 'business', icon: '💼', label: 'Businesses', color: '#10B981', bg: 'rgba(16,185,129,0.1)', border: 'rgba(16,185,129,0.3)' },
-                          { key: 'both',     icon: '🌐', label: 'Both',       color: '#6366f1', bg: 'rgba(99,102,241,0.1)',  border: 'rgba(99,102,241,0.3)'  },
+                          { key: 'student',  icon: '🎓', label: 'Students',    color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
+                          { key: 'business', icon: '💼', label: 'Businesses', color: '#0B2545', bg: 'rgba(11,37,69,0.1)', border: 'rgba(11,37,69,0.3)' },
+                          { key: 'both',     icon: '🌐', label: 'Both',       color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
                         ] as const).map(opt => (
                           <button
                             key={opt.key}

@@ -6,10 +6,10 @@ import dynamic from 'next/dynamic'
 const TimelineNode3D = dynamic(() => import('./ThreeElements').then(m => m.TimelineNode3D), { ssr: false })
 
 const timeline = [
-  { year: '2023', title: 'Karya Saarthi Founded', desc: 'Started with a vision to make professional services accessible to all.' },
-  { year: '2023', title: 'First 100 Clients', desc: 'Crossed 100 happy clients within 6 months of launch.' },
-  { year: '2024', title: '500+ Projects Done', desc: 'Expanded to 50+ service categories across academic, tech, and design.' },
-  { year: '2025', title: 'Going Digital', desc: 'Launched online platform with AI-powered service matching.' },
+  { year: '15 Aug 2025', title: 'Karya Saarthi is Born', desc: 'Started with a zero-investment mission by Saloni Kumari to bridge the gap between academic execution and genuine learning.' },
+  { year: 'Late 2025', title: 'Crossed 500+ Projects', desc: 'Expanded from just academic help to 1,209+ diverse services with a network of 500+ expert vendors.' },
+  { year: 'May 2026', title: 'Karyanex Private Limited', desc: 'Officially registered as a Private Limited Company in Bihar, achieving ₹25L+ revenue milestone.' },
+  { year: 'Late 2026', title: 'Global Tech Ecosystem', desc: 'Launched global platform serving 195+ countries with AI CRM automation and Saarthi Scholar extension.' },
 ]
 
 export default function AboutSection() {

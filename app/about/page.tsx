@@ -198,34 +198,34 @@ export default function AboutPage() {
     timeline: [
       {
         id: 1,
-        year: '2024',
-        title: 'Karya Saarthi Founded',
+        year: '15 August 2025',
+        title: 'Karya Saarthi is Born',
         description:
-          'Started with a clear mission: provide accessible, verified technical execution and academic guidance with 1-on-1 walkthroughs.',
+          'Started with a zero-investment mission by Saloni Kumari to bridge the gap between academic execution and genuine learning. Launched with a vision to never let a student fail due to lack of support.',
         sort_order: 1,
       },
       {
         id: 2,
-        year: '2024',
-        title: 'First 100 Projects & Multi-Domain Expansion',
+        year: 'Late 2025 - Early 2026',
+        title: 'Crossed 500+ Projects & 2,000+ Clients',
         description:
-          'Crossed 100+ vetted project deliveries across software engineering, master thesis mentoring, and corporate legal documentation.',
+          'Expanded from just academic help to 1,209+ diverse services including software development, AI, and digital marketing. Built a core team and a network of 500+ expert vendors.',
         sort_order: 2,
       },
       {
         id: 3,
-        year: '2025',
-        title: '500+ Milestones & Quality Audit System',
+        year: 'May 2026',
+        title: 'Karyanex Private Limited Registered',
         description:
-          'Expanded to 50+ service categories with automated plagiarism checks, milestone escrow workflows, and 100+ onboarded experts.',
+          "Officially registered as a Private Limited Company in Bihar. Achieved a milestone of ₹25 Lakh in revenue and ₹5 Lakh net profit, proving the startup's sustainable business model.",
         sort_order: 3,
       },
       {
         id: 4,
-        year: '2025',
-        title: 'International Reach & Multi-Currency Platform',
+        year: 'Late 2026',
+        title: 'Global Expansion & Tech Ecosystem',
         description:
-          'Launched global platform globally providing services across 195 countries with localized scoping and 24/7 support.',
+          "Launched the high-performance global platform serving 195+ countries, introduced AI-powered CRM automation, and launched the 'Saarthi Scholar' Chrome Extension.",
         sort_order: 4,
       },
     ],
@@ -265,9 +265,9 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white text-slate-900" style={{ backgroundColor: '#ffffff', color: '#0f172a' }}>
       <Navbar />
 
-      <main className="pt-24 pb-20">
+      <main className="pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-20">
         {/* ── 1. Hero Header: Rich, Full & Authoritative ───────── */}
-        <section className="relative px-4 sm:px-6 lg:px-8 pt-14 pb-16 text-center border-b border-slate-200/80 bg-linear-to-b from-slate-50 via-indigo-50/20 to-white">
+        <section className="relative px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 bg-linear-to-b from-slate-50 via-slate-100/40 to-white">
           <div className="max-w-5xl mx-auto">
             {/* Top Corporate Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50/90 border border-teal-200 text-teal-900 shadow-2xs mb-6">
@@ -376,7 +376,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span className="text-indigo-600 text-base font-bold">✓</span>
+                  <span className="text-[#0E9E83] text-base font-bold">✓</span>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900">1-on-1 Walkthroughs</h4>
                     <p className="text-[11px] text-slate-500">Viva &amp; technical defense prep</p>
@@ -410,7 +410,7 @@ export default function AboutPage() {
         <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
           <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
                 Our Foundation
               </span>
               <h2
@@ -428,12 +428,12 @@ export default function AboutPage() {
               {CORE_PILLARS.map((pillar, idx) => (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl border border-slate-200 p-7 shadow-xs hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between"
+                  className="bg-white rounded-2xl border border-slate-200 p-7 shadow-xs hover:shadow-lg hover:border-[#0E9E83] transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-3xl">{pillar.icon}</span>
-                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[#0B2545] bg-[#0B2545]/10 border border-[#0B2545]/20 px-2.5 py-0.5 rounded-full">
                         {pillar.badge}
                       </span>
                     </div>
@@ -459,7 +459,7 @@ export default function AboutPage() {
         {/* ── 4. Vision & Mission (Substantial Showcase Cards) ─── */}
         <section className="px-4 sm:px-6 lg:px-8 py-20 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
               Long-Term Horizon
             </span>
             <h2
@@ -475,11 +475,11 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Vision Card */}
-            <div className="bg-linear-to-br from-white via-indigo-50/30 to-white rounded-3xl border border-indigo-200 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
-              <span className="absolute top-4 right-6 text-7xl font-serif text-indigo-100 pointer-events-none select-none">
+            <div className="bg-gradient-to-br from-white via-slate-50 to-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
+              <span className="absolute top-4 right-6 text-7xl font-serif text-slate-200 pointer-events-none select-none">
                 “
               </span>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
                 🎯
               </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-4" style={{ color: '#0f172a' }}>
@@ -489,12 +489,12 @@ export default function AboutPage() {
                 &ldquo;{data.company.vision}&rdquo;
               </p>
               <div className="pt-6 border-t border-slate-200/80 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[#0B2545]/10 text-[#0B2545] flex items-center justify-center font-bold text-sm">
                   SK
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900">Adv. Saloni Kumari</h4>
-                  <p className="text-xs text-indigo-600 font-medium">Founder &amp; Director, Karya Saarthi</p>
+                  <p className="text-xs text-[#0E9E83] font-bold">Founder &amp; Director, Karya Saarthi</p>
                 </div>
               </div>
             </div>
@@ -530,7 +530,7 @@ export default function AboutPage() {
         <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
           <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
                 Transparent Accountability
               </span>
               <h2
@@ -549,7 +549,7 @@ export default function AboutPage() {
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-700 font-bold">
                     <th className="p-4 sm:p-5">Feature &amp; Commitment</th>
-                    <th className="p-4 sm:p-5 bg-indigo-50/60 text-indigo-900 border-x border-indigo-100">
+                    <th className="p-4 sm:p-5 bg-[#0B2545]/5 text-[#0B2545] border-x border-slate-200 font-bold">
                       ✨ Karya Saarthi (Platform)
                     </th>
                     <th className="p-4 sm:p-5">Random Freelancers</th>
@@ -560,7 +560,7 @@ export default function AboutPage() {
                   {COMPARISON_POINTS.map((row, i) => (
                     <tr key={i} className="hover:bg-slate-50/60 transition-colors">
                       <td className="p-4 sm:p-5 font-bold text-slate-900">{row.feature}</td>
-                      <td className="p-4 sm:p-5 bg-indigo-50/30 text-indigo-800 font-semibold border-x border-indigo-100/80">
+                      <td className="p-4 sm:p-5 bg-[#0B2545]/5 text-[#0B2545] font-semibold border-x border-slate-200">
                         <span className="inline-flex items-center gap-1.5">
                           <span className="text-emerald-600 font-bold">✓</span>
                           <span>{row.karyaSaarthi}</span>
@@ -579,7 +579,7 @@ export default function AboutPage() {
         {/* ── 6. Leadership & Team Profiles (Full-Bodied Cards) ── */}
         <section className="px-4 sm:px-6 lg:px-8 py-20 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
               The Innovators Behind KS
             </span>
             <h2
@@ -597,11 +597,11 @@ export default function AboutPage() {
             {data.members.map((m) => (
               <div
                 key={m.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-indigo-300 transition-all flex flex-col justify-between overflow-hidden group"
+                className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#0E9E83] transition-all flex flex-col justify-between overflow-hidden group"
               >
                 <div>
                   {/* Photo area */}
-                  <div className="h-64 bg-slate-100 relative flex items-center justify-center border-b border-slate-100 group-hover:bg-indigo-50/20 transition-colors">
+                  <div className="h-64 bg-slate-100 relative flex items-center justify-center border-b border-slate-100 group-hover:bg-slate-50 transition-colors">
                     {m.image_url ? (
                       <Image
                         src={m.image_url}
@@ -612,7 +612,7 @@ export default function AboutPage() {
                         onError={() => {}}
                       />
                     ) : (
-                      <div className="w-20 h-20 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl font-bold">
+                      <div className="w-20 h-20 rounded-full bg-[#0B2545]/10 text-[#0B2545] flex items-center justify-center text-2xl font-bold">
                         {m.name.charAt(0)}
                       </div>
                     )}
@@ -627,7 +627,7 @@ export default function AboutPage() {
                     <h3 className="font-bold text-slate-900 text-lg leading-snug" style={{ color: '#0f172a' }}>
                       {m.name}
                     </h3>
-                    <p className="text-xs font-semibold text-indigo-600 mt-1 mb-3">
+                    <p className="text-xs font-bold text-[#0E9E83] mt-1 mb-3">
                       {m.role}
                     </p>
 
@@ -653,7 +653,7 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0E9E83]">
                   <span>Connect with Specialist</span>
                   <span>→</span>
                 </div>
@@ -665,7 +665,7 @@ export default function AboutPage() {
         {/* ── 7. Milestones & Timeline ─────────────────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-4xl mx-auto border-t border-slate-200/80">
           <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-[#0E9E83]/10 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 font-bold shadow-2xs">
               Track Record
             </span>
             <h2
@@ -679,25 +679,25 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="relative border-l-2 border-indigo-200 ml-4 sm:ml-28 space-y-8 pl-6 sm:pl-10">
+          <div className="relative border-l-[3px] border-[#0E9E83] ml-4 sm:ml-52 space-y-8 pl-6 sm:pl-10">
             {data.timeline.map((item) => (
               <div key={item.id} className="relative group">
                 {/* Pulsing indicator */}
-                <span className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow-xs group-hover:scale-125 transition-transform" />
+                <span className="absolute -left-[31px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-[#0E9E83] border-4 border-white shadow-sm group-hover:scale-125 transition-transform" />
 
                 {/* Desktop Year on Left */}
-                <span className="hidden sm:inline-block absolute -left-28 top-1 text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
+                <span className="hidden sm:inline-flex absolute -left-[204px] w-40 top-1 items-center justify-center text-xs font-bold text-[#0B2545] bg-[#0B2545]/10 px-2.5 py-1 rounded-lg border border-[#0B2545]/20 text-center shadow-2xs">
                   {item.year}
                 </span>
 
-                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs group-hover:shadow-md group-hover:border-indigo-300 transition-all">
-                  <span className="sm:hidden inline-block text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md mb-2 border border-indigo-200">
+                <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs group-hover:shadow-md group-hover:border-[#0E9E83] transition-all">
+                  <span className="sm:hidden inline-block text-xs font-bold text-[#0B2545] bg-[#0B2545]/10 px-2.5 py-0.5 rounded-md mb-2 border border-[#0B2545]/20">
                     {item.year}
                   </span>
-                  <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-1.5" style={{ color: '#0f172a' }}>
+                  <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-2" style={{ color: '#0f172a' }}>
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
+                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
@@ -710,7 +710,7 @@ export default function AboutPage() {
         <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-[#0E9E83]/10 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 font-bold shadow-2xs">
                 Common Questions
               </span>
               <h2
@@ -727,14 +727,16 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all"
+                    className={`bg-white rounded-2xl border p-5 shadow-xs transition-all ${
+                      isOpen ? 'border-[#0E9E83] shadow-sm' : 'border-slate-200'
+                    }`}
                   >
                     <button
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
                       className="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm sm:text-base gap-4 cursor-pointer"
                     >
                       <span>{faq.q}</span>
-                      <span className="text-indigo-600 text-lg transition-transform duration-200">
+                      <span className="text-[#0E9E83] text-xl font-bold transition-transform duration-200">
                         {isOpen ? '−' : '+'}
                       </span>
                     </button>
@@ -751,13 +753,17 @@ export default function AboutPage() {
         </section>
 
         {/* ── 9. Official Registered Credentials ──────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-12 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">
-          <div className="p-8 rounded-3xl bg-slate-100/80 border border-slate-200/80 max-w-4xl mx-auto space-y-3">
-            <h3 className="text-base font-bold text-slate-900">
+        <section className="px-4 sm:px-6 lg:px-8 py-14 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">
+          <div className="p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-300 shadow-sm max-w-4xl mx-auto space-y-3.5">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider bg-[#0B2545]/10 border border-[#0B2545]/20 px-3 py-1 rounded-full mb-1">
+              <span>🏛️</span>
+              <span>Verified Corporate Entity</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>
               Karyanex Private Limited • Official Registry Details
             </h3>
-            <p className="text-xs text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              Karya Saarthi operates as a registered corporate entity under <strong>Karyanex Private Limited</strong> (CIN: U85500BR2026PTC085054 | GSTIN: 10AAMCK8870B1ZN). Registered office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi 110084, IN. All projects are governed under Indian contract law, verified NDAs, and international client escrow agreements.
+            <p className="text-sm sm:text-base text-gray-800 max-w-3xl mx-auto leading-relaxed font-normal">
+              Karya Saarthi operates as a registered corporate entity under <strong className="font-bold text-slate-900">Karyanex Private Limited</strong> (CIN: <span className="font-mono font-semibold text-slate-900">U85500BR2026PTC085054</span> | GSTIN: <span className="font-mono font-semibold text-slate-900">10AAMCK8870B1ZN</span>). Registered office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi 110084, IN. All projects are governed under Indian contract law, verified NDAs, and international client escrow agreements.
             </p>
           </div>
         </section>
@@ -771,7 +777,7 @@ export default function AboutPage() {
         primaryHref="/contact"
         secondaryLabel="💬 Chat on WhatsApp"
         secondaryHref="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
-        variant="violet"
+        variant="navy"
       />
 
       <Footer />

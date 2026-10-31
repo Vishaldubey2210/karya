@@ -101,9 +101,9 @@ export default function Footer() {
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
         {/* Normalized Top Disclaimers / Footnotes */}
-        <div className="pb-5 mb-8 border-b border-[#d2d2d7]/60 space-y-2 text-xs text-slate-500 leading-relaxed font-normal">
+        <div className="pb-5 mb-8 border-b border-[#d2d2d7]/60 space-y-2 text-xs text-gray-700 leading-relaxed font-normal">
           <p>
-            1. Karya Saarthi operates as an international project solutions provider and academic methodology advisory. All guidance, codebase walkthroughs, and research documentation are delivered for legitimate educational and implementation purposes under institutional fair-use standards.
+            1. Karya Saarthi operates as an international project solutions provider and academic methodology advisory. All guidance, codebase walkthroughs, and documentation are delivered strictly for legitimate educational and implementation purposes.
           </p>
           <p>
             2. Saarthi Xpress fast-track deliverables are subject to preliminary technical feasibility evaluation and specialist availability. Transparent milestone quotes are provided in advance without undisclosed charges.
@@ -165,17 +165,17 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/services#academic" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/services#academic" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Academic &amp; Research Support
                 </Link>
               </li>
               <li>
-                <Link href="/services#technical" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/services#technical" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Web &amp; Software Development
                 </Link>
               </li>
               <li>
-                <Link href="/services#marketing" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/services#marketing" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Digital Growth &amp; Technical SEO
                 </Link>
               </li>
@@ -186,7 +186,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/services" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Browse All Services
                 </Link>
               </li>
@@ -214,27 +214,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/blogs" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/blogs" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Engineering &amp; Research Blog
                 </Link>
               </li>
               <li>
-                <Link href="/#portfolio" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/#portfolio" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Verified Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/blogs" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Technical Project Guides
                 </Link>
               </li>
               <li>
-                <Link href="/podcasts" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/podcasts" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Karya Saarthi Podcasts
                 </Link>
               </li>
               <li>
-                <Link href="/events" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/events" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Workshops &amp; Events
                 </Link>
               </li>
@@ -257,27 +257,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/about" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/about" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   About Us &amp; Mission
                 </Link>
               </li>
               <li>
-                <Link href="/about#team" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/about#team" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Our Core Team
                 </Link>
               </li>
               <li>
-                <a href="https://career.karyasaarthi.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <a href="https://career.karyasaarthi.com" target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Career Opportunities
                 </a>
               </li>
               <li>
-                <Link href="/vendor-apply" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/vendor-apply" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Become a Domain Specialist
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/contact" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Contact &amp; Inquiries
                 </Link>
               </li>
@@ -312,32 +312,32 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/privacy" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/privacy" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/disclaimer" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Academic &amp; Fair Use Disclaimer
                 </Link>
               </li>
               <li>
-                <Link href="/contact?topic=refund" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/contact?topic=refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Refund &amp; Scope Policy
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/#faq" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Confidentiality Standards
                 </Link>
               </li>
               <li>
-                <Link href="/sitemap.xml" className="hover:text-[#1d1d1f] hover:underline transition-colors block">
+                <Link href="/sitemap.xml" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Site Map
                 </Link>
               </li>
@@ -385,7 +385,7 @@ export default function Footer() {
         </div>
 
         {/* Corporate Registration & Tax Strip - Moved to Bottom */}
-        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <span className="font-semibold text-[#1d1d1f]">Karyanex Private Limited</span>
           <span className="text-slate-300">•</span>
           <span>Operating Brand: <strong className="text-[#1d1d1f]">Karya Saarthi</strong></span>
@@ -398,7 +398,7 @@ export default function Footer() {
         </div>
 
         {/* Apple-style "More ways to connect" Section */}
-        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-500">
+        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-700 font-normal">
           More ways to connect:{' '}
           <a href="tel:+918595025753" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
             Call +91-8595025753
@@ -426,15 +426,15 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-            <Link href="/privacy" className="hover:text-[#1d1d1f] hover:underline">Privacy Policy</Link>
+            <Link href="/privacy" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Privacy Policy</Link>
             <span className="text-slate-300">|</span>
-            <Link href="/terms" className="hover:text-[#1d1d1f] hover:underline">Terms of Use</Link>
+            <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Terms of Use</Link>
             <span className="text-slate-300">|</span>
-            <Link href="/contact?topic=refund" className="hover:text-[#1d1d1f] hover:underline">Sales &amp; Refunds</Link>
+            <Link href="/contact?topic=refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Sales &amp; Refunds</Link>
             <span className="text-slate-300">|</span>
-            <Link href="/disclaimer" className="hover:text-[#1d1d1f] hover:underline">Legal &amp; Fair Use</Link>
+            <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Legal &amp; Fair Use</Link>
             <span className="text-slate-300">|</span>
-            <Link href="/sitemap.xml" className="hover:text-[#1d1d1f] hover:underline">Site Map</Link>
+            <Link href="/sitemap.xml" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Site Map</Link>
           </div>
 
           <button

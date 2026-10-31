@@ -268,15 +268,20 @@ export default function Chatbot() {
     <>
       {/* Floating Button */}
       <motion.button
-        whileHover={{ scale: 1.1 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl cursor-pointer transition-colors"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center text-2xl cursor-pointer transition-colors border-0 outline-none ring-0 shadow-none"
         style={{
+          width: '56px',
+          height: '56px',
           backgroundColor: '#0B2545',
-          color: '#fff',
-          border: '2px solid rgba(14, 158, 131, 0.5)',
-          boxShadow: '0 8px 24px -2px rgba(11, 37, 69, 0.5)',
+          color: '#ffffff',
+          borderRadius: '9999px',
+          border: 'none',
+          boxShadow: 'none',
+          outline: 'none',
+          filter: 'none',
         }}
         aria-label={open ? 'Close chat' : 'Open chat'}
       >
@@ -290,9 +295,6 @@ export default function Chatbot() {
             )}
           </motion.span>
         </AnimatePresence>
-        {!open && messages.length <= 1 && (
-          <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400" style={{ animation: 'ping 1.5s cubic-bezier(0,0,0.2,1) infinite' }} />
-        )}
       </motion.button>
 
       {/* Chat Window */}

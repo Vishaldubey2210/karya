@@ -87,7 +87,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
       <Navbar />
 
       {/* Header Banner */}
-      <div className="bg-navy pt-28 pb-16 relative overflow-hidden">
+      <div className="bg-navy pt-36 sm:pt-40 md:pt-44 lg:pt-48 pb-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <Link href="/services" className="text-white/60 text-sm hover:text-white mb-6 inline-flex items-center gap-2">

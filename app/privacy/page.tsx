@@ -95,7 +95,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: 72, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
+      <main style={{ paddingTop: 168, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
 
         {/* Hero */}
         <section style={{ backgroundColor: 'var(--color-surface-1)', borderBottom: '1px solid var(--color-hairline-soft)', padding: '60px 32px 64px', textAlign: 'center' }}>

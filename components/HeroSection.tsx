@@ -14,7 +14,7 @@ export default function HeroSection() {
     <>
       <section
         aria-label="Hero - Your Vision. Our Expertise. Your Success."
-        className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-white"
+        className="relative pt-40 pb-20 sm:pt-44 md:pt-48 lg:pt-52 md:pb-28 overflow-hidden bg-white"
       >
         {/* Visible dot-dot background pattern */}
         <div

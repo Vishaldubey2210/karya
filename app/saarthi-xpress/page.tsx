@@ -202,7 +202,7 @@ export default function SaarthiXpressPage() {
   return (
     <>
       <Navbar />
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 72 }}>
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 168 }}>
         {/* ── Hero ─────────────────────────────── */}
         <div style={{
           background: 'linear-gradient(135deg, #0d0d0d 0%, #1a0800 50%, #0d0d0d 100%)',
@@ -322,7 +322,7 @@ export default function SaarthiXpressPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {WHY_REASONS.map(r => (
                     <div key={r.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }} className="sx-why-item">
-                      <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg, rgba(255,122,61,0.1), rgba(245,158,11,0.1))', color: '#ff7a3d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, border: '1px solid rgba(255,122,61,0.2)' }} className="sx-why-icon">
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(14, 158, 131, 0.12)', color: '#0E9E83', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, border: '1px solid rgba(14, 158, 131, 0.3)' }} className="sx-why-icon">
                         {r.icon}
                       </div>
                       <div>
@@ -419,7 +419,7 @@ export default function SaarthiXpressPage() {
         .sx-search:focus { box-shadow: 0 0 0 3px rgba(255,122,61,0.2); border-color: #ff7a3d !important; }
         .sx-input:focus { border-color: #ff7a3d !important; box-shadow: 0 0 0 3px rgba(255,122,61,0.1); }
 
-        .sx-why-item:hover .sx-why-icon { background: linear-gradient(135deg, #ff7a3d, #f59e0b) !important; color: #fff !important; }
+        .sx-why-item:hover .sx-why-icon { background: #0E9E83 !important; color: #fff !important; }
         .sx-talk-btn:hover, .sx-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,122,61,0.5) !important; }
         .sx-discord-sidebar-btn:hover { background: rgba(88,101,242,0.22) !important; border-color: rgba(88,101,242,0.55) !important; transform: translateY(-2px); }
 

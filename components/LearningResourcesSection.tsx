@@ -63,7 +63,7 @@ export default function LearningResourcesSection() {
       {/* Ambient background decoration */}
       <div
         aria-hidden="true"
-        className="absolute top-1/3 right-10 w-[500px] h-[350px] bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/3 right-10 w-[500px] h-[350px] bg-teal-50/40 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,7 +103,7 @@ export default function LearningResourcesSection() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative bg-slate-50/60 hover:bg-white rounded-2xl border border-slate-200/90 hover:border-teal-300 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
+              className="group relative bg-slate-50/60 hover:bg-white rounded-2xl border border-slate-200/90 hover:border-teal-300 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-teal-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
             >
               {/* Subtle top edge glow */}
               <div
@@ -138,7 +138,7 @@ export default function LearningResourcesSection() {
                 </p>
               </div>
 
-              <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 group-hover:text-indigo-600">
+              <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700 group-hover:text-[#0E9E83]">
                 <span>Explore Resource</span>
                 <span className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
               </div>

@@ -18,9 +18,13 @@ export async function GET(request: Request) {
   const audience = searchParams.get('audience') // 'student' | 'business' | null
   const offset = (page - 1) * limit
 
-  const supabase = await createClient()
-  let query = supabase
-    .from('services')
+  try {
+    const supabase = await createClient()
+    if (!supabase || typeof supabase.from !== 'function') {
+      return NextResponse.json({ services: [], total: 0, page, limit })
+    }
+    let query = supabase
+      .from('services')
     .select(`
       id, title, slug, category, short_description, price_min, price_max,
       delivery_days, featured_image, rating, total_orders, is_featured, tags,
@@ -73,6 +77,9 @@ export async function GET(request: Request) {
   }))
 
   return NextResponse.json({ services: sanitized, total: count || 0, page, limit })
+  } catch (err) {
+    return NextResponse.json({ services: [], total: 0, page, limit })
+  }
 }
 
 // POST /api/services (admin)

@@ -12,7 +12,15 @@ const FAQS: FAQItem[] = [
   {
     category: 'Services',
     q: 'What types of services does Karya Saarthi provide?',
-    a: 'Karya Saarthi provides three core service divisions: (1) Academic and Research Support (literature reviews, thesis guidance, simulation data modeling, technical documentation); (2) Software and Web Development (custom websites, full-stack portals, REST/GraphQL APIs, cloud infrastructure); and (3) Digital Growth (technical SEO, performance optimization, and marketing). For time-critical needs, our Saarthi Xpress fast-track division handles eligible urgent requests after a strict feasibility assessment.',
+    a: `Karya Saarthi provides three core service divisions:
+
+(1) Academic & Research Support: Literature reviews, thesis guidance, simulation data modeling, and technical documentation.
+
+(2) Software & Web Development: Custom websites, full-stack portals, REST/GraphQL APIs, and cloud infrastructure.
+
+(3) Digital Growth: Technical SEO, performance optimization, and marketing.
+
+For time-critical needs, our Saarthi Xpress fast-track division handles eligible urgent requests after a strict feasibility assessment.`,
   },
   {
     category: 'Requests & Workflow',
@@ -76,7 +84,7 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="py-20 md:py-28 bg-white border-b border-slate-200"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white border-b border-slate-200"
     >
       <script
         type="application/ld+json"
@@ -85,7 +93,7 @@ export default function FAQSection() {
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full font-semibold">
+          <span className="text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs font-semibold">
             Answers & Clarifications
           </span>
           <h2
@@ -95,7 +103,7 @@ export default function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p
-            className="text-sm sm:text-base text-slate-700 mt-2"
+            className="text-sm sm:text-base text-slate-700 mt-2 font-normal"
             style={{ color: '#334155' }}
           >
             Clear information regarding our services, workflows, estimates, revisions, and confidentiality policies.
@@ -108,52 +116,56 @@ export default function FAQSection() {
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                className={`rounded-2xl transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'border-indigo-300 bg-indigo-50/20 shadow-xs'
-                    : 'border-slate-200/90 bg-slate-50/60 hover:bg-slate-50 hover:border-slate-300'
+                    ? 'border-2 border-[#0E9E83] bg-white shadow-md'
+                    : 'border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 transition-colors group"
+                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E9E83] transition-colors group"
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
                 >
                   <span
                     className={`text-sm sm:text-base font-bold pr-4 transition-colors ${
-                      isOpen ? 'text-indigo-600' : 'text-slate-900 group-hover:text-indigo-600'
+                      isOpen ? 'text-[#0B2545]' : 'text-slate-900 group-hover:text-[#0E9E83]'
                     }`}
                     style={{ color: isOpen ? '#00163d' : '#0f172a' }}
                   >
                     {faq.q}
                   </span>
                   <span
-                    className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs flex-shrink-0 transition-all duration-200 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
                       isOpen
-                        ? 'rotate-180 bg-indigo-600 border-indigo-600 text-white shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-500 group-hover:border-slate-300 group-hover:text-slate-800'
+                        ? 'bg-[#0E9E83] text-white shadow-xs'
+                        : 'bg-slate-100 border border-slate-200 text-slate-500 group-hover:bg-[#0E9E83]/10 group-hover:text-[#0E9E83] group-hover:border-[#0E9E83]/30'
                     }`}
                     aria-hidden="true"
                   >
-                    ▼
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </span>
                 </button>
 
                 {isOpen && (
                   <div
                     id={`faq-answer-${idx}`}
-                    className="px-5 pb-6 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-indigo-100/60 pt-4 animate-in fade-in slide-in-from-top-1 duration-200"
+                    className="px-5 pb-6 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4 animate-in fade-in slide-in-from-top-1 duration-200"
                     style={{ color: '#334155' }}
                   >
-                    <p style={{ color: '#334155' }}>{faq.a}</p>
-                    <span
-                      className="inline-block mt-3 text-[11px] font-medium text-slate-400"
-                      style={{ color: '#64748b' }}
-                    >
-                      Category: {faq.category}
-                    </span>
+                    <div className="whitespace-pre-line leading-relaxed text-slate-700 font-normal space-y-2" style={{ color: '#334155' }}>
+                      {faq.a}
+                    </div>
                   </div>
                 )}
               </div>
@@ -165,14 +177,14 @@ export default function FAQSection() {
           Have an unlisted question? Reach our team directly at{' '}
           <a
             href="mailto:support@karyasaarthi.com"
-            className="text-teal-700 hover:text-teal-800 font-semibold hover:underline"
+            className="text-[#0E9E83] hover:text-[#0B826B] font-semibold hover:underline"
           >
             support@karyasaarthi.com
           </a>{' '}
           or call{' '}
           <a
             href="tel:+918595025753"
-            className="text-teal-700 hover:text-teal-800 font-semibold hover:underline"
+            className="text-[#0E9E83] hover:text-[#0B826B] font-semibold hover:underline"
           >
             +91-8595025753
           </a>

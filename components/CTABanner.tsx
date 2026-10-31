@@ -24,7 +24,7 @@ export default function CTABanner() {
         />
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-indigo-100/50 via-purple-100/30 to-pink-50/20 blur-3xl pointer-events-none rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-teal-100/30 via-slate-100/30 to-sky-100/20 blur-3xl pointer-events-none rounded-full"
         />
 
         <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,10 +60,10 @@ export default function CTABanner() {
 
               <Link
                 href="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm border border-slate-300 hover:border-teal-400 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
-                style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-[#0B2545] text-[#0B2545] hover:text-white font-semibold text-sm border-2 border-[#0B2545] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
+
               >
-                <span style={{ color: '#0f172a' }}>Contact Our Team</span>
+                <span>Contact Our Team</span>
               </Link>
             </div>
 
