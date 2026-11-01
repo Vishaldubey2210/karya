@@ -3,7 +3,7 @@ import { requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 import { createNotification } from '@/lib/notifications'
 
-// POST — submit rating (customers only, completed projects only, one per project)
+// POST - submit rating (customers only, completed projects only, one per project)
 export async function POST(request: Request) {
   try {
     const user = await requireAuth()
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   }
 }
 
-// GET — fetch ratings (by vendor_id query param, or for current user's projects)
+// GET - fetch ratings (by vendor_id query param, or for current user's projects)
 export async function GET(request: Request) {
   try {
     await requireAuth()

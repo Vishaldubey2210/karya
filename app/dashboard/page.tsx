@@ -323,7 +323,7 @@ function DashboardPage() {
     <>
       {isPending && user?.role === 'pending_admin' && (
         <div style={{ background:'#1a1200',border:'1px solid #78350f',borderRadius:12,padding:'12px 18px',marginBottom:16 }}>
-          <p className="text-body-sm" style={{ color:'#fde68a' }}>⏳ Admin Access Pending — awaiting Super Admin approval.</p>
+          <p className="text-body-sm" style={{ color:'#fde68a' }}>⏳ Admin Access Pending - awaiting Super Admin approval.</p>
         </div>
       )}
 
@@ -381,7 +381,7 @@ function DashboardPage() {
             <option value="">Select Service Type</option>{SERVICE_TYPES.map(s=><option key={s} value={s}>{s}</option>)}
           </select>
           <textarea value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} required rows={4} placeholder="Describe your requirements…" className="ks-input" style={{ resize:'vertical' }} />
-          <input type="number" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))} min="0" placeholder="Budget (₹) — optional" className="ks-input" />
+          <input type="number" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))} min="0" placeholder="Budget (₹) - optional" className="ks-input" />
           <div style={{ display:'flex',gap:8 }}>
             <button type="submit" disabled={saving} className="btn-primary" style={{ opacity:saving?0.6:1,cursor:'pointer' }}>{saving?'Submitting…':'Submit Request'}</button>
             <button type="button" onClick={()=>setShowNewProject(false)} className="btn-secondary" style={{ cursor:'pointer' }}>Cancel</button>
@@ -559,7 +559,7 @@ function DashboardPage() {
         <div style={{ position:'fixed',inset:0,zIndex:50,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',padding:16 }} onClick={()=>setRatingProject(null)}>
           <div onClick={e=>e.stopPropagation()} style={{ width:'100%',maxWidth:400,background:'#141414',border:'1px solid rgba(255,255,255,0.1)',borderRadius:20,padding:28 }}>
             <h3 className="text-headline" style={{ color:'#fff',marginBottom:4 }}>Rate Your Vendor</h3>
-            <p className="text-body-sm" style={{ color:'rgba(255,255,255,0.4)',marginBottom:20 }}>{ratingProject.service_type} — {ratingProject.vendor?.fullname}</p>
+            <p className="text-body-sm" style={{ color:'rgba(255,255,255,0.4)',marginBottom:20 }}>{ratingProject.service_type} - {ratingProject.vendor?.fullname}</p>
             <div style={{ display:'flex',justifyContent:'center',marginBottom:16 }}><StarRating value={ratingValue} onChange={setRatingValue} /></div>
             <textarea value={reviewText} onChange={e=>setReviewText(e.target.value)} rows={3} placeholder="Share your experience (optional)…" className="ks-input" style={{ resize:'vertical',marginBottom:16 }} />
             <div style={{ display:'flex',gap:8 }}>

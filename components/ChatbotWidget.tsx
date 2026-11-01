@@ -17,7 +17,7 @@ const FAQ_RESPONSES: Record<string, string> = {
   'hey': '👋 Hey! How can I help you today?',
 
   // Services
-  'services': '🛍️ We offer services across 4 categories:\n\n• **Academic** — Thesis, research papers, project reports\n• **Technical** — Website, app, data analysis\n• **Business** — Business plans, consulting, legal docs\n• **Government** — Tender docs, compliance, proposals\n\nVisit /services to explore all offerings!',
+  'services': '🛍️ We offer services across 4 categories:\n\n• **Academic** - Thesis, research papers, project reports\n• **Technical** - Website, app, data analysis\n• **Business** - Business plans, consulting, legal docs\n• **Government** - Tender docs, compliance, proposals\n\nVisit /services to explore all offerings!',
   'academic': '🎓 Our academic services include:\n• Thesis & Research Paper Writing\n• MBA/BBA Project Reports\n• Assignment Help\n• Data Analysis (SPSS, Excel, Python)\n\nStarting from ₹500. [View Academic Services →](/services?category=academic)',
   'technical': '💻 Our technical services include:\n• Website Development\n• Mobile App Development\n• Data Analysis & Dashboards\n• UI/UX Design\n\nStarting from ₹1,000. [View Technical Services →](/services?category=technical)',
   'business': '💼 Our business services include:\n• Business Plan Writing\n• Company Registration\n• Resume & LinkedIn\n• Financial Projections\n\nStarting from ₹500. [View Business Services →](/services?category=business)',
@@ -33,12 +33,12 @@ const FAQ_RESPONSES: Record<string, string> = {
   // Delivery
   'delivery': '🕐 Delivery times vary:\n• Quick projects: 1-3 days\n• Standard: 5-7 days\n• Complex: 10-30 days\n\nEach service shows estimated delivery on its listing page.',
   'deadline': '📅 We can accommodate urgent deadlines. Contact us via WhatsApp for express delivery options.',
-  'time': '⏱️ Delivery timelines are shown on each service page. Express options available — contact us!',
+  'time': '⏱️ Delivery timelines are shown on each service page. Express options available - contact us!',
 
   // Process
   'how': '📋 Our process:\n1. Browse & select a service\n2. Submit enquiry or book instantly\n3. We match you with an expert\n4. Work begins within 24 hours\n5. Deliver to your specifications',
   'process': '📋 It\'s simple:\n1. Choose a service → 2. Enquire or Book → 3. Expert assigned → 4. Delivery + Revisions → 5. All done!',
-  'payment': '💳 We accept secure payments via **Razorpay** — UPI, cards, net banking, EMI. 100% secure.',
+  'payment': '💳 We accept secure payments via **Razorpay** - UPI, cards, net banking, EMI. 100% secure.',
 
   // Contact
   'contact': '📞 You can reach us via:\n• WhatsApp: +91-XXXXXXXXXX\n• Email: support@karyasaarthi.com\n• Free consultation: [Book Now →](/contact)',

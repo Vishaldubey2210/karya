@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import UnsubscribeClient from './UnsubscribeClient'
 
 export const metadata = {
-  title: 'Unsubscribe — Karya Saarthi',
+  title: 'Unsubscribe - Karya Saarthi',
   description: 'Unsubscribe from Karya Saarthi communications.',
 }
 

@@ -340,10 +340,10 @@ export default function VendorsPage() {
                 <div className="bg-white rounded-2xl p-6 border border-slate-100">
                   <h3 className="font-bold text-navy font-heading mb-4">📝 Application Details</h3>
                   <div className="grid grid-cols-2 gap-4 mb-4">
-                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Education</p><p className="text-sm text-navy mt-0.5">{selectedApp.education || '—'}</p></div>
+                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Education</p><p className="text-sm text-navy mt-0.5">{selectedApp.education || '-'}</p></div>
                     <div><p className="text-[10px] text-slate-400 uppercase font-bold">Experience</p><p className="text-sm text-navy mt-0.5">{selectedApp.experience_years} years</p></div>
-                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Previous Companies</p><p className="text-sm text-navy mt-0.5">{selectedApp.previous_companies || '—'}</p></div>
-                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Certifications</p><p className="text-sm text-navy mt-0.5">{selectedApp.certifications || '—'}</p></div>
+                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Previous Companies</p><p className="text-sm text-navy mt-0.5">{selectedApp.previous_companies || '-'}</p></div>
+                    <div><p className="text-[10px] text-slate-400 uppercase font-bold">Certifications</p><p className="text-sm text-navy mt-0.5">{selectedApp.certifications || '-'}</p></div>
                   </div>
                   {selectedApp.resume_link && (
                     <a href={selectedApp.resume_link} target="_blank" rel="noreferrer"
@@ -384,7 +384,7 @@ export default function VendorsPage() {
                       ].map((qa, i) => (
                         <div key={i} className="bg-slate-50 rounded-xl p-3">
                           <p className="text-xs font-bold text-navy mb-1">Q{i + 1}: {qa.q}</p>
-                          <p className="text-xs text-slate-600 leading-relaxed">{qa.a || '—'}</p>
+                          <p className="text-xs text-slate-600 leading-relaxed">{qa.a || '-'}</p>
                         </div>
                       ))}
                     </div>

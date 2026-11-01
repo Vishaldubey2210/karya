@@ -307,7 +307,7 @@ export default function VendorDashboard() {
           </div>
         </div>
         <div style={{ display:'flex', gap:24, marginTop:24, flexWrap:'wrap' }}>
-          {[{l:'Total',v:projects.length},{l:'Active',v:active.length},{l:'Done',v:completed.length},{l:'Rating',v:avgRating>0?avgRating.toFixed(1):'—'}].map(s=>(
+          {[{l:'Total',v:projects.length},{l:'Active',v:active.length},{l:'Done',v:completed.length},{l:'Rating',v:avgRating>0?avgRating.toFixed(1):'-'}].map(s=>(
             <div key={s.l} style={{ display:'flex', alignItems:'baseline', gap:6 }}><span style={{ fontSize:22, fontWeight:700, color:'#fff', fontFamily:'var(--font-sora,var(--font-display))' }}>{s.v}</span><span style={{ fontSize:12, color:'rgba(255,255,255,0.45)' }}>{s.l}</span></div>
           ))}
         </div>
@@ -397,7 +397,7 @@ export default function VendorDashboard() {
             {payments.length===0?<p style={{ padding:'32px', textAlign:'center', color:'rgba(255,255,255,0.3)', fontSize:14 }}>No payments yet</p>:
               payments.map(p=>(
                 <div key={p.id} style={{ padding:'14px 22px', borderBottom:'1px solid rgba(255,255,255,0.04)', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:10 }}>
-                  <div><p style={{ fontSize:13, fontWeight:600, color:'#fff' }}>{p.description||'Project Payment'}</p><p style={{ fontSize:11, color:'rgba(255,255,255,0.3)', marginTop:2 }}>{new Date(p.created_at).toLocaleDateString('en-IN')} · {p.razorpay_payment_id||'—'}</p></div>
+                  <div><p style={{ fontSize:13, fontWeight:600, color:'#fff' }}>{p.description||'Project Payment'}</p><p style={{ fontSize:11, color:'rgba(255,255,255,0.3)', marginTop:2 }}>{new Date(p.created_at).toLocaleDateString('en-IN')} · {p.razorpay_payment_id||'-'}</p></div>
                   <div style={{ textAlign:'right' }}><p style={{ fontWeight:700, color:'#22c55e', fontSize:14 }}>₹{(p.amount||0).toLocaleString('en-IN')}</p><span style={{ fontSize:9, fontWeight:700, padding:'2px 8px', borderRadius:100, background:'rgba(34,197,94,0.1)', color:'#22c55e' }}>received</span></div>
                 </div>
               ))

@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/server'
 
-const getSupabase = () => createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY!
-)
-
-// POST /api/contact — public, saves contact form submission
+// POST /api/contact - public, saves contact form submission
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
@@ -16,7 +11,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Name, email and message are required.' }, { status: 400 })
     }
 
-    const supabase = getSupabase()
+    const supabase = await createClient()
     const { data, error } = await supabase
       .from('contact_submissions')
       .insert({
@@ -43,14 +38,14 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// GET /api/contact — admin only, returns all submissions
+// GET /api/contact - admin only, returns all submissions
 export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url)
     const status = url.searchParams.get('status')
     const limit = parseInt(url.searchParams.get('limit') || '100')
 
-    const supabase = getSupabase()
+    const supabase = await createClient()
 
     let query = supabase
       .from('contact_submissions')
@@ -74,11 +69,11 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// PATCH /api/contact — update status
+// PATCH /api/contact - update status
 export async function PATCH(req: NextRequest) {
   try {
     const { id, status, notes } = await req.json()
-    const supabase = getSupabase()
+    const supabase = await createClient()
     const { error } = await supabase
       .from('contact_submissions')
       .update({ status, notes: notes || null, updated_at: new Date().toISOString() })

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { createClient } from '@/lib/supabase/server'
 
-// POST /api/payments/webhook — Razorpay webhook
+// POST /api/payments/webhook - Razorpay webhook
 export async function POST(request: Request) {
   const body = await request.text()
   const signature = request.headers.get('x-razorpay-signature') || ''

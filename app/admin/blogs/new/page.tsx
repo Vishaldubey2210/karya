@@ -152,7 +152,7 @@ export default function NewBlogPage() {
           </div>
         </div>
 
-        {/* Featured Image — URL + Upload */}
+        {/* Featured Image - URL + Upload */}
         <div>
           <label className="block text-sm font-semibold text-slate-700 mb-2">Featured Image</label>
           <div className="space-y-3">

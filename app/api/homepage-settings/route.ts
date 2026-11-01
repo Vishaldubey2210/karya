@@ -3,10 +3,10 @@ import { createClient } from '@/lib/supabase/server'
 import { requireRole, authErrorResponse } from '@/lib/auth/middleware'
 
 // ── Default fallback (used if DB row not yet created) ──────────────────────
-export const DEFAULT_HOMEPAGE_SETTINGS = {
+const DEFAULT_HOMEPAGE_SETTINGS = {
   ticker_enabled: true,
   ticker_text:
-    '🎉 Now Offering Research Paper Writing + Thesis Help — Get Expert Guidance Today! • Assignment Help & Handmade Projects Available • Website & App Development Starting ₹5,000',
+    '🎉 Now Offering Research Paper Writing + Thesis Help - Get Expert Guidance Today! • Assignment Help & Handmade Projects Available • Website & App Development Starting ₹5,000',
   ticker_color: '#FF6B35',
   ticker_bg: '#0d0d0d',
   hero_stats: [

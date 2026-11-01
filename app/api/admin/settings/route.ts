@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-// GET /api/admin/settings?key=some_key  — returns value for a setting key
-// POST /api/admin/settings  — body: { key, value }  — upserts a setting
+// GET /api/admin/settings?key=some_key - returns value for a setting key
+// POST /api/admin/settings - body: { key, value } - upserts a setting
 // Used for dynamic platform settings like xpress_banner_poster
 
 export async function GET(req: NextRequest) {

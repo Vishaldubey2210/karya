@@ -61,7 +61,7 @@ export async function POST(req: Request) {
 
   const { data, error } = await supabase.from(table).insert(payload).select().single()
   if (error) {
-    if (error.code === '42P01') return NextResponse.json({ error: 'Table not created yet — run fix_all_panels.sql' }, { status: 503 })
+    if (error.code === '42P01') return NextResponse.json({ error: 'Table not created yet - run fix_all_panels.sql' }, { status: 503 })
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
   return NextResponse.json({ record: data }, { status: 201 })

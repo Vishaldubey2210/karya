@@ -240,7 +240,7 @@ export default function FinancePage() {
                         <p className="text-[10px] text-slate-400 truncate">{inv.client?.email}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="text-xs text-slate-500 truncate max-w-[120px]">{inv.project?.service_type || '—'}</p>
+                        <p className="text-xs text-slate-500 truncate max-w-[120px]">{inv.project?.service_type || '-'}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="text-sm font-bold text-navy">₹{inv.total.toLocaleString('en-IN')}</p>
@@ -252,7 +252,7 @@ export default function FinancePage() {
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="text-xs text-slate-500">{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '—'}</p>
+                        <p className="text-xs text-slate-500">{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'}</p>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex gap-1.5">

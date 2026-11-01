@@ -339,7 +339,7 @@ function StaffContent() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 mb-1 block">New Salary (₹) — manual override</label>
+                  <label className="text-xs font-bold text-slate-500 mb-1 block">New Salary (₹) - manual override</label>
                   <input type="number" value={upraisalForm.new_salary}
                     onChange={e => setUpraisalForm(f => ({ ...f, new_salary: e.target.value }))}
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />
@@ -569,7 +569,7 @@ function StaffContent() {
                               {s.role.replace(/_/g, ' ')}
                             </span>
                           </td>
-                          <td className="p-4 text-slate-600 capitalize">{s.department || s.pillar_role || '—'}</td>
+                          <td className="p-4 text-slate-600 capitalize">{s.department || s.pillar_role || '-'}</td>
                           <td className="p-4">
                             {s.latestPayroll ? (
                               <div>
@@ -706,13 +706,13 @@ function StaffContent() {
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none resize-none" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold text-slate-500 mb-1 block">💰 Salary Increment (₹) — optional</label>
+                        <label className="text-xs font-bold text-slate-500 mb-1 block">💰 Salary Increment (₹) - optional</label>
                         <input type="number" placeholder="e.g., 5000" value={apprForm.salary_increment}
                           onChange={e => setApprForm(p => ({ ...p, salary_increment: e.target.value }))}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-slate-500 mb-1 block">📈 New Salary (₹) — optional</label>
+                        <label className="text-xs font-bold text-slate-500 mb-1 block">📈 New Salary (₹) - optional</label>
                         <input type="number" placeholder="e.g., 55000" value={apprForm.new_salary}
                           onChange={e => setApprForm(p => ({ ...p, new_salary: e.target.value }))}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />

@@ -165,7 +165,7 @@ export default function LeavesPage() {
                         {new Date(req.start_date).toLocaleDateString('en-IN')} → {new Date(req.end_date).toLocaleDateString('en-IN')}
                       </td>
                       <td className="px-4 py-3 font-bold text-navy">{req.days}d</td>
-                      <td className="px-4 py-3 text-slate-500 text-xs max-w-[160px] truncate">{req.reason || '—'}</td>
+                      <td className="px-4 py-3 text-slate-500 text-xs max-w-[160px] truncate">{req.reason || '-'}</td>
                       <td className="px-4 py-3 text-xs text-slate-400">{new Date(req.created_at).toLocaleDateString('en-IN')}</td>
                       <td className="px-4 py-3">
                         <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold capitalize ${STATUS_CLASSES[req.status] || 'bg-slate-100 text-slate-600'}`}>
@@ -186,7 +186,7 @@ export default function LeavesPage() {
                           </div>
                         ) : (
                           <span className="text-xs text-slate-400">
-                            {req.reviewer ? `by ${req.reviewer.fullname}` : '—'}
+                            {req.reviewer ? `by ${req.reviewer.fullname}` : '-'}
                           </span>
                         )}
                       </td>

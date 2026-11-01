@@ -1,5 +1,5 @@
 /**
- * DESIGN.md Token System — TypeScript exports
+ * DESIGN.md Token System - TypeScript exports
  * Single source of truth for use in inline styles and dynamic logic.
  */
 

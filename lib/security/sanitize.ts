@@ -26,7 +26,7 @@ export function sanitizeEmail(input: unknown): string | null {
   return email
 }
 
-/** Sanitize a name — letters, spaces, hyphens, apostrophes only */
+/** Sanitize a name - letters, spaces, hyphens, apostrophes only */
 export function sanitizeName(input: unknown, maxLen = 100): string | null {
   if (typeof input !== 'string') return null
   const name = input.trim()
@@ -35,7 +35,7 @@ export function sanitizeName(input: unknown, maxLen = 100): string | null {
   return name
 }
 
-/** Sanitize a phone number — digits, +, -, spaces, parens only */
+/** Sanitize a phone number - digits, +, -, spaces, parens only */
 export function sanitizePhone(input: unknown): string | null {
   if (typeof input !== 'string') return null
   const phone = input.trim().replace(/\s/g, '')
@@ -57,7 +57,7 @@ export function validatePassword(password: unknown): { valid: boolean; reason?: 
   return { valid: true }
 }
 
-/** Validate a URL — must be http or https */
+/** Validate a URL - must be http or https */
 export function sanitizeUrl(input: unknown): string | null {
   if (typeof input !== 'string') return null
   try {

@@ -203,7 +203,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
         onClick={(e: React.MouseEvent) => e.stopPropagation()}
         className="bg-surface-1 w-full sm:max-w-3xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-black/50 flex h-[90vh] sm:h-[600px]">
 
-        {/* Sidebar — Groups list */}
+        {/* Sidebar - Groups list */}
         <div className="w-64 flex-shrink-0 border-r border-hairline flex flex-col">
           <div className="p-4 border-b border-hairline flex items-center justify-between">
             <h3 className="font-bold text-ink text-sm font-heading">💬 Group Chat</h3>

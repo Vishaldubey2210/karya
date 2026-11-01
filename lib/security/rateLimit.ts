@@ -67,7 +67,7 @@ export function rateLimit(
     }
   }
 
-  // Slide the window — remove timestamps outside the window
+  // Slide the window - remove timestamps outside the window
   entry.timestamps = entry.timestamps.filter(t => t > windowStart)
 
   if (entry.timestamps.length >= limit) {

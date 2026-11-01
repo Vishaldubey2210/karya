@@ -87,7 +87,7 @@ export default function HackathonsSection() {
                   <p className="text-slate-500 text-sm mb-4 line-clamp-2 flex-1">{h.short_description}</p>
                   <div className="grid grid-cols-3 gap-2 mb-4">
                     <div className="p-2 rounded-xl text-center" style={{ background: 'rgba(255,107,53,0.06)' }}>
-                      <p className="text-xs font-bold text-orange-500">{h.prize_pool || '—'}</p>
+                      <p className="text-xs font-bold text-orange-500">{h.prize_pool || '-'}</p>
                       <p className="text-[10px] text-slate-400">Prize Pool</p>
                     </div>
                     <div className="p-2 rounded-xl bg-slate-50 text-center">

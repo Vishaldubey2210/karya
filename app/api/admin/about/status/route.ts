@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-// GET /api/admin/about/status — diagnostic for about page tables
+// GET /api/admin/about/status - diagnostic for about page tables
 export async function GET() {
   const supabase = await createClient()
 

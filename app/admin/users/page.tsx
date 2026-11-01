@@ -54,7 +54,7 @@ export default function UsersPage() {
   const [actionLoading, setActionLoading] = useState<number | null>(null)
   const [profileUserId, setProfileUserId] = useState<number | null>(null)
   const [profileVendorId, setProfileVendorId] = useState<number | null>(null)
-  // Current user role — determines if role-change controls show
+  // Current user role - determines if role-change controls show
   const [myRole, setMyRole] = useState<string>('')
 
   // Fetch logged-in user's role first
@@ -128,7 +128,7 @@ export default function UsersPage() {
           </h1>
           <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', marginTop: 4 }}>
             {isSuperAdmin
-              ? `${total} total users — full access`
+              ? `${total} total users - full access`
               : `${total} clients & vendors in your CRM`}
           </p>
         </div>
@@ -260,7 +260,7 @@ export default function UsersPage() {
                     </td>
                     <td style={{ padding: 16, textAlign: 'right' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
-                        {/* Block/Unblock — super admin only */}
+                        {/* Block/Unblock - super admin only */}
                         {isSuperAdmin && user.role !== 'super_admin' && (
                           <button
                             onClick={() => updateUser(user.id, { status: user.status === 'blocked' ? 'active' : 'blocked' })}
@@ -274,7 +274,7 @@ export default function UsersPage() {
                             {actionLoading === user.id ? '...' : user.status === 'blocked' ? 'Unblock' : 'Block'}
                           </button>
                         )}
-                        {/* Delete — super admin only */}
+                        {/* Delete - super admin only */}
                         {isSuperAdmin && user.role !== 'super_admin' && (
                           <button
                             onClick={() => deleteUser(user.id, user.fullname)}
@@ -284,7 +284,7 @@ export default function UsersPage() {
                             {actionLoading === user.id ? '...' : '🗑 Delete'}
                           </button>
                         )}
-                        {/* Role change — super admin ONLY */}
+                        {/* Role change - super admin ONLY */}
                         {isSuperAdmin && user.role !== 'super_admin' && (
                           <select
                             value={

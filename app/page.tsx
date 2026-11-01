@@ -16,20 +16,20 @@ import Footer from '@/components/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Karya Saarthi — Technology Solutions, Expert Guidance & Practical Learning',
+  title: 'Karya Saarthi - Technology Solutions, Expert Guidance & Practical Learning',
   description:
     'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes through structured execution and expert guidance.',
   openGraph: {
-    title: 'Karya Saarthi — Technology Solutions, Expert Guidance & Practical Learning',
+    title: 'Karya Saarthi - Technology Solutions, Expert Guidance & Practical Learning',
     description:
       'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes through structured execution and expert guidance.',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Karya Saarthi — Technology Solutions & Expert Guidance',
+    title: 'Karya Saarthi - Technology Solutions & Expert Guidance',
     description:
-      'Get your projects built by experts. Learn how it’s done. Academic research, web development & digital solutions.',
+      'Your Vision. Our Expertise. Your Success. Hum Hai Aapke Saarthi - Your Trusted Partner.',
     images: ['/og-image.png'],
   },
 }
@@ -48,7 +48,7 @@ export default function Home() {
         {/* Section 3: Trust and Credibility */}
         <TrustCredibilityBar />
 
-        {/* Section 4: Services — Bento Grid */}
+        {/* Section 4: Services - Bento Grid */}
         <ServicesBentoGrid />
 
         {/* Section 5: How It Works */}

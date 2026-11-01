@@ -51,12 +51,12 @@ const FALLBACK_COMPANY: CompanyInfo = {
   vision: 'To create a global platform where knowledge meets opportunity, making quality education and professional services accessible to every student and business across India and beyond.',
   mission: 'To empower 10 million students and 1 million businesses by 2030 through collaborative learning and affordable professional services.',
   story: 'Karya Saarthi was founded with a vision to bridge the gap between what education teaches and what the industry demands.',
-  tagline: "From a small idea to India's most trusted work companion — powered by passion, driven by purpose.",
+  tagline: "From a small idea to India's most trusted work companion - powered by passion, driven by purpose.",
 }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 function notify(msg: string) {
-  // Simple inline toast — avoids dependencies
+  // Simple inline toast - avoids dependencies
   const el = document.createElement('div')
   el.textContent = msg
   el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1B3A6B;color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.15);'

@@ -21,7 +21,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
     id: 1,
     title: 'How to Structure and Write a Master’s or Doctoral Research Paper',
     slug: 'how-to-write-a-winning-research-paper',
-    excerpt: 'A comprehensive, step-by-step methodology guide for university researchers — from formulating testable hypotheses to defending technical literature citations.',
+    excerpt: 'A comprehensive, step-by-step methodology guide for university researchers - from formulating testable hypotheses to defending technical literature citations.',
     content: `
       <h2>1. The Foundation: Formulating an Actionable Research Problem</h2>
       <p>A rigorous academic research paper begins with a well-delimited research question. Avoid broad generalities; focus instead on an identified gap within existing scholarly literature.</p>
@@ -74,7 +74,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
     id: 3,
     title: 'International Technical SEO: Structuring Web Platforms for Global Audiences',
     slug: 'international-technical-seo-strategy',
-    excerpt: 'Best practices for multi-region search optimization, structured data schemas, canonical URL hygiene, and avoiding artificial doorway penalties.',
+    excerpt: 'Best practices for multi-region search optimization, structured data schemas, canonical URL hygiene, and avoiding SEO penalties.',
     content: `
       <h2>1. Beyond Superficial Keyword Stuffing</h2>
       <p>International SEO requires clear semantic structure, correct hreflang annotations, and genuine regional relevance rather than generating dozens of thin duplicate pages.</p>

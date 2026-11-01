@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — messages for a project
+// GET - messages for a project
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()
@@ -50,7 +50,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
 }
 
-// POST — send a message (with optional attachment)
+// POST - send a message (with optional attachment)
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()
@@ -153,7 +153,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
             })
           }
         }
-      } catch { /* silent — don't break the response */ }
+      } catch { /* silent - don't break the response */ }
     })()
 
     return NextResponse.json({ message: data }, { status: 201 })
@@ -163,7 +163,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 }
 
-// DELETE — delete a message (sender or admin only)
+// DELETE - delete a message (sender or admin only)
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()

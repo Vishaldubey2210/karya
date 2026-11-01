@@ -4,7 +4,7 @@ import { getCurrentUser } from '@/lib/auth/middleware'
 
 type Params = { params: Promise<{ id: string }> }
 
-// GET /api/chat/groups/[id] — messages + members
+// GET /api/chat/groups/[id] - messages + members
 export async function GET(_req: Request, { params }: Params) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -60,7 +60,7 @@ export async function GET(_req: Request, { params }: Params) {
   return NextResponse.json({ group, messages: messages || [], members: members || [] })
 }
 
-// POST /api/chat/groups/[id] — send message
+// POST /api/chat/groups/[id] - send message
 export async function POST(request: Request, { params }: Params) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -83,7 +83,7 @@ export async function POST(request: Request, { params }: Params) {
   return NextResponse.json({ message: data }, { status: 201 })
 }
 
-// DELETE /api/chat/groups/[id] — three modes: deleteGroup, leaveGroup, delete message
+// DELETE /api/chat/groups/[id] - three modes: deleteGroup, leaveGroup, delete message
 export async function DELETE(request: Request, { params }: Params) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

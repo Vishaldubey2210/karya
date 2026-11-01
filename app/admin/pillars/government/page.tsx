@@ -355,10 +355,10 @@ export default function GovernmentSaarthiPage() {
                       <span className="text-xs font-bold text-navy">{p.progress}%</span>
                     </div>
 
-                    {/* Coordination Board — Tasks for this project */}
+                    {/* Coordination Board - Tasks for this project */}
                     <div className="border-t border-slate-50 pt-3">
                       <div className="flex items-center justify-between mb-2">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase">Coordination Tasks {projTasks.length > 0 && `— ${done}/${projTasks.length}`}</p>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase">Coordination Tasks {projTasks.length > 0 && ` - ${done}/${projTasks.length}`}</p>
                         <button onClick={() => setSelectedProject(p)} className="text-[10px] text-blue-500 font-bold cursor-pointer hover:underline">+ Manage Tasks</button>
                       </div>
                       {projTasks.length > 0 && (
@@ -448,7 +448,7 @@ export default function GovernmentSaarthiPage() {
             <h4 className="font-bold text-navy mb-4">Log Revenue Payment</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={revForm.project_id} onChange={e => setRevForm(p => ({ ...p, project_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Select Project —</option>
+                <option value=""> - Select Project - </option>
                 {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
               </select>
               <input type="number" value={revForm.amount} onChange={e => setRevForm(p => ({ ...p, amount: e.target.value }))} placeholder="Amount (₹) *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -485,11 +485,11 @@ export default function GovernmentSaarthiPage() {
                 <tbody>
                   {revenue.map(r => (
                     <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50/60">
-                      <td className="px-4 py-3 text-navy font-medium">{projects.find(p => p.id === r.project_id)?.title || '—'}</td>
+                      <td className="px-4 py-3 text-navy font-medium">{projects.find(p => p.id === r.project_id)?.title || '-'}</td>
                       <td className="px-4 py-3 font-bold text-green-600">₹{r.amount?.toLocaleString('en-IN')}</td>
-                      <td className="px-4 py-3 text-slate-500">{r.invoice_ref || '—'}</td>
+                      <td className="px-4 py-3 text-slate-500">{r.invoice_ref || '-'}</td>
                       <td className="px-4 py-3 text-slate-500 capitalize">{r.payment_mode?.replace('_',' ')}</td>
-                      <td className="px-4 py-3 text-slate-400">{r.received_date ? new Date(r.received_date).toLocaleDateString('en-IN') : '—'}</td>
+                      <td className="px-4 py-3 text-slate-400">{r.received_date ? new Date(r.received_date).toLocaleDateString('en-IN') : '-'}</td>
                       <td className="px-4 py-3"><Badge status={r.status} /></td>
                     </tr>
                   ))}
@@ -507,11 +507,11 @@ export default function GovernmentSaarthiPage() {
             <h4 className="font-bold text-navy mb-4">📄 Log Bid / Proposal Submission</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={bidForm.project_id} onChange={e => setBidForm(p => ({ ...p, project_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Link to Project —</option>
+                <option value=""> - Link to Project - </option>
                 {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
               </select>
               <select value={bidForm.tender_id} onChange={e => setBidForm(p => ({ ...p, tender_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Link to Tender —</option>
+                <option value=""> - Link to Tender - </option>
                 {tenders.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}
               </select>
               <input value={bidForm.bid_ref} onChange={e => setBidForm(p => ({ ...p, bid_ref: e.target.value }))} placeholder="Bid Ref / ID" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -566,7 +566,7 @@ export default function GovernmentSaarthiPage() {
             <h4 className="font-bold text-navy mb-4">✅ Add Compliance Item</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={complianceForm.project_id} onChange={e => setComplianceForm(p => ({ ...p, project_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Select Project —</option>
+                <option value=""> - Select Project - </option>
                 {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
               </select>
               <input value={complianceForm.item} onChange={e => setComplianceForm(p => ({ ...p, item: e.target.value }))} placeholder="Compliance item *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -655,7 +655,7 @@ export default function GovernmentSaarthiPage() {
             <h4 className="font-bold text-navy mb-4">📜 Add MOU / Agreement</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={mouForm.client_id} onChange={e => setMouForm(p => ({ ...p, client_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                <option value="">— Link to Client —</option>
+                <option value=""> - Link to Client - </option>
                 {clients.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <input value={mouForm.title} onChange={e => setMouForm(p => ({ ...p, title: e.target.value }))} placeholder="MOU / Agreement title *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -725,7 +725,7 @@ export default function GovernmentSaarthiPage() {
       {tab === 'chat' && (
         <div className="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-sm">
           <span className="text-5xl block mb-4">💬</span>
-          <h3 className="font-bold text-navy font-heading text-lg mb-2">Direct Chat — Govt Saarthi Team</h3>
+          <h3 className="font-bold text-navy font-heading text-lg mb-2">Direct Chat - Govt Saarthi Team</h3>
           <p className="text-slate-500 text-sm mb-4">Connect directly with members of the Government Saarthi pillar through the internal messaging system.</p>
           <p className="text-xs text-slate-400 bg-slate-50 rounded-xl p-3">Use the 💬 chat icon in the top navigation bar to open the Direct Chat panel and message any team member from the Govt Saarthi pillar directly.</p>
         </div>

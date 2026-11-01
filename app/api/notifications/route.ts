@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — fetch current user's notifications
+// GET - fetch current user's notifications
 export async function GET(request: Request) {
   try {
     const user = await requireAuth()
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
   }
 }
 
-// PATCH — mark notifications as read
+// PATCH - mark notifications as read
 export async function PATCH(request: Request) {
   try {
     const user = await requireAuth()
@@ -56,7 +56,7 @@ export async function PATCH(request: Request) {
   }
 }
 
-// DELETE — clear all notifications for current user
+// DELETE - clear all notifications for current user
 export async function DELETE() {
   try {
     const user = await requireAuth()

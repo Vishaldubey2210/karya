@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireDepartment, requireRole, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — list all quotes (Finance admin + super admin)
+// GET - list all quotes (Finance admin + super admin)
 export async function GET() {
   try {
     await requireDepartment('finance')
@@ -28,7 +28,7 @@ export async function GET() {
   }
 }
 
-// POST — create a quote for a project
+// POST - create a quote for a project
 export async function POST(request: Request) {
   try {
     const user = await requireDepartment('finance')

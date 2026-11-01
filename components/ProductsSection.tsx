@@ -42,7 +42,7 @@ export default function ProductsSection() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-semibold mb-4">Explore</span>
           <h2 className="text-3xl lg:text-5xl font-bold text-navy font-heading">Browse All Services</h2>
-          <p className="mt-4 text-slate-500 max-w-2xl mx-auto">Scalable solutions for every need — search from our growing library of 1000+ services.</p>
+          <p className="mt-4 text-slate-500 max-w-2xl mx-auto">Scalable solutions for every need - search from our growing library of 1000+ services.</p>
         </motion.div>
 
         {/* Search + Filter */}

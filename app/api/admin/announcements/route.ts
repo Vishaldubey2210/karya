@@ -18,7 +18,7 @@ export async function GET() {
   return NextResponse.json({ announcements: data || [] })
 }
 
-// POST /api/admin/announcements — create
+// POST /api/admin/announcements - create
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin', 'board_member'].includes(user.role)) {

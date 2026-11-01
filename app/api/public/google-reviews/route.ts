@@ -20,7 +20,7 @@ export async function GET() {
           profile_photo_url: "https://lh3.googleusercontent.com/a/default-user=s128-c0x00000000-cc-rp-mo",
           rating: 5,
           relative_time_description: "3 months ago",
-          text: "Thanks for helping with my master's thesis! Great job — everything was well-organized and delivered strictly on time.",
+          text: "Thanks for helping with my master's thesis! Great job - everything was well-organized and delivered strictly on time.",
         },
         {
           author_name: "Priya Das",

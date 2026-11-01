@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET /api/projects/[id]/group-info — returns the 3 participants of a project group chat
+// GET /api/projects/[id]/group-info - returns the 3 participants of a project group chat
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireAuth()

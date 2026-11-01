@@ -1,15 +1,9 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/server'
 
 export async function GET() {
   try {
-    // Need service role key to bypass RLS if not public, but ratings table 
-    // might be public for reading. To be safe, we use the env vars properly.
-    // The public can read ratings? Let's check or use a server client with service role.
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
+    const supabase = await createClient()
 
     const { data: testimonials, error } = await supabase
       .from('ratings')
@@ -41,11 +35,11 @@ export async function GET() {
     // If not enough DB testimonials, we will supply some fallbacks dynamically.
     const fallbacks = [
       { text: 'My mentor accepted my thesis and everything is perfect! Karya Saarthi made it so easy.', name: 'Ashish', role: 'MBA Student', rating: 5 },
-      { text: 'Thanks for helping with my master\'s thesis! Great job — everything was well-organized.', name: 'Anshika', role: 'Research Scholar', rating: 5 },
+      { text: 'Thanks for helping with my master\'s thesis! Great job - everything was well-organized.', name: 'Anshika', role: 'Research Scholar', rating: 5 },
       { text: 'I really liked your work and would recommend to my friends for sure!', name: 'Shakshi', role: 'Business Owner', rating: 5 },
       { text: 'Best website development service I\'ve ever used. Clean code, modern design, great communication.', name: 'Rahul', role: 'Startup Founder', rating: 5 },
       { text: 'The logo design exceeded my expectations. Professional, creative, and delivered on time.', name: 'Priya', role: 'Small Business', rating: 5 },
-      { text: 'Outstanding resume writing service — got 3 interview calls within a week!', name: 'Amit', role: 'Job Seeker', rating: 5 },
+      { text: 'Outstanding resume writing service - got 3 interview calls within a week!', name: 'Amit', role: 'Job Seeker', rating: 5 },
     ]
 
     const finalTestimonials = formatted.length > 0 ? [...formatted, ...fallbacks].slice(0, Math.max(formatted.length, 6)) : fallbacks

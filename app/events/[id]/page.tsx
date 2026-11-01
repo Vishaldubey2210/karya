@@ -255,7 +255,7 @@ export default function EventDetailPage() {
                     className="w-full py-4 rounded-xl font-bold text-white text-sm cursor-pointer"
                     style={{ background: '#FF6B35', boxShadow: '0 4px 20px rgba(255,107,53,0.3)' }}
                   >
-                    🚀 Register Now {event.registration_fee > 0 ? `— ₹${event.registration_fee}` : '(Free)'}
+                    🚀 Register Now {event.registration_fee > 0 ? ` - ₹${event.registration_fee}` : '(Free)'}
                   </button>
                 ) : isPast ? (
                   <button disabled className="w-full py-4 rounded-xl font-bold text-slate-400 bg-slate-100 text-sm">
@@ -348,7 +348,7 @@ export default function EventDetailPage() {
                     <button type="submit" disabled={registering}
                       className="w-full py-3 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60 mt-2"
                       style={{ background: '#FF6B35' }}>
-                      {registering ? '⏳ Registering...' : `🚀 Confirm Registration${event.registration_fee > 0 ? ` — ₹${event.registration_fee}` : ''}`}
+                      {registering ? '⏳ Registering...' : `🚀 Confirm Registration${event.registration_fee > 0 ? ` - ₹${event.registration_fee}` : ''}`}
                     </button>
                     {event.registration_fee > 0 && (
                       <p className="text-xs text-slate-400 text-center">Payment link will be sent to your email after registration</p>

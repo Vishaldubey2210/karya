@@ -16,11 +16,11 @@ export default function SaarthiXpressHighlight() {
         {/* Ambient atmospheric background glows */}
         <div
           aria-hidden="true"
-          className="absolute -top-32 -right-32 w-[550px] h-[550px] bg-gradient-to-br from-amber-500/15 via-indigo-600/15 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute -top-32 -right-32 w-[550px] h-[550px] bg-gradient-to-br from-amber-500/15 via-[#0B2545]/15 to-transparent rounded-full blur-3xl pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-32 -left-32 w-[450px] h-[450px] bg-indigo-900/25 rounded-full blur-3xl pointer-events-none"
+          className="absolute -bottom-32 -left-32 w-[450px] h-[450px] bg-[#0B2545]/25 rounded-full blur-3xl pointer-events-none"
         />
 
         {/* Subtle dot overlay */}
@@ -53,7 +53,7 @@ export default function SaarthiXpressHighlight() {
                 style={{ color: '#ffffff' }}
               >
                 Working Against a Tight Deadline?{' '}
-                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-indigo-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-teal-300 bg-clip-text text-transparent">
                   Get Rapid Specialist Delivery.
                 </span>
               </h2>
@@ -69,7 +69,7 @@ export default function SaarthiXpressHighlight() {
                 <button
                   type="button"
                   onClick={() => setEstimateOpen(true)}
-                  className="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-indigo-600/30 cursor-pointer text-center flex items-center justify-center gap-2 group"
+                  className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-amber-500/25 cursor-pointer text-center flex items-center justify-center gap-2 group"
                 >
                   <span>Request Urgent Support</span>
                   <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
@@ -77,7 +77,7 @@ export default function SaarthiXpressHighlight() {
 
                 <Link
                   href="/saarthi-xpress"
-                  className="px-7 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
+                  className="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold border-2 border-white/80 hover:border-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center shadow-xs cursor-pointer"
                 >
                   View Eligible Express Services
                 </Link>
@@ -123,7 +123,7 @@ export default function SaarthiXpressHighlight() {
                     <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">Turnaround</p>
                   </div>
                   <div className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3 text-center">
-                    <p className="text-lg sm:text-xl font-bold text-indigo-400">&lt; 2h</p>
+                    <p className="text-lg sm:text-xl font-bold text-amber-400">&lt; 2h</p>
                     <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">Feasibility Check</p>
                   </div>
                   <div className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-3 text-center">

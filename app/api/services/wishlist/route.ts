@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/services/wishlist — get user's wishlist
+// GET /api/services/wishlist - get user's wishlist
 export async function GET() {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -17,7 +17,7 @@ export async function GET() {
   return NextResponse.json({ wishlist: data?.map(w => w.service_id) || [] })
 }
 
-// POST /api/services/wishlist — toggle wishlist
+// POST /api/services/wishlist - toggle wishlist
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

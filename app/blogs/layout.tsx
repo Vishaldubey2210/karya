@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Learn thesis writing, research, study abroad. Expert guides. Weekly updates. Read insights on academic writing, digital marketing, career growth from Karya Saarthi experts.',
   openGraph: {
     title: 'Project Success Guide & Educational Blog | Karya Saarthi',
-    description: 'Expert articles on thesis writing, SEO, web development, campus life, and career success — from the Karya Saarthi team.',
+    description: 'Expert articles on thesis writing, SEO, web development, campus life, and career success - from the Karya Saarthi team.',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   twitter: {

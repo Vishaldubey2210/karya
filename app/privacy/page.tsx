@@ -16,8 +16,8 @@ const sections = [
     groups: [
       { label: 'Personal Information', items: ['Name, email address, phone number, mailing address'] },
       { label: 'Academic Details', items: ['College/university name, course, subject, topic, submission deadline'] },
-      { label: 'Payment Information', items: ['Credit/debit card details and bank information — processed securely via PCI-DSS compliant gateways'] },
-      { label: 'Usage Data', items: ['Pages visited, time on site, click behavior — collected via Google Analytics'] },
+      { label: 'Payment Information', items: ['Credit/debit card details and bank information - processed securely via PCI-DSS compliant gateways'] },
+      { label: 'Usage Data', items: ['Pages visited, time on site, click behavior - collected via Google Analytics'] },
     ],
   },
   {
@@ -25,10 +25,10 @@ const sections = [
     icon: '🔧',
     title: '2. How We Use Your Information',
     bullets: [
-      'Service delivery — to contact you, manage assignments, and track project progress',
-      'Communication — updates, support responses, and opt-in marketing messages',
-      'Analytics — to improve website performance and understand user behavior',
-      'Legal compliance — GST filing, tax records, and regulatory requirements',
+      'Service delivery - to contact you, manage assignments, and track project progress',
+      'Communication - updates, support responses, and opt-in marketing messages',
+      'Analytics - to improve website performance and understand user behavior',
+      'Legal compliance - GST filing, tax records, and regulatory requirements',
     ],
   },
   {
@@ -37,7 +37,7 @@ const sections = [
     title: '3. Data Security',
     bullets: [
       'All pages are served over HTTPS with SSL/TLS encryption',
-      'Payment data is processed via PCI DSS-compliant payment gateways — we never store card details',
+      'Payment data is processed via PCI DSS-compliant payment gateways - we never store card details',
       'Passwords are hashed using bcrypt and are never stored in plain text',
       'Data access is restricted to authorized personnel only, under NDA',
     ],
@@ -48,9 +48,9 @@ const sections = [
     title: '4. Cookies',
     content: 'We use cookies to enhance your experience on our website.',
     bullets: [
-      'Session cookies — for login state and user preferences',
-      'Analytics cookies — Google Analytics to understand site traffic',
-      'Third-party cookies — Facebook Pixel for retargeting ads',
+      'Session cookies - for login state and user preferences',
+      'Analytics cookies - Google Analytics to understand site traffic',
+      'Third-party cookies - Facebook Pixel for retargeting ads',
       'You can disable cookies in your browser settings; some features may not work as intended',
     ],
   },
@@ -60,8 +60,8 @@ const sections = [
     title: '5. Third-Party Sharing',
     content: 'We do NOT sell your data. We share information only when necessary:',
     bullets: [
-      'Payment gateways (Razorpay, Stripe) — to process transactions securely',
-      'Email service providers — to send order updates and support emails',
+      'Payment gateways (Razorpay, Stripe) - to process transactions securely',
+      'Email service providers - to send order updates and support emails',
       'These partners have their own independent privacy policies',
     ],
     note: 'We will never sell, rent, or trade your personal data to any third party for marketing purposes.',
@@ -71,11 +71,11 @@ const sections = [
     icon: '✅',
     title: '6. Your Rights',
     bullets: [
-      'Right to access — request a copy of all personal data we hold about you',
-      'Right to deletion — we will delete your data within 30 days of a valid request',
-      'Right to opt-out — unsubscribe from marketing emails at any time via the unsubscribe link',
-      'Right to correction — request correction of inaccurate or incomplete data',
-      'GDPR compliant — we honor all rights under the General Data Protection Regulation',
+      'Right to access - request a copy of all personal data we hold about you',
+      'Right to deletion - we will delete your data within 30 days of a valid request',
+      'Right to opt-out - unsubscribe from marketing emails at any time via the unsubscribe link',
+      'Right to correction - request correction of inaccurate or incomplete data',
+      'GDPR compliant - we honor all rights under the General Data Protection Regulation',
     ],
   },
   {
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: 72, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
+      <main style={{ paddingTop: 168, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
 
         {/* Hero */}
         <section style={{ backgroundColor: 'var(--color-surface-1)', borderBottom: '1px solid var(--color-hairline-soft)', padding: '60px 32px 64px', textAlign: 'center' }}>

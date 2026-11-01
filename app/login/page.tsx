@@ -85,11 +85,11 @@ function LoginContent() {
         {/* Ambient atmospheric radial glows */}
         <div
           aria-hidden="true"
-          className="absolute -top-32 -left-32 w-[550px] h-[550px] bg-gradient-to-br from-indigo-600/25 via-purple-600/20 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute -top-32 -left-32 w-[550px] h-[550px] bg-gradient-to-br from-teal-600/20 via-sky-600/15 to-transparent rounded-full blur-3xl pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-32 -right-32 w-[450px] h-[450px] bg-gradient-to-tl from-amber-500/15 via-indigo-600/15 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute -bottom-32 -right-32 w-[450px] h-[450px] bg-gradient-to-tl from-amber-500/15 via-teal-600/15 to-transparent rounded-full blur-3xl pointer-events-none"
         />
 
         {/* Dot pattern background */}
@@ -137,10 +137,10 @@ function LoginContent() {
         {/* Center Content: Headline & Technical Workspace Showcase Card */}
         <div className="relative z-10 my-auto py-8 max-w-xl">
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 text-xs font-semibold mb-6 shadow-xs backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-teal-500/40 text-teal-300 text-xs font-semibold mb-6 shadow-xs backdrop-blur-md">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
             </span>
             <span>{cfg ? `${cfg.icon} ${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
           </div>
@@ -154,7 +154,7 @@ function LoginContent() {
             ) : (
               <>
                 Manage Your Projects with{' '}
-                <span className="bg-gradient-to-r from-indigo-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-teal-400 via-sky-300 to-amber-300 bg-clip-text text-transparent">
                   Complete Clarity.
                 </span>
               </>
@@ -163,7 +163,7 @@ function LoginContent() {
 
           <p className="text-sm xl:text-base text-slate-300 leading-relaxed mb-8 font-normal" style={{ color: '#cbd5e1' }}>
             {cfg ? (
-              `${cfg.subtitle} — sign in to access your Saarthi dashboard.`
+              `${cfg.subtitle} - sign in to access your Saarthi dashboard.`
             ) : (
               'Sign in to track real-time milestone progress, inspect verified deliverables, and collaborate directly with vetted domain specialists.'
             )}
@@ -194,12 +194,12 @@ function LoginContent() {
                 <span className="text-[11px] text-emerald-400 font-semibold">Approved</span>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-800/60">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-teal-950/40 border border-teal-800/60">
                 <div className="flex items-center gap-2">
-                  <span className="text-indigo-400 font-bold animate-pulse">⚡</span>
+                  <span className="text-teal-400 font-bold animate-pulse">⚡</span>
                   <span className="text-white font-medium">2. Implementation & Code Quality Audit</span>
                 </div>
-                <span className="text-[11px] text-indigo-300 font-semibold">In Sprint</span>
+                <span className="text-[11px] text-teal-300 font-semibold">In Sprint</span>
               </div>
 
               <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-950/40 border border-slate-800/50 opacity-80">
@@ -214,10 +214,10 @@ function LoginContent() {
             {/* Progress meter */}
             <div className="mt-4 pt-3 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
               <span>Overall Deliverable Completion</span>
-              <span className="font-bold text-indigo-300">75% Complete</span>
+              <span className="font-bold text-teal-300">75% Complete</span>
             </div>
             <div className="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-indigo-500 via-indigo-400 to-amber-400 rounded-full w-[75%]" />
+              <div className="h-full bg-gradient-to-r from-teal-500 via-teal-400 to-amber-400 rounded-full w-[75%]" />
             </div>
           </div>
 
@@ -257,7 +257,7 @@ function LoginContent() {
               <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={28} height={28} />
               <span className="font-bold text-sm text-slate-900">Karya Saarthi</span>
             </Link>
-            <Link href="/" className="text-xs font-semibold text-indigo-600">
+            <Link href="/" className="text-xs font-semibold text-[#0E9E83]">
               ← Home
             </Link>
           </div>
@@ -274,14 +274,14 @@ function LoginContent() {
               Don&apos;t have an account?{' '}
               <Link
                 href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-                className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline"
+                className="text-[#0E9E83] hover:text-[#0B856E] font-semibold hover:underline"
               >
                 Create one for free →
               </Link>
             </p>
             <p className="text-xs text-slate-500 mt-2">
               Applying as a Specialist?{' '}
-              <Link href="/vendor-apply" className="text-indigo-600 hover:underline font-semibold">
+              <Link href="/vendor-apply" className="text-[#0E9E83] hover:underline font-semibold">
                 Complete Expert Application →
               </Link>
             </p>
@@ -327,7 +327,7 @@ function LoginContent() {
                   autoFocus
                   placeholder="name@example.com"
                   autoComplete="email"
-                  className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all bg-white"
+                  className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-[#0E9E83] transition-all bg-white"
                 />
               </div>
             </div>
@@ -343,7 +343,7 @@ function LoginContent() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                  className="text-xs font-medium text-[#0E9E83] hover:text-[#0B856E] hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -359,7 +359,7 @@ function LoginContent() {
                   required
                   placeholder="Enter your password"
                   autoComplete="current-password"
-                  className="w-full pl-9 pr-11 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all bg-white"
+                  className="w-full pl-9 pr-11 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-[#0E9E83] transition-all bg-white"
                 />
                 <button
                   type="button"
@@ -377,7 +377,7 @@ function LoginContent() {
                 <input
                   type="checkbox"
                   name="remember"
-                  className="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                  className="w-4 h-4 rounded text-[#0E9E83] border-slate-300 focus:ring-[#0E9E83]"
                 />
                 <span className="text-xs text-slate-600 font-medium">Remember me on this device</span>
               </label>
@@ -386,7 +386,7 @@ function LoginContent() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md hover:shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-sm shadow-md hover:shadow-slate-900/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -446,7 +446,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-white flex items-center justify-center">
-          <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-teal-200 border-t-[#0E9E83] rounded-full animate-spin" />
         </div>
       }
     >

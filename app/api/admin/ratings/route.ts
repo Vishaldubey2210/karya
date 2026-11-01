@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireRole, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 
-// GET — list all ratings (admin moderation)
+// GET - list all ratings (admin moderation)
 export async function GET() {
   try {
     await requireRole('super_admin', 'admin')
@@ -27,7 +27,7 @@ export async function GET() {
   }
 }
 
-// DELETE — remove a rating (admin moderation)
+// DELETE - remove a rating (admin moderation)
 export async function DELETE(request: Request) {
   try {
     await requireRole('super_admin', 'admin')

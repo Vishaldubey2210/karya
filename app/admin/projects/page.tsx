@@ -184,7 +184,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
         {/* Header */}
         <div className="sticky top-0 bg-[var(--color-surface-1)] border-b border-[var(--color-hairline-soft)] px-6 py-4 flex items-center justify-between z-10">
           <div>
-            <h2 className="font-bold text-[var(--color-ink)] text-lg font-heading">#{project.id} — {project.service_type}</h2>
+            <h2 className="font-bold text-[var(--color-ink)] text-lg font-heading">#{project.id} - {project.service_type}</h2>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: STATUS_CFG[project.status]?.bg, color: STATUS_CFG[project.status]?.color }}>
                 {STATUS_CFG[project.status]?.icon} {STATUS_CFG[project.status]?.label}
@@ -199,14 +199,14 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
         {/* Project info */}
         <div className="px-6 pt-5 pb-3 bg-[var(--color-surface-2)] border-b border-[var(--color-hairline-soft)]">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-            <div><p className="text-[10px] text-[var(--color-ink-muted)] uppercase font-bold mb-0.5">Client</p><p className="font-semibold text-[var(--color-ink)] mt-1.5">{project.client?.fullname || '—'}</p></div>
+            <div><p className="text-[10px] text-[var(--color-ink-muted)] uppercase font-bold mb-0.5">Client</p><p className="font-semibold text-[var(--color-ink)] mt-1.5">{project.client?.fullname || '-'}</p></div>
             <div>
               <p className="text-[10px] text-[var(--color-ink-muted)] uppercase font-bold mb-0.5">Assignee (Vendor)</p>
               <select value={project.vendor?.id || ''} onChange={e => {
                 const assigned_to = e.target.value ? Number(e.target.value) : null
                 updateProject(project.id, { assigned_to })
               }} className="font-semibold text-[var(--color-ink)] bg-transparent outline-none cursor-pointer w-full text-sm py-1 border-b border-transparent focus:border-slate-300">
-                <option value="">— Unassigned —</option>
+                <option value=""> - Unassigned - </option>
                 {team.map(m => <option key={m.id} value={m.id}>{m.fullname}</option>)}
               </select>
             </div>
@@ -219,7 +219,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                   onChange={e => setDraftBudget(e.target.value)}
                   onBlur={() => updateProject(project.id, { budget: draftBudget ? Number(draftBudget) : null })}
                   className="font-semibold text-[var(--color-ink)] bg-transparent outline-none border-b border-transparent focus:border-slate-300 w-full text-sm py-1 appearance-none"
-                  placeholder="—"
+                  placeholder='-'
                 />
               </div>
             </div>
@@ -232,7 +232,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                    onChange={e => setDraftVendorPrice(e.target.value)}
                    onBlur={() => updateProject(project.id, { vendor_price: draftVendorPrice ? Number(draftVendorPrice) : null })}
                    className="font-semibold text-accent bg-transparent outline-none border-b border-transparent focus:border-slate-300 w-full text-sm py-1 appearance-none"
-                   placeholder="—"
+                   placeholder='-'
                  />
                </div>
             </div>
@@ -391,7 +391,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                 <div className="space-y-3">
                   <div className="flex justify-between p-3 bg-[var(--color-surface-1)] rounded-xl border border-[var(--color-hairline-soft)]">
                     <span className="text-sm text-[var(--color-ink-muted)]">Budget</span>
-                    <span className="text-sm font-bold text-[var(--color-ink)]">{project.budget ? `₹${Number(project.budget).toLocaleString('en-IN')}` : '—'}</span>
+                    <span className="text-sm font-bold text-[var(--color-ink)]">{project.budget ? `₹${Number(project.budget).toLocaleString('en-IN')}` : '-'}</span>
                   </div>
                   <div className="flex justify-between p-3 bg-[var(--color-surface-1)] rounded-xl border border-[var(--color-hairline-soft)]">
                     <span className="text-sm text-[var(--color-ink-muted)]">Invoice Status</span>
@@ -468,7 +468,7 @@ function GanttView({ projects }: { projects: Project[] }) {
             <div key={p.id} className="flex items-center gap-2">
               <div className="w-40 min-w-0">
                 <p className="text-xs font-semibold text-[var(--color-ink)] truncate">{p.service_type}</p>
-                <p className="text-[10px] text-[var(--color-ink-muted)] truncate">{p.client?.fullname || '—'}</p>
+                <p className="text-[10px] text-[var(--color-ink-muted)] truncate">{p.client?.fullname || '-'}</p>
               </div>
               <div className="flex-1 relative h-7 bg-[var(--color-surface-2)] rounded-full overflow-hidden">
                 <motion.div initial={{ width: 0, x: `${left}%` }} animate={{ width: `${width}%`, x: `${left}%` }} transition={{ duration: 0.8 }}
@@ -670,25 +670,25 @@ export default function ProjectManagerPage() {
                             <button onClick={() => setContactCard({ person: p.client!, label: 'Client' })} className="text-left cursor-pointer group">
                               <p className="font-medium text-[var(--color-ink)] group-hover:text-accent transition-colors truncate max-w-[100px]">{p.client.fullname}</p>
                             </button>
-                          ) : <span className="text-[var(--color-hairline)]">—</span>}
+                          ) : <span className="text-[var(--color-hairline)]"> - </span>}
                         </td>
                         <td className="px-3 py-3">
                           <select value={p.vendor?.id || ''} onChange={e => {
                             const assigned_to = e.target.value ? Number(e.target.value) : null
                             updateProject(p.id, { assigned_to })
                           }} className="w-full text-xs font-medium text-[var(--color-ink)] bg-transparent outline-none cursor-pointer">
-                            <option value="">— Unassigned —</option>
+                            <option value=""> - Unassigned - </option>
                             {team.map(m => <option key={m.id} value={m.id}>{m.fullname}</option>)}
                           </select>
                         </td>
-                        <td className="px-3 py-3 font-semibold text-[var(--color-ink)]">{p.budget ? `₹${(Number(p.budget) / 1000).toFixed(0)}K` : '—'}</td>
+                        <td className="px-3 py-3 font-semibold text-[var(--color-ink)]">{p.budget ? `₹${(Number(p.budget) / 1000).toFixed(0)}K` : '-'}</td>
                         <td className="px-3 py-3">
                           <span className="px-2 py-1 rounded-full text-[10px] font-bold whitespace-nowrap" style={{ background: STATUS_CFG[p.status]?.bg, color: STATUS_CFG[p.status]?.color }}>
                             {STATUS_CFG[p.status]?.icon} {STATUS_CFG[p.status]?.label}
                           </span>
                         </td>
                         <td className="px-3 py-3 capitalize" style={{ color: PRIORITY_COLOR[p.priority || 'medium'] }}>● {p.priority || 'medium'}</td>
-                        <td className="px-3 py-3 text-[var(--color-ink-muted)]">{p.deadline ? fmtDeadline(p.deadline) : '—'}</td>
+                        <td className="px-3 py-3 text-[var(--color-ink-muted)]">{p.deadline ? fmtDeadline(p.deadline) : '-'}</td>
                         <td className="px-3 py-3">{p.is_escalated && <span title="Escalated" className="text-base">🚨</span>}</td>
                         <td className="px-3 py-3">
                           {updatingId === p.id ? (
@@ -726,7 +726,7 @@ export default function ProjectManagerPage() {
                   placeholder="Client User ID *" className="w-full px-3 py-2.5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface-2)] text-sm focus:outline-none focus:border-[var(--color-hairline)]" />
                 <select value={form.assigned_to} onChange={e => setForm(p => ({ ...p, assigned_to: e.target.value }))}
                   className="w-full px-3 py-2.5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface-2)] text-sm focus:outline-none">
-                  <option value="">— Assign to (optional) —</option>
+                  <option value=""> - Assign to (optional) - </option>
                   {team.map(m => <option key={m.id} value={m.id}>{m.fullname}</option>)}
                 </select>
                 <div className="grid grid-cols-2 gap-3">

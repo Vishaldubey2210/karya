@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
-import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/chat/groups — list group chats the user is a member of
+// GET /api/chat/groups - list group chats the user is a member of
 export async function GET() {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -29,7 +28,7 @@ export async function GET() {
   return NextResponse.json({ groups, _debugError: error?.message })
 }
 
-// POST /api/chat/groups — create group
+// POST /api/chat/groups - create group
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -39,11 +38,8 @@ export async function POST(request: Request) {
   const { name, description, type = 'general', member_ids = [] } = await request.json()
   if (!name) return NextResponse.json({ error: 'name required' }, { status: 400 })
 
-  // Use Service Role to bypass RLS since route is protected
-  const supabaseAdmin = createSupabaseClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
+  // Use server client to create group
+  const supabaseAdmin = await createClient()
   
   // Clean payload. Undefined description won't crash, but empty string on a non-existent column might
   const insertPayload: any = { name, type, created_by: user.userId }

@@ -1,10 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useCurrency } from '@/context/CurrencyContext'
 
 interface EstimateModalProps {
   isOpen: boolean
   onClose: () => void
+  preselectedService?: string
 }
 
 const SERVICE_OPTIONS = [
@@ -22,18 +24,33 @@ const TIMELINE_OPTIONS = [
 ]
 
 const CURRENCIES = [
-  { code: 'USD', symbol: '$', label: 'USD ($)' },
-  { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-  { code: 'CAD', symbol: 'C$', label: 'CAD (C$)' },
-  { code: 'AUD', symbol: 'A$', label: 'AUD (A$)' },
-  { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-  { code: 'INR', symbol: '₹', label: 'INR (₹)' },
+  { code: 'INR', symbol: '₹', label: '🇮🇳 INR (₹) - Indian Rupee' },
+  { code: 'USD', symbol: '$', label: '🇺🇸 USD ($) - US Dollar' },
+  { code: 'GBP', symbol: '£', label: '🇬🇧 GBP (£) - British Pound' },
+  { code: 'EUR', symbol: '€', label: '🇪🇺 EUR (€) - Euro' },
+  { code: 'CAD', symbol: 'C$', label: '🇨🇦 CAD (C$) - Canadian Dollar' },
+  { code: 'AUD', symbol: 'A$', label: '🇦🇺 AUD (A$) - Australian Dollar' },
+  { code: 'AED', symbol: 'AED', label: '🇦🇪 AED - UAE Dirham' },
+  { code: 'SAR', symbol: 'SAR', label: '🇸🇦 SAR - Saudi Riyal' },
+  { code: 'SGD', symbol: 'S$', label: '🇸🇬 SGD (S$) - Singapore Dollar' },
+  { code: 'JPY', symbol: '¥', label: '🇯🇵 JPY (¥) - Japanese Yen' },
 ]
 
-export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
+export default function EstimateModal({ isOpen, onClose, preselectedService }: EstimateModalProps) {
+  const { currencyCode, setCurrency: setGlobalCurrency } = useCurrency()
   const [service, setService] = useState('software')
   const [timeline, setTimeline] = useState('1 to 2 weeks')
-  const [currency, setCurrency] = useState('USD')
+  const [currency, setCurrency] = useState(currencyCode || 'USD')
+
+  useEffect(() => {
+    if (preselectedService) {
+      setService(preselectedService)
+    }
+  }, [preselectedService, isOpen])
+
+  useEffect(() => {
+    if (currencyCode) setCurrency(currencyCode)
+  }, [currencyCode])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -129,7 +146,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
             </div>
             <button
               onClick={handleReset}
-              className="px-6 py-2.5 rounded-full bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#0B2545] text-white font-medium text-sm hover:bg-[#13315C] transition-colors"
             >
               Done
             </button>
@@ -137,7 +154,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <span className="text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
                 Custom Quote & Feasibility
               </span>
               <h3 id="estimate-modal-title" className="text-2xl font-bold text-slate-900 mt-2">
@@ -166,7 +183,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                     onClick={() => setService(opt.id)}
                     className={`text-left p-3 rounded-xl border text-xs transition-all ${
                       service === opt.id
-                        ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-600'
+                        ? 'border-[#0E9E83] bg-teal-50/60 ring-1 ring-[#0E9E83]'
                         : 'border-slate-200 hover:border-slate-300 bg-white'
                     }`}
                   >
@@ -185,7 +202,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 <select
                   value={timeline}
                   onChange={e => setTimeline(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 >
                   {TIMELINE_OPTIONS.map(t => (
                     <option key={t} value={t}>{t}</option>
@@ -199,8 +216,11 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 </label>
                 <select
                   value={currency}
-                  onChange={e => setCurrency(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  onChange={e => {
+                    setCurrency(e.target.value)
+                    setGlobalCurrency(e.target.value)
+                  }}
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 >
                   {CURRENCIES.map(c => (
                     <option key={c.code} value={c.code}>{c.label}</option>
@@ -220,7 +240,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                   placeholder="e.g. Alex Morgan"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 />
               </div>
 
@@ -234,7 +254,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                   placeholder="alex@example.com"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 />
               </div>
             </div>
@@ -248,7 +268,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 placeholder="+1 (555) 000-0000 or +91 98765 43210"
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
               />
             </div>
 
@@ -262,7 +282,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 placeholder="Briefly describe your objectives, technical requirements, deliverables, or academic guidelines..."
                 value={details}
                 onChange={e => setDetails(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
               />
             </div>
 
@@ -281,7 +301,7 @@ export default function EstimateModal({ isOpen, onClose }: EstimateModalProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold hover:bg-[#13315C] transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Calculating...' : 'Submit Request'}
                 </button>

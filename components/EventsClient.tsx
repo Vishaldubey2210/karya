@@ -22,10 +22,10 @@ interface Event {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; label: string; color: string; bg: string; grad: string }> = {
-  podcast:   { icon: '🎙️', label: 'Podcast',   color: '#8B5CF6', bg: '#EDE9FE', grad: 'from-violet-600 to-purple-800' },
+  podcast:   { icon: '🎙️', label: 'Podcast',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-[#0B2545] to-[#13315C]' },
   hackathon: { icon: '💻', label: 'Hackathon', color: '#FF6B35', bg: '#FFF0EB', grad: 'from-orange-500 to-red-700' },
   seminar:   { icon: '🎓', label: 'Seminar',   color: '#10B981', bg: '#D1FAE5', grad: 'from-emerald-500 to-teal-700' },
-  webinar:   { icon: '🌐', label: 'Webinar',   color: '#3B82F6', bg: '#DBEAFE', grad: 'from-blue-500 to-indigo-700' },
+  webinar:   { icon: '🌐', label: 'Webinar',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-blue-600 to-[#0B2545]' },
   workshop:  { icon: '🔧', label: 'Workshop',  color: '#F59E0B', bg: '#FEF3C7', grad: 'from-amber-500 to-orange-700' },
   other:     { icon: '🎉', label: 'Event',     color: '#6B7280', bg: '#F3F4F6', grad: 'from-slate-500 to-slate-700' },
 }
@@ -77,7 +77,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
   )
 
   return (
-    <div className="min-h-screen bg-[var(--color-canvas)] pt-20">
+    <div className="min-h-screen bg-[var(--color-canvas)] pt-36 sm:pt-40 md:pt-44 lg:pt-48">
 
       {/* ── Hero ── */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1B3A6B 60%, #1e3a5f 100%)' }}>
@@ -93,7 +93,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
               Learn, Compete &amp; <span style={{ color: '#FF6B35' }}>Grow</span>
             </h1>
             <p className="text-white/50 max-w-2xl mx-auto text-lg">
-              Podcasts, hackathons, seminars, webinars &amp; workshops — curated for your success
+              Podcasts, hackathons, seminars, webinars &amp; workshops - curated for your success
             </p>
           </motion.div>
 
@@ -156,7 +156,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90"
                     style={{ background: '#FF6B35' }}>
-                    🚀 Register Now {featured.registration_fee > 0 ? `— ₹${featured.registration_fee}` : '(Free)'}
+                    🚀 Register Now {featured.registration_fee > 0 ? ` - ₹${featured.registration_fee}` : '(Free)'}
                   </Link>
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-white/60 text-sm hover:text-white transition-colors">

@@ -268,7 +268,7 @@ export default function InvoicesPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-500">
-                      {inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '—'}
+                      {inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-400">{new Date(inv.created_at).toLocaleDateString('en-IN')}</td>
                     <td className="px-4 py-3">

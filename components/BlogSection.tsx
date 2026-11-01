@@ -56,7 +56,7 @@ export default function BlogSection() {
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full">
               Editorial & Engineering Insights
             </span>
             <h2
@@ -75,7 +75,7 @@ export default function BlogSection() {
 
           <Link
             href="/blogs"
-            className="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+            className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-800 font-semibold flex items-center gap-1"
           >
             <span>View All Articles</span>
             <span aria-hidden="true">→</span>
@@ -88,11 +88,11 @@ export default function BlogSection() {
             <div className="w-full lg:w-[58%] flex">
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-indigo-50/30 hover:to-indigo-50/50 rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 rounded-2xl border border-slate-200/90 hover:border-[#0E9E83] p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full shadow-2xs">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full shadow-2xs">
                       {featured.category.name}
                     </span>
                     <span className="text-xs text-slate-400 font-medium">
@@ -101,7 +101,7 @@ export default function BlogSection() {
                   </div>
 
                   <h3
-                    className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 group-hover:text-indigo-600 transition-colors duration-200 leading-snug"
+                    className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 group-hover:text-[#0B2545] transition-colors duration-200 leading-snug"
                     style={{ color: '#0f172a' }}
                   >
                     {featured.title}
@@ -117,7 +117,7 @@ export default function BlogSection() {
 
                 <div className="pt-6 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-full bg-[#0B2545] text-white font-bold flex items-center justify-center text-xs shadow-xs group-hover:scale-105 transition-transform">
                       {featured.author.fullname.charAt(0)}
                     </div>
                     <span
@@ -128,7 +128,7 @@ export default function BlogSection() {
                     </span>
                   </div>
 
-                  <span className="font-semibold text-indigo-600 group-hover:text-indigo-700 flex items-center gap-1.5 transition-colors">
+                  <span className="font-semibold text-[#0E9E83] group-hover:text-[#0B826B] flex items-center gap-1.5 transition-colors">
                     <span>Read Full Article</span>
                     <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                   </span>
@@ -143,11 +143,11 @@ export default function BlogSection() {
               <Link
                 key={post.id}
                 href={`/blogs/${post.slug}`}
-                className="group w-full bg-white hover:bg-slate-50/90 rounded-2xl border border-slate-200/90 hover:border-indigo-200 p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
+                className="group w-full bg-white hover:bg-slate-50/90 rounded-2xl border border-slate-200/90 hover:border-[#0E9E83] p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
               >
                 <div>
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
                       {post.category.name}
                     </span>
                     <span className="text-[11px] text-slate-400">
@@ -156,7 +156,7 @@ export default function BlogSection() {
                   </div>
 
                   <h4
-                    className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors duration-200 line-clamp-2 leading-snug mb-2"
+                    className="text-base font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors duration-200 line-clamp-2 leading-snug mb-2"
                     style={{ color: '#0f172a' }}
                   >
                     {post.title}
@@ -172,7 +172,7 @@ export default function BlogSection() {
 
                 <div className="pt-3.5 mt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                   <span style={{ color: '#64748b' }}>{post.author.fullname}</span>
-                  <span className="text-indigo-600 font-semibold flex items-center gap-1">
+                  <span className="text-[#0E9E83] font-semibold flex items-center gap-1">
                     <span>Read</span>
                     <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                   </span>

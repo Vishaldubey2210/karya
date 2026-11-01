@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/newsletter/subscribers — Admin only: list all newsletter subscribers
+// GET /api/newsletter/subscribers - Admin only: list all newsletter subscribers
 export async function GET(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ subscribers: data || [], total: count || 0, page, limit })
 }
 
-// PATCH /api/newsletter/subscribers — update subscriber status (unsubscribe)
+// PATCH /api/newsletter/subscribers - update subscriber status (unsubscribe)
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -57,7 +57,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-// DELETE /api/newsletter/subscribers — hard delete a subscriber
+// DELETE /api/newsletter/subscribers - hard delete a subscriber
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

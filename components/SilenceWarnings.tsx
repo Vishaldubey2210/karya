@@ -25,7 +25,7 @@ export default function SilenceWarnings() {
     // Silence non-critical error-level messages
     console.error = (...args) => {
       if (typeof args[0] === 'string' && (
-        // WebGL context loss is a browser resource management event — not a real error
+        // WebGL context loss is a browser resource management event - not a real error
         args[0].includes('THREE.WebGLRenderer: Context Lost') ||
         args[0].includes('WebGL context') ||
         // Supabase real-time channel errors (transient reconnections)

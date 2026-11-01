@@ -1,0 +1,4802 @@
+[
+  {
+    "sNo": 1,
+    "title": "AI Chatbot Development",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 2,
+    "title": "Generative AI Content Creation",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 3,
+    "title": "Large Language Model (LLM) Fine-Tuning",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 4,
+    "title": "AI-Powered Automation & Workflow",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 5,
+    "title": "Machine Learning Model Development",
+    "priceStr": "₹ 20,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 6,
+    "title": "Deep Learning Neural Networks",
+    "priceStr": "₹ 30,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 7,
+    "title": "Natural Language Processing (NLP) Projects",
+    "priceStr": "₹ 25,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 8,
+    "title": "Computer Vision & Image Recognition",
+    "priceStr": "₹ 25,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 9,
+    "title": "AI-Powered Data Analytics & Insights",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 10,
+    "title": "Reinforcement Learning Projects",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 11,
+    "title": "AI Agents & Autonomous Systems",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 12,
+    "title": "Prompt Engineering Services",
+    "priceStr": "₹ 3,000 - ₹25,000"
+  },
+  {
+    "sNo": 13,
+    "title": "AI Content Moderation Systems",
+    "priceStr": "₹ 20,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 14,
+    "title": "AI-Powered Recommendation Engines",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 15,
+    "title": "AI-Driven Sentiment Analysis",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 16,
+    "title": "Predictive Analytics with AI",
+    "priceStr": "₹ 20,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 17,
+    "title": "Time Series Forecasting with AI",
+    "priceStr": "₹ 15,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 18,
+    "title": "Anomaly Detection Systems",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 19,
+    "title": "AI-Powered Fraud Detection",
+    "priceStr": "₹ 50,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 20,
+    "title": "AI-Driven Customer Support Bots |",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 21,
+    "title": "AI-Powered Resume Screening Systems",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 22,
+    "title": "AI-Powered Medical Diagnosis Support",
+    "priceStr": "₹ 75,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 23,
+    "title": "AI-Driven Drug Discovery Support",
+    "priceStr": "₹ 1,00,000 - ₹25,00,000"
+  },
+  {
+    "sNo": 24,
+    "title": "AI-Powered Legal Document Analysis",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 25,
+    "title": "AI-Powered Financial Trading Bots",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 26,
+    "title": "AI-Powered Portfolio Management",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 27,
+    "title": "AI-Powered Supply Chain Optimization",
+    "priceStr": "₹ 50,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 28,
+    "title": "AI-Powered Logistics & Route Optimization",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 29,
+    "title": "AI-Powered Inventory Management",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 30,
+    "title": "AI-Powered Demand Forecasting",
+    "priceStr": "₹ 25,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 31,
+    "title": "AI-Powered Pricing Optimization",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 32,
+    "title": "AI-Powered Dynamic Pricing Models",
+    "priceStr": "₹ 35,000 - ₹7,00,000"
+  },
+  {
+    "sNo": 33,
+    "title": "AI-Powered Customer Segmentation",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 34,
+    "title": "AI-Powered Churn Prediction",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 35,
+    "title": "AI-Powered Lead Scoring",
+    "priceStr": "₹ 15,000 - ₹2,50,000"
+  },
+  {
+    "sNo": 36,
+    "title": "AI-Powered Sales Forecasting",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 37,
+    "title": "AI-Powered Marketing Attribution",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 38,
+    "title": "AI-Powered Ad Targeting Optimization",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 39,
+    "title": "AI-Powered Social Media Analytics",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 40,
+    "title": "AI-Powered Content Personalization",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 41,
+    "title": "AI-Powered Email Marketing Automation",
+    "priceStr": "₹ 15,000 - ₹2,50,000"
+  },
+  {
+    "sNo": 42,
+    "title": "AI-Powered Voice Assistants Development",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 43,
+    "title": "AI-Powered Speech-to-Text Systems |",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 44,
+    "title": "AI-Powered Text-to-Speech Systems",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 45,
+    "title": "AI-Powered Image Generation (DALL-E, Stable Diffusion)",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 46,
+    "title": "AI-Powered Video Generation & Editing",
+    "priceStr": "₹ 10,000 - ₹80,000"
+  },
+  {
+    "sNo": 47,
+    "title": "AI-Powered Music Generation",
+    "priceStr": "₹ 5,000 - ₹40,000"
+  },
+  {
+    "sNo": 48,
+    "title": "AI-Powered Code Generation & Review",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 49,
+    "title": "AI-Powered Testing & QA Automation",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 50,
+    "title": "AI-Powered DevOps Automation",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 51,
+    "title": "Explainable AI (XAI) Projects",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 52,
+    "title": "Responsible AI & Ethics Frameworks",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 53,
+    "title": "AI Bias Detection & Mitigation",
+    "priceStr": "₹ 35,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 54,
+    "title": "AI Model Interpretability",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 55,
+    "title": "AI Model Monitoring & Maintenance",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 56,
+    "title": "MLOps Pipeline Development",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 57,
+    "title": "AI Model Deployment (Cloud/Edge)",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 58,
+    "title": "Federated Learning Projects",
+    "priceStr": "₹ 60,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 59,
+    "title": "Transfer Learning Projects",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 60,
+    "title": "Semi-Supervised Learning Projects",
+    "priceStr": "₹ 25,000 - ₹3,50,000"
+  },
+  {
+    "sNo": 61,
+    "title": "Unsupervised Learning Projects",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 62,
+    "title": "Self-Supervised Learning Projects",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 63,
+    "title": "Meta-Learning Projects",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 64,
+    "title": "Few-Shot Learning Projects",
+    "priceStr": "₹ 35,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 65,
+    "title": "Zero-Shot Learning Projects",
+    "priceStr": "₹ 35,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 66,
+    "title": "Graph Neural Network Projects |",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 67,
+    "title": "Transformer Architecture Projects",
+    "priceStr": "₹ 35,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 68,
+    "title": "Attention Mechanism Projects",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 69,
+    "title": "BERT & RoBERTa Fine-Tuning",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 70,
+    "title": "GPT Model Fine-Tuning",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 71,
+    "title": "Open-Source LLM Implementation (LLaMA, Mistral)",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 72,
+    "title": "Retrieval-Augmented Generation (RAG) Systems",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 73,
+    "title": "Knowledge Graph Construction",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 74,
+    "title": "Ontology Development Projects",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 75,
+    "title": "Semantic Web Projects",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 76,
+    "title": "AI-Powered Search Engine Optimization",
+    "priceStr": "₹ 20,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 77,
+    "title": "AI-Powered Content Strategy",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 78,
+    "title": "AI-Powered Translation Services",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 79,
+    "title": "AI-Powered Localization",
+    "priceStr": "₹ 10,000 - ₹80,000"
+  },
+  {
+    "sNo": 80,
+    "title": "AI-Powered Accessibility Solutions",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 81,
+    "title": "Data Science Project Development",
+    "priceStr": "₹ 20,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 82,
+    "title": "Data Analysis & Visualisation",
+    "priceStr": "₹ 5,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 83,
+    "title": "Business Intelligence Dashboard Design",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 84,
+    "title": "Power BI Dashboard Development",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 85,
+    "title": "Tableau Dashboard Development",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 86,
+    "title": "Google Looker Studio Dashboard |",
+    "priceStr": "₹ 8,000 - ₹80,000"
+  },
+  {
+    "sNo": 87,
+    "title": "Python Data Analysis (Pandas, NumPy)",
+    "priceStr": "₹ 5,000 - ₹80,000"
+  },
+  {
+    "sNo": 88,
+    "title": "R Programming Data Analysis",
+    "priceStr": "₹ 5,000 - ₹80,000"
+  },
+  {
+    "sNo": 89,
+    "title": "SQL Database Query & Analysis",
+    "priceStr": "₹ 3,000 - ₹50,000"
+  },
+  {
+    "sNo": 90,
+    "title": "ETL Pipeline Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 91,
+    "title": "Data Warehousing Solutions",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 92,
+    "title": "Data Lake Implementation",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 93,
+    "title": "Big Data Processing (Hadoop, Spark)",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 94,
+    "title": "Real-Time Data Streaming (Kafka)",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 95,
+    "title": "Data Pipeline Automation",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 96,
+    "title": "Data Quality Assessment & Cleansing",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 97,
+    "title": "Data Governance Framework",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 98,
+    "title": "Data Privacy & Compliance",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 99,
+    "title": "Customer Data Platform Development",
+    "priceStr": "₹ 80,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 100,
+    "title": "Customer 360-Degree View Projects",
+    "priceStr": "₹ 60,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 101,
+    "title": "Marketing Mix Modeling",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 102,
+    "title": "Multi-Touch Attribution Modeling",
+    "priceStr": "₹ 35,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 103,
+    "title": "Customer Lifetime Value Analysis",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 104,
+    "title": "Cohort Analysis Projects",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 105,
+    "title": "A/B Testing Design & Analysis",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 106,
+    "title": "Experimental Design Projects",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 107,
+    "title": "Survey Design & Analysis",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 108,
+    "title": "Statistical Hypothesis Testing",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 109,
+    "title": "Regression Analysis Projects |",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 110,
+    "title": "Logistic Regression Projects",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 111,
+    "title": "Decision Tree & Random Forest Projects",
+    "priceStr": "₹ 8,000 - ₹80,000"
+  },
+  {
+    "sNo": 112,
+    "title": "Gradient Boosting (XGBoost, LightGBM)",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 113,
+    "title": "Support Vector Machine Projects",
+    "priceStr": "₹ 8,000 - ₹60,000"
+  },
+  {
+    "sNo": 114,
+    "title": "K-Means Clustering Projects",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 115,
+    "title": "Hierarchical Clustering Projects",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 116,
+    "title": "Principal Component Analysis",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 117,
+    "title": "Factor Analysis Projects",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 118,
+    "title": "Time Series Forecasting (ARIMA, Prophet)",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 119,
+    "title": "Social Network Analysis",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 120,
+    "title": "Text Mining & Analytics",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 121,
+    "title": "Web Scraping & Data Collection",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 122,
+    "title": "API Data Integration",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 123,
+    "title": "Cloud Data Platform Setup (AWS, GCP, Azure)",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 124,
+    "title": "Data Migration Services",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 125,
+    "title": "Data Backup & Recovery Solutions",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 126,
+    "title": "Master Data Management",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 127,
+    "title": "Data Lineage & Metadata Management",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 128,
+    "title": "Data Catalog Development",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 129,
+    "title": "Data Mesh Implementation",
+    "priceStr": "₹ 60,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 130,
+    "title": "Data Fabric Solutions",
+    "priceStr": "₹ 50,000 - ₹7,00,000"
+  },
+  {
+    "sNo": 131,
+    "title": "Data Product Development",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 132,
+    "title": "Data Monetization Strategy |",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 133,
+    "title": "Open Data Platform Development",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 134,
+    "title": "Geospatial Data Analysis",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 135,
+    "title": "Remote Sensing Data Analysis",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 136,
+    "title": "Satellite Image Analysis",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 137,
+    "title": "Drone Data Processing",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 138,
+    "title": "IoT Data Analytics",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 139,
+    "title": "Sensor Data Processing",
+    "priceStr": "₹ 15,000 - ₹2,50,000"
+  },
+  {
+    "sNo": 140,
+    "title": "Edge Analytics Solutions",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 141,
+    "title": "Ethical Hacking & Penetration Testing",
+    "priceStr": "₹ 10,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 142,
+    "title": "Vulnerability Assessment & Scanning",
+    "priceStr": "₹ 8,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 143,
+    "title": "Network Security Auditing",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 144,
+    "title": "Web Application Security Testing",
+    "priceStr": "₹ 10,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 145,
+    "title": "Mobile Application Security Testing",
+    "priceStr": "₹ 15,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 146,
+    "title": "Cloud Security Assessment",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 147,
+    "title": "API Security Testing",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 148,
+    "title": "IoT Security Testing",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 149,
+    "title": "Social Engineering Testing",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 150,
+    "title": "Red Team & Blue Team Exercises",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 151,
+    "title": "Security Information & Event Management",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 152,
+    "title": "Intrusion Detection & Prevention Systems |",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 153,
+    "title": "Firewall Configuration & Management",
+    "priceStr": "₹ 10,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 154,
+    "title": "Zero Trust Architecture Implementation",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 155,
+    "title": "Identity & Access Management",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 156,
+    "title": "Multi-Factor Authentication Implementation",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 157,
+    "title": "Single Sign-On Solutions",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 158,
+    "title": "Privileged Access Management",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 159,
+    "title": "Data Encryption Solutions",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 160,
+    "title": "End-to-End Encryption Implementation",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 161,
+    "title": "Digital Forensics & Incident Response",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 162,
+    "title": "Malware Analysis & Reverse Engineering",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 163,
+    "title": "Ransomware Protection & Recovery",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 164,
+    "title": "Phishing Simulation & Training",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 165,
+    "title": "Security Awareness Training Programs",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 166,
+    "title": "Security Policy Development",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 167,
+    "title": "GDPR Compliance Implementation",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 168,
+    "title": "CCPA Compliance Implementation",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 169,
+    "title": "HIPAA Compliance Solutions",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 170,
+    "title": "PCI DSS Compliance Implementation",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 171,
+    "title": "ISO 27001 Certification Support",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 172,
+    "title": "SOC 2 Compliance Support",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 173,
+    "title": "NIST Framework Implementation",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 174,
+    "title": "Cyber Risk Assessment",
+    "priceStr": "₹ 20,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 175,
+    "title": "Business Continuity Planning |",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 176,
+    "title": "Disaster Recovery Planning",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 177,
+    "title": "Security Operations Center Setup",
+    "priceStr": "₹ 1,00,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 178,
+    "title": "Threat Intelligence Services",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 179,
+    "title": "Dark Web Monitoring",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 180,
+    "title": "Blockchain Security Auditing",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 181,
+    "title": "Quantum Computing Fundamentals Research",
+    "priceStr": "₹ 20,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 182,
+    "title": "Qubit Simulation Projects",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 183,
+    "title": "Quantum Circuit Design",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 184,
+    "title": "Quantum Algorithm Development",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 185,
+    "title": "Grover's Search Algorithm Implementation",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 186,
+    "title": "Shor's Algorithm Implementation",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 187,
+    "title": "Deutsch-Jozsa Algorithm Projects",
+    "priceStr": "₹ 20,000 - ₹2,50,000"
+  },
+  {
+    "sNo": 188,
+    "title": "Quantum Fourier Transform Projects",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 189,
+    "title": "Quantum Phase Estimation",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 190,
+    "title": "Quantum Machine Learning (QML) Projects",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 191,
+    "title": "Quantum Neural Networks",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 192,
+    "title": "Quantum Convolutional Neural Networks",
+    "priceStr": "₹ 60,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 193,
+    "title": "Quantum Support Vector Machines",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 194,
+    "title": "Quantum Reinforcement Learning",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 195,
+    "title": "Quantum Natural Language Processing |",
+    "priceStr": "₹ 60,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 196,
+    "title": "Quantum Optimization Algorithms (QAOA)",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 197,
+    "title": "Quantum Approximate Optimization",
+    "priceStr": "₹ 35,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 198,
+    "title": "Quantum Annealing Projects",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 199,
+    "title": "Quantum Error Correction",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 200,
+    "title": "Quantum Cryptography & QKD",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 201,
+    "title": "Quantum Key Distribution Protocols",
+    "priceStr": "₹ 45,000 - ₹7,00,000"
+  },
+  {
+    "sNo": 202,
+    "title": "Post-Quantum Cryptography",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 203,
+    "title": "Quantum Teleportation Experiments",
+    "priceStr": "₹ 30,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 204,
+    "title": "Quantum Entanglement Studies",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 205,
+    "title": "Quantum Chemistry Simulations",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 206,
+    "title": "Quantum Material Science Projects",
+    "priceStr": "₹ 40,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 207,
+    "title": "Quantum Drug Discovery Support",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 208,
+    "title": "Quantum Finance & Portfolio Optimization",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 209,
+    "title": "Quantum Logistics Optimization",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 210,
+    "title": "Quantum Cloud Services (AWS Braket, IBM Q)",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 211,
+    "title": "Blockchain Development (Ethereum, Solana)",
+    "priceStr": "₹ 50,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 212,
+    "title": "Smart Contract Development",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 213,
+    "title": "Decentralized Application (DApp) Development",
+    "priceStr": "₹ 75,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 214,
+    "title": "Tokenomics Design & Development",
+    "priceStr": "₹ 40,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 215,
+    "title": "Cryptocurrency Research & Analysis |",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 216,
+    "title": "DeFi Protocol Development",
+    "priceStr": "₹ 1,00,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 217,
+    "title": "NFT Marketplace Development",
+    "priceStr": "₹ 75,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 218,
+    "title": "NFT Art & Design Services",
+    "priceStr": "₹ 2,000 - ₹50,000"
+  },
+  {
+    "sNo": 219,
+    "title": "Metaverse Development Projects",
+    "priceStr": "₹ 1,50,000 - ₹30,00,000"
+  },
+  {
+    "sNo": 220,
+    "title": "Web3 Application Development",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 221,
+    "title": "DAO Formation & Governance Support",
+    "priceStr": "₹ 30,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 222,
+    "title": "Crypto Wallet Development",
+    "priceStr": "₹ 50,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 223,
+    "title": "Exchange Platform Development",
+    "priceStr": "₹ 2,00,000 - ₹50,00,000"
+  },
+  {
+    "sNo": 224,
+    "title": "Staking & Yield Farming Protocols",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 225,
+    "title": "Cross-Chain Bridge Development",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 226,
+    "title": "Oracle Integration (Chainlink)",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 227,
+    "title": "Zero-Knowledge Proof Implementation",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 228,
+    "title": "Layer 2 Scaling Solutions",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 229,
+    "title": "Blockchain Interoperability Solutions",
+    "priceStr": "₹ 60,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 230,
+    "title": "Decentralized Identity Solutions",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 231,
+    "title": "Supply Chain Blockchain Solutions",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 232,
+    "title": "Healthcare Blockchain Solutions",
+    "priceStr": "₹ 1,00,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 233,
+    "title": "Voting & Governance Blockchain Solutions",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 234,
+    "title": "Real Estate Tokenization",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 235,
+    "title": "Asset Tokenization Projects",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 236,
+    "title": "Security Token Offerings",
+    "priceStr": "₹ 1,00,000 - ₹25,00,000"
+  },
+  {
+    "sNo": 237,
+    "title": "Blockchain Audit & Security Review",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 238,
+    "title": "Cryptocurrency Tax Compliance |",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 239,
+    "title": "Blockchain Legal & Regulatory Advisory",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 240,
+    "title": "Web3 Community Management",
+    "priceStr": "₹ 10,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 241,
+    "title": "DAO Treasury Management",
+    "priceStr": "₹ 25,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 242,
+    "title": "Blockchain Scalability Solutions",
+    "priceStr": "₹ 60,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 243,
+    "title": "Privacy-Preserving Blockchain Solutions",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 244,
+    "title": "Sustainable Blockchain Solutions",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 245,
+    "title": "Blockchain Education & Training",
+    "priceStr": "₹ 10,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 246,
+    "title": "Web3 Gaming Development",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 247,
+    "title": "NFT Gaming Projects",
+    "priceStr": "₹ 60,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 248,
+    "title": "Play-to-Earn Game Development",
+    "priceStr": "₹ 75,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 249,
+    "title": "Web3 Social Media Platforms",
+    "priceStr": "₹ 1,00,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 250,
+    "title": "Decentralized Storage Solutions (IPFS, Filecoin)",
+    "priceStr": "₹ 40,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 251,
+    "title": "Custom Web Application Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 252,
+    "title": "Full-Stack Web Development",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 253,
+    "title": "React.js Web Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 254,
+    "title": "Next.js Web Development",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 255,
+    "title": "Angular Web Development",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 256,
+    "title": "Vue.js Web Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 257,
+    "title": "Node.js Backend Development",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 258,
+    "title": "Python Django Development |",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 259,
+    "title": "Python Flask Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 260,
+    "title": "PHP Laravel Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 261,
+    "title": "Ruby on Rails Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 262,
+    "title": "Go (Golang) Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 263,
+    "title": "Rust Development Services",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 264,
+    "title": "Mobile App Development (iOS & Android)",
+    "priceStr": "₹ 2,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 265,
+    "title": "Cross-Platform App Development (Flutter)",
+    "priceStr": "₹ 1,50,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 266,
+    "title": "Cross-Platform App Development (React Native)",
+    "priceStr": "₹ 1,50,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 267,
+    "title": "Progressive Web App Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 268,
+    "title": "API Development & Integration",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 269,
+    "title": "RESTful API Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 270,
+    "title": "GraphQL API Development",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 271,
+    "title": "Microservices Architecture",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 272,
+    "title": "Serverless Architecture (AWS Lambda)",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 273,
+    "title": "Cloud-Native Application Development",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 274,
+    "title": "Docker Containerization",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 275,
+    "title": "Kubernetes Orchestration",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 276,
+    "title": "CI/CD Pipeline Setup (Jenkins, GitHub Actions)",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 277,
+    "title": "DevOps Implementation",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 278,
+    "title": "Infrastructure as Code (Terraform)",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 279,
+    "title": "Cloud Migration Services",
+    "priceStr": "₹ 50,000 - ₹12,00,000"
+  },
+  {
+    "sNo": 280,
+    "title": "E-commerce Website Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 281,
+    "title": "Shopify Store Development |",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 282,
+    "title": "WooCommerce Store Development",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 283,
+    "title": "Magento Development",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 284,
+    "title": "BigCommerce Development",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 285,
+    "title": "Custom CMS Development",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 286,
+    "title": "WordPress Theme & Plugin Development",
+    "priceStr": "₹ 10,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 287,
+    "title": "Headless CMS Implementation",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 288,
+    "title": "CRM System Development",
+    "priceStr": "₹ 50,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 289,
+    "title": "ERP System Development",
+    "priceStr": "₹ 1,00,000 - ₹30,00,000"
+  },
+  {
+    "sNo": 290,
+    "title": "HRMS System Development",
+    "priceStr": "₹ 75,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 291,
+    "title": "LMS System Development",
+    "priceStr": "₹ 60,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 292,
+    "title": "SaaS Platform Development",
+    "priceStr": "₹ 1,00,000 - ₹25,00,000"
+  },
+  {
+    "sNo": 293,
+    "title": "MVP Development for Startups",
+    "priceStr": "₹ 50,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 294,
+    "title": "Product Development Consulting",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 295,
+    "title": "Software Architecture Design",
+    "priceStr": "₹ 30,000 - ₹6,00,000"
+  },
+  {
+    "sNo": 296,
+    "title": "Technical Documentation Writing",
+    "priceStr": "₹ 5,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 297,
+    "title": "API Documentation Writing",
+    "priceStr": "₹ 5,000 - ₹80,000"
+  },
+  {
+    "sNo": 298,
+    "title": "Software Testing & QA Services",
+    "priceStr": "₹ 15,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 299,
+    "title": "Automated Testing (Selenium, Cypress)",
+    "priceStr": "₹ 20,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 300,
+    "title": "Performance Testing & Optimization",
+    "priceStr": "₹ 15,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 301,
+    "title": "PhD Thesis Writing & Completion |",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 302,
+    "title": "Master's Dissertation Writing",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 303,
+    "title": "Undergraduate Thesis Writing",
+    "priceStr": "₹ 8,000 - ₹30,000"
+  },
+  {
+    "sNo": 304,
+    "title": "Research Paper Writing (Scopus/Web of Science)",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 305,
+    "title": "Journal Publication Support",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 306,
+    "title": "Conference Paper Writing",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 307,
+    "title": "Systematic Literature Review",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 308,
+    "title": "Meta-Analysis Research",
+    "priceStr": "₹ 10,000 - ₹45,000"
+  },
+  {
+    "sNo": 309,
+    "title": "Research Proposal Writing",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 310,
+    "title": "Grant Proposal Writing",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 311,
+    "title": "Synopsis Writing",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 312,
+    "title": "Abstract Writing",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 313,
+    "title": "Executive Summary Writing",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 314,
+    "title": "Literature Review Writing",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 315,
+    "title": "Case Study Research",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 316,
+    "title": "Qualitative Research Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 317,
+    "title": "Quantitative Research Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 318,
+    "title": "Mixed Methods Research",
+    "priceStr": "₹ 10,000 - ₹40,000"
+  },
+  {
+    "sNo": 319,
+    "title": "Action Research Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 320,
+    "title": "Survey Design & Implementation",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 321,
+    "title": "Questionnaire Development",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 322,
+    "title": "Interview Guide Development",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 323,
+    "title": "Focus Group Facilitation",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 324,
+    "title": "Statistical Analysis (SPSS, SAS, STATA) |",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 325,
+    "title": "Citation & Referencing Services",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 326,
+    "title": "Bibliography Creation",
+    "priceStr": "₹ 1,500 - ₹6,000"
+  },
+  {
+    "sNo": 327,
+    "title": "Plagiarism Checking & Removal",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 328,
+    "title": "Formatting Services (APA, MLA, IEEE, Harvard)",
+    "priceStr": "₹ 1,500 - ₹8,000"
+  },
+  {
+    "sNo": 329,
+    "title": "Proofreading & Editing Services",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 330,
+    "title": "College Assignment Writing",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 331,
+    "title": "University Coursework Help",
+    "priceStr": "₹ 1,000 - ₹8,000"
+  },
+  {
+    "sNo": 332,
+    "title": "Online Course Project Completion",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 333,
+    "title": "MOOC Assignment Help",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 334,
+    "title": "Distance Learning Project Support",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 335,
+    "title": "Diploma Project Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 336,
+    "title": "Industrial Training Report",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 337,
+    "title": "Summer Internship Report",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 338,
+    "title": "Lab Report Writing",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 339,
+    "title": "Experiment Report Writing",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 340,
+    "title": "Practical File Preparation",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 341,
+    "title": "Portfolio Development",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 342,
+    "title": "E-Portfolio Creation",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 343,
+    "title": "Academic Poster Design",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 344,
+    "title": "Research Poster Creation",
+    "priceStr": "₹ 1,500 - ₹6,000"
+  },
+  {
+    "sNo": 345,
+    "title": "Conference Presentation Design",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 346,
+    "title": "Capstone Project Development",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 347,
+    "title": "Final Year Project Development |",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 348,
+    "title": "Engineering Project Development",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 349,
+    "title": "Arduino Project Development",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 350,
+    "title": "Raspberry Pi Project Development",
+    "priceStr": "₹ 4,000 - ₹20,000"
+  },
+  {
+    "sNo": 351,
+    "title": "IoT Project Development",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 352,
+    "title": "Embedded Systems Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 353,
+    "title": "Robotics Projects",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 354,
+    "title": "Drone Technology Projects",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 355,
+    "title": "3D Printing Projects",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 356,
+    "title": "CAD Modeling (AutoCAD, SolidWorks)",
+    "priceStr": "₹ 3,000 - ₹20,000"
+  },
+  {
+    "sNo": 357,
+    "title": "Revit Architecture Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 358,
+    "title": "STAAD Pro Structural Design",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 359,
+    "title": "ETABS Building Design",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 360,
+    "title": "ANSYS Simulation Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 361,
+    "title": "MATLAB Programming Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 362,
+    "title": "Python Programming Projects",
+    "priceStr": "₹ 3,000 - ₹20,000"
+  },
+  {
+    "sNo": 363,
+    "title": "Java Development Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 364,
+    "title": "C++ Programming Projects",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 365,
+    "title": "C# Programming Projects",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 366,
+    "title": "SQL Database Projects",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 367,
+    "title": "MySQL Database Design",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 368,
+    "title": "MongoDB Database Projects",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 369,
+    "title": "Firebase Application Projects",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 370,
+    "title": "Cloud Computing Projects |",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 371,
+    "title": "Augmented Reality Applications",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 372,
+    "title": "Virtual Reality Applications",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 373,
+    "title": "Mixed Reality Projects",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 374,
+    "title": "Game Development Projects",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 375,
+    "title": "Unity 3D Game Projects",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 376,
+    "title": "Unreal Engine Game Projects",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 377,
+    "title": "Mobile Game Development",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 378,
+    "title": "Mechatronics Projects",
+    "priceStr": "₹ 10,000 - ₹45,000"
+  },
+  {
+    "sNo": 379,
+    "title": "Automation Projects",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 380,
+    "title": "PLC Programming Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 381,
+    "title": "SCADA System Projects",
+    "priceStr": "₹ 10,000 - ₹45,000"
+  },
+  {
+    "sNo": 382,
+    "title": "Power Electronics Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 383,
+    "title": "Electrical Machine Design",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 384,
+    "title": "Renewable Energy Projects",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 385,
+    "title": "Solar Power System Design",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 386,
+    "title": "Wind Energy Projects",
+    "priceStr": "₹ 10,000 - ₹45,000"
+  },
+  {
+    "sNo": 387,
+    "title": "Electric Vehicle Projects",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 388,
+    "title": "Battery Management System Design",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 389,
+    "title": "Smart Grid Projects",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 390,
+    "title": "Telecommunication Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 391,
+    "title": "5G Technology Projects",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 392,
+    "title": "Optical Fiber Communication Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 393,
+    "title": "Chemistry Lab Projects |",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 394,
+    "title": "Molecular Biology Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 395,
+    "title": "Genetic Engineering Projects",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 396,
+    "title": "Microbiology Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 397,
+    "title": "Biochemistry Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 398,
+    "title": "Environmental Science Projects",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 399,
+    "title": "Biotechnology Projects",
+    "priceStr": "₹ 8,000 - ₹35,000"
+  },
+  {
+    "sNo": 400,
+    "title": "Bioinformatics Projects",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 401,
+    "title": "Business Plan Writing",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 402,
+    "title": "Startup Business Plan",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 403,
+    "title": "SME Business Plan",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 404,
+    "title": "Corporate Business Plan",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 405,
+    "title": "Strategic Business Plan",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 406,
+    "title": "Operational Business Plan",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 407,
+    "title": "Financial Business Plan",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 408,
+    "title": "Marketing Business Plan",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 409,
+    "title": "Sales Business Plan",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 410,
+    "title": "Export Business Plan",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 411,
+    "title": "Import Business Plan",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 412,
+    "title": "Franchise Business Plan",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 413,
+    "title": "E-commerce Business Plan |",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 414,
+    "title": "D2C Business Plan",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 415,
+    "title": "B2B Business Plan",
+    "priceStr": "₹ 15,000 - ₹60,000"
+  },
+  {
+    "sNo": 416,
+    "title": "B2C Business Plan",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 417,
+    "title": "Pitch Deck Creation",
+    "priceStr": "₹ 3,000 - ₹25,000"
+  },
+  {
+    "sNo": 418,
+    "title": "Investor Pitch Deck",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 419,
+    "title": "Venture Capital Pitch Deck",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 420,
+    "title": "Angel Investor Pitch Deck",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 421,
+    "title": "Crowdfunding Campaign Creation",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 422,
+    "title": "Business Model Canvas Development",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 423,
+    "title": "Lean Canvas Development",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 424,
+    "title": "SWOT Analysis Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 425,
+    "title": "PESTLE Analysis Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 426,
+    "title": "Porter's Five Forces Analysis",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 427,
+    "title": "Competitor Analysis Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 428,
+    "title": "Market Analysis Report",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 429,
+    "title": "Industry Analysis Report",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 430,
+    "title": "Feasibility Study Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 431,
+    "title": "Pre-Investment Study",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 432,
+    "title": "Project Appraisal Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 433,
+    "title": "Project Monitoring Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 434,
+    "title": "Project Evaluation Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 435,
+    "title": "Due Diligence Report",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 436,
+    "title": "Business Valuation Report |",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 437,
+    "title": "Company Valuation Report",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 438,
+    "title": "Asset Valuation Report",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 439,
+    "title": "Intellectual Property Valuation",
+    "priceStr": "₹ 25,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 440,
+    "title": "Brand Valuation Report",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 441,
+    "title": "Mergers & Acquisitions Advisory",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 442,
+    "title": "Joint Venture Proposal",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 443,
+    "title": "Strategic Alliance Proposal",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 444,
+    "title": "Partnership Agreement Drafting",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 445,
+    "title": "Shareholder Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 446,
+    "title": "Memorandum of Understanding",
+    "priceStr": "₹ 3,500 - ₹15,000"
+  },
+  {
+    "sNo": 447,
+    "title": "Letter of Intent Drafting",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 448,
+    "title": "Term Sheet Preparation",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 449,
+    "title": "Business Process Reengineering",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 450,
+    "title": "Operational Efficiency Consulting",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 451,
+    "title": "Lean Six Sigma Consulting",
+    "priceStr": "₹ 50,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 452,
+    "title": "Agile Transformation Consulting",
+    "priceStr": "₹ 50,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 453,
+    "title": "Change Management Consulting",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 454,
+    "title": "Organizational Development",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 455,
+    "title": "Performance Management System",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 456,
+    "title": "KPI & OKR Development",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 457,
+    "title": "Balanced Scorecard Development",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 458,
+    "title": "Corporate Governance Framework",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 459,
+    "title": "ESG Strategy Development |",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 460,
+    "title": "Sustainability Strategy",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 461,
+    "title": "CSR Strategy Development",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 462,
+    "title": "Social Impact Assessment",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 463,
+    "title": "Environmental Impact Assessment",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 464,
+    "title": "Climate Risk Assessment",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 465,
+    "title": "Carbon Footprint Assessment",
+    "priceStr": "₹ 25,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 466,
+    "title": "Net Zero Strategy Development",
+    "priceStr": "₹ 50,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 467,
+    "title": "Circular Economy Projects",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 468,
+    "title": "Green Business Certification",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 469,
+    "title": "B-Corp Certification Support",
+    "priceStr": "₹ 25,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 470,
+    "title": "Impact Investment Reports",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 471,
+    "title": "Financial Statement Preparation",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 472,
+    "title": "Balance Sheet Preparation",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 473,
+    "title": "Profit & Loss Statement",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 474,
+    "title": "Cash Flow Statement",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 475,
+    "title": "Fund Flow Statement",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 476,
+    "title": "Financial Ratio Analysis",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 477,
+    "title": "Budget Preparation",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 478,
+    "title": "Financial Forecasting",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 479,
+    "title": "Financial Modeling |",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 480,
+    "title": "Project Finance Report",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 481,
+    "title": "Working Capital Management",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 482,
+    "title": "Capital Budgeting Report",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 483,
+    "title": "Cost Analysis Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 484,
+    "title": "Break-Even Analysis",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 485,
+    "title": "ROI Analysis Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 486,
+    "title": "NPV Analysis Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 487,
+    "title": "IRR Calculation Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 488,
+    "title": "Payback Period Analysis",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 489,
+    "title": "Sensitivity Analysis Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 490,
+    "title": "Risk Assessment Report",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 491,
+    "title": "Investment Analysis Report",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 492,
+    "title": "Portfolio Management Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 493,
+    "title": "Wealth Management Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 494,
+    "title": "Tax Planning Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 495,
+    "title": "GST Compliance Report",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 496,
+    "title": "Income Tax Return Filing",
+    "priceStr": "₹ 1,000 - ₹10,000"
+  },
+  {
+    "sNo": 497,
+    "title": "Corporate Tax Filing",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 498,
+    "title": "TDS Compliance Report",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 499,
+    "title": "Audit Report Preparation",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 500,
+    "title": "Internal Audit Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 501,
+    "title": "Statutory Audit Report",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 502,
+    "title": "Management Audit Report |",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 503,
+    "title": "Cost Audit Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 504,
+    "title": "Tax Audit Report",
+    "priceStr": "₹ 8,000 - ₹40,000"
+  },
+  {
+    "sNo": 505,
+    "title": "Forensic Audit Report",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 506,
+    "title": "Financial Due Diligence",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 507,
+    "title": "Credit Analysis Report",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 508,
+    "title": "Loan Proposal Writing",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 509,
+    "title": "Insurance Policy Analysis",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 510,
+    "title": "Risk Management Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 511,
+    "title": "Search Engine Optimization (SEO)",
+    "priceStr": "₹ 10,000 - ₹1,00,000/month"
+  },
+  {
+    "sNo": 512,
+    "title": "Local SEO Services",
+    "priceStr": "₹ 5,000 - ₹30,000/month"
+  },
+  {
+    "sNo": 513,
+    "title": "E-commerce SEO",
+    "priceStr": "₹ 20,000 - ₹1,00,000/month"
+  },
+  {
+    "sNo": 514,
+    "title": "International SEO",
+    "priceStr": "₹ 25,000 - ₹1,50,000/month"
+  },
+  {
+    "sNo": 515,
+    "title": "Voice Search Optimization",
+    "priceStr": "₹ 10,000 - ₹50,000/month"
+  },
+  {
+    "sNo": 516,
+    "title": "Social Media Marketing",
+    "priceStr": "₹ 10,000 - ₹75,000/month"
+  },
+  {
+    "sNo": 517,
+    "title": "Facebook Marketing",
+    "priceStr": "₹ 8,000 - ₹50,000/month"
+  },
+  {
+    "sNo": 518,
+    "title": "Instagram Marketing",
+    "priceStr": "₹ 8,000 - ₹50,000/month"
+  },
+  {
+    "sNo": 519,
+    "title": "LinkedIn Marketing",
+    "priceStr": "₹ 10,000 - ₹60,000/month"
+  },
+  {
+    "sNo": 520,
+    "title": "YouTube Marketing",
+    "priceStr": "₹ 10,000 - ₹60,000/month"
+  },
+  {
+    "sNo": 521,
+    "title": "Pinterest Marketing",
+    "priceStr": "₹ 5,000 - ₹30,000/month"
+  },
+  {
+    "sNo": 522,
+    "title": "TikTok Marketing |",
+    "priceStr": "₹ 8,000 - ₹40,000/month"
+  },
+  {
+    "sNo": 523,
+    "title": "Content Marketing Strategy",
+    "priceStr": "₹ 15,000 - ₹75,000/month"
+  },
+  {
+    "sNo": 524,
+    "title": "Blog Writing Services",
+    "priceStr": "₹ 1,000 - ₹10,000/rticle"
+  },
+  {
+    "sNo": 525,
+    "title": "Article Writing Services",
+    "priceStr": "₹ 800 - ₹8,000/rticle"
+  },
+  {
+    "sNo": 526,
+    "title": "Press Release Writing",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 527,
+    "title": "Copywriting Services",
+    "priceStr": "₹ 2,000 - ₹20,000"
+  },
+  {
+    "sNo": 528,
+    "title": "Email Marketing Campaigns",
+    "priceStr": "₹ 5,000 - ₹30,000/month"
+  },
+  {
+    "sNo": 529,
+    "title": "Newsletter Design & Writing",
+    "priceStr": "₹ 2,000 - ₹10,000/issue"
+  },
+  {
+    "sNo": 530,
+    "title": "Lead Generation Campaign",
+    "priceStr": "₹ 10,000 - ₹50,000/month"
+  },
+  {
+    "sNo": 531,
+    "title": "Landing Page Design",
+    "priceStr": "₹ 3,000 - ₹20,000"
+  },
+  {
+    "sNo": 532,
+    "title": "Funnel Design & Optimization",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 533,
+    "title": "Conversion Rate Optimization",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 534,
+    "title": "A/B Testing Services",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 535,
+    "title": "Analytics & Reporting",
+    "priceStr": "₹ 3,000 - ₹15,000/month"
+  },
+  {
+    "sNo": 536,
+    "title": "Google Analytics Setup",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 537,
+    "title": "Google Tag Manager Setup",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 538,
+    "title": "Google Ads Management",
+    "priceStr": "₹ 10,000 - ₹50,000/month + d spend"
+  },
+  {
+    "sNo": 539,
+    "title": "Facebook Ads Management",
+    "priceStr": "₹ 8,000 - ₹40,000/month + d spend"
+  },
+  {
+    "sNo": 540,
+    "title": "Instagram Ads Management",
+    "priceStr": "₹ 8,000 - ₹40,000/month + d spend"
+  },
+  {
+    "sNo": 541,
+    "title": "LinkedIn Ads Management",
+    "priceStr": "₹ 10,000 - ₹50,000/month + d spend"
+  },
+  {
+    "sNo": 542,
+    "title": "YouTube Ads Management",
+    "priceStr": "₹ 10,000 - ₹50,000/month + d spend"
+  },
+  {
+    "sNo": 543,
+    "title": "Programmatic Advertising",
+    "priceStr": "₹ 20,000 - ₹1,00,000/month"
+  },
+  {
+    "sNo": 544,
+    "title": "Retargeting Campaigns",
+    "priceStr": "₹ 8,000 - ₹40,000/month"
+  },
+  {
+    "sNo": 545,
+    "title": "Influencer Marketing Campaign |",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 546,
+    "title": "Affiliate Marketing Program",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 547,
+    "title": "Referral Marketing Program",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 548,
+    "title": "Brand Strategy Development",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 549,
+    "title": "Brand Positioning Report",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 550,
+    "title": "Brand Identity Design",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 551,
+    "title": "Visual Branding Services",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 552,
+    "title": "Corporate Identity Design",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 553,
+    "title": "Marketing Collateral Design",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 554,
+    "title": "Brochure Design Services",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 555,
+    "title": "Catalog Design Services",
+    "priceStr": "₹ 3,000 - ₹20,000"
+  },
+  {
+    "sNo": 556,
+    "title": "Flyer Design Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 557,
+    "title": "Poster Design Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 558,
+    "title": "Banner Design Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 559,
+    "title": "Hoarding Design Services",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 560,
+    "title": "Product Packaging Design",
+    "priceStr": "₹ 3,000 - ₹25,000"
+  },
+  {
+    "sNo": 561,
+    "title": "Label Design Services",
+    "priceStr": "₹ 1,500 - ₹10,000"
+  },
+  {
+    "sNo": 562,
+    "title": "Menu Design Services",
+    "priceStr": "₹ 1,000 - ₹8,000"
+  },
+  {
+    "sNo": 563,
+    "title": "Invitation Card Design",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 564,
+    "title": "Business Card Design",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 565,
+    "title": "Letterhead Design",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 566,
+    "title": "Corporate Video Production",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 567,
+    "title": "Product Video Production",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 568,
+    "title": "Explainer Video Production |",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 569,
+    "title": "Animated Video Production",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 570,
+    "title": "Motion Graphics Services",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 571,
+    "title": "Photography Services",
+    "priceStr": "₹ 5,000 - ₹50,000/d"
+  },
+  {
+    "sNo": 572,
+    "title": "Product Photography",
+    "priceStr": "₹ 3,000 - ₹25,000"
+  },
+  {
+    "sNo": 573,
+    "title": "Event Photography",
+    "priceStr": "₹ 8,000 - ₹50,000/d"
+  },
+  {
+    "sNo": 574,
+    "title": "Video Editing Services",
+    "priceStr": "₹ 2,000 - ₹25,000"
+  },
+  {
+    "sNo": 575,
+    "title": "Audio Editing Services",
+    "priceStr": "₹ 1,000 - ₹10,000"
+  },
+  {
+    "sNo": 576,
+    "title": "Podcast Production Services",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 577,
+    "title": "Webinar Production Services",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 578,
+    "title": "Digital PR Services",
+    "priceStr": "₹ 10,000 - ₹75,000/month"
+  },
+  {
+    "sNo": 579,
+    "title": "Online Reputation Management",
+    "priceStr": "₹ 15,000 - ₹1,00,000/month"
+  },
+  {
+    "sNo": 580,
+    "title": "Crisis Communication Planning",
+    "priceStr": "₹ 20,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 581,
+    "title": "Company Registration Service",
+    "priceStr": "₹ 5,000 - ₹15,000"
+  },
+  {
+    "sNo": 582,
+    "title": "LLP Registration Service",
+    "priceStr": "₹ 4,000 - ₹12,000"
+  },
+  {
+    "sNo": 583,
+    "title": "Partnership Registration",
+    "priceStr": "₹ 3,000 - ₹8,000"
+  },
+  {
+    "sNo": 584,
+    "title": "Sole Proprietorship Registration",
+    "priceStr": "₹ 2,000 - ₹5,000"
+  },
+  {
+    "sNo": 585,
+    "title": "OPC Registration Service",
+    "priceStr": "₹ 5,000 - ₹15,000"
+  },
+  {
+    "sNo": 586,
+    "title": "",
+    "priceStr": "₹ 10,000 - ₹25,000"
+  },
+  {
+    "sNo": 587,
+    "title": "NGO Registration Service",
+    "priceStr": "₹ 8,000 - ₹20,000"
+  },
+  {
+    "sNo": 588,
+    "title": "Trust Registration Service |",
+    "priceStr": "₹ 5,000 - ₹15,000"
+  },
+  {
+    "sNo": 589,
+    "title": "Society Registration Service",
+    "priceStr": "₹ 5,000 - ₹15,000"
+  },
+  {
+    "sNo": 590,
+    "title": "Trademark Registration",
+    "priceStr": "₹ 5,000 - ₹15,000"
+  },
+  {
+    "sNo": 591,
+    "title": "Patent Filing Service",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 592,
+    "title": "Copyright Registration",
+    "priceStr": "₹ 3,000 - ₹10,000"
+  },
+  {
+    "sNo": 593,
+    "title": "Design Registration",
+    "priceStr": "₹ 4,000 - ₹12,000"
+  },
+  {
+    "sNo": 594,
+    "title": "Geographical Indication Registration",
+    "priceStr": "₹ 15,000 - ₹50,000"
+  },
+  {
+    "sNo": 595,
+    "title": "Contract Drafting Service",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 596,
+    "title": "Service Agreement Drafting",
+    "priceStr": "₹ 3,000 - ₹12,000"
+  },
+  {
+    "sNo": 597,
+    "title": "Employment Contract Drafting",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 598,
+    "title": "NDA Drafting Service",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 599,
+    "title": "Partnership Deed Drafting",
+    "priceStr": "₹ 3,000 - ₹10,000"
+  },
+  {
+    "sNo": 600,
+    "title": "Franchise Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 601,
+    "title": "Licensing Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 602,
+    "title": "Distribution Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 603,
+    "title": "Supply Chain Contract Drafting",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 604,
+    "title": "Procurement Contract Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 605,
+    "title": "Construction Contract Drafting",
+    "priceStr": "₹ 8,000 - ₹30,000"
+  },
+  {
+    "sNo": 606,
+    "title": "Real Estate Contract Drafting",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 607,
+    "title": "Lease Agreement Drafting",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 608,
+    "title": "Rental Agreement Drafting",
+    "priceStr": "₹ 1,500 - ₹8,000"
+  },
+  {
+    "sNo": 609,
+    "title": "Sale Deed Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 610,
+    "title": "Gift Deed Drafting",
+    "priceStr": "₹ 3,000 - ₹12,000"
+  },
+  {
+    "sNo": 611,
+    "title": "Power of Attorney Drafting |",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 612,
+    "title": "Affidavit Drafting Service",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 613,
+    "title": "Legal Notice Drafting",
+    "priceStr": "₹ 3,000 - ₹10,000"
+  },
+  {
+    "sNo": 614,
+    "title": "Petition Drafting Service",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 615,
+    "title": "Plaint Drafting Service",
+    "priceStr": "₹ 8,000 - ₹30,000"
+  },
+  {
+    "sNo": 616,
+    "title": "Written Statement Drafting",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 617,
+    "title": "Arbitration Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 618,
+    "title": "Mediation Agreement Drafting",
+    "priceStr": "₹ 3,000 - ₹12,000"
+  },
+  {
+    "sNo": 619,
+    "title": "Settlement Agreement Drafting",
+    "priceStr": "₹ 5,000 - ₹20,000"
+  },
+  {
+    "sNo": 620,
+    "title": "Resume/CV Writing Service",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 621,
+    "title": "Professional Resume Writing",
+    "priceStr": "₹ 2,000 - ₹8,000"
+  },
+  {
+    "sNo": 622,
+    "title": "Executive Resume Writing",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 623,
+    "title": "Fresher Resume Writing",
+    "priceStr": "₹ 1,000 - ₹3,000"
+  },
+  {
+    "sNo": 624,
+    "title": "ATS-Friendly Resume Writing",
+    "priceStr": "₹ 2,000 - ₹6,000"
+  },
+  {
+    "sNo": 625,
+    "title": "LinkedIn Profile Optimization",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 626,
+    "title": "Cover Letter Writing Service",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 627,
+    "title": "Professional Bio Writing",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 628,
+    "title": "Job Application Assistance",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 629,
+    "title": "Interview Preparation Service",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 630,
+    "title": "Mock Interview Sessions",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 631,
+    "title": "Career Counseling Service",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 632,
+    "title": "Career Assessment Test",
+    "priceStr": "₹ 1,000 - ₹5,000"
+  },
+  {
+    "sNo": 633,
+    "title": "Psychometric Testing Service",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 634,
+    "title": "Recruitment Process Outsourcing |",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 635,
+    "title": "Talent Acquisition Service",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 636,
+    "title": "Executive Search Service",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 637,
+    "title": "Headhunting Service",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 638,
+    "title": "Campus Recruitment Service",
+    "priceStr": "₹ 25,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 639,
+    "title": "Job Description Writing",
+    "priceStr": "₹ 2,000 - ₹10,000"
+  },
+  {
+    "sNo": 640,
+    "title": "Employee Handbook Creation",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 641,
+    "title": "HR Policy Development",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 642,
+    "title": "Training Needs Assessment",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 643,
+    "title": "Training Program Design",
+    "priceStr": "₹ 15,000 - ₹75,000"
+  },
+  {
+    "sNo": 644,
+    "title": "Employee Engagement Survey",
+    "priceStr": "₹ 5,000 - ₹25,000"
+  },
+  {
+    "sNo": 645,
+    "title": "Exit Interview Analysis",
+    "priceStr": "₹ 3,000 - ₹15,000"
+  },
+  {
+    "sNo": 646,
+    "title": "Technical Writing Services",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 647,
+    "title": "User Manual Writing",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 648,
+    "title": "Product Documentation",
+    "priceStr": "₹ 5,000 - ₹40,000"
+  },
+  {
+    "sNo": 649,
+    "title": "Grant Writing Services",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 650,
+    "title": "Proposal Writing Services C E S",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 651,
+    "title": "Graphic Design Services",
+    "priceStr": "₹ 1,000 - ₹20,000"
+  },
+  {
+    "sNo": 652,
+    "title": "Illustration Services",
+    "priceStr": "₹ 1,500 - ₹25,000"
+  },
+  {
+    "sNo": 653,
+    "title": "Digital Illustration",
+    "priceStr": "₹ 1,500 - ₹20,000"
+  },
+  {
+    "sNo": 654,
+    "title": "Infographic Design |",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 655,
+    "title": "Icon Design Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 656,
+    "title": "Typography Design Services",
+    "priceStr": "₹ 1,000 - ₹8,000"
+  },
+  {
+    "sNo": 657,
+    "title": "UI/UX Design Services",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 658,
+    "title": "User Research Services",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 659,
+    "title": "Usability Testing Services",
+    "priceStr": "₹ 10,000 - ₹50,000"
+  },
+  {
+    "sNo": 660,
+    "title": "Wireframing Services",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 661,
+    "title": "Prototyping Services",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 662,
+    "title": "Motion Graphics Design",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 663,
+    "title": "2D Animation Services",
+    "priceStr": "₹ 5,000 - ₹75,000"
+  },
+  {
+    "sNo": 664,
+    "title": "3D Modeling Services",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 665,
+    "title": "3D Rendering Services",
+    "priceStr": "₹ 3,000 - ₹30,000"
+  },
+  {
+    "sNo": 666,
+    "title": "Character Design Services",
+    "priceStr": "₹ 2,000 - ₹20,000"
+  },
+  {
+    "sNo": 667,
+    "title": "Storyboard Creation",
+    "priceStr": "₹ 3,000 - ₹25,000"
+  },
+  {
+    "sNo": 668,
+    "title": "Video Production Services",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 669,
+    "title": "Photo Editing Services",
+    "priceStr": "₹ 200 - ₹2,000/imge"
+  },
+  {
+    "sNo": 670,
+    "title": "Retouching Services",
+    "priceStr": "₹ 300 - ₹3,000/imge"
+  },
+  {
+    "sNo": 671,
+    "title": "Architectural Scale Models",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 672,
+    "title": "Township Layout Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 673,
+    "title": "Building Elevation Design",
+    "priceStr": "₹ 5,000 - ₹30,000"
+  },
+  {
+    "sNo": 674,
+    "title": "3D Architectural Visualization",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 675,
+    "title": "Interior Design Projects",
+    "priceStr": "₹ 25,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 676,
+    "title": "Landscape Architecture Design",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 677,
+    "title": "Urban Design Projects |",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 678,
+    "title": "Sustainable Architecture Design",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 679,
+    "title": "Green Building Design",
+    "priceStr": "₹ 30,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 680,
+    "title": "LEED Certification Projects",
+    "priceStr": "₹ 25,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 681,
+    "title": "Building Information Modeling",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 682,
+    "title": "Structural Design Projects",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 683,
+    "title": "Bridge Design Projects",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 684,
+    "title": "Highway Design Projects",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 685,
+    "title": "Water Supply System Design",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 686,
+    "title": "Drainage System Design",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 687,
+    "title": "Sewage Treatment Plant Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 688,
+    "title": "HVAC System Design",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 689,
+    "title": "Plumbing System Design",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 690,
+    "title": "Electrical Layout Design",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 691,
+    "title": "Fire Safety System Design",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 692,
+    "title": "Acoustic Design Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 693,
+    "title": "Lighting Design Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 694,
+    "title": "Furniture Design Projects",
+    "priceStr": "₹ 5,000 - ₹50,000"
+  },
+  {
+    "sNo": 695,
+    "title": "Product Design Projects",
+    "priceStr": "₹ 15,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 696,
+    "title": "Industrial Design Projects",
+    "priceStr": "₹ 20,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 697,
+    "title": "Exhibition Design Projects",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 698,
+    "title": "Stage Design Projects",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 699,
+    "title": "Set Design Projects",
+    "priceStr": "₹ 20,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 700,
+    "title": "Fashion Design Projects |",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 701,
+    "title": "Handmade Paper Crafts",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 702,
+    "title": "Origami Art Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 703,
+    "title": "Quilling Art Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 704,
+    "title": "Paper Mache Crafts",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 705,
+    "title": "Scrapbooking Services",
+    "priceStr": "₹ 1,000 - ₹10,000"
+  },
+  {
+    "sNo": 706,
+    "title": "Card Making Services",
+    "priceStr": "₹ 200 - ₹2,000"
+  },
+  {
+    "sNo": 707,
+    "title": "Invitation Card Making",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 708,
+    "title": "Wedding Card Design",
+    "priceStr": "₹ 1,000 - ₹10,000"
+  },
+  {
+    "sNo": 709,
+    "title": "Greeting Card Design",
+    "priceStr": "₹ 200 - ₹2,000"
+  },
+  {
+    "sNo": 710,
+    "title": "Bookmark Design & Craft",
+    "priceStr": "₹ 100 - ₹1,000"
+  },
+  {
+    "sNo": 711,
+    "title": "Journal Making Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 712,
+    "title": "Diary Decoration Services",
+    "priceStr": "₹ 500 - ₹3,000"
+  },
+  {
+    "sNo": 713,
+    "title": "Photo Album Creation",
+    "priceStr": "₹ 1,000 - ₹10,000"
+  },
+  {
+    "sNo": 714,
+    "title": "Memory Book Creation",
+    "priceStr": "₹ 1,500 - ₹15,000"
+  },
+  {
+    "sNo": 715,
+    "title": "Handmade Jewelry Design",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 716,
+    "title": "Beaded Jewelry Making",
+    "priceStr": "₹ 300 - ₹5,000"
+  },
+  {
+    "sNo": 717,
+    "title": "Wire Jewelry Design",
+    "priceStr": "₹ 500 - ₹8,000"
+  },
+  {
+    "sNo": 718,
+    "title": "Polymer Clay Jewelry",
+    "priceStr": "₹ 500 - ₹8,000"
+  },
+  {
+    "sNo": 719,
+    "title": "Resin Jewelry Art",
+    "priceStr": "₹ 800 - ₹15,000"
+  },
+  {
+    "sNo": 720,
+    "title": "Handmade Soap Making |",
+    "priceStr": "₹ 200 - ₹2,000"
+  },
+  {
+    "sNo": 721,
+    "title": "Candle Making Services",
+    "priceStr": "₹ 200 - ₹3,000"
+  },
+  {
+    "sNo": 722,
+    "title": "Scented Candle Design",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 723,
+    "title": "Pottery & Ceramics",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 724,
+    "title": "Clay Modeling Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 725,
+    "title": "Terracotta Craft Design",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 726,
+    "title": "Macrame Wall Hangings",
+    "priceStr": "₹ 800 - ₹10,000"
+  },
+  {
+    "sNo": 727,
+    "title": "Knitting & Crochet Projects",
+    "priceStr": "₹ 500 - ₹8,000"
+  },
+  {
+    "sNo": 728,
+    "title": "Embroidery Art Projects",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 729,
+    "title": "Cross-Stitch Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 730,
+    "title": "Handmade Textile Art",
+    "priceStr": "₹ 1,000 - ₹15,000"
+  },
+  {
+    "sNo": 731,
+    "title": "Fabric Painting Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 732,
+    "title": "Tie-Dye Projects",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 733,
+    "title": "Block Printing Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 734,
+    "title": "Screen Printing Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 735,
+    "title": "Batik Art Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 736,
+    "title": "Patchwork Quilt Making",
+    "priceStr": "₹ 1,000 - ₹15,000"
+  },
+  {
+    "sNo": 737,
+    "title": "Appliqu� Art Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 738,
+    "title": "Embroidery Hoop Art",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 739,
+    "title": "Fabric Collage Art",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 740,
+    "title": "Woven Wall Hangings",
+    "priceStr": "₹ 800 - ₹10,000"
+  },
+  {
+    "sNo": 741,
+    "title": "Hand-Dyed Fabric Art",
+    "priceStr": "₹ 500 - ₹8,000"
+  },
+  {
+    "sNo": 742,
+    "title": "Crochet Amigurumi Projects",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 743,
+    "title": "Handmade Stuffed Animals |",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 744,
+    "title": "Mason Jar Decor Projects",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 745,
+    "title": "Decorative Bottle Art",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 746,
+    "title": "Painted Rock Art",
+    "priceStr": "₹ 100 - ₹1,000"
+  },
+  {
+    "sNo": 747,
+    "title": "Clay Pot Decoration",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 748,
+    "title": "Wall Art Creation",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 749,
+    "title": "Canvas Painting Services",
+    "priceStr": "₹ 1,000 - ₹20,000"
+  },
+  {
+    "sNo": 750,
+    "title": "Watercolor Art Projects",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 751,
+    "title": "Acrylic Painting Services",
+    "priceStr": "₹ 500 - ₹10,000"
+  },
+  {
+    "sNo": 752,
+    "title": "Oil Painting Services",
+    "priceStr": "₹ 1,000 - ₹25,000"
+  },
+  {
+    "sNo": 753,
+    "title": "Mixed Media Art Projects",
+    "priceStr": "₹ 800 - ₹15,000"
+  },
+  {
+    "sNo": 754,
+    "title": "Framed Flower Art",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 755,
+    "title": "Pressed Flower Crafts",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 756,
+    "title": "Dried Flower Arrangements",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 757,
+    "title": "Artificial Flower Making",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 758,
+    "title": "Wreath Making Services",
+    "priceStr": "₹ 500 - ₹5,000"
+  },
+  {
+    "sNo": 759,
+    "title": "Dream Catcher Design",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 760,
+    "title": "Wind Chime Making",
+    "priceStr": "₹ 300 - ₹3,000"
+  },
+  {
+    "sNo": 761,
+    "title": "Government Portal Development",
+    "priceStr": "₹ 5,00,000 - ₹50,00,000+"
+  },
+  {
+    "sNo": 762,
+    "title": "e-Governance Platform Design",
+    "priceStr": "₹ 10,00,000 - ₹1,00,00,000+"
+  },
+  {
+    "sNo": 763,
+    "title": "Digital India Initiative Projects |",
+    "priceStr": "₹ 5,00,000 - ₹50,00,000+"
+  },
+  {
+    "sNo": 764,
+    "title": "Smart City Projects",
+    "priceStr": "₹ 50,00,000 - ₹5,00,00,000+"
+  },
+  {
+    "sNo": 765,
+    "title": "Municipal Website Development",
+    "priceStr": "₹ 2,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 766,
+    "title": "State Government Portal Design",
+    "priceStr": "₹ 10,00,000 - ₹80,00,000"
+  },
+  {
+    "sNo": 767,
+    "title": "Central Government Portal Design",
+    "priceStr": "₹ 25,00,000 - ₹2,00,00,000+"
+  },
+  {
+    "sNo": 768,
+    "title": "District Administration Portal",
+    "priceStr": "₹ 3,00,000 - ₹25,00,000"
+  },
+  {
+    "sNo": 769,
+    "title": "Panchayat Darpan Portal",
+    "priceStr": "₹ 1,00,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 770,
+    "title": "eOffice Implementation",
+    "priceStr": "₹ 5,00,000 - ₹50,00,000"
+  },
+  {
+    "sNo": 771,
+    "title": "e-Transport System Development",
+    "priceStr": "₹ 10,00,000 - ₹80,00,000"
+  },
+  {
+    "sNo": 772,
+    "title": "e-Visa Platform Development",
+    "priceStr": "₹ 25,00,000 - ₹2,00,00,000"
+  },
+  {
+    "sNo": 773,
+    "title": "e-Passport System Design",
+    "priceStr": "₹ 50,00,000 - ₹5,00,00,000"
+  },
+  {
+    "sNo": 774,
+    "title": "Smart PDS System Development",
+    "priceStr": "₹ 10,00,000 - ₹75,00,000"
+  },
+  {
+    "sNo": 775,
+    "title": "IFMS Implementation",
+    "priceStr": "₹ 25,00,000 - ₹2,00,00,000"
+  },
+  {
+    "sNo": 776,
+    "title": "Budget Management System",
+    "priceStr": "₹ 10,00,000 - ₹75,00,000"
+  },
+  {
+    "sNo": 777,
+    "title": "Child Tracking System",
+    "priceStr": "₹ 5,00,000 - ₹30,00,000"
+  },
+  {
+    "sNo": 778,
+    "title": "Pregnancy Tracking System",
+    "priceStr": "₹ 5,00,000 - ₹30,00,000"
+  },
+  {
+    "sNo": 779,
+    "title": "Health Services Management System",
+    "priceStr": "₹ 10,00,000 - ₹80,00,000"
+  },
+  {
+    "sNo": 780,
+    "title": "Social Security Pension System",
+    "priceStr": "₹ 10,00,000 - ₹60,00,000"
+  },
+  {
+    "sNo": 781,
+    "title": "NREGAsoft Implementation",
+    "priceStr": "₹ 5,00,000 - ₹40,00,000"
+  },
+  {
+    "sNo": 782,
+    "title": "eWayBill System Integration",
+    "priceStr": "₹ 10,00,000 - ₹80,00,000"
+  },
+  {
+    "sNo": 783,
+    "title": "Government eMail Setup",
+    "priceStr": "₹ 2,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 784,
+    "title": "Project Monitoring Group Portal",
+    "priceStr": "₹ 5,00,000 - ₹40,00,000"
+  },
+  {
+    "sNo": 785,
+    "title": "e-Nivesh Monitor Platform",
+    "priceStr": "₹ 5,00,000 - ₹35,00,000"
+  },
+  {
+    "sNo": 786,
+    "title": "Single Window Clearance System |",
+    "priceStr": "₹ 10,00,000 - ₹75,00,000"
+  },
+  {
+    "sNo": 787,
+    "title": "National Knowledge Network Setup",
+    "priceStr": "₹ 50,00,000 - ₹5,00,00,000"
+  },
+  {
+    "sNo": 788,
+    "title": "Government Cloud Services",
+    "priceStr": "₹ 10,00,000 - ₹1,00,00,000+"
+  },
+  {
+    "sNo": 789,
+    "title": "Digital Public Infrastructure",
+    "priceStr": "₹ 25,00,000 - ₹2,00,00,000+"
+  },
+  {
+    "sNo": 790,
+    "title": "Ration Mitra Portal & App",
+    "priceStr": "₹ 3,00,000 - ₹20,00,000"
+  },
+  {
+    "sNo": 791,
+    "title": "Policy Research Reports",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 792,
+    "title": "Public Policy Analysis",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 793,
+    "title": "Legislative Impact Assessment",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 794,
+    "title": "Regulatory Impact Assessment",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 795,
+    "title": "Socio-Economic Impact Studies",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 796,
+    "title": "Environmental Impact Assessment",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 797,
+    "title": "Social Impact Assessment",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 798,
+    "title": "Health Impact Assessment",
+    "priceStr": "₹ 40,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 799,
+    "title": "Government Scheme Evaluation",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 800,
+    "title": "Program Evaluation Studies",
+    "priceStr": "₹ 40,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 801,
+    "title": "Policy Brief Writing",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 802,
+    "title": "White Papers for Government",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 803,
+    "title": "Consultation Papers Development",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 804,
+    "title": "Parliamentary Research Support",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 805,
+    "title": "Legislative Drafting Support",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 806,
+    "title": "Right to Information (RTI) Support",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 807,
+    "title": "Public Grievance Redressal System",
+    "priceStr": "₹ 5,00,000 - ₹40,00,000"
+  },
+  {
+    "sNo": 808,
+    "title": "Citizen Charter Development",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 809,
+    "title": "Service Delivery Standards |",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 810,
+    "title": "Citizen Satisfaction Surveys",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 811,
+    "title": "Public Consultation Facilitation",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 812,
+    "title": "Stakeholder Engagement Services",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 813,
+    "title": "Participatory Planning Support",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 814,
+    "title": "Decentralized Planning Support",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 815,
+    "title": "Infrastructure Project Reports",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 816,
+    "title": "Road Development Project Reports",
+    "priceStr": "₹ 30,000 - ₹2,50,000"
+  },
+  {
+    "sNo": 817,
+    "title": "Railway Development Reports",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 818,
+    "title": "Airport Development Reports",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 819,
+    "title": "Port Development Reports",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 820,
+    "title": "Urban Development Plans",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 821,
+    "title": "Hospital Project Reports",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 822,
+    "title": "Healthcare Facility Planning",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 823,
+    "title": "Medical Equipment Procurement Plans",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 824,
+    "title": "Healthcare IT Systems",
+    "priceStr": "₹ 1,00,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 825,
+    "title": "Hospital Management System",
+    "priceStr": "₹ 1,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 826,
+    "title": "Electronic Health Records System",
+    "priceStr": "₹ 75,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 827,
+    "title": "Telemedicine Platform Development",
+    "priceStr": "₹ 1,50,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 828,
+    "title": "Health Insurance Documentation",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 829,
+    "title": "Medical Research Projects |",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 830,
+    "title": "Clinical Trial Management",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 831,
+    "title": "Public Health Program Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 832,
+    "title": "Disease Surveillance Systems",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 833,
+    "title": "Health Awareness Campaigns",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 834,
+    "title": "Nutrition Program Development",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 835,
+    "title": "Mental Health Program Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 836,
+    "title": "Maternity Health Programs",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 837,
+    "title": "Child Health Programs",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 838,
+    "title": "Elderly Care Programs",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 839,
+    "title": "Disability Support Programs",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 840,
+    "title": "Rehabilitation Program Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 841,
+    "title": "Clinical Research Paper Writing",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 842,
+    "title": "Medical Thesis Writing",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 843,
+    "title": "Nursing Research Projects",
+    "priceStr": "₹ 8,000 - ₹50,000"
+  },
+  {
+    "sNo": 844,
+    "title": "Pharmacy Research Projects",
+    "priceStr": "₹ 8,000 - ₹50,000"
+  },
+  {
+    "sNo": 845,
+    "title": "Dental Research Projects",
+    "priceStr": "₹ 8,000 - ₹50,000"
+  },
+  {
+    "sNo": 846,
+    "title": "Epidemiology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 847,
+    "title": "Pharmacology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 848,
+    "title": "Toxicology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 849,
+    "title": "Neuroscience Research Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 850,
+    "title": "Genomics Research Projects",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 851,
+    "title": "Proteomics Research Projects",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 852,
+    "title": "Metabolomics Research Projects |",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 853,
+    "title": "Biomedical Engineering Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 854,
+    "title": "Medical Device Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 855,
+    "title": "Prosthetics Design Projects",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 856,
+    "title": "Orthopedic Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 857,
+    "title": "Cardiology Research Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 858,
+    "title": "Neurology Research Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 859,
+    "title": "Oncology Research Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 860,
+    "title": "Immunology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 861,
+    "title": "Microbiology Research Projects",
+    "priceStr": "₹ 8,000 - ₹50,000"
+  },
+  {
+    "sNo": 862,
+    "title": "Virology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 863,
+    "title": "Parasitology Research Projects",
+    "priceStr": "₹ 8,000 - ₹50,000"
+  },
+  {
+    "sNo": 864,
+    "title": "Dermatology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 865,
+    "title": "Ophthalmology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 866,
+    "title": "ENT Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 867,
+    "title": "Urology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 868,
+    "title": "Gynecology Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 869,
+    "title": "Pediatrics Research Projects",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 870,
+    "title": "Geriatrics Research Projects 920)",
+    "priceStr": "₹ 10,000 - ₹75,000 -"
+  },
+  {
+    "sNo": 871,
+    "title": "Curriculum Development",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 872,
+    "title": "Course Content Creation |",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 873,
+    "title": "E-learning Module Development",
+    "priceStr": "₹ 10,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 874,
+    "title": "Online Course Creation",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 875,
+    "title": "Video Lecture Production",
+    "priceStr": "₹ 5,000 - ₹50,000/video"
+  },
+  {
+    "sNo": 876,
+    "title": "Educational App Development",
+    "priceStr": "₹ 3,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 877,
+    "title": "Learning Management System Setup",
+    "priceStr": "₹ 6,00,000 - ₹15,00,000"
+  },
+  {
+    "sNo": 878,
+    "title": "Teacher Training Programs",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 879,
+    "title": "Student Assessment Design",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 880,
+    "title": "Educational Research Projects",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 881,
+    "title": "School Development Plans",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 882,
+    "title": "College Development Plans",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 883,
+    "title": "University Accreditation Support",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 884,
+    "title": "NAAC Assessment Support",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 885,
+    "title": "NBA Accreditation Support",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 886,
+    "title": "NIRF Ranking Support",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 887,
+    "title": "Scholarship Application Support",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 888,
+    "title": "Educational Grant Writing",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 889,
+    "title": "Research Grant Writing",
+    "priceStr": "₹ 15,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 890,
+    "title": "Academic Counseling Services",
+    "priceStr": "₹ 2,000 - ₹15,000"
+  },
+  {
+    "sNo": 891,
+    "title": "Career Guidance Programs",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 892,
+    "title": "Skill Development Training",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 893,
+    "title": "Vocational Training Programs",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 894,
+    "title": "Entrepreneurship Training",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 895,
+    "title": "Digital Literacy Programs |",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 896,
+    "title": "Financial Literacy Programs",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 897,
+    "title": "Leadership Development Programs",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 898,
+    "title": "Soft Skills Training",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 899,
+    "title": "Communication Skills Training",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 900,
+    "title": "Presentation Skills Training",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 901,
+    "title": "Interview Skills Training",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 902,
+    "title": "Corporate Training Programs",
+    "priceStr": "₹ 25,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 903,
+    "title": "Technical Training Programs",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 904,
+    "title": "Coding Bootcamp Design",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 905,
+    "title": "Data Science Bootcamp Design",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 906,
+    "title": "AI/ML Training Programs",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 907,
+    "title": "Cybersecurity Training Programs",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 908,
+    "title": "Cloud Computing Training",
+    "priceStr": "₹ 40,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 909,
+    "title": "DevOps Training Programs",
+    "priceStr": "₹ 40,000 - ₹4,00,000"
+  },
+  {
+    "sNo": 910,
+    "title": "Blockchain Training Programs",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 911,
+    "title": "Quantum Computing Workshops",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 912,
+    "title": "Research Methodology Workshops",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 913,
+    "title": "Academic Writing Workshops",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 914,
+    "title": "Thesis Writing Workshops",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 915,
+    "title": "Journal Publication Workshops",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 916,
+    "title": "Grant Writing Workshops",
+    "priceStr": "₹ 10,000 - ₹75,000"
+  },
+  {
+    "sNo": 917,
+    "title": "Business Plan Competitions",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 918,
+    "title": "Hackathon Organization |",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 919,
+    "title": "Innovation Challenge Design",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 920,
+    "title": "Startup Bootcamp Design 970)",
+    "priceStr": "₹ 50,000 - ₹5,00,000 -"
+  },
+  {
+    "sNo": 921,
+    "title": "International Development Projects",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 922,
+    "title": "World Bank Project Reports",
+    "priceStr": "₹ 1,00,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 923,
+    "title": "UNDP Project Support",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 924,
+    "title": "WHO Project Reports",
+    "priceStr": "₹ 1,00,000 - ₹10,00,000"
+  },
+  {
+    "sNo": 925,
+    "title": "UNICEF Project Support",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 926,
+    "title": "FAO Project Documentation",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 927,
+    "title": "UNESCO Project Reports",
+    "priceStr": "₹ 75,000 - ₹8,00,000"
+  },
+  {
+    "sNo": 928,
+    "title": "Global Health Initiative Reports",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 929,
+    "title": "Climate Change Mitigation Projects",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 930,
+    "title": "Biodiversity Conservation Projects",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 931,
+    "title": "International Trade Reports",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 932,
+    "title": "Cross-Border Investment Reports",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 933,
+    "title": "Global Market Entry Strategy",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 934,
+    "title": "International Business Plans",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 935,
+    "title": "Global Supply Chain Reports",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 936,
+    "title": "Foreign Direct Investment Analysis",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 937,
+    "title": "International Joint Venture Reports",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 938,
+    "title": "Global Expansion Strategy |",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 939,
+    "title": "Cross-Cultural Management Studies",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 940,
+    "title": "International Marketing Strategy",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 941,
+    "title": "Global Brand Strategy",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 942,
+    "title": "International HR Strategy",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 943,
+    "title": "Global Talent Acquisition",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 944,
+    "title": "International Tax Planning",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 945,
+    "title": "Transfer Pricing Documentation",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 946,
+    "title": "International Trade Compliance",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 947,
+    "title": "Export-Import Documentation",
+    "priceStr": "₹ 15,000 - ₹1,00,000"
+  },
+  {
+    "sNo": 948,
+    "title": "Customs Compliance Services",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 949,
+    "title": "International Logistics Planning",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 950,
+    "title": "Global Supply Chain Optimization",
+    "priceStr": "₹ 50,000 - ₹5,00,000"
+  },
+  {
+    "sNo": 951,
+    "title": "Sustainable Development Goals (SDG) Projects",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 952,
+    "title": "SDG Impact Assessment",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 953,
+    "title": "SDG Reporting Services",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 954,
+    "title": "Social Enterprise Development",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 955,
+    "title": "Social Innovation Projects",
+    "priceStr": "₹ 20,000 - ₹1,50,000"
+  },
+  {
+    "sNo": 956,
+    "title": "Community Development Projects",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 957,
+    "title": "Rural Development Projects",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 958,
+    "title": "Urban Development Projects",
+    "priceStr": "₹ 30,000 - ₹3,00,000"
+  },
+  {
+    "sNo": 959,
+    "title": "Slum Rehabilitation Projects",
+    "priceStr": "₹ 25,000 - ₹2,00,000"
+  },
+  {
+    "sNo": 960,
+    "title": "Affordable Housing Projects | 1010) Precision Agriculture Projects Smart Farming Solutions IoT in Agriculture Projects Crop Yield Prediction Models Soil Health Analysis Projects Water Management Projects Irrigation System Design Organic Farming Projects Sustainable Agriculture Projects Agri Tech Platform Development Food Processing Projects Food Safety Compliance Supply Chain Traceability Forestry Projects Wildlife Conservation Projects Marine Conservation Projects Pollution Control Projects Waste Management Projects Water Quality Testing Air Quality Monitoring Projects Renewable Energy Projects | Solar Power System Design Wind Energy Projects Hydro Power Projects Biomass Energy Projects Geothermal Energy Projects Energy Efficiency Projects Green Building Projects Eco Tourism Project Reports Climate Resilience Projects Disaster Risk Reduction Projects Emergency Response Planning Humanitarian Project Reports Refugee Support Program Design Peacebuilding Project Reports Post Conflict Reconstruction Plans Transitional Justice Projects Good Governance Projects Anti Corruption Projects Transparency & Accountability Projects Autonomous AI Agent Development | Multi Agent System Design & Implementation Agentic AI Workflow Automation Conversational AI for Youth Mental Wellness AI Assisted Artisan Marketplace Platform Retrieval Augmented Legal Document Intelligence System Explainable Multimodal Deepfake Detection System AI Powered Misinformation Detection Platform Agentic AI for Industrial Optimization AI Powered Governance Dashboard Development Automated Test Case Generation with Agentic AI AI Native Scheduling & Outreach Platform Compliance Automation AI System AI Powered Fraud Detection & Data Compliance Tool AI Exam Fraud Detection System AI Powered Medical Device Compliance Data Organizer Co Pilot Agent Platform for Emergency Responses AI Equity Lab Platform Development Third Party AI Enabled Risk Management System AI Enabled Clinical Research Review System AI Assisted Decision Support Application Impact Investing Due Diligence AI Tool AI Agent Builder Platform Development Shadow AI Detection & Governance System | AI Powered Travel Planning Assistant AI Powered Startup Evaluation Platform AI Powered Career Advisory System Agentic AI for Supply Chain Optimization Autonomous AI Quality Assurance System AI Powered Policy Support Agent Platform Quantum Randomness Seeded Identity Signature System Quantum Assisted Optimization for Smart Grids Hybrid Quantum Classical Algorithm Development Quantum Machine Learning Model Development Quantum Neural Network Implementation Quantum Convolutional Neural Network Projects Quantum Reservoir Computing for Signal Processing Quantum Inspired FPGA Based Circuit Design Quantum Key Distribution (QKD) System Implementation Post Quantum Cryptography Migration Strategy Quantum Safe Blockchain Architecture Design Quantum Circuit Simulation & Optimization Quantum Chemistry Simulation Projects Quantum Material Science Research Projects | Quantum Drug Discovery Support Systems Quantum Financial Portfolio Optimization Quantum Logistics & Route Optimization Quantum AI Simulator Development Quantum Error Correction Implementation Quantum Cloud Services Integration (AWS Braket, IBM Q) 1090) Digital Product Passport for Luxury Assets (Blockchain) Food Compliance & Supply Chain Verification System Programmable Invoice Backed Credit Platform Decentralized Trustless Gift Card Marketplace Tokenized NPL Marketplace Infrastructure Zero Knowledge Proof Data Lending Platform Judiciary Chain Blockchain Judicial Data Recording Pharmaceutical Supply Chain Blockchain Tracking System Mobile App Origin Verification using Blockchain Tokenized Equity & Dividend Distribution for Cooperatives Decentralized Autonomous Organization (DAO) Formation Web3 Social Media Platform Development Decentralized Storage Solution (IPFS/Filecoin) Implementation NFT Marketplace Development & Deployment | Blockchain Based Digital Identity Management System Smart Contract Development & Auditing DeFi Protocol Development & Deployment Cross Chain Bridge Implementation Crypto Wallet Development (Mobile/Web) Tokenomics Design & Economic Modeling Real World Asset (RWA) Tokenization Platform Blockchain Based Voting & Governance System Decentralized Lending & Borrowing Protocol Yield Aggregator Development Algorithmic Stablecoin Design & Development On Chain Gaming & Play to Earn Platform Blockchain Interoperability Solutions Privacy Preserving Blockchain Analytics Gasless Layer 1 Blockchain Implementation Web3 Identity & Credential Management System GOVERNANCE & DIGITAL PUBLIC INFRASTRUCTURE (1091 1115) Digital Panchayat Governance Platform eGramSwaraj Integration & Customization Gram Panchayat Development Plan (GPDP) Digital Platform | AI Enabled Voice to Text Meeting Summarization Tool (SabhaSaar) Public Financial Management System (PFMS) Integration Government e Marketplace (GeM) Integration Multilingual AI Translation & Voice Services for Governance Weather Data Integration for Local Planning OSWAS 3.0 Paperless Office Implementation Court Case Monitoring System (CCMS) Development Digital Dwaar Inter Department Communication Platform Maha AI Platform Development & Integration MahaDBT 2.0 Direct Benefit Transfer System Digital Life Certificate System Aaple Sarkar Service Centre Standardization Mobile Workflow App for State Government Departments AI Transition Assistant for Veteran & Military Families Government Grant Program Management System Automation Single Window Clearance System for Government Services e Office Implementation & Digital File Processing Citizen Service Delivery & Grievance Redressal Platform Smart City Integrated Command & Control Center Blockchain Based Land Records Management System Digital Birth & Death Registration System | Government Scheme Beneficiary Tracking & Monitoring Platform LEARNING & EDUCATIONAL TECHNOLOGY AI Enabled Academic Support Platform for Schools Automated Quiz & Assessment Generation Tool AI Powered Lesson Planning Support System 3D Model Generation for Teaching Learning AI Enabled National Learning Operating System AI Assisted Teaching & Assessment Tools for Educators Vernacular & Voice Enabled AI Tutors Teacher Co Pilot Tools for Lesson Planning Unified Education Data Lake & Predictive Analytics Open edX LMS Development & Customization Gamification in Education Platform Development AI Powered Formative Assessment & Feedback Platform AI Personal Tutor for Data Structures & Algorithms AI Assisted Software Engineering Interview Preparation AI Powered Research Platform for Academia AI Powered Web Scraper Using Large Language Models Multi Tenant Chat Support System with AI Integration AI Powered Resume Screening & Analysis Platform | Digital Literacy & AI Training Program Development Interactive AI Training Platform with 50+ Lesson Plans Virtual Lab & Simulation Platform for STEM Education Adaptive Learning Platform Development MOOC Platform Development & Customization Educational Mobile App Development (iOS/Android/Flutter) Smart Classroom & Digital Board Integration Student Progress Tracking & Analytics Dashboard AI Powered Plagiarism Detection for Educational Institutions Online Proctoring & Exam Integrity System Skill Development & Vocational Training Platform Teacher Professional Development & Training Modules 1170) Digital Health Modernization & Technology Platform Hospital at Home Digital Platform Development Agentic AI Solutions for Healthcare & Life Sciences AI Driven Drug Discovery & Compound Analysis Workflow Clinical Trial Operations Optimization System AI Enabled Clinical Document Automation Electronic Health Records (EHR) System Development Telemedicine Platform Development | Hospital Management System (HMS) Development AI Powered Medical Diagnosis Support System CV Powered Cataract Detection & Diagnosis Tool CardioRAG Multimodal Cardiac Diagnostic Agent Patient Education & Engagement AI Agent AI/ML Driven Battery Health Monitoring from Sensor Data Health Insurance Claim Processing & Management System Public Health Surveillance & Disease Tracking Platform Mental Health & Wellness AI Chatbot Platform Nutrition & Diet Planning AI Assistant Maternity & Child Health Tracking System Elderly Care Monitoring & Alert System Healthcare Analytics & Business Intelligence Dashboard Medical IoT Device Integration & Data Platform Healthcare Compliance & Regulatory Documentation Health Awareness Campaign Content Creation Rehabilitation & Therapy Program Management System Ecosystem Services Certification & Nature Credit Scheme Carbon Ecosystem Services Monitoring & Reporting Water Ecosystem Services Assessment Platform | Biodiversity & Landscape Conservation Planning Sustainable Agricultural Bioeconomy Platform Soil Carbon Fixation & Nutrient Cycling Analysis Nature Based Climate Solutions Integration Platform Green Assist Environmental Validation & Advisory Services Climate Change & Carbon Market Policy Framework Blue Carbon Framework Development Smart Grid Framework with AI, Blockchain & Quantum Computing Agentic AI for Autonomous Energy Distribution Renewable Energy Integration & Optimization Platform Carbon Footprint Assessment & Reporting Service Net Zero Strategy Development & Implementation ESG (Environmental, Social, Governance) Reporting Platform Circular Economy & Waste Management Solutions Water Quality Monitoring & Management System Air Quality Monitoring & Predictive Analytics Platform Smart Irrigation & Water Conservation System Precision Agriculture & Crop Yield Prediction Platform Sustainable Supply Chain & Traceability Platform Green Building Certification (LEED, GRIHA) Consulting Climate Resilience & Disaster Risk Reduction Planning Eco Tourism & Sustainable Tourism Development Platform | 6G/7G Communication Architecture Design RISC V Edge Node & IoT Chipset Integration Holographic Counterpart IoT Consumer Device Integration AI Initiated On Chain Credential Issuance System Trusted Execution Environment (TEE) Confidential Compute Platform Privacy Preserving Analytics over Participant Data Reinforcement Learning Adaptive Moderation Agents Zero Knowledge Proofs over Post Quantum Signatures Cross Platform Quantum Identity Standards Development AI Generated Human Faces & Emotions Research Innovative Railroad Maintenance System with AI/ML Autonomous Drone & UAV System Development Mixed Reality (MR) Enterprise Application Development Spatial Computing & AR/VR Platform Development No Code/Low Code Business Automation Platform PRICE RANGE SUMMARY BY CATEGORY Section Category A AI & Machine Learning | B Data Science & Analytics C Cybersecurity & Ethical Hacking D Quantum Computing E Web3, Blockchain & Cryptocurrency F Software & Web Development G Academic & Research Projects H Business & Corporate Strategy I Financial Services J Marketing & Digital Services K Legal, HR & Professional Services L Creative & Design Services M Handmade & Creative Projects N Government & Public Sector O Healthcare & Medical Projects P Education & Training Q International & Development Projects R Agriculture & Environmental Projects S Agentic AI & Autonomous Systems T Quantum Computing & Quantum Technology U Blockchain, Web3 & Decentralized Technologies V E Governance & Digital Public Infrastructure W E Learning & Educational Technology X HealthTech & Digital Health | Y Sustainability, Climate & Green Technology Z Emerging & Niche Technologies PRICING NOTES FOR KARYA SAARTHI 1. Starting Prices: The lower end of each range represents starting prices for basic/minimal scope projects. Prices increase with complexity, features, and timeline requirements. 2. Saarthi Express (Urgent Delivery): Add 50% premium for urgent deliveries (5 day or less turnaround). 3. Academic Discount: For students, pricing can be 30% lower than the standard ranges shown. 4. Bulk/College Discount: For bulk orders from colleges or companies, offer 25% discount on total project value. 5. Government Projects: These are typically large scale, multi year contracts with budgets in lakhs to crores . Pricing depends on tender specifications. 6. Recurring Services: Monthly services (SEO, social media marketing, etc.) are priced as monthly retainers with ad spend billed separately. 7. Commission Structure: For referral partners and interns, offer 0% commission on each confirmed project. 8. Payment Terms: Standard practice is 50% upfront and 50% on delivery , or 100% upfront \u0000\u0000U \u0003 \u0000AF/\u0000AFk\u0000AF�\u0000AF�\u0000AF�\u0000AG>\u0000AGb\u0000AG�\u0000AG�\u0000AG�\u0000AG�\u0000AH \u0000AH\u0016\u0000AH#\u0000AHH\u0000AHU\u0000AH�\u0000AH�\u0000AH�\u0000AH�\u0000AH�\u0000AH�\u0000AI\u000e\u0000Uv\u0002\u0000Uv\u0014\u0000AI2\u0000AI9\u0000AI@\u0000AIG\u0000AIz\u0000AI�\u0000AI�\u0000AVA\u0000Uv�\u0000AV\u0000AI�\u0000AI�\u0000AI�\u0000AI�\u0000AJ\u0003\u0000AJ \u0000AJ=\u0000AJZ\u0000AJ`\u0000AJf\u0000AJm\u0000AJt\u0000AJ{\u0000V��\u0000V��\u0000V��\u0000AJ�\u0000AJ�\u0000AJ�\u0000Am�\u0000AKo\u0000AK|\u0000AK�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AJ�\u0000Am�\u0000AU�\u0000AV\u000f\u0000Abz\u0000AJ�\u0000An4\u0000AV�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AJ�\u0000AK\"\u0000AKF\u0000AKL\u0000AKS\u0000AKZ\u0000AKa\u0000Ac�\u0000AKh\u0000AKu\u0000AK�\u0000Ad\u0006\u0000AK�\u0000A|[\u0000AK�\u0000AK�\u0000A|�\u0000AK�\u0000AK�\u0000Ad;\u0000AK�\u0000AdH\u0000AK�\u0000AL%\u0000ALI\u0000ALm\u0000ALt\u0000AL{\u0000AL�\u0000AL�\u0000AL�\u0000AL�\u0000AL�\u0000AL�\u0000AL�\u0000ATp\u0000AT�\u0000AT�\u0000AeC\u0000AL�\u0000A�\u0000AU�\u0000AL�\u0000A�\u0000AM \u0000AM\u0013\u0000Aek\u0000AM\u001a\u0000Aex\u0000AM \u0000AMD\u0000AMh\u0000AM�\u0000AM�\u0000AM�\u0000AM�\u0000AM�\u0000AM�\u0000AP\u0015\u0000AP9\u0000AP]\u0000AM�\u0000AN\u0014\u0000AN8\u0000AN?\u0000ANE\u0000ANK\u0000A�`\u0000ANQ\u0000ANW\u0000ANt\u0000Au�\u0000AN�\u0000A��\u0000AN�\u0000AN�\u0000A��\u0000AQK\u0000AQo\u0000Ag�\u0000AN�\u0000AN�\u0000AO\u0001\u0000AO-\u0000AOY\u0000AO}\u0000AO�\u0000AO�\u0000AO�\u0000AO�\u0000AP\u000e\u0000AP2\u0000APV\u0000APz\u0000AP�\u0000AP�\u0000AP�\u0000AP�\u0000AP�\u0000A��\u0000AP�\u0000AP�\u0000AP�\u0000Aw_\u0000AQ\u0006\u0000A��\u0000AQ*\u0000AQ7\u0000A��\u0000AQD\u0000AQh\u0000Ai�\u0000AQ�\u0000AQ�\u0000AQ�\u0000AQ�\u0000AQ�\u0000AR\"\u0000AR^\u0000AR{\u0000AR�\u0000AR�\u0000AR�\u0000AS\u0004\u0000AS!\u0000AS>\u0000ASE\u0000ASL\u0000ASS\u0000ASp\u0000AS�\u0000AS�\u0000AS�\u0000AS�\u0000AS�\u0000AS�\u0000AS�\u0000AS�\u0000AT\u0001\u0000AT\b\u0000AT\u000f\u0000AT\u0016\u0000AT5\u0000AT<\u0000ATC\u0000ATJ\u0000ATi\u0000AT{\u0000AT�\u0000A��\u0000AT�\u0000AU\u0005\u0000AU �\u0000k \u0000R�\u000f '�- '�? '�N '�'!'�-!'�&'���S�U�\u0017\u0000 M�,N�'*N�**N�/*N�\"+N�0N�,0N�.0N�/0N�80N�j0N�*1N�-1N�/1N�01N�51N�%2N�-2N�12N�62N�b2N�$3N�/3N�03N�33N�63N�73N�83N�E3N�`3N�14N�24N�74N�84N�94N�?4N�_4N�15N�25N�35N�45N�65N�75N�85N�f5N�g5N�h5N�26N�46N�66N�J6N�j6N��6N�27N�67N�87N�;7N�e7N�7N�<8N�`8N�p8N��8N�99N�\\9N�`9N�d9N�7:N�8:N�9:N�E:N��:N�7;N�8;N�9;N�:;N�;;N�<;N�?;N�D;N�N;N�};N��;N�9<N�:<N�=<N�b<N�G=N�^=N�_=N��=N�=>N�B>N�D>N�\\>N�E?N�`?N�[@N�_@N�<AN�EAN�ZAN�aAN�@BN�WBN�ZBN�pBN�CCN�`CN�BDN�YDN�xDN�XEN�GFN�IFN�WFN�gFN�EGN�JGN�WGN�\\GN�RHN�THN�UHN�xHN�JIN�KIN�jIN�MJN�TJN�ZJN�LKN�PKN�QKN�RKN�TKN�iKN��KN��KN��KN��KN�OLN�PLN�SLN�NNN��VN�E^N��gN�xiN�JjN��jN��kN�olN�:mN��pN��qN��rN��sN��xN�xyN��{N��|N�E}N��~N��N�ăN�׃N�ӄN���N���N���N�܋N���N���N�яN�K�N�\u0000�N��N�c�N���N���N�טN���N���N���N���N���N���N���N���N��N�j�N��N��N���N���N���N���N���N���N���N���N���N���N���N���N���N���N���N��N���N���N���N���N���N���N���N���N���N���N��\u0003O�s\u0013O�\u0019\u001dO�/$O�k$O�m$O�5%O�Y%O�F&O�R&O� 'O�/'O�7'O�?'O�U'O�0T�&U�7Z�?7[�+7[�.7[�37[�97[�G7[��7[�38[�48[�78[�88[�;8[��8[�39[�49[�89[�:9[�A9[�s9[��9[�*:[�7;[�>;[�G;[�3<[�4<[�:<[�<<[�U<[�e<[�8=[�:=[�;=[��=[�5>[�v>[�x>[�y>[��>[��?[�2@[�:@[�?@[�D@[�E@[��@[�>A[�@A[�AA[�RA[�aA[�|A[��A[��A[�?B[�CB[�DB[�aB[�=C[�?C[�@C[�AC[�CC[�EC[�aC[�sC[�?D[�@D[�CD[�ED[�BE[�CE[�DE[�EE[�GE[�nE[�BF[�CF[�DF[�EF[�FF[�oF[��F[�GG[�_G[�xG[�zG[�GH[�RH[�`H[�tH[�FI[�GI[�PI[�iI[�mI[�rI[�sI[��I[�HJ[�PJ[�oJ[��J[�KK[�LK[�MK[�TK[�jK[�mK[�IL[�LL[�PL[�eL[�LM[�jM[��M[��M[�NN[�PN[�fN[�gN[�kN[��N[��N[�fO[�fP[�iP[�CQ[��Q[�[S[�`S[�zS[�`T[�bT[�cT[��T[��T[�YU[�aU[�]V[�_V[�`W[�cW[�0X[�]Y[�^Y[�ZZ[�]Z[�[[[�\\[[��[[��q[��s[��v[��x[��}[�@[���[���[�,�[�@�[�g�[�[�ے[��[��[�`�[���[�6�[���[�Μ[���[�ӡ[��[���[���[���[���[���[�S�[�V�[�V�[��[���[�ѿ[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[���[�q\u000f\\�e\u001b\\�0#\\�\\'\\��'\\�;+\\��+\\�4.\\� /\\�0/\\�1/\\�-0\\��0\\�>1\\�B1\\�P1\\�.2\\�/2\\�@2\\�43\\�83\\�:3\\�@4\\�K4\\�75\\�=5\\�A5\\�F5\\��5\\�]�!^�&`�4*`�.+`��,`��,`�I.`�L.`�M.`�b�4+b�',b�Q,b�Z,b�+1b�32b�?2b�A2b�m2b�H3b�J3b�44b�I4b�Q4b� f�\u0018l�T$l�0'l��n�9-n�\u00010n�.1n�\b3n�D5n�G5n�!6n�A6n�Q6n�77n�H8n�M9n�\\9n�P:n�]:n�s�_+s�\"-s�i1s�\u00194s�d4s�\b5s�Aw�\\Aw�xAw�CBw�EBw�MBw�PBw�TBw�VBw�XBw�[Bw�\\Bw�6Cw�YCw�lCw�ODw�QDw�\\Dw�8Ew�?Ew�REw�UEw�WEw�[Ew��Ew�TFw�XFw�]Fw�_Fw�:Gw�rGw�RHw�BIw�KIw�MIw�CJw�DJw�IJw�TJw�VJw�HKw�QKw�YKw�LLw�NLw�PLw��Lw�;Mw�=Mw�JMw�MMw�FNw�RNw�UNw��Nw��Nw�GOw�KOw�LOw�NOw�QOw��Ow��Ow��Ow�LPw��Pw��Pw��Pw�=Qw�FQw�GQw�HQw�IQw�JQw�KQw��Qw�DRw�HRw�IRw�KRw�MRw��Rw�ISw�NSw�OSw�\\Sw��Sw�JTw�NTw�EUw�IUw�MUw�NUw�OUw�SUw�DVw�IVw�KVw�LVw�MVw�TVw�GWw�IWw�SWw�VWw��Ww��Ww�JXw�NXw�KYw�MYw��Yw��Yw��Yw�PZw��Zw�P[w�R[w��[w�V\\w�Z\\w��\\w�V]w�[]w��]w�\\^w��^w�c_w�$`w�X`w�^`w�_`w�]aw�^aw�iaw�abw��bw��bw��cw��cw�fdw��dw��dw��dw��ew��gw��gw��gw��gw��gw�ghw�giw��iw��jw��jw��kw��kw��lw��lw��mw��mw��mw��mw��nw��nw�ow��ow��ow��ow��pw�|rw�}rw�|sw��sw�|tw��tw�zuw�wvw�xvw�yvw�~vw�vw��xw�A}w�<�w�#�w�h�w�\\�w�f�w�F�w�X�w���w���w�\u000f�w�G�w�`�w���w���w�%�w���w���w���w���w���w�m�w���w���w�8\u0004x�f&x��+x� -x�D6x�G;x�R;x�o;x�%<x�a=x�J>x�f>x��>x�C{�+C{�YC{�gC{�ED{�FD{�LD{�UD{�.E{�DE{�JE{�LE{�RE{�VE{�XE{�ZE{�^E{�eE{�hE{�SF{��F{�[G{�_G{�=H{�EH{�PH{�aH{��H{�AI{�_I{��I{��I{�@J{�RJ{�UJ{�YJ{�]J{�lJ{�RK{�VK{�[K{�JL{�TL{�ZL{��L{�$M{�GM{�IM{�NM{�PM{�QM{�TM{�XM{�IN{�KN{�NN{�PN{�IO{�KO{�EP{�FP{�GP{�KP{�NP{�OP{�PP{�OQ{�XQ{��Q{�IR{�LR{�MR{�QR{�WR{��R{�KS{�NS{�OS{�SS{�US{�VS{�WS{��S{��S{�GT{�IT{�KT{�HU{�IU{�SU{�TU{�IV{�KV{�SV{�]V{�LW{�OW{�ZW{�DX{�KX{�OX{�RX{�\\X{�DY{�FY{�GY{�QY{�XY{��Y{�OZ{�PZ{��Z{�L[{�O[{�Q[{�S[{�U[{�Y[{�Q\\{�U\\{�Y\\{�\\{�`\\{�U]{�@^{�S^{��^{��^{�}_{�V`{��`{��a{��a{��a{��c{��c{��c{��c{��c{�ad{��d{��e{��f{��f{��g{��h{��i{��i{�k{��k{��k{��k{��l{��l{��m{��n{�rp{��p{��q{��q{��q{��r{��r{��t{��t{��t{��t{��t{��t{��u{��u{��v{��v{�ww{�}w{�~w{��w{��w{�~x{��x{��x{�~y{�|z{��z{��|{���{�2�{���{���{�,�{�[�{�a�{���{���{�~�* ��&.���4��N9��Q9���;��_=��\u0006?��M?��d@��\u0007H���H����?",
+    "priceStr": "₹ 30,000 - ₹3,00,000 - 971 ₹ 15,000 - ₹1,50,000 972 ₹ 25,000 - ₹2,00,000 973 ₹ 20,000 - ₹2,00,000 974 ₹ 15,000 - ₹1,00,000 975 ₹ 10,000 - ₹75,000 976 ₹ 15,000 - ₹1,00,000 977 ₹ 10,000 - ₹75,000 978 ₹ 10,000 - ₹75,000 979 ₹ 15,000 - ₹1,00,000 980 - ₹ 75,000 - ₹8,00,000 981 ₹ 25,000 - ₹2,00,000 982 ₹ 15,000 - ₹1,00,000 983 ₹ 30,000 - ₹3,00,000 984 ₹ 15,000 - ₹1,00,000 985 ₹ 25,000 - ₹2,00,000 986 ₹ 25,000 - ₹2,00,000 987 ₹ 20,000 - ₹1,50,000 988 ₹ 20,000 - ₹1,50,000 989 ₹ 5,000 - ₹50,000 990 ₹ 10,000 - ₹75,000 991 ₹ 20,000 - ₹2,00,000 992 ₹ 15,000 - ₹1,50,000 993 ₹ 20,000 - ₹1,50,000 994 ₹ 25,000 - ₹2,00,000 995 ₹ 20,000 - ₹1,50,000 996 ₹ 25,000 - ₹2,00,000 997 ₹ 15,000 - ₹1,00,000 998 ₹ 25,000 - ₹2,00,000 999 - ₹ 25,000 - ₹2,00,000 1000 ₹ 25,000 - ₹2,00,000 1001 ₹ 25,000 - ₹2,00,000 1002 ₹ 20,000 - ₹1,50,000 1003 ₹ 25,000 - ₹2,00,000 1004 ₹ 20,000 - ₹1,50,000 1005 ₹ 25,000 - ₹2,00,000 1006 - ₹ 30,000 - ₹3,00,000 1007 ₹ 25,000 - ₹2,00,000 1008 ₹ 25,000 - ₹2,00,000 1009 - ₹ 25,000 - ₹2,00,000 1010 ₹ 25,000 - ₹2,00,000 1011 ₹ 75,000 - ₹15,00,000 1012 - ₹ 1,00,000 - ₹20,00,000 1013 ₹ 50,000 - ₹10,00,000 1014 ₹ 75,000 - ₹8,00,000 1015 - ₹ 1,00,000 - ₹15,00,000 1016 - ₹ 75,000 - ₹10,00,000 1017 ₹ 1,00,000 - ₹15,00,000 1018 - ₹ 75,000 - ₹10,00,000 1019 ₹ 1,00,000 - ₹20,00,000 1020 - ₹ 50,000 - ₹8,00,000 1021 ₹ 40,000 - ₹6,00,000 1022 - ₹ 50,000 - ₹8,00,000 1023 ₹ 60,000 - ₹10,00,000 1024 - ₹ 75,000 - ₹15,00,000 1025 ₹ 50,000 - ₹8,00,000 1026 - ₹ 60,000 - ₹10,00,000 1027 - ₹ 75,000 - ₹12,00,000 1028 ₹ 50,000 - ₹8,00,000 1029 - - ₹ 60,000 - ₹10,00,000 1030 - ₹ 75,000 - ₹12,00,000 1031 - ₹ 40,000 - ₹6,00,000 1032 - ₹ 50,000 - ₹8,00,000 1033 ₹ 1,00,000 - ₹20,00,000 1034 ₹ 60,000 - ₹10,00,000 1035 - ₹ 30,000 - ₹5,00,000 1036 - ₹ 50,000 - ₹8,00,000 1037 - ₹ 30,000 - ₹5,00,000 1038 ₹ 75,000 - ₹15,00,000 1039 ₹ 50,000 - ₹10,00,000 1040 - ₹ 60,000 - ₹10,00,000 1041 - - ₹ 50,000 - ₹8,00,000 1042 - ₹ 75,000 - ₹12,00,000 1043 - ₹ 60,000 - ₹10,00,000 1044 ₹ 75,000 - ₹15,00,000 1045 ₹ 75,000 - ₹15,00,000 1046 ₹ 1,00,000 - ₹18,00,000 1047 ₹ 60,000 - ₹10,00,000 1048 - - ₹ 50,000 - ₹8,00,000 1049 ₹ 1,00,000 - ₹20,00,000 1050 - ₹ 75,000 - ₹12,00,000 1051 - ₹ 1,00,000 - ₹20,00,000 1052 ₹ 40,000 - ₹6,00,000 1053 ₹ 50,000 - ₹8,00,000 1054 ₹ 50,000 - ₹8,00,000 1055 ₹ 1,50,000 - ₹25,00,000 1056 ₹ 75,000 - ₹12,00,000 1057 ₹ 75,000 - ₹12,00,000 1058 ₹ 1,00,000 - ₹18,00,000 1059 ₹ 60,000 - ₹10,00,000 1060 ₹ 40,000 - ₹8,00,000 - 1061 ₹ 75,000 - ₹15,00,000 1062 ₹ 75,000 - ₹12,00,000 1063 - ₹ 1,00,000 - ₹20,00,000 1064 ₹ 60,000 - ₹10,00,000 1065 ₹ 1,50,000 - ₹30,00,000 1066 - ₹ 1,00,000 - ₹20,00,000 1067 - ₹ 1,00,000 - ₹20,00,000 1068 ₹ 75,000 - ₹15,00,000 1069 ₹ 50,000 - ₹8,00,000 1070 ₹ 1,00,000 - ₹18,00,000 1071 ₹ 50,000 - ₹10,00,000 1072 ₹ 1,50,000 - ₹25,00,000 1073 ₹ 50,000 - ₹10,00,000 1074 ₹ 75,000 - ₹15,00,000 1075 - ₹ 75,000 - ₹15,00,000 1076 ₹ 40,000 - ₹8,00,000 1077 ₹ 1,50,000 - ₹30,00,000 1078 - ₹ 1,00,000 - ₹20,00,000 1079 ₹ 50,000 - ₹10,00,000 1080 ₹ 40,000 - ₹8,00,000 1081 ₹ 1,50,000 - ₹30,00,000 1082 - ₹ 75,000 - ₹15,00,000 1083 ₹ 1,50,000 - ₹25,00,000 1084 ₹ 75,000 - ₹15,00,000 1085 ₹ 1,50,000 - ₹30,00,000 1086 - - - ₹ 1,00,000 - ₹20,00,000 1087 ₹ 75,000 - ₹15,00,000 1088 - ₹ 75,000 - ₹12,00,000 1089 - ₹ 1,50,000 - ₹30,00,000 1090 ₹ 75,000 - ₹15,00,000 - - 1091 ₹ 5,00,000 - ₹30,00,000 1092 ₹ 3,00,000 - ₹20,00,000 1093 ₹ 5,00,000 - ₹30,00,000 1094 - - - ₹ 2,00,000 - ₹15,00,000 1095 ₹ 5,00,000 - ₹40,00,000 1096 - ₹ 3,00,000 - ₹25,00,000 1097 ₹ 5,00,000 - ₹40,00,000 1098 ₹ 2,00,000 - ₹15,00,000 1099 ₹ 10,00,000 - ₹80,00,000 1100 ₹ 10,00,000 - ₹75,00,000 1101 - - ₹ 5,00,000 - ₹40,00,000 1102 ₹ 15,00,000 - ₹1,00,00,000 1103 ₹ 10,00,000 - ₹80,00,000 1104 ₹ 3,00,000 - ₹20,00,000 1105 ₹ 5,00,000 - ₹30,00,000 1106 ₹ 5,00,000 - ₹40,00,000 1107 ₹ 3,00,000 - ₹25,00,000 1108 - ₹ 5,00,000 - ₹40,00,000 1109 ₹ 10,00,000 - ₹75,00,000 1110 - ₹ 5,00,000 - ₹50,00,000 1111 ₹ 5,00,000 - ₹40,00,000 1112 ₹ 50,00,000 - ₹5,00,00,000+ 1113 - ₹ 15,00,000 - ₹1,00,00,000 1114 ₹ 3,00,000 - ₹25,00,000 1115 ₹ 5,00,000 - ₹40,00,000 - 1116 - ₹ 2,00,000 - ₹15,00,000 1117 ₹ 50,000 - ₹5,00,000 1118 - ₹ 50,000 - ₹5,00,000 1119 - ₹ 75,000 - ₹6,00,000 1120 - ₹ 25,00,000 - ₹2,00,00,000 1121 - ₹ 1,00,000 - ₹10,00,000 1122 - ₹ 2,00,000 - ₹15,00,000 1123 - ₹ 75,000 - ₹8,00,000 1124 ₹ 5,00,000 - ₹40,00,000 1125 ₹ 3,00,000 - ₹20,00,000 1126 ₹ 1,00,000 - ₹10,00,000 1127 - ₹ 1,00,000 - ₹10,00,000 1128 ₹ 75,000 - ₹8,00,000 1129 - ₹ 50,000 - ₹6,00,000 1130 - ₹ 1,00,000 - ₹10,00,000 1131 - ₹ 30,000 - ₹3,00,000 1132 - ₹ 75,000 - ₹8,00,000 1133 - ₹ 50,000 - ₹6,00,000 1134 ₹ 25,000 - ₹2,00,000 1135 ₹ 1,00,000 - ₹10,00,000 1136 ₹ 2,00,000 - ₹20,00,000 1137 ₹ 2,00,000 - ₹15,00,000 1138 ₹ 3,00,000 - ₹25,00,000 1139 ₹ 3,00,000 - ₹20,00,000 1140 ₹ 1,00,000 - ₹10,00,000 1141 ₹ 50,000 - ₹5,00,000 1142 - ₹ 75,000 - ₹8,00,000 1143 ₹ 1,00,000 - ₹12,00,000 1144 ₹ 2,00,000 - ₹18,00,000 1145 ₹ 50,000 - ₹5,00,000 - 1146 ₹ 5,00,000 - ₹40,00,000 1147 - - ₹ 3,00,000 - ₹25,00,000 1148 ₹ 2,00,000 - ₹20,00,000 1149 - ₹ 5,00,000 - ₹50,00,000 1150 ₹ 3,00,000 - ₹25,00,000 1151 - ₹ 1,00,000 - ₹10,00,000 1152 ₹ 75,000 - ₹10,00,000 1153 ₹ 1,50,000 - ₹15,00,000 1154 ₹ 1,00,000 - ₹15,00,000 1155 - ₹ 2,00,000 - ₹20,00,000 1156 - ₹ 75,000 - ₹8,00,000 1157 - ₹ 1,50,000 - ₹15,00,000 1158 ₹ 50,000 - ₹6,00,000 1159 - ₹ 50,000 - ₹6,00,000 1160 ₹ 2,00,000 - ₹18,00,000 1161 ₹ 2,00,000 - ₹15,00,000 1162 ₹ 75,000 - ₹8,00,000 1163 ₹ 30,000 - ₹3,00,000 1164 ₹ 50,000 - ₹5,00,000 1165 ₹ 50,000 - ₹5,00,000 1166 ₹ 75,000 - ₹8,00,000 1167 ₹ 1,00,000 - ₹10,00,000 1168 ₹ 30,000 - ₹3,00,000 1169 ₹ 10,000 - ₹1,00,000 1170 ₹ 50,000 - ₹5,00,000 1171 ₹ 50,000 - ₹5,00,000 1172 ₹ 50,000 - ₹5,00,000 1173 ₹ 40,000 - ₹4,00,000 1174 ₹ 30,000 - ₹3,00,000 1175 ₹ 50,000 - ₹5,00,000 1176 ₹ 25,000 - ₹2,00,000 1177 - ₹ 50,000 - ₹5,00,000 1178 - ₹ 25,000 - ₹2,00,000 1179 ₹ 50,000 - ₹5,00,000 1180 ₹ 40,000 - ₹4,00,000 1181 ₹ 1,00,000 - ₹10,00,000 1182 ₹ 75,000 - ₹8,00,000 1183 ₹ 75,000 - ₹8,00,000 1184 ₹ 25,000 - ₹1,00,000 1185 ₹ 50,000 - ₹3,00,000 1186 ₹ 50,000 - ₹5,00,000 1187 ₹ 25,000 - ₹2,00,000 1188 ₹ 25,000 - ₹2,00,000 1189 ₹ 30,000 - ₹3,00,000 1190 ₹ 25,000 - ₹2,00,000 1191 ₹ 30,000 - ₹3,00,000 1192 ₹ 50,000 - ₹5,00,000 1193 ₹ 25,000 - ₹2,00,000 1194 ₹ 30,000 - ₹3,00,000 1195 - ₹ 30,000 - ₹3,00,000 1196 ₹ 1,00,000 - ₹20,00,000 1197 - ₹ 75,000 - ₹12,00,000 1198 ₹ 1,00,000 - ₹15,00,000 1199 - - ₹ 60,000 - ₹10,00,000 1200 ₹ 75,000 - ₹15,00,000 1201 - ₹ 50,000 - ₹8,00,000 1202 ₹ 60,000 - ₹10,00,000 1203 - - ₹ 75,000 - ₹15,00,000 1204 - ₹ 75,000 - ₹12,00,000 1205 - ₹ 25,000 - ₹2,00,000 1206 ₹ 50,000 - ₹8,00,000 1207 ₹ 50,000 - ₹10,00,000 1208 ₹ 75,000 - ₹15,00,000 1209 ₹ 1,00,000 - ₹20,00,000 1210 - - ₹ 30,000 - ₹5,00,000 ₹ 3,000 - ₹25,00,000 ₹ 3,000 - ₹15,00,000 ₹ 8,000 - ₹20,00,000 ₹ 20,000 - ₹25,00,000 ₹ 2,000 - ₹50,00,000 ₹ 5,000 - ₹30,00,000 ₹ 200 - ₹1,50,000 ₹ 2,000 - ₹5,00,000 ₹ 1,000 - ₹1,50,000 ₹ 500 - ₹1,50,000 ₹ 500 - ₹5,00,000 ₹ 200 - ₹5,00,000 ₹ 100 - ₹25,000 ₹ 2,000 - ₹5,00,00,000+ ₹ 8,000 - ₹15,00,000 ₹ 2,000 - ₹15,00,000 ₹ 15,000 - ₹10,00,000 ₹ 5,000 - ₹8,00,000 ₹ 30,000 - ₹20,00,000 ₹ 40,000 - ₹25,00,000 ₹ 40,000 - ₹30,00,000 - ₹ 2,00,000 - ₹5,00,00,000+ - ₹ 25,000 - ₹2,00,00,000 ₹ 30,000 - ₹50,00,000 ₹ 25,000 - ₹10,00,000 ₹ 25,000 - ₹20,00,000 25 - - 20 - 15 - - - 8 - 1 for projects under ₹10,000."
+  }
+]

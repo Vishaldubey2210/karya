@@ -202,7 +202,7 @@ export default function SaarthiXpressPage() {
   return (
     <>
       <Navbar />
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 72 }}>
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 168 }}>
         {/* ── Hero ─────────────────────────────── */}
         <div style={{
           background: 'linear-gradient(135deg, #0d0d0d 0%, #1a0800 50%, #0d0d0d 100%)',
@@ -229,12 +229,12 @@ export default function SaarthiXpressPage() {
               </div>
             </div>
             <p style={{ fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 8 }}>Need it done? Don&apos;t wait.</p>
-            <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.55)', maxWidth: 480, margin: '0 auto 28px' }}>Fast, professional help for the things you need right now — within 1 to 24 hours.</p>
+            <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.55)', maxWidth: 480, margin: '0 auto 28px' }}>Fast, professional help for the things you need right now - within 1 to 24 hours.</p>
             <div style={{ position: 'relative', maxWidth: 520, margin: '0 auto' }}>
               <span style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: 'var(--color-ink-muted)', fontSize: 15, zIndex: 2 }}>🔍</span>
               <input
                 type="text"
-                placeholder="Search express services — PPT, Resume, Reel…"
+                placeholder="Search express services - PPT, Resume, Reel…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="sx-search"
@@ -288,7 +288,7 @@ export default function SaarthiXpressPage() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
                 <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--color-ink)', fontFamily: 'var(--font-display)' }}>
-                  <span style={{ color: '#f59e0b' }}>⚡ Saarthi Express</span> — Quick Services
+                  <span style={{ color: '#f59e0b' }}>⚡ Saarthi Express</span> - Quick Services
                 </h2>
                 <Link href="/services" style={{ fontSize: 12, color: 'var(--color-accent-blue)', textDecoration: 'none', fontWeight: 600 }}>View All Services →</Link>
               </div>
@@ -322,7 +322,7 @@ export default function SaarthiXpressPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {WHY_REASONS.map(r => (
                     <div key={r.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }} className="sx-why-item">
-                      <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg, rgba(255,122,61,0.1), rgba(245,158,11,0.1))', color: '#ff7a3d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, border: '1px solid rgba(255,122,61,0.2)' }} className="sx-why-icon">
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(14, 158, 131, 0.12)', color: '#0E9E83', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0, border: '1px solid rgba(14, 158, 131, 0.3)' }} className="sx-why-icon">
                         {r.icon}
                       </div>
                       <div>
@@ -388,7 +388,7 @@ export default function SaarthiXpressPage() {
             <div style={{ textAlign: 'left' }}>
               <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#f59e0b', marginBottom: 6 }}>🚀 Need something urgent?</p>
               <h3 style={{ fontSize: 22, fontWeight: 800, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', letterSpacing: '-0.8px', marginBottom: 6 }}>Tell us what you need</h3>
-              <p style={{ fontSize: 13, color: 'var(--color-ink-muted)' }}>Our Saarthi Express team will deliver it — fast!</p>
+              <p style={{ fontSize: 13, color: 'var(--color-ink-muted)' }}>Our Saarthi Express team will deliver it - fast!</p>
             </div>
             <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="sx-cta-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 'var(--radius-pill)', background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', whiteSpace: 'nowrap', boxShadow: '0 4px 20px rgba(255,122,61,0.4)', transition: 'transform 0.2s, box-shadow 0.2s' }}>
               💬 Talk to Your Saarthi →
@@ -419,7 +419,7 @@ export default function SaarthiXpressPage() {
         .sx-search:focus { box-shadow: 0 0 0 3px rgba(255,122,61,0.2); border-color: #ff7a3d !important; }
         .sx-input:focus { border-color: #ff7a3d !important; box-shadow: 0 0 0 3px rgba(255,122,61,0.1); }
 
-        .sx-why-item:hover .sx-why-icon { background: linear-gradient(135deg, #ff7a3d, #f59e0b) !important; color: #fff !important; }
+        .sx-why-item:hover .sx-why-icon { background: #0E9E83 !important; color: #fff !important; }
         .sx-talk-btn:hover, .sx-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,122,61,0.5) !important; }
         .sx-discord-sidebar-btn:hover { background: rgba(88,101,242,0.22) !important; border-color: rgba(88,101,242,0.55) !important; transform: translateY(-2px); }
 

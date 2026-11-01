@@ -152,7 +152,7 @@ export default function DigitalSaarthiPage() {
   const creatorStats = members.map(m => {
     const mySubs = submissions.filter(s => s.creator?.user_id === m.user_id)
     return {
-      id: m.id, name: m.user?.fullname || '—', email: m.user?.email || '',
+      id: m.id, name: m.user?.fullname || '-', email: m.user?.email || '',
       platforms: (m.platform_assignment || '').split(',').filter(Boolean),
       posts: mySubs.length,
       views: mySubs.reduce((s, sub) => s + sub.views, 0),
@@ -268,8 +268,8 @@ export default function DigitalSaarthiPage() {
                     const cfg = STATUS_CFG[s.status] || STATUS_CFG.draft
                     return (
                       <tr key={s.id} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
-                        <td className="px-4 py-3"><p className="text-sm font-semibold text-navy max-w-[150px] truncate">{s.title}</p><p className="text-[10px] text-slate-400">{s.submitted_at ? new Date(s.submitted_at).toLocaleDateString('en-IN') : '—'}</p></td>
-                        <td className="px-4 py-3 text-xs text-slate-500">{s.creator?.user?.fullname || '—'}</td>
+                        <td className="px-4 py-3"><p className="text-sm font-semibold text-navy max-w-[150px] truncate">{s.title}</p><p className="text-[10px] text-slate-400">{s.submitted_at ? new Date(s.submitted_at).toLocaleDateString('en-IN') : '-'}</p></td>
+                        <td className="px-4 py-3 text-xs text-slate-500">{s.creator?.user?.fullname || '-'}</td>
                         <td className="px-4 py-3"><span className="text-base">{PLATFORM_ICON[s.platform || 'other'] || '🌐'}</span></td>
                         <td className="px-4 py-3 text-sm font-bold text-navy">{s.views.toLocaleString()}</td>
                         <td className="px-4 py-3 text-sm font-bold text-red-500">❤️ {s.likes.toLocaleString()}</td>
@@ -437,12 +437,12 @@ export default function DigitalSaarthiPage() {
                   {revenues.map(r => (
                     <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="px-3 py-3 font-semibold text-navy">{r.campaign_name}</td>
-                      <td className="px-3 py-3"><span className="capitalize">{PLATFORM_ICON[r.channel || 'other']} {r.channel || '—'}</span></td>
-                      <td className="px-3 py-3 text-slate-500">{r.creator_name || '—'}</td>
+                      <td className="px-3 py-3"><span className="capitalize">{PLATFORM_ICON[r.channel || 'other']} {r.channel || '-'}</span></td>
+                      <td className="px-3 py-3 text-slate-500">{r.creator_name || '-'}</td>
                       <td className="px-3 py-3 font-bold text-green-700">₹{r.revenue_amount.toLocaleString('en-IN')}</td>
                       <td className="px-3 py-3 font-bold text-blue-600">{r.leads_generated}</td>
                       <td className="px-3 py-3 font-bold text-purple-600">{r.conversions}</td>
-                      <td className="px-3 py-3 text-slate-400">{r.period_start ? new Date(r.period_start).toLocaleDateString('en-IN') : '—'}{r.period_end ? ` → ${new Date(r.period_end).toLocaleDateString('en-IN')}` : ''}</td>
+                      <td className="px-3 py-3 text-slate-400">{r.period_start ? new Date(r.period_start).toLocaleDateString('en-IN') : '-'}{r.period_end ? ` → ${new Date(r.period_end).toLocaleDateString('en-IN')}` : ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -515,7 +515,7 @@ export default function DigitalSaarthiPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-bold text-navy truncate">{e.title || 'Untitled content'}</p>
-                            <p className="text-[10px] text-slate-400">{e.creator_name || '—'} · {PLATFORM_ICON[e.platform] || '🌐'} {e.platform} · {e.content_type}</p>
+                            <p className="text-[10px] text-slate-400">{e.creator_name || '-'} · {PLATFORM_ICON[e.platform] || '🌐'} {e.platform} · {e.content_type}</p>
                           </div>
                           <span className="px-2 py-1 rounded-full text-[10px] font-bold capitalize flex-shrink-0" style={{ background: cfg.bg, color: cfg.color }}>
                             {e.status.replace('_', ' ')}
@@ -539,7 +539,7 @@ export default function DigitalSaarthiPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-bold text-navy truncate">{e.title || 'Untitled'}</p>
-                            <p className="text-[10px] text-slate-400">{e.creator_name || '—'} · {e.platform}</p>
+                            <p className="text-[10px] text-slate-400">{e.creator_name || '-'} · {e.platform}</p>
                           </div>
                           <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style={{ background: cfg.bg, color: cfg.color }}>{e.status}</span>
                         </div>
@@ -605,7 +605,7 @@ export default function DigitalSaarthiPage() {
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <p className="font-bold text-navy text-sm">{c.title}</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">{c.asset_type?.toUpperCase()} · {PLATFORM_ICON[c.platform || 'other']} {c.platform || '—'}</p>
+                      <p className="text-[10px] text-slate-400 mt-0.5">{c.asset_type?.toUpperCase()} · {PLATFORM_ICON[c.platform || 'other']} {c.platform || '-'}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${c.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-500'}`}>{c.status}</span>
                   </div>

@@ -301,7 +301,7 @@ export default function AnalyticsPage() {
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
                 allowFullScreen
                 loading="lazy"
-                title="Google Analytics — Karyasaarthi"
+                title="Google Analytics - Karyasaarthi"
               />
             </div>
           ) : (

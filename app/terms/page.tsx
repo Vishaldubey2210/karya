@@ -21,10 +21,10 @@ const sections = [
     title: '2. Service Description',
     content: `Karya Saarthi provides the following services:`,
     bullets: [
-      'Academic Writing — thesis, research papers, assignments, dissertations',
-      'Technical Solutions — web development, mobile apps, software solutions',
-      'Study Abroad Consulting — university selection, SOP, application support',
-      'Digital Marketing — SEO, social media, content marketing, paid ads',
+      'Academic Writing - thesis, research papers, assignments, dissertations',
+      'Technical Solutions - web development, mobile apps, software solutions',
+      'Study Abroad Consulting - university selection, SOP, application support',
+      'Digital Marketing - SEO, social media, content marketing, paid ads',
     ],
     note: 'All services are provided "AS-IS." We guarantee plagiarism-free content but make no guarantees regarding grades, marks, or academic outcomes.',
   },
@@ -79,7 +79,7 @@ const sections = [
     icon: '⚖️',
     title: '7. Limitation of Liability',
     bullets: [
-      'Karya Saarthi is not liable for academic grades or marks — these depend on professor evaluation',
+      'Karya Saarthi is not liable for academic grades or marks - these depend on professor evaluation',
       'We are not responsible for external factors such as internet outages, system failures, or force majeure events',
       'Our maximum liability is limited to a full refund of the amount paid for the service in question',
       'We are not liable for any indirect, consequential, or punitive damages',
@@ -114,7 +114,7 @@ export default function TermsPage() {
   return (
     <>
       <Navbar />
-      <main style={{ paddingTop: 72, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
+      <main style={{ paddingTop: 168, backgroundColor: 'var(--color-canvas)', minHeight: '100vh' }}>
 
         {/* Hero */}
         <section style={{ backgroundColor: 'var(--color-surface-1)', borderBottom: '1px solid var(--color-hairline-soft)', padding: '60px 32px 64px', textAlign: 'center' }}>

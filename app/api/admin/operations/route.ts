@@ -84,7 +84,7 @@ export async function GET() {
   })
 }
 
-// PATCH — update project status / assign vendor
+// PATCH - update project status / assign vendor
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {

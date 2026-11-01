@@ -12,7 +12,7 @@ function convertImageUrl(url: string | null | undefined): string | null {
   return url
 }
 
-// GET /api/admin/services — admin view (all services incl inactive)
+// GET /api/admin/services - admin view (all services incl inactive)
 export async function GET(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ services: data || [], total: count || 0, page, limit })
 }
 
-// POST /api/admin/services — create service
+// POST /api/admin/services - create service
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   }
 }
 
-// PATCH /api/admin/services — update service
+// PATCH /api/admin/services - update service
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
@@ -108,7 +108,7 @@ export async function PATCH(request: Request) {
     const { id, ...raw } = body
     if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 })
 
-    // Build a clean update payload — only known DB columns, no extras
+    // Build a clean update payload - only known DB columns, no extras
     // This prevents "column does not exist" errors if schema has drifted
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const patch: Record<string, any> = {}
@@ -149,7 +149,7 @@ export async function PATCH(request: Request) {
   }
 }
 
-// DELETE /api/admin/services — soft delete
+// DELETE /api/admin/services - soft delete
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {

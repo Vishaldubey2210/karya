@@ -4,11 +4,11 @@ import Footer from '@/components/Footer'
 import EventsClient from '@/components/EventsClient'
 import PageCTABanner from '@/components/PageCTABanner'
 
-// ISR: Revalidate every hour — cached at the edge globally
+// ISR: Revalidate every hour - cached at the edge globally
 export const revalidate = 3600
 
 export const metadata = {
-  title: 'Events & Programs — Karya Saarthi',
+  title: 'Events & Programs - Karya Saarthi',
   description: 'Discover upcoming hackathons, podcasts, seminars, webinars & workshops. Learn, compete & grow with Karya Saarthi.',
 }
 

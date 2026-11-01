@@ -282,7 +282,7 @@ export default function QuickAccessDashboard() {
             Live <span style={{ color: 'var(--color-accent-blue)' }}>Updates & Dashboard</span>
           </h2>
           <p style={{ fontSize: 14, color: 'var(--color-ink-muted)', lineHeight: 1.65 }}>
-            Stay connected with the latest from Karya Saarthi — hackathons, podcasts, and instant consultations.
+            Stay connected with the latest from Karya Saarthi - hackathons, podcasts, and instant consultations.
           </p>
         </div>
 

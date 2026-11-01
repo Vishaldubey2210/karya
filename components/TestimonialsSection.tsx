@@ -1,10 +1,10 @@
 'use client'
 
-import Image from 'next/image'
-
 interface Testimonial {
   id: string
   name: string
+  initials: string
+  avatarBg: string
   role: string
   location: string
   countryFlag: string
@@ -12,7 +12,6 @@ interface Testimonial {
   institutionType: 'university' | 'company'
   service: string
   review: string
-  avatar: string
   isVerified?: boolean
   rating?: number
 }
@@ -21,6 +20,8 @@ const TESTIMONIALS: Testimonial[] = [
   {
     id: 't-1',
     name: 'Dr. Priya Sharma',
+    initials: 'PS',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Postdoctoral Researcher',
     location: 'London, UK',
     countryFlag: '🇬🇧',
@@ -29,14 +30,14 @@ const TESTIMONIALS: Testimonial[] = [
     service: 'Academic Research & Thesis Support',
     review:
       'The guidance provided on structuring my literature review and verifying my statistical methodology was thorough. Most importantly, the explanation sessions gave me full confidence during my thesis presentation.',
-    avatar:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&h=160&q=80',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-2',
     name: 'Alex Chen',
+    initials: 'AC',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'CTO & Co-Founder',
     location: 'San Francisco, CA',
     countryFlag: '🇺🇸',
@@ -45,14 +46,14 @@ const TESTIMONIALS: Testimonial[] = [
     service: 'Full-Stack Web Development',
     review:
       'Karya Saarthi delivered a clean, production-ready portal. The codebase was well-documented, communication throughout each sprint was clear, and all deliverables matched our technical specifications.',
-    avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-3',
     name: 'Kavya Raman',
+    initials: 'KR',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Graduate Scholar',
     location: 'Sydney, Australia',
     countryFlag: '🇦🇺',
@@ -61,14 +62,14 @@ const TESTIMONIALS: Testimonial[] = [
     service: 'Dissertation & Defense Prep',
     review:
       'I needed structured help organizing chapters and formatting citations to target institutional standards. The team worked through revisions carefully and explained every adjustment clearly.',
-    avatar:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&h=160&q=80',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-4',
     name: 'Marcus Vance',
+    initials: 'MV',
+    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
     role: 'Growth Director',
     location: 'Berlin, Germany',
     countryFlag: '🇩🇪',
@@ -77,8 +78,6 @@ const TESTIMONIALS: Testimonial[] = [
     service: 'Technical SEO & Cloud Infrastructure',
     review:
       'Our site performance and search indexation improved significantly after implementing their schema markup and Core Web Vitals optimizations. Professional and transparent approach.',
-    avatar:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80',
     isVerified: true,
     rating: 5,
   },
@@ -93,13 +92,13 @@ export default function TestimonialsSection() {
       {/* Ambient background decoration */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[400px] bg-indigo-50/40 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[400px] bg-teal-500/5 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
             Verified Client Outcomes
           </span>
           <h2
@@ -116,96 +115,105 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {TESTIMONIALS.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
-            >
-              <div>
-                {/* Header: Service pill + Consistent 5-star rating */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100/80 px-3 py-1 rounded-full shadow-2xs">
-                    {item.service}
-                  </span>
-                  <div className="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} className="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 xl:gap-12">
+          {TESTIMONIALS.map((item, idx) => {
+            const pillClass = 'text-teal-950 bg-teal-100/90 border border-teal-300 font-semibold'
 
-                {/* Testimonial Quote */}
-                <p
-                  className="text-sm sm:text-[14.5px] leading-relaxed font-normal mb-6"
-                  style={{ color: '#334155' }}
+            return (
+              <div
+                key={item.id}
+                className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#0E9E83]/60 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+              >
+                {/* Subtle elegant typographic double quote watermark */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-4 right-5 text-6xl font-serif font-black text-slate-100 group-hover:text-teal-500/10 transition-colors pointer-events-none select-none leading-none -z-0"
                 >
-                  &ldquo;{item.review}&rdquo;
-                </p>
-              </div>
-
-              {/* Bottom: Profile Avatar + Verified Name + Institution Tag */}
-              <div className="pt-4 border-t border-slate-100 flex items-start gap-3.5">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border border-slate-200 shadow-2xs shrink-0 bg-slate-100 group-hover:scale-105 transition-transform duration-200">
-                  <Image
-                    src={item.avatar}
-                    alt={item.name}
-                    width={44}
-                    height={44}
-                    className="w-full h-full object-cover"
-                    unoptimized
-                  />
+                  &ldquo;
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4
-                      className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors"
-                      style={{ color: '#0f172a' }}
-                    >
-                      {item.name}
-                    </h4>
-
-                    {/* Verified Blue Checkmark Badge */}
-                    {item.isVerified && (
-                      <span title="Verified Client Review" aria-label="Verified Client Review">
-                        <svg
-                          className="w-3.5 h-3.5 text-blue-500 shrink-0 fill-current"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      </span>
-                    )}
-
-                    <span className="text-xs">{item.countryFlag}</span>
-                  </div>
-
-                  <p
-                    className="text-[11px] sm:text-xs text-slate-500 mt-0.5"
-                    style={{ color: '#64748b' }}
-                  >
-                    {item.role} • {item.location}
-                  </p>
-
-                  {/* Institution / Company Tag */}
-                  <div className="mt-1.5 flex items-center">
-                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 bg-slate-100/90 border border-slate-200/80 px-2.5 py-0.5 rounded-md shadow-2xs">
-                      <span>{item.institutionType === 'university' ? '🏛️' : '💼'}</span>
-                      <span className="truncate">{item.institutionTag}</span>
+                <div className="relative z-10">
+                  {/* Header: Service pill + Consistent 5-star rating in Brand Gold */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className={`text-[11px] font-semibold ${pillClass} border px-3 py-1 rounded-full shadow-2xs`}>
+                      {item.service}
                     </span>
+                    <div className="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+                      {[...Array(5)].map((_, i) => (
+                        <svg key={i} className="w-3.5 h-3.5 fill-current text-amber-400" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Testimonial Quote */}
+                  <p
+                    className="text-sm sm:text-[14.5px] leading-relaxed font-normal mb-6"
+                    style={{ color: '#334155' }}
+                  >
+                    &ldquo;{item.review}&rdquo;
+                  </p>
+                </div>
+
+                {/* Bottom: Modern Initials Avatar + Verified Name + Institution Tag */}
+                <div className="pt-4 border-t border-slate-100 flex items-center gap-3.5 relative z-10">
+                  {/* Clean Modern Initials Avatar Badge */}
+                  <div
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xs shrink-0 select-none group-hover:scale-105 transition-transform duration-200 ${item.avatarBg}`}
+                    aria-label={`${item.name} initials`}
+                  >
+                    {item.initials}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <h4
+                        className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors"
+                        style={{ color: '#0f172a' }}
+                      >
+                        {item.name}
+                      </h4>
+
+                      {/* Verified Brand Teal Checkmark Badge */}
+                      {item.isVerified && (
+                        <span title="Verified Client Review" aria-label="Verified Client Review">
+                          <svg
+                            className="w-3.5 h-3.5 text-[#0E9E83] shrink-0 fill-current"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        </span>
+                      )}
+
+                      <span className="text-xs">{item.countryFlag}</span>
+                    </div>
+
+                    <p
+                      className="text-[11px] sm:text-xs text-slate-500 mt-0.5"
+                      style={{ color: '#64748b' }}
+                    >
+                      {item.role} • {item.location}
+                    </p>
+
+                    {/* Institution / Company Tag */}
+                    <div className="mt-1.5 flex items-center">
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 bg-slate-100/90 border border-slate-200/80 px-2.5 py-0.5 rounded-md shadow-2xs">
+                        <span>{item.institutionType === 'university' ? '🏛️' : '💼'}</span>
+                        <span className="truncate">{item.institutionTag}</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

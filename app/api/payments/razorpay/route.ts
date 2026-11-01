@@ -12,7 +12,7 @@ function getRazorpay() {
   return new Razorpay({ key_id, key_secret })
 }
 
-// POST /api/payments/razorpay — create order
+// POST /api/payments/razorpay - create order
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

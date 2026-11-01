@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-// POST /api/leads/callback — request a callback
+// POST /api/leads/callback - request a callback
 export async function POST(request: Request) {
   const { name, phone, preferred_time, message } = await request.json()
 
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ success: true }, { status: 201 })
 }
 
-// GET /api/leads/callback — admin: list callback requests
+// GET /api/leads/callback - admin: list callback requests
 export async function GET() {
   const supabase = await createClient()
   const { data, error } = await supabase

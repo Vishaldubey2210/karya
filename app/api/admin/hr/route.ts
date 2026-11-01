@@ -62,7 +62,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ staff: staff || [] })
 }
 
-// PATCH — approve / reject leave
+// PATCH - approve / reject leave
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin', 'board_member'].includes(user.role)) {
@@ -80,7 +80,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-// POST — log attendance manually
+// POST - log attendance manually
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin', 'board_member'].includes(user.role)) {

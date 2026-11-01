@@ -121,7 +121,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
               Build, Compete<br />& <span style={{ color: '#FF6B35', textShadow: '0 0 40px rgba(255,107,53,0.4)' }}>Win Big</span>
             </h1>
             <p className="text-white/40 text-xl max-w-2xl mx-auto">
-              India&apos;s most challenging hackathons — compete, innovate, and take home exciting prizes
+              India&apos;s most challenging hackathons - compete, innovate, and take home exciting prizes
             </p>
           </motion.div>
 
@@ -376,7 +376,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
             <div className="relative z-10">
               <div className="text-4xl mb-4">🔔</div>
               <h3 className="text-2xl font-extrabold text-white font-heading mb-2">Stay Updated</h3>
-              <p className="text-white/40 text-sm mb-6">Get notified when new hackathons are announced — never miss registration deadlines</p>
+              <p className="text-white/40 text-sm mb-6">Get notified when new hackathons are announced - never miss registration deadlines</p>
               <Link href="/#newsletter"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90"
                 style={{ background: '#FF6B35', boxShadow: '0 4px 16px rgba(255,107,53,0.3)' }}>

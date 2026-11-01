@@ -9,7 +9,7 @@ interface PodcastEvent {
   prize_pool: string | null; tags: string[]
 }
 
-const ACCENT = '#8B5CF6'
+const ACCENT = '#0E9E83'
 
 export default function PodcastsSection() {
   const [podcasts, setPodcasts] = useState<PodcastEvent[]>([])

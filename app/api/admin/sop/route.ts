@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-// GET /api/admin/sop — list SOP documents
+// GET /api/admin/sop - list SOP documents
 export async function GET(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   }
 }
 
-// POST /api/admin/sop — create SOP
+// POST /api/admin/sop - create SOP
 export async function POST(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
   return NextResponse.json({ sop: data }, { status: 201 })
 }
 
-// PATCH /api/admin/sop — update SOP
+// PATCH /api/admin/sop - update SOP
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -86,7 +86,7 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ success: true })
 }
 
-// DELETE /api/admin/sop — delete SOP (super_admin only)
+// DELETE /api/admin/sop - delete SOP (super_admin only)
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
   if (!user || !['super_admin'].includes(user.role)) {

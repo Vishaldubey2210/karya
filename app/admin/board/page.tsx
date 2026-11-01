@@ -395,7 +395,7 @@ function BoardDashboard() {
                   <tbody>
                     {(d?.revenueByMonth || []).map((m, i, arr) => {
                       const prev = arr[i - 1]?.revenue || 0
-                      const trend = prev > 0 ? ((m.revenue - prev) / prev * 100).toFixed(1) : '—'
+                      const trend = prev > 0 ? ((m.revenue - prev) / prev * 100).toFixed(1) : '-'
                       const isUp = m.revenue >= prev
                       return (
                         <tr key={m.month} className="border-b border-slate-50 hover:bg-slate-50/60">

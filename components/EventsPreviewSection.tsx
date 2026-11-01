@@ -21,10 +21,10 @@ interface Event {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; color: string; bg: string; grad: string }> = {
-  podcast:   { icon: '🎙️', color: '#8B5CF6', bg: 'rgba(139,92,246,0.1)',  grad: 'from-violet-500 to-purple-700' },
+  podcast:   { icon: '🎙️', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-[#0B2545] to-[#13315C]' },
   hackathon: { icon: '💻', color: '#FF6B35', bg: 'rgba(255,107,53,0.1)',  grad: 'from-orange-500 to-red-600' },
   seminar:   { icon: '🎓', color: '#10B981', bg: 'rgba(16,185,129,0.1)',  grad: 'from-emerald-500 to-teal-700' },
-  webinar:   { icon: '🌐', color: '#3B82F6', bg: 'rgba(59,130,246,0.1)',  grad: 'from-blue-500 to-indigo-700' },
+  webinar:   { icon: '🌐', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-blue-600 to-[#0B2545]' },
   workshop:  { icon: '🔧', color: '#F59E0B', bg: 'rgba(245,158,11,0.1)',  grad: 'from-amber-500 to-orange-600' },
   other:     { icon: '🎉', color: '#6B7280', bg: 'rgba(107,114,128,0.1)', grad: 'from-slate-400 to-slate-600' },
 }
@@ -65,10 +65,10 @@ export default function EventsPreviewSection() {
                 Upcoming <span style={{ color: '#FF6B35' }}>Events</span> →
               </h2>
             </Link>
-            <p className="text-slate-500 mt-2">Podcasts, hackathons, seminars — all in one place</p>
+            <p className="text-slate-500 mt-2">Podcasts, hackathons, seminars - all in one place</p>
           </div>
           <div className="flex gap-3 flex-wrap">
-            <Link href="/podcasts" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-purple-600 border-purple-200 hover:bg-purple-600 hover:text-white transition-all">🎙️ Podcasts</Link>
+            <Link href="/podcasts" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-[#0E9E83] border-teal-200 hover:bg-[#0E9E83] hover:text-white transition-all">🎙️ Podcasts</Link>
             <Link href="/hackathons" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-orange-500 border-orange-200 hover:bg-orange-500 hover:text-white transition-all">💻 Hackathons</Link>
             <Link href="/events" className="px-4 py-2 rounded-xl text-xs font-bold border-2 border-navy text-navy hover:bg-navy hover:text-white transition-all">All Events →</Link>
           </div>

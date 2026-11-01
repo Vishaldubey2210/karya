@@ -455,13 +455,13 @@ export default function CampusSaarthiPage() {
                       <tr key={a.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                         <td className="py-3 font-bold text-slate-300">#{i + 1}</td>
                         <td className="py-3 font-semibold text-navy">{a.fullname} {i === 0 ? '🏆' : ''}</td>
-                        <td className="py-3 text-slate-400 text-xs">{a.college || '—'}</td>
+                        <td className="py-3 text-slate-400 text-xs">{a.college || '-'}</td>
                         <td className="py-3 font-bold text-navy">{a.leads}</td>
                         <td className="py-3 text-green-600 font-bold">₹{a.revenue.toLocaleString('en-IN')}</td>
                         <td className="py-3 text-purple-600 font-bold">₹{a.commission.toLocaleString('en-IN')}</td>
                         <td className="py-3">
                           <span className={`font-bold ${(a.leads / Math.max(a.target, 1)) >= 1 ? 'text-green-600' : (a.leads / Math.max(a.target, 1)) >= 0.7 ? 'text-amber-500' : 'text-red-500'}`}>
-                            {a.target > 0 ? `${((a.leads / a.target) * 100).toFixed(0)}%` : '—'}
+                            {a.target > 0 ? `${((a.leads / a.target) * 100).toFixed(0)}%` : '-'}
                           </span>
                         </td>
                       </tr>
@@ -562,7 +562,7 @@ export default function CampusSaarthiPage() {
                         {fileIcon(m.file_type)} {m.title}
                       </td>
                       <td className="p-3"><span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">{m.file_type}</span></td>
-                      <td className="p-3 text-slate-500 text-xs max-w-xs truncate">{m.description || '—'}</td>
+                      <td className="p-3 text-slate-500 text-xs max-w-xs truncate">{m.description || '-'}</td>
                       <td className="p-3 text-slate-500 text-xs">{new Date(m.created_at).toLocaleDateString('en-IN')}</td>
                       <td className="p-3 flex gap-2">
                         {m.file_url ? (
@@ -600,7 +600,7 @@ export default function CampusSaarthiPage() {
                   {ambassadors.map(a => (
                     <tr key={a.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="py-3 font-semibold text-navy">{a.fullname}</td>
-                      <td className="py-3 text-slate-400 text-xs">{a.college || '—'}</td>
+                      <td className="py-3 text-slate-400 text-xs">{a.college || '-'}</td>
                       <td className="py-3">
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${a.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-400'}`}>
                           {a.status}
@@ -615,7 +615,7 @@ export default function CampusSaarthiPage() {
                       </td>
                       <td className="py-3">
                         <span className={`font-bold text-sm ${(a.leads / Math.max(a.target, 1)) >= 1 ? 'text-green-600' : (a.leads / Math.max(a.target, 1)) >= 0.7 ? 'text-amber-500' : 'text-red-500'}`}>
-                          {a.target > 0 ? `${((a.leads / a.target) * 100).toFixed(0)}%` : '—'}
+                          {a.target > 0 ? `${((a.leads / a.target) * 100).toFixed(0)}%` : '-'}
                         </span>
                       </td>
                     </tr>
@@ -701,10 +701,10 @@ export default function CampusSaarthiPage() {
                     <tr><td colSpan={7} className="p-8 text-center text-slate-400">No referrals logged yet. Click &quot;Log Referral&quot; to add one.</td></tr>
                   ) : referrals.map(r => (
                     <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50/60">
-                      <td className="p-3 font-semibold text-navy text-xs">{r.ambassador?.fullname || '—'}</td>
+                      <td className="p-3 font-semibold text-navy text-xs">{r.ambassador?.fullname || '-'}</td>
                       <td className="p-3"><code className="text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">{r.referral_code}</code></td>
-                      <td className="p-3 text-slate-600 text-xs">{r.lead_name || '—'}</td>
-                      <td className="p-3 text-slate-400 text-xs">{r.lead_email || '—'}</td>
+                      <td className="p-3 text-slate-600 text-xs">{r.lead_name || '-'}</td>
+                      <td className="p-3 text-slate-400 text-xs">{r.lead_email || '-'}</td>
                       <td className="p-3 text-green-600 font-bold">₹{(r.revenue || 0).toLocaleString('en-IN')}</td>
                       <td className="p-3">
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${r.status === 'converted' ? 'bg-green-100 text-green-600' : r.status === 'lost' ? 'bg-red-100 text-red-500' : 'bg-amber-100 text-amber-600'}`}>

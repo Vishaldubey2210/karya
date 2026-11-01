@@ -1,476 +1,934 @@
 'use client'
 
-import { useState, useEffect, useMemo, Suspense } from 'react'
+import { useState, useMemo, useEffect, useRef, Suspense } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import EstimateModal from '@/components/EstimateModal'
+import { useLanguage } from '@/context/LanguageContext'
+import { useCurrency } from '@/context/CurrencyContext'
+import { ALL_MARKETPLACE_SERVICES, MarketplaceService } from '@/lib/servicesData'
 
-interface ServiceItem {
-  id: string
-  title: string
-  slug: string
-  category: 'academic' | 'technical' | 'marketing' | 'xpress' | 'enterprise'
-  categoryLabel: string
-  shortDescription: string
-  deliverables: string[]
-  technologies: string[]
-  deliveryDays: string
-  badge?: string
-  icon: string
+export type { MarketplaceService }
+
+const SIDEBAR_CATEGORIES = [
+  { key: 'all', label: 'All Services', icon: '🏷️' },
+  { key: 'ai', label: 'AI & Machine Learning', icon: '🤖' },
+  { key: 'datascience', label: 'Data Science & Analytics', icon: '📊' },
+  { key: 'cybersecurity', label: 'Cybersecurity & Ethical Hacking', icon: '🛡️' },
+  { key: 'quantum', label: 'Quantum Computing', icon: '⚛️' },
+  { key: 'web3', label: 'Web3 & Blockchain', icon: '⛓️' },
+  { key: 'software', label: 'Software & Web Development', icon: '💻' },
+  { key: 'academic', label: 'Academic & Research', icon: '🎓' },
+  { key: 'technical', label: 'Engineering & Technology', icon: '⚙️' },
+  { key: 'business', label: 'Business & Enterprise', icon: '💼' },
+  { key: 'marketing', label: 'Marketing & Media', icon: '📣' },
+  { key: 'legal', label: 'Legal & HR Advisory', icon: '⚖️' },
+  { key: 'design', label: 'Creative & Design', icon: '🎨' },
+  { key: 'government', label: 'Government & Public Sector', icon: '🏛️' },
+  { key: 'other', label: 'Handmade Crafts & Specialized', icon: '✨' },
+]
+
+const AUDIENCE_FILTERS = [
+  { key: 'all', label: 'All Services', icon: '🏷️' },
+  { key: 'students', label: 'For Students', icon: '🎓' },
+  { key: 'professionals', label: 'For Professionals', icon: '👨‍💼' },
+  { key: 'businesses', label: 'For Businesses', icon: '🏢' },
+  { key: 'government', label: 'For Government', icon: '🏛️' },
+]
+
+const SORT_OPTIONS = [
+  { key: 'featured', label: 'Featured First' },
+  { key: 'popular', label: 'Most Popular' },
+  { key: 'speed', label: 'Fastest Delivery' },
+  { key: 'rating', label: 'Highest Rated' },
+  { key: 'price_asc', label: 'Price: Low to High' },
+  { key: 'price_desc', label: 'Price: High to Low' },
+]
+
+const DELIVERY_OPTIONS = [
+  { key: 'all', label: 'All Timelines' },
+  { key: 'urgent', label: '⚡ Urgent (≤ 48h)' },
+  { key: 'standard', label: 'Standard (3 – 5d)' },
+  { key: 'extended', label: 'Comprehensive (7d+)' },
+]
+
+function mapCategoryToKey(cat?: string | null): MarketplaceService['category'] {
+  if (!cat) return 'other'
+  const c = cat.toLowerCase()
+  if (c.includes('art') || c.includes('design') || c.includes('creative') || c.includes('mep') || c.includes('interior') || c.includes('architect') || c.includes('ui/ux') || c.includes('3d')) return 'design'
+  if (c.includes('craft') || c.includes('handmade') || c.includes('candle') || c.includes('pottery') || c.includes('macrame') || c.includes('embroidery') || c.includes('amigurumi') || c.includes('soap')) return 'other'
+  if (c.includes('cyber') || c.includes('hack') || c.includes('security') || c.includes('soc') || c.includes('pentest')) return 'cybersecurity'
+  if (c.includes('data') || c.includes('analytics') || c.includes('bi ') || c.includes('mining')) return 'datascience'
+  if (c.includes('quantum')) return 'quantum'
+  if (c.includes('web3') || c.includes('crypto') || c.includes('blockchain') || c.includes('smart contract') || c.includes('nft') || c.includes('dapp') || c.includes('token')) return 'web3'
+  if (c.includes('academic') || c.includes('thesis') || c.includes('dissertation') || c.includes('research') || c.includes('paper') || c.includes('phd') || c.includes('synopsis') || c.includes('lit rev')) return 'academic'
+  if (c.includes('business') || c.includes('pitch') || c.includes('consulting') || c.includes('strategy') || c.includes('financial') || c.includes('valuation') || c.includes('plan')) return 'business'
+  if (c.includes('market') || c.includes('seo') || c.includes('pr') || c.includes('brand') || c.includes('social') || c.includes('advertising') || c.includes('lead')) return 'marketing'
+  if (c.includes('government') || c.includes('governance') || c.includes('public sector') || c.includes('municipal') || c.includes('panchayat') || c.includes('parliament') || c.includes('rti') || c.includes('citizen') || c.includes('digital india') || c.includes('smart city')) return 'government'
+  if (c.includes('legal') || c.includes('hr') || c.includes('contract') || c.includes('compliance') || c.includes('recruitment') || c.includes('handbook') || c.includes('policy')) return 'legal'
+  if (c.includes('software') || c.includes('web ') || c.includes('app') || c.includes('mobile') || c.includes('cloud') || c.includes('devops') || c.includes('api') || c.includes('full-stack')) return 'software'
+  if (c.includes('technical') || c.includes('engineer') || c.includes('robot') || c.includes('cad') || c.includes('matlab') || c.includes('simulink') || c.includes('hardware') || c.includes('vlsi') || c.includes('embedded') || c.includes('iot')) return 'technical'
+  if (c.includes('ai') || c.includes('machine learning') || c.includes('neural') || c.includes('nlp') || c.includes('computer vision') || c.includes('llm') || c.includes('deep learning')) return 'ai'
+  return 'other'
 }
 
-const VERIFIED_SERVICES: ServiceItem[] = [
-  // ── Academic & Research Support ──
-  {
-    id: 'acad-thesis',
-    title: 'Master’s & Doctoral Thesis Guidance',
-    slug: 'thesis-guidance',
-    category: 'academic',
-    categoryLabel: 'Academic & Research',
-    shortDescription: 'Comprehensive chapter structuring, theoretical framing, hypothesis formulation, and defense preparation with qualified domain academics.',
-    deliverables: ['Thesis chapter roadmap', 'Methodological framing', 'Literature synthesis', '1-on-1 walkthrough session'],
-    technologies: ['LaTeX', 'IEEE / APA Formatting', 'Zotero', 'Mendeley'],
-    deliveryDays: '10–25 days',
-    badge: 'Popular',
-    icon: '🎓',
-  },
-  {
-    id: 'acad-research',
-    title: 'Research Paper Methodology & Systematic Review',
-    slug: 'research-methodology',
-    category: 'academic',
-    categoryLabel: 'Academic & Research',
-    shortDescription: 'Formulate robust quantitative or qualitative research protocols, peer-review citation matrices, and statistical validation models.',
-    deliverables: ['Literature search matrix', 'PRISMA review protocol', 'Statistical methodology review', 'Citation audit'],
-    technologies: ['Python (Pandas / SciPy)', 'R Studio', 'SPSS', 'LaTeX'],
-    deliveryDays: '7–15 days',
-    icon: '🔬',
-  },
-  {
-    id: 'acad-stats',
-    title: 'Statistical Data Modeling & Simulation',
-    slug: 'data-modeling-simulation',
-    category: 'academic',
-    categoryLabel: 'Academic & Research',
-    shortDescription: 'Dataset cleaning, exploratory data analysis, hypothesis testing (ANOVA, regression, chi-square), and reproducible computational notebooks.',
-    deliverables: ['Documented Jupyter notebook', 'Data visualizations', 'Summary statistical tables', 'Interpretation report'],
-    technologies: ['Python', 'R', 'MATLAB', 'NumPy / Seaborn'],
-    deliveryDays: '5–12 days',
-    icon: '📊',
-  },
+function ServicesMarketplace() {
+  const { t } = useLanguage()
+  const { formatPrice, currencyCode, currencySymbol } = useCurrency()
 
-  // ── Software & Web Development ──
-  {
-    id: 'tech-web',
-    title: 'Full-Stack Web Application Engineering',
-    slug: 'fullstack-web-app',
-    category: 'technical',
-    categoryLabel: 'Software & Web',
-    shortDescription: 'Architect and deploy high-performance web applications with server components, relational databases, authentication, and responsive design.',
-    deliverables: ['Clean Next.js source code', 'PostgreSQL schema & RLS', 'Responsive UI components', 'Vercel / Cloud deployment'],
-    technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    deliveryDays: '14–30 days',
-    badge: 'Core Service',
-    icon: '💻',
-  },
-  {
-    id: 'tech-api',
-    title: 'Custom API & Backend Architecture',
-    slug: 'custom-api-backend',
-    category: 'technical',
-    categoryLabel: 'Software & Web',
-    shortDescription: 'Build scalable RESTful and GraphQL APIs, third-party webhook integrations, payment gateways, and role-based access control (RBAC).',
-    deliverables: ['REST API endpoints', 'Swagger / Postman collection', 'Authentication middleware', 'Webhook listeners'],
-    technologies: ['Node.js', 'Express', 'PostgreSQL', 'Redis', 'Docker'],
-    deliveryDays: '7–20 days',
-    icon: '⚡',
-  },
-  {
-    id: 'tech-uiux',
-    title: 'Modern UI/UX Design & Interactive Prototypes',
-    slug: 'ui-ux-design-prototyping',
-    category: 'technical',
-    categoryLabel: 'Software & Web',
-    shortDescription: 'Content-first digital interface design with design tokens, accessible components, micro-interactions, and Figma design system handoffs.',
-    deliverables: ['Figma design system', 'Interactive click prototype', 'Responsive mobile layouts', 'Developer token specs'],
-    technologies: ['Figma', 'Design Systems', 'WCAG 2.1 AA', 'Tailwind Tokens'],
-    deliveryDays: '5–14 days',
-    icon: '🎨',
-  },
-
-  // ── Digital Growth & SEO ──
-  {
-    id: 'mkt-seo',
-    title: 'International Technical SEO & Architecture',
-    slug: 'international-technical-seo',
-    category: 'marketing',
-    categoryLabel: 'Digital Growth',
-    shortDescription: 'Establish search presence across international markets (US, UK, CA, AU, IN) using semantic Schema.org, hreflang, and speed tuning.',
-    deliverables: ['Technical audit report', 'Schema.org JSON-LD scripts', 'XML sitemap optimization', 'Core Web Vitals remediation'],
-    technologies: ['Google Search Console', 'Schema.org', 'Hreflang', 'Lighthouse'],
-    deliveryDays: '7–14 days',
-    badge: 'High Impact',
-    icon: '📈',
-  },
-  {
-    id: 'mkt-content',
-    title: 'Technical Content & Domain Authority Strategy',
-    slug: 'content-authority-strategy',
-    category: 'marketing',
-    categoryLabel: 'Digital Growth',
-    shortDescription: 'Authoritative engineering whitepapers, in-depth documentation guides, and topical authority clusters designed for organic discoverability.',
-    deliverables: ['Content cluster roadmap', '4–8 authoritative articles', 'Internal linking graph', 'Meta tag architecture'],
-    technologies: ['Content Clusters', 'Semantic Search', 'Markdown / MDX', 'Ahrefs'],
-    deliveryDays: '10–21 days',
-    icon: '📝',
-  },
-
-  // ── Saarthi Xpress ──
-  {
-    id: 'xpress-bugfix',
-    title: 'Saarthi Xpress Critical Bug & Build Resolution',
-    slug: 'xpress-bug-resolution',
-    category: 'xpress',
-    categoryLabel: 'Saarthi Xpress ⚡',
-    shortDescription: 'Fast-track emergency technical intervention for compilation errors, database lockups, deployment failures, or urgent thesis formatting.',
-    deliverables: ['Root-cause analysis', 'Verified git patch / commit', 'Pre-flight compilation check', 'Live deployment test'],
-    technologies: ['Next.js / React', 'Node.js', 'SQL / Supabase', 'TypeScript'],
-    deliveryDays: '24–48 hours',
-    badge: 'Urgent Sprints',
-    icon: '⚡',
-  },
-  {
-    id: 'xpress-review',
-    title: 'Saarthi Xpress Rapid Milestone Verification',
-    slug: 'xpress-milestone-verification',
-    category: 'xpress',
-    categoryLabel: 'Saarthi Xpress ⚡',
-    shortDescription: 'Accelerated verification sprint to evaluate code quality, security posture, and academic formatting before submission deadlines.',
-    deliverables: ['Code audit checklist', 'Performance assessment', 'Actionable remediation plan', 'Direct 1-on-1 debrief'],
-    technologies: ['Static Analysis', 'ESLint / Prettier', 'Turnitin / Similarity', 'Git'],
-    deliveryDays: '24–72 hours',
-    icon: '🚀',
-  },
-
-  // ── Enterprise & Institutional ──
-  {
-    id: 'ent-retainer',
-    title: 'Enterprise Dedicated Technical Retainer',
-    slug: 'enterprise-technical-retainer',
-    category: 'enterprise',
-    categoryLabel: 'Enterprise',
-    shortDescription: 'Dedicated specialist squad for startups and institutional departments requiring continuous development, code reviews, and technical SLAs.',
-    deliverables: ['Designated tech lead', 'Bi-weekly sprint roadmaps', 'Priority turnaround SLAs', 'Weekly progress review'],
-    technologies: ['Full-Stack', 'Enterprise Architecture', 'NDA Protected', 'Dedicated Slack / Teams'],
-    deliveryDays: 'Monthly Retainer',
-    badge: 'Enterprise SLA',
-    icon: '🏢',
-  },
-]
-
-const CATEGORY_TABS = [
-  { key: 'all', label: 'All Services', icon: '🌐' },
-  { key: 'academic', label: 'Academic & Research', icon: '🎓' },
-  { key: 'technical', label: 'Software & Web Development', icon: '💻' },
-  { key: 'marketing', label: 'Digital Growth & SEO', icon: '📈' },
-  { key: 'xpress', label: 'Saarthi Xpress (Fast Track)', icon: '⚡' },
-  { key: 'enterprise', label: 'Enterprise Retainers', icon: '🏢' },
-]
-
-function ServicesPageContent() {
+  const [dbServices, setDbServices] = useState<MarketplaceService[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>('all')
-  const [search, setSearch] = useState<string>('')
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null)
-  const [estimateModalOpen, setEstimateModalOpen] = useState(false)
+  const [activeAudience, setActiveAudience] = useState<string>('all')
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [sortBy, setSortBy] = useState<string>('featured')
+  const [priceRange, setPriceRange] = useState<string>('all')
+  const [deliveryFilter, setDeliveryFilter] = useState<string>('all')
+  const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false)
+  const [wishlist, setWishlist] = useState<Record<string, boolean>>({})
+  const [estimateOpen, setEstimateOpen] = useState(false)
+  const [selectedServiceForQuote, setSelectedServiceForQuote] = useState<string>('')
 
-  // Auto-detect URL hash or hash change (e.g. /services#academic, /services#technical)
+  // Pagination state (Compact 3-column responsive: 6, 9, or 12 cards per page)
+  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [cardsPerPage, setCardsPerPage] = useState<number>(9)
+  const servicesTopRef = useRef<HTMLDivElement>(null)
+
+  // Reset page when any filter or query changes
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.toLowerCase().replace(/#/g, '')
-      if (hash.includes('academic') || hash.includes('research')) {
-        setActiveCategory('academic')
-      } else if (hash.includes('technical') || hash.includes('software') || hash.includes('web')) {
-        setActiveCategory('technical')
-      } else if (hash.includes('marketing') || hash.includes('seo') || hash.includes('growth')) {
-        setActiveCategory('marketing')
-      } else if (hash.includes('xpress') || hash.includes('urgent') || hash.includes('fast')) {
-        setActiveCategory('xpress')
-      } else if (hash.includes('enterprise')) {
-        setActiveCategory('enterprise')
+    setCurrentPage(1)
+  }, [activeCategory, activeAudience, searchQuery, sortBy, priceRange, deliveryFilter])
+
+  // Fetch live services from Supabase if connected
+  useEffect(() => {
+    fetch('/api/services?limit=2000')
+      .then(res => res.json())
+      .then(data => {
+        if (data.services && data.services.length > 0) {
+          const mapped: MarketplaceService[] = data.services.map((s: any) => {
+            const catKey = mapCategoryToKey(s.category)
+            return {
+              id: String(s.id),
+              title: s.title,
+              slug: s.slug,
+              category: catKey,
+              categoryLabel: s.category || 'Specialized Service',
+              shortDescription: s.short_description || s.description || 'Production-grade delivery with milestone walkthrough.',
+              audiences: ['all', 'students', 'professionals', 'businesses'],
+              deliveryDays: (s.delivery_days || 5) + 'd',
+              deliveryDaysNum: s.delivery_days || 5,
+              priceStarting: s.price_min ? '₹' + Number(s.price_min).toLocaleString('en-IN') : '₹15,000',
+              priceRange: s.price_min && s.price_max ? `₹${Number(s.price_min).toLocaleString('en-IN')} - ₹${Number(s.price_max).toLocaleString('en-IN')}` : undefined,
+              priceINR_Min: s.price_min ? Number(s.price_min) : undefined,
+              priceINR_Max: s.price_max ? Number(s.price_max) : undefined,
+              priceUSD: Math.round((s.price_min || 15000) / 83),
+              isFeatured: !!s.is_featured,
+              rating: s.rating || 4.9,
+              totalOrders: s.total_orders || 160,
+              icon: '⚡',
+              gradient: 'from-[#0B2545] via-[#13315C] to-[#0A1F38]',
+              coverTag: (s.category || 'OFFICIAL SERVICE').toUpperCase(),
+              deliverables: ['Milestone project planning', 'Verified source artifacts & deliverables', 'Expert peer review & testing', 'Revision & walkthrough support'],
+              featuredImage: s.featured_image || null,
+            }
+          })
+          setDbServices(mapped)
+        }
+      })
+      .catch(() => {})
+  }, [])
+
+  const currentServices = useMemo(() => {
+    if (!dbServices || dbServices.length === 0) return ALL_MARKETPLACE_SERVICES
+
+    const dbBySlug = new Map<string, MarketplaceService>()
+    const dbByTitle = new Map<string, MarketplaceService>()
+    for (const s of dbServices) {
+      if (s.slug) dbBySlug.set(s.slug.toLowerCase(), s)
+      if (s.title) dbByTitle.set(s.title.toLowerCase().trim(), s)
+    }
+
+    const merged: MarketplaceService[] = ALL_MARKETPLACE_SERVICES.map(base => {
+      const match = (base.slug && dbBySlug.get(base.slug.toLowerCase())) || dbByTitle.get(base.title.toLowerCase().trim())
+      if (match) {
+        return {
+          ...base,
+          ...match,
+          icon: base.icon,
+          gradient: base.gradient,
+          coverTag: base.coverTag,
+          deliverables: (base.deliverables && base.deliverables.length > 0) ? base.deliverables : match.deliverables,
+        }
+      }
+      return base
+    })
+
+    const staticSlugs = new Set(ALL_MARKETPLACE_SERVICES.map(s => s.slug.toLowerCase()))
+    const staticTitles = new Set(ALL_MARKETPLACE_SERVICES.map(s => s.title.toLowerCase().trim()))
+    for (const d of dbServices) {
+      if (!staticSlugs.has(d.slug.toLowerCase()) && !staticTitles.has(d.title.toLowerCase().trim())) {
+        merged.unshift(d)
       }
     }
 
+    return merged
+  }, [dbServices])
+
+  const PRICE_OPTIONS = useMemo(() => [
+    { key: 'all', label: 'All Budgets' },
+    { key: 'under25k', label: currencyCode === 'INR' ? 'Under ₹25,000' : `Under ${formatPrice(300)}` },
+    { key: '25kto100k', label: currencyCode === 'INR' ? '₹25,000 – ₹1,00,000' : `${formatPrice(300)} – ${formatPrice(1200)}` },
+    { key: '100kplus', label: currencyCode === 'INR' ? '₹1,00,000+' : `${formatPrice(1200)}+` },
+  ], [formatPrice, currencyCode])
+
+  // Handle URL hash changes
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash.toLowerCase().replace(/#/g, '')
+      if (['ai', 'datascience', 'cybersecurity', 'quantum', 'web3', 'software', 'academic', 'technical', 'business', 'government', 'marketing', 'legal', 'design', 'other'].includes(hash)) {
+        setActiveCategory(hash)
+      }
+    }
     handleHash()
     window.addEventListener('hashchange', handleHash)
     return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
-  const filteredServices = useMemo(() => {
-    return VERIFIED_SERVICES.filter((svc) => {
-      const matchesCat = activeCategory === 'all' || svc.category === activeCategory
+  const toggleWishlist = (id: string, e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setWishlist(prev => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  // Dynamic Category Counts
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: currentServices.length }
+    for (const cat of SIDEBAR_CATEGORIES) {
+      if (cat.key !== 'all') {
+        counts[cat.key] = currentServices.filter(s => s.category === cat.key).length
+      }
+    }
+    return counts
+  }, [currentServices])
+
+  // Filtered & sorted services
+  const displayedServices = useMemo(() => {
+    let list = currentServices.filter((svc) => {
+      // Category filter
+      const matchesCategory = activeCategory === 'all' || svc.category === activeCategory
+      // Audience filter
+      const matchesAudience = activeAudience === 'all' || svc.audiences.includes(activeAudience as any)
+      // Search query
+      const q = searchQuery.toLowerCase().trim()
       const matchesSearch =
-        !search.trim() ||
-        svc.title.toLowerCase().includes(search.toLowerCase()) ||
-        svc.shortDescription.toLowerCase().includes(search.toLowerCase()) ||
-        svc.technologies.some((t) => t.toLowerCase().includes(search.toLowerCase()))
-      return matchesCat && matchesSearch
+        !q ||
+        svc.title.toLowerCase().includes(q) ||
+        svc.shortDescription.toLowerCase().includes(q) ||
+        svc.categoryLabel.toLowerCase().includes(q) ||
+        svc.coverTag.toLowerCase().includes(q) ||
+        svc.deliverables.some(d => d.toLowerCase().includes(q))
+
+      // Price range
+      let matchesPrice = true
+      const numPrice = svc.priceINR_Min || (svc.priceUSD ? svc.priceUSD * 83 : 0)
+      if (priceRange === 'under25k') matchesPrice = numPrice < 25000
+      else if (priceRange === '25kto100k') matchesPrice = numPrice >= 25000 && numPrice <= 100000
+      else if (priceRange === '100kplus') matchesPrice = numPrice > 100000
+
+      // Turnaround delivery
+      let matchesDelivery = true
+      if (deliveryFilter === 'urgent') matchesDelivery = svc.deliveryDaysNum <= 2
+      else if (deliveryFilter === 'standard') matchesDelivery = svc.deliveryDaysNum >= 3 && svc.deliveryDaysNum <= 5
+      else if (deliveryFilter === 'extended') matchesDelivery = svc.deliveryDaysNum >= 7
+
+      return matchesCategory && matchesAudience && matchesSearch && matchesPrice && matchesDelivery
     })
-  }, [activeCategory, search])
 
-  return (
-    <main className="min-h-screen bg-white text-slate-900 pt-28 md:pt-36 pb-24 relative overflow-hidden">
-      {/* ── Ambient Radial Atmosphere (Apple / Linear style) ─────────────── */}
-      <div
-        aria-hidden="true"
-        className="absolute top-12 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-indigo-50/70 rounded-full blur-3xl pointer-events-none -z-10"
-      />
+    // Sorting
+    list = [...list].sort((a, b) => {
+      if (sortBy === 'popular') return b.totalOrders - a.totalOrders
+      if (sortBy === 'rating') return b.rating - a.rating
+      if (sortBy === 'speed') return a.deliveryDaysNum - b.deliveryDaysNum
+      if (sortBy === 'price_asc') {
+        const pa = a.priceINR_Min || a.priceUSD * 83
+        const pb = b.priceINR_Min || b.priceUSD * 83
+        return pa - pb
+      }
+      if (sortBy === 'price_desc') {
+        const pa = a.priceINR_Min || a.priceUSD * 83
+        const pb = b.priceINR_Min || b.priceUSD * 83
+        return pb - pa
+      }
+      // default: 'featured'
+      if (a.isFeatured && !b.isFeatured) return -1
+      if (!a.isFeatured && b.isFeatured) return 1
+      return b.totalOrders - a.totalOrders
+    })
 
-      <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ── Header Banner (Centered) ─────────────────────────────────── */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 border border-indigo-100 text-indigo-700 shadow-xs mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600" />
-            </span>
-            Karya Saarthi Solutions Catalog
-          </div>
+    return list
+  }, [currentServices, activeCategory, activeAudience, searchQuery, sortBy, priceRange, deliveryFilter])
 
-          <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-4"
-            style={{ color: '#0f172a' }}
-          >
-            Professional Project Solutions &amp; Engineering
-          </h1>
+  // Pagination calculation
+  const totalPages = Math.max(1, Math.ceil(displayedServices.length / cardsPerPage))
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages)
 
-          <p
-            className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
-            style={{ color: '#475569' }}
-          >
-            From postgraduate academic research synthesis to production-grade software development and international SEO — inspected, verified, and delivered by domain specialists.
-          </p>
+  const currentPageServices = useMemo(() => {
+    const start = (safeCurrentPage - 1) * cardsPerPage
+    return displayedServices.slice(start, start + cardsPerPage)
+  }, [displayedServices, safeCurrentPage, cardsPerPage])
 
-          {/* Search Bar */}
-          <div className="mt-8 max-w-md mx-auto relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
-              🔍
-            </span>
-            <input
-              type="text"
-              placeholder="Search services (e.g. Next.js, Thesis, SEO, Python)..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all shadow-xs"
-            />
-            {search && (
+  const scrollToServicesTop = () => {
+    if (servicesTopRef.current) {
+      const yOffset = -90
+      const y = servicesTopRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+    }
+  }
+
+  const handlePageChange = (newPage: number) => {
+    const clamped = Math.min(Math.max(1, newPage), totalPages)
+    setCurrentPage(clamped)
+    scrollToServicesTop()
+  }
+
+  const getPaginationNumbers = () => {
+    const pages: (number | string)[] = []
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i)
+    } else {
+      if (safeCurrentPage <= 4) {
+        pages.push(1, 2, 3, 4, 5, '...', totalPages)
+      } else if (safeCurrentPage >= totalPages - 3) {
+        pages.push(1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages)
+      } else {
+        pages.push(1, '...', safeCurrentPage - 1, safeCurrentPage, safeCurrentPage + 1, '...', totalPages)
+      }
+    }
+    return pages
+  }
+
+  const resetAllFilters = () => {
+    setActiveCategory('all')
+    setActiveAudience('all')
+    setPriceRange('all')
+    setDeliveryFilter('all')
+    setSearchQuery('')
+    setSortBy('featured')
+    history.replaceState(null, '', window.location.pathname)
+  }
+
+  const hasActiveFilters =
+    activeCategory !== 'all' ||
+    activeAudience !== 'all' ||
+    priceRange !== 'all' ||
+    deliveryFilter !== 'all' ||
+    searchQuery.trim().length > 0
+
+  const openQuoteForService = (serviceTitle: string) => {
+    setSelectedServiceForQuote(serviceTitle)
+    setEstimateOpen(true)
+  }
+
+  const renderSidebarFilters = () => (
+    <div className="space-y-6">
+      {/* Categories Card */}
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="flex items-center justify-between mb-3 px-1">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Categories
+          </h3>
+          <span className="text-[11px] font-medium text-slate-400">
+            {SIDEBAR_CATEGORIES.length - 1} Domains
+          </span>
+        </div>
+        <div className="space-y-1">
+          {SIDEBAR_CATEGORIES.map((cat) => {
+            const isSelected = activeCategory === cat.key
+            const count = categoryCounts[cat.key] ?? 0
+            return (
               <button
-                onClick={() => setSearch('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
+                key={cat.key}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat.key)
+                  setMobileFilterOpen(false)
+                  if (cat.key !== 'all') {
+                    window.location.hash = cat.key
+                  } else {
+                    history.replaceState(null, '', window.location.pathname)
+                  }
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#0B2545] text-white shadow-xs font-bold ring-1 ring-amber-400/40'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                }`}
               >
-                ✕
-              </button>
-            )}
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 pt-2">
-            {CATEGORY_TABS.map((tab) => {
-              const isActive = activeCategory === tab.key
-              return (
-                <button
-                  key={tab.key}
-                  onClick={() => {
-                    setActiveCategory(tab.key)
-                    if (tab.key !== 'all') {
-                      window.location.hash = tab.key
-                    } else {
-                      history.replaceState(null, '', window.location.pathname)
-                    }
-                  }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer border ${
-                    isActive
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/25 scale-[1.02]'
-                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90 hover:border-slate-300'
+                <div className="flex items-center gap-2.5">
+                  <span className="text-base">{cat.icon}</span>
+                  <span>{cat.label}</span>
+                </div>
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-medium ${
+                    isSelected
+                      ? 'bg-white/20 text-white font-bold'
+                      : 'bg-slate-100 text-slate-500'
                   }`}
                 >
-                  <span>{tab.icon}</span>
-                  <span>{tab.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* ── Services Grid ────────────────────────────────────────────── */}
-        {filteredServices.length === 0 ? (
-          <div className="text-center py-20 bg-slate-50 rounded-3xl border border-slate-200 p-8 max-w-xl mx-auto">
-            <span className="text-4xl block mb-3">🔍</span>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">No services matched &quot;{search}&quot;</h3>
-            <p className="text-xs text-slate-600 mb-4">
-              We frequently handle custom and cross-disciplinary requirements. Share your brief directly with our specialists.
-            </p>
-            <div className="flex items-center justify-center gap-3">
-              <button
-                onClick={() => {
-                  setSearch('')
-                  setActiveCategory('all')
-                }}
-                className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50"
-              >
-                Clear Filters
+                  {count}
+                </span>
               </button>
-              <Link
-                href="/contact?type=custom"
-                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
-              >
-                Request Custom Service →
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredServices.map((svc) => (
-              <div
-                key={svc.id}
-                className="group relative bg-white rounded-3xl border border-slate-200/90 hover:border-indigo-300 p-7 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5 transition-all duration-300 ease-out overflow-hidden text-left"
-              >
-                {/* Subtle top edge glow on hover */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                />
-
-                <div>
-                  {/* Category + Timeline */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 border border-indigo-100/80 px-2.5 py-1 rounded-md">
-                      <span>{svc.icon}</span>
-                      <span>{svc.categoryLabel}</span>
-                    </span>
-
-                    <span className="text-[11px] text-slate-500 font-mono font-medium">
-                      ⏱ {svc.deliveryDays}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-indigo-950 transition-colors leading-snug mb-3"
-                    style={{ color: '#0f172a' }}
-                  >
-                    {svc.title}
-                  </h3>
-
-                  {/* Short Description */}
-                  <p
-                    className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6"
-                    style={{ color: '#475569' }}
-                  >
-                    {svc.shortDescription}
-                  </p>
-
-                  {/* Deliverables Checklist */}
-                  <div className="mb-6 p-4 rounded-2xl bg-slate-50/70 border border-slate-200/60">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-700 block mb-2">
-                      Verified Deliverables:
-                    </span>
-                    <ul className="space-y-1.5 text-xs text-slate-600">
-                      {svc.deliverables.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-emerald-500 font-bold flex-shrink-0">✓</span>
-                          <span className="leading-tight">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Technologies / Methods */}
-                  <div className="mb-6">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-2">
-                      Tools &amp; Frameworks:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {svc.technologies.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 group-hover:bg-indigo-50/60 group-hover:border-indigo-200/60 transition-colors"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Action Row */}
-                <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <Link
-                    href={`/contact?type=${svc.category}`}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs text-center shadow-xs transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span>Request Estimate</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-
-                  <a
-                    href={`https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20am%20interested%20in%20${encodeURIComponent(svc.title)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-semibold transition-colors flex items-center justify-center"
-                    title="Direct WhatsApp Chat"
-                  >
-                    <span>💬</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* ── Bottom Custom Scope Banner ───────────────────────────────── */}
-        <div className="mt-16 p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-          <div className="max-w-xl">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-indigo-300 bg-white/10 px-3 py-1 rounded-full inline-block mb-2">
-              Cross-Disciplinary Requirements
-            </span>
-            <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Don’t see your exact project listed?
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 font-normal leading-relaxed">
-              We routinely craft custom solutions across computer science, engineering, business data, and academic research. Tell our technical leads what you need.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            <Link
-              href="/contact?type=custom"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs sm:text-sm shadow-md transition-all hover:scale-105 whitespace-nowrap text-center"
-            >
-              Consult with an Expert →
-            </Link>
-            <a
-              href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20have%20a%20custom%20project%20requirement."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm transition-all whitespace-nowrap text-center"
-            >
-              WhatsApp Desk
-            </a>
-          </div>
+            )
+          })}
         </div>
       </div>
-    </main>
+
+      {/* Starting Budget Filter */}
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+          Starting Budget
+        </h3>
+        <div className="grid grid-cols-2 gap-1.5">
+          {PRICE_OPTIONS.map((opt) => {
+            const isSelected = priceRange === opt.key
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  setPriceRange(opt.key)
+                  setMobileFilterOpen(false)
+                }}
+                className={`px-2.5 py-2 rounded-xl text-xs font-semibold text-center transition-all cursor-pointer border ${
+                  isSelected
+                    ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs font-bold ring-1 ring-amber-400/30'
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700'
+                }`}
+              >
+                {opt.label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Turnaround / Delivery Speed Card */}
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+          Turnaround Time
+        </h3>
+        <div className="space-y-1.5">
+          {DELIVERY_OPTIONS.map((opt) => {
+            const isSelected = deliveryFilter === opt.key
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  setDeliveryFilter(opt.key)
+                  setMobileFilterOpen(false)
+                }}
+                className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border flex items-center justify-between ${
+                  isSelected
+                    ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs font-bold ring-1 ring-amber-400/30'
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700'
+                }`}
+              >
+                <span>{opt.label}</span>
+                {isSelected && <span className="text-amber-300 text-xs font-bold">✓</span>}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Active Filters Reset Button */}
+      {hasActiveFilters && (
+        <button
+          type="button"
+          onClick={resetAllFilters}
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-xs border border-slate-200 hover:border-rose-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+        >
+          <span>✕</span>
+          <span>Reset All Active Filters</span>
+        </button>
+      )}
+
+      {/* Pinned Need a Custom Quote Card */}
+      <div className="bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0B2545] border border-amber-400/35 rounded-2xl p-5 shadow-md text-center relative overflow-hidden group text-white">
+        <div className="absolute top-0 right-0 w-28 h-28 bg-[#0E9E83]/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-[#FFB828] border border-amber-400/35 flex items-center justify-center text-xl mx-auto mb-3 shadow-2xs">
+          ⚡
+        </div>
+        <h4 className="text-sm font-bold text-white mb-1.5">
+          Need a Custom Quote?
+        </h4>
+        <p className="text-xs text-slate-200 leading-relaxed mb-4">
+          Have unique or cross-disciplinary requirements? Get a transparent milestone quote in hours.
+        </p>
+        <button
+          type="button"
+          onClick={() => openQuoteForService('Custom Requirement')}
+          className="w-full py-2.5 px-4 rounded-xl bg-[#FFB828] hover:bg-[#F59E0B] text-slate-950 font-bold text-xs shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+        >
+          Get Free Quote →
+        </button>
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      <Navbar />
+
+      <main className="min-h-screen bg-slate-50/60 text-slate-900 pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none -z-10"
+        />
+
+        <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header Banner */}
+          <div className="mb-8 md:mb-10 text-left pt-2 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full shadow-2xs">
+                Verified Technical Services Catalog
+              </span>
+              <span className="text-xs font-semibold text-slate-500">
+                • {currentServices.length} Services Available
+              </span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>
+              Explore Specialized Services
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl leading-relaxed" style={{ color: '#475569' }}>
+              Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
+            </p>
+          </div>
+
+          {/* Search and Audience Top Bar */}
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            {/* Search Input */}
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search across 1,209+ services, technologies, models, or deliverables..."
+                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#0E9E83] focus:ring-2 focus:ring-[#0E9E83]/15 transition-all shadow-2xs"
+              />
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+                🔍
+              </span>
+            </div>
+
+            {/* Audience Tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+              {AUDIENCE_FILTERS.map((aud) => {
+                const isSelected = activeAudience === aud.key
+                return (
+                  <button
+                    key={aud.key}
+                    type="button"
+                    onClick={() => setActiveAudience(aud.key)}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{aud.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Anchor for smooth scrolling back to top */}
+          <div ref={servicesTopRef} className="scroll-mt-28" />
+
+          {/* Layout: Sidebar Filter (< lg drawer, >= lg sticky column) + Grid */}
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-7 items-start w-full">
+            {/* Desktop Sticky Sidebar */}
+            <aside className="hidden lg:block w-64 xl:w-72 shrink-0 sticky top-28 space-y-5 max-h-[calc(100vh-8rem)] overflow-y-auto pr-1 scrollbar-thin">
+              {renderSidebarFilters()}
+            </aside>
+
+            {/* Main Listing Area */}
+            <div className="flex-1 w-full min-w-0 space-y-5">
+              {/* Controls bar: Results Count + Page info + Per-page selector + Sort */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-base sm:text-lg font-bold text-slate-900">
+                    {displayedServices.length} Services
+                  </span>
+                  {displayedServices.length > 0 && (
+                    <span className="text-xs text-slate-500 font-medium">
+                      • Showing {(safeCurrentPage - 1) * cardsPerPage + 1}–{Math.min(safeCurrentPage * cardsPerPage, displayedServices.length)} (Page {safeCurrentPage}/{totalPages})
+                    </span>
+                  )}
+                  {activeCategory !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveCategory('all')}
+                      className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#0B2545] text-white cursor-pointer hover:bg-slate-800 transition-colors"
+                    >
+                      <span className="capitalize">{activeCategory}</span>
+                      <span>✕</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 ml-auto flex-wrap">
+                  {/* Per-Page Selector (Quick 3-column control) */}
+                  <div className="hidden sm:flex items-center gap-1 text-xs text-slate-500">
+                    <span className="font-semibold text-slate-500">Per page:</span>
+                    {[6, 9, 12].map((num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => {
+                          setCardsPerPage(num)
+                          setCurrentPage(1)
+                          scrollToServicesTop()
+                        }}
+                        className={`px-2 py-0.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+                          cardsPerPage === num
+                            ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
+                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Sort Selector */}
+                  <div className="flex items-center gap-1.5">
+                    <label htmlFor="desktop-sort" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Sort:
+                    </label>
+                    <select
+                      id="desktop-sort"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 cursor-pointer shadow-2xs"
+                    >
+                      {SORT_OPTIONS.map((opt) => (
+                        <option key={opt.key} value={opt.key}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Horizontal Category Chips Row */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none w-full min-w-0">
+                {SIDEBAR_CATEGORIES.map((cat) => {
+                  const isActive = activeCategory === cat.key
+                  const count = categoryCounts[cat.key] ?? 0
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      onClick={() => {
+                        setActiveCategory(cat.key)
+                        if (cat.key !== 'all') {
+                          window.location.hash = cat.key
+                        } else {
+                          history.replaceState(null, '', window.location.pathname)
+                        }
+                      }}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border flex items-center gap-1.5 ${
+                        isActive
+                          ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-2xs'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>{cat.icon}</span>
+                      <span>{cat.label}</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Empty State */}
+              {displayedServices.length === 0 ? (
+                <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 max-w-lg mx-auto shadow-xs">
+                  <span className="text-4xl block mb-3">🔍</span>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">No matching services found</h3>
+                  <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                    Try adjusting your category, price range, or search terms. We also create bespoke solutions for specific technical requirements.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    Reset All Filters
+                  </button>
+                </div>
+              ) : (
+                /* Services Cards Grid (Compact 3-Column Layout) */
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 w-full">
+                    {currentPageServices.map((svc) => {
+                      const isFavorited = Boolean(wishlist[svc.id])
+
+                      return (
+                        <div
+                          key={svc.id}
+                          className="group relative rounded-xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 transition-all duration-300 hover:-translate-y-1 w-full text-left"
+                        >
+                        {/* Compact Top Banner Cover Visual */}
+                        <div className="relative h-28 w-full bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] px-3.5 py-2.5 flex flex-col justify-between overflow-hidden border-b border-amber-400/20">
+                          {/* If admin provided featuredImage, show image; otherwise elegant brand poster */}
+                          {svc.featuredImage ? (
+                            <img
+                              src={svc.featuredImage}
+                              alt={svc.title}
+                              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 z-0"
+                              onError={(e) => { e.currentTarget.style.display = 'none' }}
+                            />
+                          ) : null}
+
+                          <div className="absolute -top-10 -right-10 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
+
+                          {/* Top row: Featured badge + Heart wishlist toggle */}
+                          <div className="flex items-center justify-between relative z-10">
+                            {svc.isFeatured ? (
+                              <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-2xs">
+                                <span>★</span>
+                                <span>Featured</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 bg-black/40 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm">
+                                {svc.icon} {svc.categoryLabel}
+                              </span>
+                            )}
+
+                            {/* Wishlist Heart Button */}
+                            <button
+                              type="button"
+                              onClick={(e) => toggleWishlist(svc.id, e)}
+                              className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-sm ${
+                                isFavorited
+                                  ? 'bg-rose-500 text-white scale-110'
+                                  : 'bg-black/40 hover:bg-black/60 text-white/90 hover:text-white backdrop-blur-xs'
+                              }`}
+                              title={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
+                              aria-label="Wishlist"
+                            >
+                              <span className="text-[10px]">{isFavorited ? '❤️' : '🤍'}</span>
+                            </button>
+                          </div>
+
+                          {/* Center Poster Title & Brand Watermark */}
+                          <div className="relative z-10 my-auto">
+                            <span className="text-[8px] uppercase font-mono tracking-wider text-teal-300/90 block mb-0.5">
+                              KARYA SAARTHI • OFFICIAL
+                            </span>
+                            <h4 className="text-sm font-black text-white leading-tight drop-shadow-sm truncate">
+                              {svc.coverTag}
+                            </h4>
+                          </div>
+
+                          {/* Bottom strip in poster */}
+                          <div className="relative z-10 flex items-center justify-between text-[10px] text-white/90 font-medium pt-1 border-t border-white/15">
+                            <span className="truncate max-w-[55%]">⭐ {svc.rating} ({svc.totalOrders})</span>
+                            <span className="font-bold text-amber-300 text-[11px] truncate text-right">
+                              {currencyCode === 'INR'
+                                ? (svc.priceRange ? svc.priceRange : `Starts ${svc.priceStarting || '₹10,000'}`)
+                                : `Starts ${formatPrice(svc.priceUSD)}`}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Compact Card Body */}
+                        <div className="p-3.5 flex-1 flex flex-col justify-between">
+                          <div>
+                            <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
+                              {svc.title}
+                            </h3>
+
+                            <p className="text-[11px] text-slate-600 leading-relaxed font-normal mb-2.5 line-clamp-2">
+                              {svc.shortDescription}
+                            </p>
+
+                            {/* Deliverables snippet */}
+                            <div className="space-y-1 mb-3">
+                              {svc.deliverables.slice(0, 2).map((del, i) => (
+                                <div key={i} className="flex items-center gap-1.5 text-[10px] text-slate-600 truncate">
+                                  <span className="text-[#0E9E83] font-bold shrink-0">✓</span>
+                                  <span className="truncate">{del}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Card Footer: Category pill + delivery badge + CTA button */}
+                          <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span className="text-[9px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded capitalize truncate max-w-[95px] sm:max-w-[110px]">
+                                {svc.categoryLabel}
+                              </span>
+                              <span className="text-[9px] font-semibold text-slate-500 flex items-center gap-0.5 shrink-0">
+                                <span>⏱️</span>
+                                <span>{svc.deliveryDays}</span>
+                              </span>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => openQuoteForService(svc.title)}
+                              className="px-2.5 py-1 rounded-lg bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-[11px] shadow-2xs border border-amber-400/25 transition-all hover:scale-102 cursor-pointer whitespace-nowrap shrink-0"
+                            >
+                              Get Started →
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {/* Modern Pagination Controls (Option 1) */}
+                {totalPages > 1 && (
+                  <div className="mt-8 pt-6 border-t border-slate-200/90 flex flex-col gap-4">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                      {/* Summary & Per-Page Selector */}
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                        <span>
+                          Showing <strong className="text-slate-900 font-bold">{(safeCurrentPage - 1) * cardsPerPage + 1}–{Math.min(safeCurrentPage * cardsPerPage, displayedServices.length)}</strong> of <strong className="text-slate-900 font-bold">{displayedServices.length.toLocaleString('en-IN')}</strong> services
+                        </span>
+                        <span className="text-slate-300 hidden sm:inline">•</span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-slate-500 font-semibold">Per page:</span>
+                          {[6, 9, 12].map((num) => (
+                            <button
+                              key={num}
+                              type="button"
+                              onClick={() => {
+                                setCardsPerPage(num)
+                                setCurrentPage(1)
+                                scrollToServicesTop()
+                              }}
+                              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+                                cardsPerPage === num
+                                  ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
+                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                              }`}
+                            >
+                              {num}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Pagination Numbers with Previous / Next */}
+                      <nav aria-label="Services pagination" className="flex items-center gap-1.5 flex-wrap justify-center">
+                        {/* Previous Button */}
+                        <button
+                          type="button"
+                          onClick={() => handlePageChange(safeCurrentPage - 1)}
+                          disabled={safeCurrentPage === 1}
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83]"
+                          aria-label="Previous Page"
+                        >
+                          <span>←</span>
+                          <span className="hidden sm:inline">Previous</span>
+                        </button>
+
+                        {/* Page Numbers */}
+                        {getPaginationNumbers().map((p, idx) => {
+                          if (p === '...') {
+                            return (
+                              <span key={`ellipsis-${idx}`} className="px-2 py-1 text-slate-400 text-xs font-bold select-none">
+                                ...
+                              </span>
+                            )
+                          }
+                          const isCurrent = p === safeCurrentPage
+                          return (
+                            <button
+                              key={`page-${p}`}
+                              type="button"
+                              onClick={() => handlePageChange(Number(p))}
+                              className={`min-w-8 h-8 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center justify-center ${
+                                isCurrent
+                                  ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-xs'
+                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-2xs'
+                              }`}
+                              aria-current={isCurrent ? 'page' : undefined}
+                            >
+                              {p}
+                            </button>
+                          )
+                        })}
+
+                        {/* Next Button */}
+                        <button
+                          type="button"
+                          onClick={() => handlePageChange(safeCurrentPage + 1)}
+                          disabled={safeCurrentPage === totalPages}
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83]"
+                          aria-label="Next Page"
+                        >
+                          <span className="hidden sm:inline">Next</span>
+                          <span>→</span>
+                        </button>
+                      </nav>
+
+                      {/* Quick Jump to Page */}
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                        <span>Go to:</span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={totalPages}
+                          defaultValue={safeCurrentPage}
+                          key={safeCurrentPage}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              const val = parseInt((e.target as HTMLInputElement).value)
+                              if (!isNaN(val)) handlePageChange(val)
+                            }
+                          }}
+                          className="w-14 px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs text-center font-bold focus:outline-none focus:border-[#0E9E83] focus:ring-1 focus:ring-[#0E9E83]"
+                        />
+                        <span className="text-slate-400 font-mono">/ {totalPages}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+
+      {/* Estimate Modal with Pre-selected service */}
+      <EstimateModal
+        isOpen={estimateOpen}
+        onClose={() => setEstimateOpen(false)}
+        preselectedService={selectedServiceForQuote}
+      />
+    </>
   )
 }
 
 export default function ServicesPage() {
   return (
-    <>
-      <Navbar />
-      <Suspense fallback={<div className="min-h-screen bg-white pt-36 text-center text-slate-500 text-sm">Loading Services Catalog...</div>}>
-        <ServicesPageContent />
-      </Suspense>
-      <Footer />
-    </>
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <ServicesMarketplace />
+    </Suspense>
   )
 }
