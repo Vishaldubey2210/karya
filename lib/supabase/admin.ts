@@ -1,16 +1,7 @@
 /**
  * Database admin client for API routes.
- * Uses native Neon PostgreSQL client when DATABASE_URL is set,
- * or falls back to Supabase client / dummy client.
- *
- * KEY DIFFERENCE from lib/supabase/server.ts:
- * - Uses SERVICE_ROLE_KEY (bypasses RLS) - for server-side only
- * - Does NOT use cookies() - safe for API routes and background tasks
- * - Singleton pattern: reuses the same client across requests in the same
- *   serverless function instance (avoids creating a new TCP connection per request)
- *
- * USAGE: import { supabaseAdmin } from '@/lib/supabase/admin'
- * DO NOT use this on the client side - SERVICE_ROLE_KEY must never be exposed.
+ * Connects directly to Supabase when real credentials are provided,
+ * or falls back to Neon PostgreSQL / dummy client.
  */
 
 import { createClient } from '@supabase/supabase-js'
@@ -43,33 +34,37 @@ let _client: any = null
 export function getSupabaseAdmin() {
   if (_client) return _client
 
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || 
+              process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 
+              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+
+  // If real Supabase credentials are provided, connect directly to Supabase
+  if (url && key && !url.includes('placeholder')) {
+    try {
+      _client = createClient(url, key, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+          detectSessionInUrl: false,
+        },
+        global: {
+          headers: { 'x-client-info': 'karyasaarthi-server' },
+        },
+      })
+      return _client
+    } catch {
+      // Fallback
+    }
+  }
+
+  // Fallback to Neon PostgreSQL if DATABASE_URL is set
   if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
     _client = createNeonClient()
     return _client
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-  if (!url || !key || url.includes('placeholder')) {
-    return createSafeDummyClient() as any
-  }
-
-  try {
-    _client = createClient(url, key, {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-        detectSessionInUrl: false,
-      },
-      global: {
-        headers: { 'x-client-info': 'karyasaarthi-server' },
-      },
-    })
-    return _client
-  } catch {
-    return createSafeDummyClient() as any
-  }
+  return createSafeDummyClient() as any
 }
 
 // Convenience re-export - matches the createClient() call pattern in existing routes
