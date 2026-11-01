@@ -568,7 +568,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-slate-50/40 pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden">
+      <main className="min-h-screen bg-slate-50/40 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* Ambient Top Glow (Linear / Stripe style) */}
         <div
           aria-hidden="true"

@@ -71,7 +71,7 @@ export default function BlogsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24">
+      <main className="min-h-screen bg-white pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* Header Banner */}
         <section className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 pt-2 sm:pt-4">
           <div className="max-w-3xl mx-auto text-center">

@@ -5,12 +5,12 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 const teamMembers = [
-  { name: 'Adv. Saloni Kumari', role: 'Founder & Director', img: '/images/team/Saloni.jpeg', email: 'karyasaarthi@gmail.com', vision: 'Leading Karya Saarthi with vision and dedication to help students and businesses achieve their goals through collaborative learning.' },
-  { name: 'Anish', role: 'Co-Founder & Management Head', img: '/images/team/Anish.jpeg', email: 'info.karyasaarthi@gmail.com', vision: 'Overseeing operations and strategic management to ensure excellence in service delivery and client satisfaction.' },
-  { name: 'Bhawna', role: 'HR Executive', img: '/images/team/Bhawna.jpeg', email: 'hr.karyasaarthi@gmail.com', vision: 'Managing talent acquisition and ensuring our team delivers exceptional service.' },
-  { name: 'Pawandeep Kaur', role: 'Project Manager', img: '/images/team/Pawandeep.jpeg', email: 'pm.karyasarthi@gmail.com', vision: 'Ensuring timely delivery of all client projects with quality and precision.' },
-  { name: 'Rakhi Bhatt', role: 'Operations Assistant', img: '/images/team/Rakhi.jpeg', email: 'opt.karyasarthi@gmail.com', vision: 'Supporting smooth workflows across all departments for optimal delivery.' },
-  { name: 'Annu Priya', role: 'Digital Marketing Executive', img: '/images/team/Annu.jpeg', email: 'digitalmarketingkaryasaarthi@gmail.com', vision: 'Driving digital presence and marketing strategies across all platforms.' },
+  { name: 'Adv. Saloni Kumari', role: 'Founder & Director', img: '/images/team/Saloni.jpg', email: 'karyasaarthi@gmail.com', vision: 'Leading Karya Saarthi with vision and dedication to help students and businesses achieve their goals through collaborative learning.' },
+  { name: 'Pawandeep Kaur', role: 'Co-Founder & Head of Project Management', img: '/images/team/Pawandeep.jpg', email: 'pm.karyasarthi@gmail.com', vision: 'Ensuring timely delivery of all client projects with quality, transparent communication, and precision.' },
+  { name: 'Damini Yadav', role: 'Software Engineer & Front-End Developer', img: '/images/team/damini-yadav.jpg', email: 'info@karyasaarthi.com', vision: 'Spearheading software architecture, frontend engineering, and high-performance technical solutions with modern Next.js and React.' },
+  { name: 'Rakhi Bhatt', role: 'Marketing Head', img: '/images/team/Rakhi.jpeg', email: 'opt.karyasarthi@gmail.com', vision: 'Applying quantitative analytics, mathematical modeling, and growth marketing to scale outreach and maximize client ROI.' },
+  { name: 'Annu Priya', role: 'Digital Marketing Lead', img: '/images/team/annu-priya.jpg', email: 'digitalmarketingkaryasaarthi@gmail.com', vision: 'Driving digital presence, performance advertising campaigns, and data-backed brand strategies across all platforms.' },
+  { name: 'Divya Bhalla', role: 'Marketing Executive & Client Relations', img: '/images/team/divya-bhalla.jpg', email: 'info@karyasaarthi.net', vision: 'Leading marketing execution and client communication with extensive leadership experience and dedication to client satisfaction.' },
 ]
 
 function TeamCard({ member }: { member: typeof teamMembers[0] }) {

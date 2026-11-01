@@ -14,7 +14,7 @@ export default function HeroSection() {
     <>
       <section
         aria-label="Hero - Your Vision. Our Expertise. Your Success."
-        className="relative pt-40 pb-20 sm:pt-44 md:pt-48 lg:pt-52 md:pb-28 overflow-hidden bg-white"
+        className="relative pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-16 sm:pb-20 md:pb-28 overflow-hidden bg-white" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}
       >
         {/* Visible dot-dot background pattern */}
         <div
@@ -45,16 +45,16 @@ export default function HeroSection() {
           <div className="max-w-5xl mx-auto text-center">
             {/* Eyebrow Pill with live pulse beacon */}
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-teal-50/90 hover:bg-teal-100/80 border border-teal-200 text-[11px] sm:text-xs font-semibold text-teal-800 mb-6 shadow-2xs backdrop-blur-md transition-all duration-200 hover:scale-[1.02] max-w-full text-center"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-teal-50/90 hover:bg-teal-100/80 border border-teal-200 text-[10.5px] sm:text-xs font-semibold text-teal-800 mb-6 shadow-2xs backdrop-blur-md transition-all duration-200 hover:scale-[1.02] max-w-[94vw] sm:max-w-none text-center"
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600" />
               </span>
-              <span>{t('hero.eyebrow', "India's First Project Solutions Company Where Education Meets Execution")}</span>
+              <span className="leading-tight">{t('hero.eyebrow', "India's First Project Solutions Company Where Education Meets Execution")}</span>
             </motion.div>
 
             {/* Main Headline */}

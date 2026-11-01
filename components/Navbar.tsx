@@ -29,7 +29,35 @@ export default function Navbar() {
 
   const pathname = usePathname()
   const router = useRouter()
+  const headerRef = useRef<HTMLElement>(null)
   const servicesMenuRef = useRef<HTMLDivElement>(null)
+
+  /* -- Dynamic Header Height Measurement ---------------------- */
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+
+    const updateHeight = () => {
+      if (headerRef.current) {
+        const h = headerRef.current.offsetHeight
+        if (h > 0) {
+          document.documentElement.style.setProperty('--navbar-height', h + 'px')
+        }
+      }
+    }
+
+    updateHeight()
+    const observer = new ResizeObserver(updateHeight)
+    observer.observe(el)
+    window.addEventListener('resize', updateHeight, { passive: true })
+    window.addEventListener('orientationchange', updateHeight, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateHeight)
+      window.removeEventListener('orientationchange', updateHeight)
+    }
+  }, [])
   const resourcesMenuRef = useRef<HTMLDivElement>(null)
 
   /* ── Scroll detection ─────────────────────────────────────── */
@@ -122,7 +150,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40">
+      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-40">
         {/* ── Top Scrolling Marquee Announcement Bar ─────────── */}
         <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
 
@@ -189,7 +217,7 @@ export default function Navbar() {
           }`}
           aria-label="Main navigation"
         >
-          <div className="w-full max-w-[1720px] mx-auto px-2 sm:px-3 lg:px-4 xl:px-4 2xl:px-5 h-16 flex items-center justify-between gap-1 xl:gap-2">
+          <div className="w-full max-w-[1720px] mx-auto px-2 sm:px-3 lg:px-4 xl:px-4 2xl:px-5 h-14 sm:h-16 flex items-center justify-between gap-1 xl:gap-2">
             {/* Logo */}
             <Link
               href="/"

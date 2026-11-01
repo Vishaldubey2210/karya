@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { DndContext, closestCenter, DragEndEvent, DragOverlay, DragStartEvent } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
@@ -34,8 +35,9 @@ function SortableTask({ task, activeId }: { task: Task; activeId: string | null 
   );
 }
 
-export default function ProjectKanbanBoard({ params }: { params: { id: string } }) {
-  const projectId = params.id;
+export default function ProjectKanbanBoard() {
+  const routeParams = useParams();
+  const projectId = (routeParams?.id as string) || '';
   const [tasks, setTasks] = useState<Task[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
