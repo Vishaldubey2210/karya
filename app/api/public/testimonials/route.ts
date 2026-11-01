@@ -1,15 +1,9 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/server'
 
 export async function GET() {
   try {
-    // Need service role key to bypass RLS if not public, but ratings table 
-    // might be public for reading. To be safe, we use the env vars properly.
-    // The public can read ratings? Let's check or use a server client with service role.
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
+    const supabase = await createClient()
 
     const { data: testimonials, error } = await supabase
       .from('ratings')
