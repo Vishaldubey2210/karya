@@ -82,10 +82,11 @@ export default function FAQSection() {
 
   return (
     <section
-      id="faq"
+      id="faqs"
       aria-label="Frequently Asked Questions"
       className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white border-b border-slate-200"
     >
+      <div id="faq" className="scroll-mt-44 md:scroll-mt-52" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -56,7 +56,7 @@ const RESOURCES: ResourceItem[] = [
 
 export default function LearningResourcesSection() {
   return (
-    <section
+    <section id="resources"
       aria-label="Learning and Resources"
       className="py-20 md:py-28 bg-white border-b border-slate-200 relative overflow-hidden"
     >

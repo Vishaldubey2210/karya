@@ -38,11 +38,11 @@ export default function HowItWorksWorkflow() {
   ]
 
   return (
-    <section
-      id="how-it-works"
+    <section id="workflow"
       aria-label="How Karya Saarthi Works"
       className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 border-b border-slate-200 relative overflow-hidden"
     >
+      <div id="how-it-works" className="scroll-mt-44 md:scroll-mt-52" />
       {/* Background ambient lighting */}
       <div
         aria-hidden="true"
@@ -85,9 +85,7 @@ export default function HowItWorksWorkflow() {
               >
                 <div>
                   {/* Step Badge - Unified Teal Green Accent */}
-                  <div className="w-14 h-14 rounded-2xl bg-white border-2 border-[#0E9E83] text-[#0E9E83] shadow-xs flex items-center justify-center font-extrabold text-base mb-6 group-hover:bg-[#0E9E83] group-hover:text-white group-hover:scale-105 transition-all duration-300">
-                    {s.step}
-                  </div>
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-emerald-600/30 ring-4 ring-emerald-50 mb-6 group-hover:scale-105 group-hover:bg-emerald-500 transition-all duration-300">{s.step}</div>
 
                   <span className="text-[10px] font-bold tracking-wider uppercase text-[#0E9E83] bg-[#0E9E83]/10 border border-[#0E9E83]/20 px-2 py-0.5 rounded-md inline-block mb-2">
                     {s.badge}

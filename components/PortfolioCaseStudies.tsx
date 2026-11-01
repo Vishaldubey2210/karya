@@ -317,43 +317,30 @@ export default function PortfolioCaseStudies() {
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
+                {/* Card Footer Actions with Explicit Dual CTAs */}
                 <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                  {study.isExternal ? (
+                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
                     <a
                       href={study.link}
+                      target={study.isExternal ? '_blank' : '_self'}
+                      rel={study.isExternal ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm border border-slate-700 shadow-xs hover:shadow-md transition-all cursor-pointer"
+                    >
+                      <span>View Case Study</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a
+                      href={study.isExternal ? study.link : 'https://www.karyasaarthi.net/'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E9E83] hover:bg-[#0B826B] text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm border border-emerald-500 shadow-xs hover:shadow-md transition-all cursor-pointer"
                     >
-                      <span>🌐 Visit Live Platform (karyasaarthi.net)</span>
-                      <span
-                        aria-hidden="true"
-                        className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-200"
-                      >
-                        ↗
-                      </span>
+                      <span>Live Demo &rarr;</span>
                     </a>
-                  ) : (
-                    <Link
-                      href={study.link}
-                      className="text-xs sm:text-sm font-bold text-[#0E9E83] hover:text-[#0B826B] group-hover:text-[#0B826B] inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>Explore Relevant Capabilities</span>
-                      <span
-                        aria-hidden="true"
-                        className="group-hover:translate-x-1.5 transition-transform duration-200"
-                      >
-                        →
-                      </span>
-                    </Link>
-                  )}
+                  </div>
 
                   <span className="text-[11px] sm:text-xs font-bold text-[#0B2545]">
-                    {study.isExternal
-                      ? 'Live Production Deployment'
-                      : 'Verified Blueprint'}
-                  </span>
+                    {study.isExternal ? 'Live Production Deployment' : 'Verified Blueprint'}
                 </div>
               </div>
             )

@@ -279,7 +279,7 @@ export default function Navbar() {
 
               {/* 4. How It Works */}
               <Link
-                href="/#how-it-works"
+                href="/#workflow"
                 className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
               >
                 {t('nav.howItWorks', 'How It Works')}
@@ -340,7 +340,7 @@ export default function Navbar() {
                       🎙️ Tech &amp; Career Podcasts
                     </Link>
                     <Link
-                      href="/#faq"
+                      href="/#faqs"
                       className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
                       onClick={() => setResourcesOpen(false)}
                     >
@@ -674,7 +674,7 @@ export default function Navbar() {
 
               {/* 4. How It Works */}
               <Link
-                href="/#how-it-works"
+                href="/#workflow"
                 onClick={() => setMobileOpen(false)}
                 className="block px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg"
               >
@@ -719,7 +719,7 @@ export default function Navbar() {
                   🎙️ Tech &amp; Career Podcasts
                 </Link>
                 <Link
-                  href="/#faq"
+                  href="/#faqs"
                   onClick={() => setMobileOpen(false)}
                   className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
                 >
