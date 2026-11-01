@@ -481,7 +481,7 @@ function ServicesMarketplace() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50/60 text-slate-900 pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans">
+      <main className="min-h-screen bg-slate-50/60 text-slate-900 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none -z-10"

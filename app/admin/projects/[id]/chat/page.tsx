@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useParams } from 'next/navigation';
 
 // This is a modernized Chat interface with support for threads and mentions
-export default function ProjectChatPage({ params }: { params: { id: string } }) {
+export default function ProjectChatPage() {
+  const routeParams = useParams();
+  const projectId = (routeParams?.id as string) || '';
   const [messages, setMessages] = useState([
     { id: '1', user: 'Admin', content: 'Welcome to the project channel. Let\'s sync up here and on Slack.', time: '10:00 AM' },
     { id: '2', user: 'Vendor A', content: 'Got it, looking forward. @Admin any specifics on the DB?', time: '10:15 AM' }
@@ -25,7 +28,7 @@ export default function ProjectChatPage({ params }: { params: { id: string } }) 
   return (
     <div className="flex flex-col h-[calc(100vh-100px)] max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mt-8">
       <div className="bg-navy p-4 text-white">
-        <h2 className="font-bold text-lg">💬 Project #{params.id} Discussion</h2>
+        <h2 className="font-bold text-lg">💬 Project #{projectId} Discussion</h2>
         <p className="text-xs text-slate-300">Synced with Slack • Mentions enabled</p>
       </div>
       

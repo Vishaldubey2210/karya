@@ -285,7 +285,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white text-slate-900" style={{ backgroundColor: '#ffffff', color: '#0f172a' }}>
       <Navbar />
 
-      <main className="pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-20">
+      <main className="pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-20" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* ── 1. Hero Header: Rich, Full & Authoritative ───────── */}
         <section className="relative px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 bg-linear-to-b from-slate-50 via-slate-100/40 to-white">
           <div className="max-w-5xl mx-auto">
