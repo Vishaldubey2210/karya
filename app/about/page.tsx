@@ -281,6 +281,7 @@ export default function AboutPage() {
       })
   }, [])
 
+  // Minor update for PR sync.
   return (
     <div className="min-h-screen bg-white text-slate-900" style={{ backgroundColor: '#ffffff', color: '#0f172a' }}>
       <Navbar />
