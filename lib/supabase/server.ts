@@ -22,10 +22,12 @@ function createSafeDummyClient() {
 }
 
 export async function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || 
+              process.env.SUPABASE_SECRET_KEY ||
               process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 
-              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+              process.env.SUPABASE_PUBLISHABLE_KEY
 
   // If real Supabase credentials are provided, connect directly to Supabase
   if (url && key && !url.includes('placeholder')) {
