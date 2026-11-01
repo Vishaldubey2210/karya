@@ -569,10 +569,11 @@ export default function AllSaarthiPage() {
               )}
 
               {sqlSuccessMessage && (
-                <p className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100 p-3 rounded-xl mb-3">
+                <p className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100   p-3 rounded-xl mb-3">
                   ✔ {sqlSuccessMessage}
                 </p>
               )}
+
 
               {sqlResult && sqlResult.length > 0 ? (
                 <div className="overflow-x-auto border border-slate-100 rounded-xl">
