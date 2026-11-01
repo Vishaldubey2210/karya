@@ -125,13 +125,21 @@ function LoginContent() {
             </div>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-all hover:-translate-x-0.5"
-          >
-            <span>←</span>
-            <span>Back to Website</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center gap-1.5 px-3 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-all hover:-translate-x-0.5"
+            >
+              <span>←</span>
+              <span>Back to Website</span>
+            </Link>
+            <Link
+              href="/signup"
+              className="inline-flex h-9 items-center justify-center px-3 rounded-lg text-xs font-semibold text-sky-300 hover:text-white bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            >
+              Sign Up
+            </Link>
+          </div>
         </div>
 
         {/* Center Content: Headline & Technical Workspace Showcase Card */}
@@ -253,13 +261,21 @@ function LoginContent() {
         <div className="max-w-md w-full mx-auto">
           {/* Mobile Top Brand & Return Link */}
           <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
-            <Link href="/" className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex shrink-0 items-center gap-2">
               <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={28} height={28} />
               <span className="font-bold text-sm text-slate-900">Karya Saarthi</span>
             </Link>
-            <Link href="/" className="text-xs font-semibold text-[#0E9E83]">
-              ← Home
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/" className="text-xs font-semibold text-slate-600 hover:text-slate-900">
+                ← Home
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex h-8 items-center justify-center px-2.5 rounded-lg border border-sky-700 text-sky-800 text-xs font-semibold hover:bg-sky-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+              >
+                Sign Up
+              </Link>
+            </div>
           </div>
 
           {/* Form Header */}
@@ -274,7 +290,7 @@ function LoginContent() {
               Don&apos;t have an account?{' '}
               <Link
                 href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-                className="text-[#0E9E83] hover:text-[#0B856E] font-semibold hover:underline"
+                className="text-[#0369A1] hover:text-[#075985] font-semibold hover:underline underline-offset-2 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
               >
                 Create one for free →
               </Link>
