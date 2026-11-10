@@ -2,11 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["sin1"],
-  "alias": [
-    "karyasaarthi.com",
-    "www.karyasaarthi.com",
-    "admin.karyasaarthi.com"
-  ],
   "functions": {
     "app/api/**/*.ts": {
       "maxDuration": 30
