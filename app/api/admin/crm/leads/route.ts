@@ -1,27 +1,29 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
+import { getCrmLeads, createCrmLead, updateCrmLead, crmFetch } from '@/lib/crm-bridge'
 
-// GET /api/admin/crm/leads - extended with pillar, source, date, segment filters
+// GET /api/admin/crm/leads - extended with pillar, source, date, segment filters via CRM Bridge
 export async function GET(req: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { searchParams } = new URL(req.url)
-  const stage   = searchParams.get('stage')
-  const source  = searchParams.get('source')
-  const pillar  = searchParams.get('pillar')
-  const segment = searchParams.get('segment')
-  const search  = searchParams.get('q')
-  const from    = searchParams.get('from')
-  const to      = searchParams.get('to')
-  const leadId  = searchParams.get('id')
-  const limit   = parseInt(searchParams.get('limit') || '100')
+  const leadId = searchParams.get('id')
 
-  const supabase = await createClient()
-
-  // Single lead detail (for drawer)
+  // 1. Single lead detail
   if (leadId) {
+    try {
+      const crmDetail = await crmFetch(`/admin/bridge/leads/${leadId}`, { method: 'GET', cache: 'no-store' })
+      if (crmDetail && crmDetail.lead) {
+        return NextResponse.json(crmDetail)
+      }
+    } catch (bridgeErr: any) {
+      console.warn('[CRM Bridge Lead Detail] Fallback to local table:', bridgeErr.message)
+    }
+
+    // Fallback: local Supabase
+    const supabase = await createClient()
     const { data: lead } = await supabase
       .from('leads')
       .select('*, assigned:assigned_to(id, fullname, avatar_url)')
@@ -38,6 +40,27 @@ export async function GET(req: Request) {
     return NextResponse.json({ lead, followupLogs: logs || [] })
   }
 
+  // 2. Leads list via CRM Bridge
+  try {
+    const crmData = await getCrmLeads(searchParams)
+    if (crmData && Array.isArray(crmData.leads)) {
+      return NextResponse.json(crmData)
+    }
+  } catch (bridgeErr: any) {
+    console.warn('[CRM Bridge Leads List] Fallback to local table:', bridgeErr.message)
+  }
+
+  // Fallback: local Supabase query
+  const stage   = searchParams.get('stage')
+  const source  = searchParams.get('source')
+  const pillar  = searchParams.get('pillar')
+  const segment = searchParams.get('segment')
+  const search  = searchParams.get('q')
+  const from    = searchParams.get('from')
+  const to      = searchParams.get('to')
+  const limit   = parseInt(searchParams.get('limit') || '100')
+
+  const supabase = await createClient()
   let query = supabase
     .from('leads')
     .select('*, assigned:assigned_to(id, fullname)', { count: 'exact' })
@@ -55,12 +78,10 @@ export async function GET(req: Request) {
   const { data, error, count } = await query
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  // Stage counts
   const { data: allLeads } = await supabase.from('leads').select('stage, source, pillar, created_at, expected_value')
   const counts: Record<string, number> = {}
   ;(allLeads || []).forEach(l => { counts[l.stage] = (counts[l.stage] || 0) + 1 })
 
-  // Source counts
   const bySrc: Record<string, number> = {}
   ;(allLeads || []).forEach(l => { bySrc[l.source] = (bySrc[l.source] || 0) + 1 })
 
@@ -72,15 +93,7 @@ export async function GET(req: Request) {
   })
 }
 
-// Pillar auto-assign map
-const PILLAR_MAP: Record<string, string> = {
-  government: 'government', govt: 'government',
-  campus: 'campus', calling: 'calling', digital: 'digital',
-  market: 'market', social_media: 'digital', social: 'digital',
-  email: 'digital', referral: 'calling', cold_call: 'calling',
-  whatsapp: 'calling', field: 'market', website: 'digital',
-}
-
+// POST /api/admin/crm/leads - create lead via CRM Bridge
 export async function POST(req: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -91,22 +104,32 @@ export async function POST(req: Request) {
 
     if (!name) return NextResponse.json({ error: 'Name is required' }, { status: 400 })
 
-    const supabase = await createClient()
-
-    // Duplicate check
-    if (email || phone) {
-      let dupQuery = supabase.from('leads').select('id, name')
-      if (email) dupQuery = dupQuery.eq('email', email)
-      else if (phone) dupQuery = dupQuery.eq('phone', phone)
-      const { data: dup } = await dupQuery.maybeSingle()
-      if (dup) {
-        return NextResponse.json({ error: `Duplicate lead: ${dup.name} (ID: ${dup.id})`, duplicate: true, existingId: dup.id }, { status: 409 })
+    // 1. Primary: Forward to CRM Backend
+    try {
+      const crmRes = await createCrmLead({
+        name,
+        email,
+        phone,
+        source: source || 'website',
+        service_interest,
+        budget: budget ? Number(budget) : undefined,
+        stage: stage || 'new',
+        priority: priority || 'medium',
+        segment: segment || 'student',
+        assigned_to: assigned_to || undefined,
+        score: score ? Number(score) : undefined,
+        pillar,
+        notes,
+      })
+      if (crmRes && crmRes.lead) {
+        return NextResponse.json({ lead: crmRes.lead }, { status: 201 })
       }
+    } catch (crmErr: any) {
+      console.warn('[CRM Bridge Leads POST] Fallback to local table:', crmErr.message)
     }
 
-    // Auto-assign pillar from source
-    const autoPillar = pillar || (source ? PILLAR_MAP[source.toLowerCase()] : null) || null
-
+    // 2. Fallback: local Supabase
+    const supabase = await createClient()
     const { data, error } = await supabase
       .from('leads')
       .insert({
@@ -118,14 +141,13 @@ export async function POST(req: Request) {
         segment: segment || 'student',
         assigned_to: assigned_to || null,
         score: score || 0,
-        pillar: autoPillar,
+        pillar: pillar || null,
       })
       .select()
       .single()
 
     if (error) throw error
 
-    // Log initial note
     if (notes) {
       await supabase.from('crm_followup_log').insert({
         lead_id: data.id,
@@ -136,12 +158,13 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ lead: data }, { status: 201 })
-  } catch (err) {
+  } catch (err: any) {
     console.error(err)
-    return NextResponse.json({ error: 'Failed to create lead' }, { status: 500 })
+    return NextResponse.json({ error: err.message || 'Failed to create lead' }, { status: 500 })
   }
 }
 
+// PATCH /api/admin/crm/leads - update lead via CRM Bridge
 export async function PATCH(req: Request) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -150,34 +173,50 @@ export async function PATCH(req: Request) {
   const { id, followup_note, followup_type, next_followup, ...updates } = body
   if (!id) return NextResponse.json({ error: 'Lead ID required' }, { status: 400 })
 
-  const supabase = await createClient()
-
-  // Update lead
-  const { data, error } = await supabase
-    .from('leads')
-    .update({ ...updates, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single()
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-  // Log stage change or follow-up note
-  const logNote = followup_note || (updates.stage ? `Stage → ${updates.stage}` : null)
-  if (logNote) {
-    await supabase.from('crm_followup_log').insert({
-      lead_id: id,
-      note: logNote,
-      note_type: followup_type || (updates.stage ? 'note' : 'call'),
-      next_followup: next_followup || null,
-      created_by: user.userId,
+  // 1. Primary: Update in CRM Backend via Bridge
+  try {
+    const crmRes = await updateCrmLead(id, {
+      ...updates,
+      followup_note,
+      followup_type,
+      next_followup,
     })
+    if (crmRes && crmRes.lead) {
+      return NextResponse.json({ lead: crmRes.lead })
+    }
+  } catch (crmErr: any) {
+    console.warn('[CRM Bridge Leads PATCH] Fallback to local table:', crmErr.message)
   }
 
-  // Update next_followup on lead
-  if (next_followup) {
-    await supabase.from('leads').update({ next_followup }).eq('id', id)
-  }
+  // 2. Fallback: local Supabase
+  try {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+      .from('leads')
+      .update({ ...updates, updated_at: new Date().toISOString() })
+      .eq('id', id)
+      .select()
+      .single()
 
-  return NextResponse.json({ lead: data })
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+    const logNote = followup_note || (updates.stage ? `Stage → ${updates.stage}` : null)
+    if (logNote) {
+      await supabase.from('crm_followup_log').insert({
+        lead_id: id,
+        note: logNote,
+        note_type: followup_type || (updates.stage ? 'note' : 'call'),
+        next_followup: next_followup || null,
+        created_by: user.userId,
+      })
+    }
+
+    if (next_followup) {
+      await supabase.from('leads').update({ next_followup }).eq('id', id)
+    }
+
+    return NextResponse.json({ lead: data })
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 })
+  }
 }

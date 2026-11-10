@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createCrmLead } from '@/lib/crm-bridge'
 
-// POST /api/contact - public, saves contact form submission
+// POST /api/contact - public, saves contact form submission and syncs to CRM
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
@@ -10,6 +11,18 @@ export async function POST(req: NextRequest) {
     if (!name || !email || !message) {
       return NextResponse.json({ error: 'Name, email and message are required.' }, { status: 400 })
     }
+
+    // 1. Sync directly into Karya Saarthi Unified CRM backend
+    createCrmLead({
+      name: String(name).slice(0, 120),
+      email: String(email).slice(0, 200),
+      phone: phone ? String(phone).slice(0, 20) : undefined,
+      source: 'website',
+      service_interest: service ? String(service).slice(0, 100) : undefined,
+      notes: String(message).slice(0, 2000),
+      stage: 'new',
+      priority: 'medium',
+    }).catch(err => console.warn('[CRM Bridge] Contact lead sync failed:', err.message))
 
     const supabase = await createClient()
     const { data, error } = await supabase
