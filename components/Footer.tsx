@@ -272,6 +272,16 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/referral" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
+                  Refer &amp; Earn Rewards
+                </Link>
+              </li>
+              <li>
+                <Link href="/influencer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
+                  Influencer Partner Program
+                </Link>
+              </li>
+              <li>
                 <Link href="/vendor-apply" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Become a Domain Specialist
                 </Link>

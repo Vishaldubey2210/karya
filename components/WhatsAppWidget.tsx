@@ -16,7 +16,7 @@ export default function WhatsAppWidget() {
   if (!visible) return null
 
   return (
-    <div className="fixed bottom-20 sm:bottom-24 left-5 sm:left-6 z-40 flex flex-col items-start gap-2 select-none">
+    <div className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-40 flex flex-col items-start gap-2 select-none">
       {/* Tooltip Popup on Hover */}
       {showTooltip && (
         <div className="relative bg-white rounded-2xl shadow-xl p-3.5 max-w-[240px] border border-slate-200 text-left mb-1">
@@ -86,10 +86,10 @@ export default function WhatsAppWidget() {
           </svg>
         </a>
 
-        {/* Quick text pill on hover */}
-        <span className="hidden sm:group-hover:inline-block absolute left-full ml-3 top-1/2 -translate-y-1/2 bg-[#0B2545] text-white text-[11px] font-semibold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-md pointer-events-none">
-          WhatsApp Support (+91-8595025753)
-        </span>
+
+
+
+
       </div>
     </div>
   )

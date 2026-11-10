@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import ChatbotLoader from '@/components/ChatbotLoader'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { CurrencyProvider } from '@/context/CurrencyContext'
+import ReferralTracker from '@/components/ReferralTracker'
+import ReferralFloatingWidget from '@/components/ReferralFloatingWidget'
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -217,7 +219,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SilenceWarnings />
         <LanguageProvider>
           <CurrencyProvider>
-            {children}
+              <ReferralTracker />
+              {children}
+              <ReferralFloatingWidget />
           </CurrencyProvider>
         </LanguageProvider>
         <ChatbotLoader />
