@@ -200,9 +200,9 @@ export default function Navbar() {
               {/* Estimate Cost Pill (hidden on narrow screens to avoid crowding, visible on sm+) */}
               <button
                 onClick={() => setEstimateOpen(true)}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B2545] hover:bg-[#13315C] border border-amber-400/40 text-amber-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B2545] hover:bg-[#13315C] border border-teal-400/40 text-teal-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
               >
-                <span>⚡ {t('topbar.estimate', 'Estimate')}</span>
+                <span>{t('topbar.estimate', 'Estimate')}</span>
               </button>
             </div>
           </div>
@@ -330,14 +330,28 @@ export default function Navbar() {
                       className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
                       onClick={() => setResourcesOpen(false)}
                     >
-                      📖 Engineering &amp; Research Blog
+                      Engineering &amp; Research Blog
                     </Link>
                     <Link
                       href="/podcasts"
                       className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
                       onClick={() => setResourcesOpen(false)}
                     >
-                      🎙️ Tech &amp; Career Podcasts
+                      Tech &amp; Career Podcasts
+                    </Link>
+                    <Link
+                      href="/referral"
+                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
+                      onClick={() => setResourcesOpen(false)}
+                    >
+                      Refer &amp; Earn Rewards
+                    </Link>
+                    <Link
+                      href="/influencer"
+                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
+                      onClick={() => setResourcesOpen(false)}
+                    >
+                      Influencer Partner Program
                     </Link>
                     <Link
                       href="/#faqs"
@@ -360,7 +374,7 @@ export default function Navbar() {
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-950 animate-ping shrink-0" />
-                <span>⚡ Saarthi Xpress</span>
+                <span>Saarthi Xpress</span>
               </Link>
 
               {/* WhatsApp Circular Icon Button - Active & Visible */}
@@ -430,7 +444,7 @@ export default function Navbar() {
                     onClick={() => setEstimateOpen(true)}
                     className="px-2.5 xl:px-3.5 2xl:px-4 py-1.5 xl:py-2 text-xs xl:text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap flex items-center gap-1"
                   >
-                    <span>⚡</span>
+
                     {/* Adaptive label: concise on screens < 1800px to guarantee zero cutoff across all 195 countries */}
                     <span className="min-[1800px]:hidden">
                       {language === 'en' ? 'Get Estimate' : t('topbar.estimate', 'Estimate')}
@@ -622,7 +636,7 @@ export default function Navbar() {
               >
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-amber-950 animate-ping shrink-0" />
-                  <span className="font-extrabold tracking-tight text-sm">⚡ Saarthi Xpress</span>
+                  <span className="font-extrabold tracking-tight text-sm">Saarthi Xpress</span>
                 </div>
                 <span className="text-[10px] uppercase font-black bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded-full tracking-wider">
                   Fast Track
@@ -709,14 +723,28 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
                 >
-                  📖 Engineering &amp; Research Blog
+                  Engineering &amp; Research Blog
                 </Link>
                 <Link
                   href="/podcasts"
                   onClick={() => setMobileOpen(false)}
                   className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
                 >
-                  🎙️ Tech &amp; Career Podcasts
+                  Tech &amp; Career Podcasts
+                </Link>
+                <Link
+                  href="/referral"
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-slate-50 rounded-lg"
+                >
+                  Refer &amp; Earn Rewards
+                </Link>
+                <Link
+                  href="/influencer"
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-slate-50 rounded-lg"
+                >
+                  Influencer Partner Program
                 </Link>
                 <Link
                   href="/#faqs"
@@ -737,7 +765,7 @@ export default function Navbar() {
                 }}
                 className="w-full py-2.5 px-4 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white font-bold text-xs text-center shadow-xs transition-colors"
               >
-                {t('nav.getEstimate', '⚡ Get Project Estimate')}
+                {t('nav.getEstimate', 'Get Project Estimate')}
               </button>
 
               {user ? (

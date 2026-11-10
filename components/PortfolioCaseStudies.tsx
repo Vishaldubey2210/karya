@@ -341,6 +341,7 @@ export default function PortfolioCaseStudies() {
 
                   <span className="text-[11px] sm:text-xs font-bold text-[#0B2545]">
                     {study.isExternal ? 'Live Production Deployment' : 'Verified Blueprint'}
+                  </span>
                 </div>
               </div>
             )
