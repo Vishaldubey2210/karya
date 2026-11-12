@@ -30,6 +30,13 @@ const FOLLOWER_RANGES = [
   'Other',
 ]
 
+const GOV_ID_TYPES = [
+  'Aadhaar Card',
+  'PAN Card',
+  'Driving License',
+  'Other',
+]
+
 const BENEFITS = [
   {
     title: '10% – 20% Direct Commission',
@@ -90,10 +97,12 @@ export default function InfluencerPage() {
   const [chosenStyle, setChosenStyle] = useState<'influencer' | 'student' | 'random' | 'custom'>('influencer')
   const [customCodeInput, setCustomCodeInput] = useState('')
 
-  // Tax & Compliance State
-  const [panNumber, setPanNumber] = useState('')
-  const [panFile, setPanFile] = useState<File | null>(null)
-  const [panFileName, setPanFileName] = useState('')
+  // Government ID & Compliance State
+  const [govIdType, setGovIdType] = useState(GOV_ID_TYPES[0])
+  const [customGovIdType, setCustomGovIdType] = useState('')
+  const [govIdNumber, setGovIdNumber] = useState('')
+  const [govIdFile, setGovIdFile] = useState<File | null>(null)
+  const [govIdFileName, setGovIdFileName] = useState('')
 
   // Terms & Conditions Modal State
   const [termsAccepted, setTermsAccepted] = useState(false)
@@ -134,7 +143,7 @@ export default function InfluencerPage() {
     }
   }, [firstName, profileUrl])
 
-  const handlePanFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleGovIdFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
@@ -150,8 +159,8 @@ export default function InfluencerPage() {
     }
 
     setErrorMsg('')
-    setPanFile(file)
-    setPanFileName(file.name)
+    setGovIdFile(file)
+    setGovIdFileName(file.name)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -186,13 +195,29 @@ export default function InfluencerPage() {
       setErrorMsg('Please specify your follower or subscriber count.')
       return
     }
-    // PAN Validation
-    if (!panNumber.trim() || !PAN_REGEX.test(panNumber.trim())) {
+    // Government ID Validation
+    if (govIdType === 'Other' && !customGovIdType.trim()) {
+      setErrorMsg('Please specify your Government ID type.')
+      return
+    }
+    if (!govIdNumber.trim()) {
+      setErrorMsg('Please enter your Government ID Card Number.')
+      return
+    }
+    if (govIdType === 'PAN Card' && !PAN_REGEX.test(govIdNumber.trim().toUpperCase())) {
       setErrorMsg('Please enter a valid 10-character PAN Card Number (e.g. ABCDE1234F).')
       return
     }
-    if (!panFileName) {
-      setErrorMsg('Please upload a copy of your PAN Card document (PNG, JPG, or PDF under 5MB).')
+    if (govIdType === 'Aadhaar Card' && !/^\d{12}$/.test(govIdNumber.replace(/[\s-]/g, ''))) {
+      setErrorMsg('Please enter a valid 12-digit Aadhaar Card Number.')
+      return
+    }
+    if (govIdType === 'Driving License' && govIdNumber.trim().length < 6) {
+      setErrorMsg('Please enter a valid Driving License Number.')
+      return
+    }
+    if (!govIdFileName) {
+      setErrorMsg('Please upload a copy of your Government ID Card document (PNG, JPG, or PDF under 5MB).')
       return
     }
     if (!termsAccepted) {
@@ -221,8 +246,12 @@ export default function InfluencerPage() {
           profileLink: profileUrl.trim(),
           followerCount: finalFollowers,
           cityState: cityRegion.trim(),
-          panNumber: panNumber.trim(),
-          panFileName: panFileName,
+          govIdType,
+          customGovIdType: customGovIdType.trim(),
+          govIdNumber: govIdNumber.trim(),
+          govIdFileName,
+          panNumber: govIdType === 'PAN Card' ? govIdNumber.trim().toUpperCase() : '',
+          panFileName: govIdFileName,
           termsAccepted: true,
           codeStyle: chosenStyle,
           customCode: chosenStyle === 'custom' ? customCodeInput.trim() : undefined,
@@ -311,9 +340,11 @@ export default function InfluencerPage() {
     setCustomPlatform('')
     setCustomFollowers('')
     setCityRegion('')
-    setPanNumber('')
-    setPanFile(null)
-    setPanFileName('')
+    setGovIdType(GOV_ID_TYPES[0])
+    setCustomGovIdType('')
+    setGovIdNumber('')
+    setGovIdFile(null)
+    setGovIdFileName('')
     setChosenStyle('influencer')
     setCustomCodeInput('')
     setTermsAccepted(false)
@@ -524,7 +555,7 @@ export default function InfluencerPage() {
                     <div className="pt-4 border-t border-emerald-200/60 text-xs text-slate-600 flex items-center justify-center gap-2">
                       <span className="text-emerald-600 font-bold">✓</span>
                       <span>
-                        PAN Card verified ({panNumber}) • Onboarding kit dispatched to <strong>{email}</strong> &amp; WhatsApp <strong>{whatsappNumber}</strong>.
+                        {govIdType === 'Other' ? (customGovIdType || 'Government ID') : govIdType} verified ({govIdNumber}) • Onboarding kit dispatched to <strong>{email}</strong> &amp; WhatsApp <strong>{whatsappNumber}</strong>.
                       </span>
                     </div>
                   </div>
@@ -738,7 +769,7 @@ export default function InfluencerPage() {
                     />
                   </div>
 
-                  {/* ── Tax & Compliance Details (PAN Card & Upload) ── */}
+                  {/* ── Tax & Compliance Details (Government ID & Upload) ── */}
                   <div className="sm:col-span-2 pt-3 border-t border-slate-100">
                     <div className="mb-3">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545] flex items-center gap-1.5">
@@ -746,43 +777,100 @@ export default function InfluencerPage() {
                         <span>Tax &amp; Compliance Details</span>
                       </h3>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Government-mandated tax compliance for recurring direct payouts.
+                        Government-mandated KYC compliance for recurring direct payouts.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* PAN Card Number Input */}
+                      {/* Choose Your Government ID */}
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          PAN Card Number <span className="text-red-500">*</span>
+                          Choose Your Government ID <span className="text-red-500">*</span>
+                        </label>
+                        <select
+                          value={govIdType}
+                          onChange={(e) => {
+                            setGovIdType(e.target.value)
+                            if (e.target.value !== 'Other') setCustomGovIdType('')
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                        >
+                          {GOV_ID_TYPES.map((type) => (
+                            <option key={type} value={type}>
+                              {type}
+                            </option>
+                          ))}
+                        </select>
+
+                        {/* If 'Other' is chosen, show "Please Specify *" */}
+                        {govIdType === 'Other' && (
+                          <div className="mt-2.5">
+                            <label className="block text-xs font-bold text-teal-900 mb-1">
+                              Please Specify <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={customGovIdType}
+                              onChange={(e) => setCustomGovIdType(e.target.value)}
+                              placeholder="e.g. Voter ID Card, Passport"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 shadow-2xs"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Your Government ID Card Number */}
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Your Government ID Card Number <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
-                          maxLength={10}
-                          value={panNumber}
-                          onChange={(e) => setPanNumber(e.target.value.toUpperCase().slice(0, 10))}
-                          placeholder="ABCDE1234F"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs uppercase"
+                          value={govIdNumber}
+                          onChange={(e) => {
+                            const val = govIdType === 'PAN Card' ? e.target.value.toUpperCase().slice(0, 10) : e.target.value
+                            setGovIdNumber(val)
+                          }}
+                          placeholder={
+                            govIdType === 'Aadhaar Card'
+                              ? '1234 5678 9012'
+                              : govIdType === 'PAN Card'
+                              ? 'ABCDE1234F'
+                              : govIdType === 'Driving License'
+                              ? 'DL-1420110012345'
+                              : 'Enter ID Card Number'
+                          }
+                          maxLength={govIdType === 'PAN Card' ? 10 : govIdType === 'Aadhaar Card' ? 14 : 30}
+                          className={`w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs ${
+                            govIdType === 'PAN Card' ? 'uppercase' : ''
+                          }`}
                         />
                         <span className="text-[10px] text-slate-400 mt-1 block">
-                          Standard 10-character PAN format (e.g. ABCDE1234F)
+                          {govIdType === 'Aadhaar Card'
+                            ? '12-digit Aadhaar number'
+                            : govIdType === 'PAN Card'
+                            ? 'Standard 10-character PAN format (e.g. ABCDE1234F)'
+                            : govIdType === 'Driving License'
+                            ? 'Valid state Driving License number'
+                            : 'Enter complete Government ID number'}
                         </span>
                       </div>
 
-                      {/* PAN Card Document Upload */}
-                      <div>
+                      {/* Upload Your Government ID Card (Full width on sm screens) */}
+                      <div className="sm:col-span-2">
                         <label className="block text-xs font-bold text-slate-700 mb-1">
-                          PAN Card Document Upload <span className="text-red-500">*</span>
+                          Upload Your Government ID Card <span className="text-red-500">*</span>
                         </label>
 
-                        {!panFileName ? (
+                        {!govIdFileName ? (
                           <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/20 cursor-pointer transition-colors group">
                             <input
                               type="file"
                               accept=".png,.jpg,.jpeg,.pdf"
                               className="hidden"
-                              onChange={handlePanFileChange}
+                              onChange={handleGovIdFileChange}
                             />
                             <div className="flex items-center gap-2 text-slate-600 group-hover:text-teal-700">
                               <Upload className="w-4 h-4 text-slate-400 group-hover:text-teal-600" />
@@ -797,15 +885,15 @@ export default function InfluencerPage() {
                             <div className="flex items-center gap-2 min-w-0">
                               <FileText className="w-4 h-4 text-teal-700 shrink-0" />
                               <div className="min-w-0">
-                                <p className="text-xs font-bold text-slate-800 truncate">{panFileName}</p>
+                                <p className="text-xs font-bold text-slate-800 truncate">{govIdFileName}</p>
                                 <p className="text-[10px] text-emerald-600 font-semibold">✓ Document attached</p>
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => {
-                                setPanFile(null)
-                                setPanFileName('')
+                                setGovIdFile(null)
+                                setGovIdFileName('')
                               }}
                               className="w-6 h-6 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0 ml-2"
                               title="Remove file"
@@ -817,13 +905,13 @@ export default function InfluencerPage() {
                       </div>
                     </div>
 
-                    {/* Updated Pro Tip Box */}
+                    {/* Pro Tip Box */}
                     <div className="mt-3 p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 text-xs text-teal-900 flex items-start gap-2.5">
                       <div className="w-5 h-5 rounded-md bg-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-black">
                         i
                       </div>
                       <span className="leading-relaxed">
-                        PAN details are securely collected for TDS compliance and direct bank/UPI payout verification.
+                        Government ID details are securely collected for KYC compliance and direct bank/UPI payout verification.
                       </span>
                     </div>
                   </div>
