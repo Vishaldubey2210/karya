@@ -25,6 +25,10 @@ export async function POST(req: NextRequest) {
       cityState,
       city,
       country,
+      govIdType,
+      customGovIdType,
+      govIdNumber,
+      govIdFileName,
       panNumber,
       upiId,
       accountHolderName,
@@ -119,7 +123,7 @@ export async function POST(req: NextRequest) {
       whatsappNumber: finalWhatsApp,
       platform: finalPlatform,
       profileLink: profileLink || '',
-      hasPayoutDetails: Boolean(upiId || accountNumber || panNumber),
+      hasPayoutDetails: Boolean(upiId || accountNumber || panNumber || govIdNumber),
       message: `Congratulations! Your Creator Partner code ${influencerCode} and Dashboard credentials have been generated and sent to your Email & WhatsApp.`,
     })
   } catch (error) {
