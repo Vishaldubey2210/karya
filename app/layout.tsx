@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Inter, Geist, Sora } from 'next/font/google'
+import { Inter, Geist } from 'next/font/google'
+import localFont from 'next/font/local'
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
 import SilenceWarnings from '@/components/SilenceWarnings'
@@ -23,12 +24,12 @@ const inter = Inter({
   axes: ['opsz'],
 })
 
-// Sora: display / heading typeface (Hero headings, section titles)
-const sora = Sora({
-  subsets: ['latin'],
+// Sora: display / heading typeface (Hero headings, section titles) - self-hosted for high-reliability builds
+const sora = localFont({
+  src: './fonts/sora/sora-latin.woff2',
   variable: '--font-sora',
   display: 'swap',
-  weight: ['500', '700'],
+  weight: '100 800',
 })
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karyasaarthi.vercel.app'
