@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import crypto from 'crypto'
 import {
   generateInfluencerCode,
   generateStudentCode,
@@ -117,6 +118,7 @@ export async function POST(req: NextRequest) {
     try {
       const supabase = await createClient()
       const insertPayload = {
+        id: crypto.randomUUID(),
         name: finalFullName,
         email: finalEmail,
         phone: finalWhatsApp,
