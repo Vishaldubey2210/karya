@@ -232,6 +232,20 @@ export default function InfluencerPage() {
       const finalPlatform = platform === 'Other' ? customPlatform.trim() : platform
       const finalFollowers = followerRange === 'Other' ? customFollowers.trim() : followerRange
 
+      let govIdFileBase64 = ''
+      if (govIdFile) {
+        try {
+          govIdFileBase64 = await new Promise<string>((resolve) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result as string)
+            reader.onerror = () => resolve('')
+            reader.readAsDataURL(govIdFile)
+          })
+        } catch {
+          // continue without base64
+        }
+      }
+
       const res = await fetch('/api/influencer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -250,6 +264,7 @@ export default function InfluencerPage() {
           customGovIdType: customGovIdType.trim(),
           govIdNumber: govIdNumber.trim(),
           govIdFileName,
+          govIdFileBase64,
           panNumber: govIdType === 'PAN Card' ? govIdNumber.trim().toUpperCase() : '',
           panFileName: govIdFileName,
           termsAccepted: true,
