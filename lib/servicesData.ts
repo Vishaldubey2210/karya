@@ -40630,6 +40630,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     ],
     "featuredImage": null
   },
+  // Official Verified Service #1210: Motion Graphics & Animation
   {
     "id": "ks-motion-graphics-animation",
     "title": "Motion Graphics & Animation",
