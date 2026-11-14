@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="dd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041B2D"/>
+      <stop offset="50%" stop-color="#083344"/>
+      <stop offset="100%" stop-color="#155E75"/>
+    </linearGradient>
+    <linearGradient id="dd-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#dd-bg)"/>
+  <rect x="32" y="28" width="448" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+  <circle cx="52" cy="46" r="10" fill="url(#gold)"/>
+  <text x="52" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle">KS</text>
+  <text x="72" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="1">KARYA SAARTHI</text>
+  <text x="460" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#2DD4BF" text-anchor="end" letter-spacing="1">BIOTECH AI</text>
+  <rect x="32" y="82" width="130" height="24" rx="6" fill="url(#gold)"/>
+  <text x="97" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">MOLECULAR AI</text>
+  <text x="32" y="145" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">AI-DRIVEN DRUG</text>
+  <text x="32" y="180" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="url(#dd-accent)">DISCOVERY SUITE</text>
+  <text x="32" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">(AlphaFold 3, Molecular Docking, ADMET Prediction, QSAR)</text>
+  <g transform="translate(32, 226)">
+    <rect width="448" height="150" rx="12" fill="#061826" fill-opacity="0.75" stroke="#2DD4BF" stroke-opacity="0.3" stroke-width="1.5"/>
+    <circle cx="80" cy="75" r="28" fill="#134E4A" stroke="#2DD4BF" stroke-width="2"/>
+    <text x="80" y="82" font-family="system-ui, sans-serif" font-size="24" text-anchor="middle">🧬</text>
+    <line x1="108" y1="75" x2="160" y2="75" stroke="#2DD4BF" stroke-width="2"/>
+    <circle cx="188" cy="75" r="28" fill="#0E7490" stroke="#38BDF8" stroke-width="2"/>
+    <text x="188" y="82" font-family="system-ui, sans-serif" font-size="24" text-anchor="middle">💊</text>
+    <rect x="250" y="35" width="180" height="90" rx="8" fill="#082F49" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="264" y="60" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">BINDING AFFINITY</text>
+    <text x="416" y="60" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#2DD4BF" text-anchor="end">-11.4 kcal/mol</text>
+    <text x="264" y="85" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">pLDDT CONFIDENCE</text>
+    <text x="416" y="85" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#38BDF8" text-anchor="end">94.2 (Very High)</text>
+    <text x="264" y="110" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">TOXICITY FILTER</text>
+    <text x="416" y="110" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#4ADE80" text-anchor="end">PASSED (PAINS Safe)</text>
+  </g>
+  <g transform="translate(32, 395)">
+    <rect x="0" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="51" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🧬 Target Screening</text>
+    <rect x="112" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="163" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🧪 ADMET In-Silico</text>
+    <rect x="224" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="275" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🔬 Lead Optimization</text>
+    <rect x="336" y="0" width="112" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="392" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📑 FDA Dossier</text>
+  </g>
+  <rect x="32" y="438" width="448" height="44" rx="10" fill="url(#gold)"/>
+  <text x="256" y="465" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">START AI DRUG DISCOVERY PIPELINE →</text>
+</svg>

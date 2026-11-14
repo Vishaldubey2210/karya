@@ -151,9 +151,15 @@ function ServicesMarketplace() {
     const merged: MarketplaceService[] = ALL_MARKETPLACE_SERVICES.map(base => {
       const match = (base.slug && dbBySlug.get(base.slug.toLowerCase())) || dbByTitle.get(base.title.toLowerCase().trim())
       if (match) {
+        const resolvedImage = match.featuredImage || (match as any).imageUrl || base.featuredImage || (base as any).imageUrl || null
         return {
           ...base,
           ...match,
+          isFeatured: base.isFeatured || match.isFeatured,
+          totalOrders: Math.max(base.totalOrders || 0, match.totalOrders || 0),
+          featuredImage: resolvedImage,
+          imageUrl: resolvedImage,
+          thumbnail: resolvedImage,
           icon: base.icon,
           gradient: base.gradient,
           coverTag: base.coverTag,
@@ -686,22 +692,18 @@ function ServicesMarketplace() {
                           className="group relative rounded-xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 transition-all duration-300 hover:-translate-y-1 w-full text-left"
                         >
                         {/* 1:1 Aspect Ratio Square Image Container with Graceful Fallback */}
-                        <div className="relative w-full aspect-square bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] p-3 flex flex-col justify-between overflow-hidden border-b border-slate-100 group-hover:border-[#0E9E83]/40 transition-colors">
+                        <div className="relative w-full aspect-square bg-slate-900 overflow-hidden border-b border-slate-100 group-hover:border-[#0E9E83]/40 transition-colors">
                           {/* 1:1 Square Image (object-cover prevents stretching) */}
                           {svc.featuredImage ? (
-                            <>
-                              <img
-                                src={svc.featuredImage}
-                                alt={svc.title}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 z-0"
-                                onError={(e) => { e.currentTarget.style.display = 'none' }}
-                              />
-                              {/* Bottom gradient overlay so rating and price text are crystal clear over any photo */}
-                              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-1" />
-                            </>
+                            <img
+                              src={svc.featuredImage}
+                              alt={svc.title}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              onError={(e) => { e.currentTarget.style.display = 'none' }}
+                            />
                           ) : (
                             /* Graceful brand poster fallback for services awaiting image upload */
-                            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none z-0">
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
                               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
                                 {svc.icon || '⚡'}
                               </div>
@@ -716,14 +718,14 @@ function ServicesMarketplace() {
                           )}
 
                           {/* Top row: Featured badge + Heart wishlist toggle */}
-                          <div className="flex items-center justify-between relative z-10 w-full">
+                          <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between z-10 pointer-events-auto">
                             {svc.isFeatured ? (
-                              <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-xs">
+                              <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-md">
                                 <span>★</span>
                                 <span>Featured</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 bg-black/50 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm border border-white/15">
+                              <span className="inline-flex items-center gap-1 bg-black/60 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm border border-white/15">
                                 {svc.icon} {svc.categoryLabel}
                               </span>
                             )}
@@ -735,7 +737,7 @@ function ServicesMarketplace() {
                               className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
                                 isFavorited
                                   ? 'bg-rose-500 text-white scale-110'
-                                  : 'bg-black/50 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-md border border-white/15'
+                                  : 'bg-black/55 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-md border border-white/15'
                               }`}
                               title={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
                               aria-label="Wishlist"
@@ -743,23 +745,23 @@ function ServicesMarketplace() {
                               <span className="text-xs">{isFavorited ? '❤️' : '🤍'}</span>
                             </button>
                           </div>
-
-                          {/* Bottom strip in 1:1 square frame: Rating & Price Range */}
-                          <div className="relative z-10 flex items-center justify-between text-[11px] text-white font-medium pt-2 border-t border-white/20 mt-auto bg-black/35 backdrop-blur-xs -mx-3 -mb-3 px-3 py-2">
-                            <span className="truncate max-w-[50%] flex items-center gap-1 text-white/95">
-                              <span className="text-amber-400">★</span> {svc.rating} <span className="text-[10px] text-white/70">({svc.totalOrders})</span>
-                            </span>
-                            <span className="font-extrabold text-[#FFB828] text-xs truncate text-right drop-shadow-xs">
-                              {currencyCode === 'INR'
-                                ? (svc.priceRange ? svc.priceRange : `Starts ${svc.priceStarting || '₹10,000'}`)
-                                : `Starts ${formatPrice(svc.priceUSD)}`}
-                            </span>
-                          </div>
                         </div>
 
                         {/* Compact Card Body */}
                         <div className="p-3.5 flex-1 flex flex-col justify-between">
                           <div>
+                            {/* Rating and Price Header */}
+                            <div className="flex items-center justify-between text-xs mb-2">
+                              <span className="flex items-center gap-1 font-bold text-slate-800">
+                                <span className="text-amber-500">★</span> {svc.rating} <span className="text-[10px] text-slate-400 font-normal">({svc.totalOrders})</span>
+                              </span>
+                              <span className="font-extrabold text-[#0E9E83] text-xs">
+                                {currencyCode === 'INR'
+                                  ? (svc.priceRange ? svc.priceRange : `Starts ${svc.priceStarting || '₹10,000'}`)
+                                  : `Starts ${formatPrice(svc.priceUSD)}`}
+                              </span>
+                            </div>
+
                             <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
                               {svc.title}
                             </h3>

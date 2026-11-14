@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="med-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F3854"/>
+    </linearGradient>
+    <linearGradient id="med-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#med-bg)"/>
+  <rect x="32" y="28" width="448" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+  <circle cx="52" cy="46" r="10" fill="url(#gold)"/>
+  <text x="52" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle">KS</text>
+  <text x="72" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="1">KARYA SAARTHI</text>
+  <text x="460" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#34D399" text-anchor="end" letter-spacing="1">HEALTHCARE AI</text>
+  <rect x="32" y="82" width="135" height="24" rx="6" fill="url(#gold)"/>
+  <text x="99" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">CLINICAL IMAGING</text>
+  <text x="32" y="145" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">AI-POWERED MEDICAL</text>
+  <text x="32" y="180" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="url(#med-accent)">DIAGNOSIS ASSISTANT</text>
+  <text x="32" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">(DICOM/MRI Scan Analysis, Pathology Segmentation &amp; EHR)</text>
+  <g transform="translate(32, 226)">
+    <rect width="448" height="150" rx="12" fill="#061826" fill-opacity="0.75" stroke="#34D399" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="25" y="25" width="160" height="100" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="1.5"/>
+    <circle cx="85" cy="75" r="28" fill="#1E293B" stroke="#06B6D4" stroke-dasharray="3,3"/>
+    <text x="85" y="82" font-family="system-ui, sans-serif" font-size="24" text-anchor="middle">🩻</text>
+    <rect x="120" y="45" width="55" height="20" rx="4" fill="#EF4444" fill-opacity="0.3" stroke="#EF4444"/>
+    <text x="147" y="58" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FCA5A5" text-anchor="middle">Anomaly 98%</text>
+    <rect x="210" y="25" width="215" height="100" rx="8" fill="#0F2838" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="225" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">ACCURACY / AUC-ROC</text>
+    <text x="410" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#34D399" text-anchor="end">0.982 (Verified)</text>
+    <text x="225" y="75" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">LATENCY PER SCAN</text>
+    <text x="410" y="75" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#06B6D4" text-anchor="end">&lt; 1.2s</text>
+    <text x="225" y="100" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">HIPAA &amp; DISHA COMPLIANCE</text>
+    <text x="410" y="100" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#FFD700" text-anchor="end">READY</text>
+  </g>
+  <g transform="translate(32, 395)">
+    <rect x="0" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="51" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🏥 DICOM / PACS</text>
+    <rect x="112" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="163" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🔬 U-Net Segment</text>
+    <rect x="224" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="275" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🔒 HIPAA Certified</text>
+    <rect x="336" y="0" width="112" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="392" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📊 Heatmap Proof</text>
+  </g>
+  <rect x="32" y="438" width="448" height="44" rx="10" fill="url(#gold)"/>
+  <text x="256" y="465" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">EXPLORE MEDICAL AI SOLUTIONS →</text>
+</svg>

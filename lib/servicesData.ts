@@ -46,9 +46,9 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "priceINR_Min": 25000,
     "priceINR_Max": 200000,
     "priceUSD": 301,
-    "isFeatured": false,
+    "isFeatured": true,
     "rating": 4.9,
-    "totalOrders": 149,
+    "totalOrders": 490,
     "icon": "🤖",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI CHATBOT",
@@ -58,7 +58,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-chatbot-development.jpg",
+    "imageUrl": "/images/services/ai-chatbot-development.jpg"
   },
   {
     "id": "ks-generative-ai-content-creation",
@@ -296,7 +297,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/computer-vision.svg",
+    "imageUrl": "/images/services/computer-vision.svg"
   },
   {
     "id": "ks-ai-powered-data-analytics-insights",
@@ -398,7 +400,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-agents.svg",
+    "imageUrl": "/images/services/ai-agents.svg"
   },
   {
     "id": "ks-prompt-engineering-services",
@@ -772,7 +775,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/medical-ai.svg",
+    "imageUrl": "/images/services/medical-ai.svg"
   },
   {
     "id": "ks-ai-driven-drug-discovery-support",
@@ -806,7 +810,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/drug-discovery.svg",
+    "imageUrl": "/images/services/drug-discovery.svg"
   },
   {
     "id": "ks-ai-powered-legal-document-analysis",
@@ -874,7 +879,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/trading-bots.svg",
+    "imageUrl": "/images/services/trading-bots.svg"
   },
   {
     "id": "ks-ai-powered-portfolio-management",
@@ -1758,7 +1764,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/explainable-ai.svg",
+    "imageUrl": "/images/services/explainable-ai.svg"
   },
   {
     "id": "ks-responsible-ai-ethics-frameworks",

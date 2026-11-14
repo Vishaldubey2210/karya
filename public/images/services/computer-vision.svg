@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cv-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1128"/>
+      <stop offset="50%" stop-color="#001F54"/>
+      <stop offset="100%" stop-color="#034078"/>
+    </linearGradient>
+    <linearGradient id="cv-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#cv-bg)"/>
+  <rect x="32" y="28" width="448" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+  <circle cx="52" cy="46" r="10" fill="url(#gold)"/>
+  <text x="52" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle">KS</text>
+  <text x="72" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="1">KARYA SAARTHI</text>
+  <text x="460" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#60A5FA" text-anchor="end" letter-spacing="1">VISION AI</text>
+  <rect x="32" y="82" width="135" height="24" rx="6" fill="url(#gold)"/>
+  <text x="99" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">YOLOv10 / SAM-2</text>
+  <text x="32" y="145" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">COMPUTER VISION &amp;</text>
+  <text x="32" y="180" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="url(#cv-accent)">IMAGE RECOGNITION</text>
+  <text x="32" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">(Real-time Detection, Optical Defect Inspection &amp; Segmentation)</text>
+  <g transform="translate(32, 226)">
+    <rect width="448" height="150" rx="12" fill="#061826" fill-opacity="0.75" stroke="#60A5FA" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="40" y="25" width="140" height="95" rx="6" fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4,2"/>
+    <rect x="40" y="12" width="85" height="16" rx="3" fill="#60A5FA"/>
+    <text x="46" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#061826">Target: 99.4%</text>
+    <rect x="210" y="45" width="100" height="75" rx="6" fill="none" stroke="#34D399" stroke-width="2"/>
+    <rect x="210" y="32" width="65" height="16" rx="3" fill="#34D399"/>
+    <text x="216" y="44" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#061826">Defect: 0%</text>
+    <rect x="330" y="25" width="100" height="95" rx="6" fill="#132F52" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="340" y="48" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">FPS (RTX 4090)</text>
+    <text x="420" y="48" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#60A5FA" text-anchor="end">120 FPS</text>
+    <text x="340" y="75" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">mAP@50-95</text>
+    <text x="420" y="75" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#34D399" text-anchor="end">68.4</text>
+    <text x="340" y="102" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">EDGE INFERENCE</text>
+    <text x="420" y="102" font-family="system-ui, sans-serif" font-size="10" font-weight="900" fill="#FFD700" text-anchor="end">JETSON / ONNX</text>
+  </g>
+  <g transform="translate(32, 395)">
+    <rect x="0" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="51" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">👁️ YOLOv10 Detect</text>
+    <rect x="112" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="163" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">✂️ SAM-2 Segment</text>
+    <rect x="224" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="275" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📦 Defect QC</text>
+    <rect x="336" y="0" width="112" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="392" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">⚡ ONNX / TensorRT</text>
+  </g>
+  <rect x="32" y="438" width="448" height="44" rx="10" fill="url(#gold)"/>
+  <text x="256" y="465" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">BUILD YOUR COMPUTER VISION PIPELINE →</text>
+</svg>
