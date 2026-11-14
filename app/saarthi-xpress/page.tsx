@@ -82,26 +82,6 @@ const XServiceCard = memo(function XServiceCard({
             ⚡
           </div>
         )}
-
-        {/* Turnaround Badge */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 10,
-            left: 10,
-            background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-            color: '#fff',
-            fontSize: 10,
-            fontWeight: 800,
-            padding: '3px 8px',
-            borderRadius: 'var(--radius-pill)',
-            letterSpacing: '0.04em',
-            boxShadow: '0 2px 8px rgba(255,122,61,0.35)',
-            zIndex: 2,
-          }}
-        >
-          ⚡ {svc.delivery_hours}h Delivery
-        </div>
       </div>
 
       <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
