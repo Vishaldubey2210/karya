@@ -1,98 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-
-const DEFAULT_EXPRESS_SERVICES = [
-  {
-    id: 101,
-    title: 'Emergency Code Debugging & Hotfix',
-    slug: 'emergency-code-debugging-hotfix',
-    category: 'Technical',
-    short_description: 'Fast root-cause triage and production hotfix for broken builds, database locks, or runtime errors.',
-    delivery_hours: 4,
-    price_min: 1499,
-    price_max: 2999,
-    featured_image: null,
-    rating: 4.9,
-    total_orders: 142,
-    is_featured: true,
-    tags: ['React', 'Next.js', 'Python', 'Bug Fix'],
-  },
-  {
-    id: 102,
-    title: 'Executive Pitch Deck & PPT Polishing',
-    slug: 'executive-pitch-deck-ppt-polishing',
-    category: 'Design',
-    short_description: 'Professional visual redesign of slides, typography alignment, and executive presentation formatting.',
-    delivery_hours: 6,
-    price_min: 999,
-    price_max: 1999,
-    featured_image: null,
-    rating: 4.8,
-    total_orders: 98,
-    is_featured: true,
-    tags: ['Pitch Deck', 'Keynote', 'Presentation'],
-  },
-  {
-    id: 103,
-    title: 'Urgent Thesis Formatting & Plagiarism Check',
-    slug: 'urgent-thesis-formatting-plagiarism-check',
-    category: 'Academic',
-    short_description: 'Strict IEEE/APA/Harvard citation compliance, LaTeX/Word formatting, and verified Turnitin similarity report.',
-    delivery_hours: 12,
-    price_min: 1999,
-    price_max: 3999,
-    featured_image: null,
-    rating: 5.0,
-    total_orders: 210,
-    is_featured: true,
-    tags: ['Thesis', 'LaTeX', 'APA', 'Plagiarism'],
-  },
-  {
-    id: 104,
-    title: 'REST / Webhook API Integration Sprint',
-    slug: 'rest-webhook-api-integration-sprint',
-    category: 'Technical',
-    short_description: 'Connect third-party gateways (Razorpay, Stripe, Supabase, SendGrid) with end-to-end sandbox verification.',
-    delivery_hours: 8,
-    price_min: 1899,
-    price_max: 3499,
-    featured_image: null,
-    rating: 4.9,
-    total_orders: 87,
-    is_featured: false,
-    tags: ['API', 'Webhooks', 'Payment', 'Backend'],
-  },
-  {
-    id: 105,
-    title: 'Executive Resume & ATS Optimization',
-    slug: 'executive-resume-ats-optimization',
-    category: 'Career',
-    short_description: 'Transform your technical or management resume for 90%+ ATS match score with recruiter-tested framing.',
-    delivery_hours: 12,
-    price_min: 799,
-    price_max: 1499,
-    featured_image: null,
-    rating: 4.9,
-    total_orders: 165,
-    is_featured: false,
-    tags: ['Resume', 'ATS', 'LinkedIn', 'Career'],
-  },
-  {
-    id: 106,
-    title: 'High-Impact Social Ad & Banner Creative Pack',
-    slug: 'high-impact-social-ad-banner-pack',
-    category: 'Design',
-    short_description: 'Fast turnaround on high-conversion social assets, ad banners, and promotional graphics.',
-    delivery_hours: 6,
-    price_min: 899,
-    price_max: 1799,
-    featured_image: null,
-    rating: 4.8,
-    total_orders: 112,
-    is_featured: false,
-    tags: ['Graphics', 'Banners', 'Marketing'],
-  },
-]
+import { DEFAULT_EXPRESS_SERVICES, matchesCategory } from '@/lib/saarthiXpressData'
 
 export async function GET(req: NextRequest) {
   try {
@@ -103,45 +11,92 @@ export async function GET(req: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1')
     const limit = parseInt(searchParams.get('limit') || '12')
 
-    const supabase = await createClient()
+    let supabaseData: any[] | null = null
+    let supabaseCount: number | null = null
 
-    let query = supabase
-      .from('saarthi_xpress_services')
-      .select('*', { count: 'exact' })
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true })
-      .order('created_at', { ascending: false })
+    try {
+      const supabase = await createClient()
 
-    if (deliveryHours && deliveryHours !== 'all') {
-      query = query.eq('delivery_hours', parseInt(deliveryHours))
-    }
-    if (category && category !== 'all') {
-      query = query.ilike('category', category)
-    }
-    if (search) {
-      query = query.or(`title.ilike.%${search}%,short_description.ilike.%${search}%`)
-    }
+      let query = supabase
+        .from('saarthi_xpress_services')
+        .select('*', { count: 'exact' })
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false })
 
-    const from = (page - 1) * limit
-    query = query.range(from, from + limit - 1)
-
-    const { data, error, count } = await query
-
-    if (error || !data || data.length === 0) {
-      let filtered = DEFAULT_EXPRESS_SERVICES
+      if (deliveryHours && deliveryHours !== 'all') {
+        query = query.eq('delivery_hours', parseInt(deliveryHours))
+      }
       if (category && category !== 'all') {
-        filtered = filtered.filter(s => s.category.toLowerCase().includes(category.toLowerCase()))
+        query = query.ilike('category', category)
       }
       if (search) {
-        const q = search.toLowerCase()
-        filtered = filtered.filter(s => s.title.toLowerCase().includes(q) || s.short_description.toLowerCase().includes(q))
+        query = query.or(`title.ilike.%${search}%,short_description.ilike.%${search}%`)
       }
-      return NextResponse.json({ services: filtered, total: filtered.length })
+
+      const from = (page - 1) * limit
+      query = query.range(from, from + limit - 1)
+
+      const { data, error, count } = await query
+      if (!error && data && data.length > 0) {
+        supabaseData = data
+        supabaseCount = count
+      }
+    } catch {
+      // Supabase unavailable; proceed to static fallback
     }
 
-    return NextResponse.json({ services: data, total: count || data.length })
+    if (supabaseData && supabaseData.length > 0) {
+      return NextResponse.json(
+        { services: supabaseData, total: supabaseCount || supabaseData.length, page, limit },
+        {
+          headers: {
+            'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+          },
+        }
+      )
+    }
+
+    // High performance fallback with comprehensive in-memory dataset
+    let filtered = DEFAULT_EXPRESS_SERVICES
+
+    if (deliveryHours && deliveryHours !== 'all') {
+      const hrs = parseInt(deliveryHours)
+      filtered = filtered.filter((s) => s.delivery_hours === hrs)
+    }
+
+    if (category && category !== 'all') {
+      filtered = filtered.filter((s) => matchesCategory(s, category))
+    }
+
+    if (search) {
+      const q = search.toLowerCase()
+      filtered = filtered.filter(
+        (s) =>
+          s.title.toLowerCase().includes(q) ||
+          s.short_description.toLowerCase().includes(q) ||
+          (s.tags && s.tags.some((t) => t.toLowerCase().includes(q)))
+      )
+    }
+
+    const total = filtered.length
+    // If limit is specified and less than total, paginate
+    const from = (page - 1) * limit
+    const paginated = limit >= total ? filtered : filtered.slice(from, from + limit)
+
+    return NextResponse.json(
+      { services: paginated, total, page, limit },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (err) {
     console.error('Saarthi Xpress API error:', err)
-    return NextResponse.json({ services: DEFAULT_EXPRESS_SERVICES, total: DEFAULT_EXPRESS_SERVICES.length }, { status: 200 })
+    return NextResponse.json(
+      { services: DEFAULT_EXPRESS_SERVICES.slice(0, 12), total: DEFAULT_EXPRESS_SERVICES.length, page: 1, limit: 12 },
+      { status: 200 }
+    )
   }
 }

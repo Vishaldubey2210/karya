@@ -86,7 +86,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="space-y-3.5 max-w-3xl mx-auto mb-8 text-base sm:text-lg md:text-xl leading-relaxed font-normal"
+              className="space-y-3.5 max-w-3xl mx-auto mb-11 sm:mb-12 md:mb-14 text-base sm:text-lg md:text-xl leading-relaxed font-normal"
               style={{ color: "#334155" }}
             >
               <p>

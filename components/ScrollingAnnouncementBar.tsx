@@ -52,21 +52,12 @@ export default function ScrollingAnnouncementBar({ onOfferClick }: ScrollingAnno
             <span className="underline decoration-amber-400/60 underline-offset-4 group-hover:decoration-white">
               Flat 20% OFF on All Project &amp; Software Solutions
             </span>
-            <span className="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-extrabold uppercase group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
-              Claim 20% Off →
+            <span
+              className="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-yellow-400 border border-amber-500/60 font-black text-[10px] uppercase shadow-2xs group-hover:from-amber-300 group-hover:to-yellow-300 transition-colors"
+              style={{ color: '#00163d' }}
+            >
+              CLAIM 20% OFF →
             </span>
-          </button>
-        </div>
-
-        {/* Right Side: Quick Action CTA (Balanced for large screens) */}
-        <div className="hidden md:flex items-center justify-end shrink-0">
-          <button
-            type="button"
-            onClick={onOfferClick}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 hover:text-white text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
-          >
-            <span>Get Instant Estimate</span>
-            <span>→</span>
           </button>
         </div>
       </div>

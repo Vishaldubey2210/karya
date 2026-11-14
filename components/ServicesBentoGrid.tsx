@@ -33,7 +33,7 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#academic',
       icon: '📚',
-      colSpan: 'md:col-span-2',
+      colSpan: 'lg:col-span-2',
     },
     {
       id: 'software',
@@ -48,7 +48,7 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#technical',
       icon: '💻',
-      colSpan: 'md:col-span-1',
+      colSpan: 'lg:col-span-1',
     },
     {
       id: 'digital',
@@ -63,7 +63,7 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#marketing',
       icon: '📈',
-      colSpan: 'md:col-span-1',
+      colSpan: 'lg:col-span-1',
     },
     {
       id: 'xpress',
@@ -79,7 +79,7 @@ export default function ServicesBentoGrid() {
       href: '/saarthi-xpress',
       tag: 'Quick Delivery',
       icon: '⚡',
-      colSpan: 'md:col-span-2',
+      colSpan: 'lg:col-span-2',
     },
   ]
 
@@ -119,8 +119,8 @@ export default function ServicesBentoGrid() {
           </div>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Bento Grid: 1 col on mobile, 2 cols on tablet (balanced 2x2), 3 cols on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {servicesData.map((card) => {
             const isXpress = card.id === 'xpress'
             const isAcademic = card.id === 'academic'
@@ -128,7 +128,7 @@ export default function ServicesBentoGrid() {
             return (
               <div
                 key={card.id}
-                className={`${card.colSpan} relative rounded-2xl bg-white border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 ${
+                className={`${card.colSpan} relative rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 ${
                   isXpress
                     ? 'hover:border-amber-300 bg-gradient-to-br from-white via-white to-amber-50/20'
                     : isAcademic
@@ -182,19 +182,19 @@ export default function ServicesBentoGrid() {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
                   <Link
                     href={card.href}
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold focus:outline-none transition-colors ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 shadow-2xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group/btn ${
                       isXpress || isDigital
-                        ? 'text-amber-700 hover:text-amber-800 font-semibold'
+                        ? 'bg-amber-50/80 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200/90 hover:border-amber-500'
                         : isAcademic
-                        ? 'text-teal-700 hover:text-teal-800 font-semibold'
-                        : 'text-[#0B2545] hover:text-[#0E9E83] font-semibold'
+                        ? 'bg-teal-50/80 hover:bg-[#0E9E83] text-teal-900 hover:text-white border border-teal-200/90 hover:border-[#0E9E83]'
+                        : 'bg-slate-50 hover:bg-[#0B2545] text-slate-800 hover:text-white border border-slate-200/90 hover:border-[#0B2545]'
                     }`}
                   >
                     <span>Explore Services</span>
-                    <span aria-hidden="true" className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+                    <span aria-hidden="true" className="font-bold group-hover/btn:translate-x-1 transition-transform duration-200">→</span>
                   </Link>
 
                   <span className="text-[11px] text-slate-400 font-medium">

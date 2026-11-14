@@ -9,6 +9,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import ScrollingAnnouncementBar from './ScrollingAnnouncementBar'
 import CountrySelectorModal from './CountrySelectorModal'
 import CountryDropdownMenu from './CountryDropdownMenu'
+import FestiveLogo from './FestiveLogo'
 
 interface AuthUser {
   id: number
@@ -150,7 +151,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-40">
+      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
         {/* ── Top Scrolling Marquee Announcement Bar ─────────── */}
         <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
 
@@ -192,18 +193,10 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Right: Currency / Country Selector & Quick Estimate */}
+            {/* Right: Currency / Country Selector */}
             <div className="flex items-center gap-2 ml-auto shrink-0">
               {/* 195 Countries Dynamic Hover & Click Selector */}
               <CountryDropdownMenu onOpenFullModal={() => setIsCountryModalOpen(true)} />
-
-              {/* Estimate Cost Pill (hidden on narrow screens to avoid crowding, visible on sm+) */}
-              <button
-                onClick={() => setEstimateOpen(true)}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B2545] hover:bg-[#13315C] border border-teal-400/40 text-teal-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
-              >
-                <span>{t('topbar.estimate', 'Estimate')}</span>
-              </button>
             </div>
           </div>
         </div>
@@ -221,33 +214,10 @@ export default function Navbar() {
             {/* Logo */}
             <Link
               href="/"
-              className="flex items-center gap-2 text-slate-900 group shrink-0 mr-1 xl:mr-2"
+              className="flex items-center text-slate-900 group shrink-0 mr-1 xl:mr-2"
               aria-label="Karya Saarthi homepage"
             >
-              <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-teal-500/30 ring-1 ring-amber-400/30 bg-white flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform">
-                <Image
-                  src="/images/karyasaarthi.png"
-                  alt="Karya Saarthi Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <div className="flex flex-col">
-                <span
-                  className="font-bold text-sm sm:text-base tracking-tight text-slate-900 leading-tight"
-                  style={{ color: '#0f172a' }}
-                >
-                  Karya Saarthi
-                </span>
-                <span
-                  className="text-[9px] sm:text-[10px] text-slate-500 font-medium tracking-wide hidden sm:inline-block leading-none"
-                  style={{ color: '#64748b' }}
-                >
-                  Global Project Solutions
-                </span>
-              </div>
+              <FestiveLogo size={32} showBadge={true} />
             </Link>
 
             {/* Desktop Navigation Links - Ordered according to standard UX hierarchy:
@@ -256,7 +226,7 @@ export default function Navbar() {
               {/* 1. Home */}
               <Link
                 href="/"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 {t('nav.home', 'Home')}
               </Link>
@@ -264,7 +234,7 @@ export default function Navbar() {
               {/* 2. About Us */}
               <Link
                 href="/about"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 {t('nav.about', 'About Us')}
               </Link>
@@ -272,7 +242,7 @@ export default function Navbar() {
               {/* 3. Services */}
               <Link
                 href="/services"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 {t('nav.services', 'Services')}
               </Link>
@@ -280,15 +250,17 @@ export default function Navbar() {
               {/* 4. How It Works */}
               <Link
                 href="/#workflow"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 {t('nav.howItWorks', 'How It Works')}
               </Link>
 
               {/* 5. Portfolio */}
               <Link
-                href="/#portfolio"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                href="/portfolio"
+                className={`desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none ${
+                  pathname === '/portfolio' ? 'text-[#0E9E83]' : ''
+                }`}
               >
                 {t('nav.portfolio', 'Portfolio')}
               </Link>
@@ -296,7 +268,7 @@ export default function Navbar() {
               {/* 6. Enterprise */}
               <Link
                 href="/contact?type=enterprise"
-                className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center"
+                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
               >
                 {t('nav.enterprise', 'Enterprise')}
               </Link>
@@ -309,7 +281,7 @@ export default function Navbar() {
                     setResourcesOpen(!resourcesOpen)
                     setServicesOpen(false)
                   }}
-                  className="px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors flex items-center gap-1 cursor-pointer bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
                   aria-expanded={resourcesOpen}
                   aria-haspopup="true"
                 >
@@ -324,42 +296,108 @@ export default function Navbar() {
                 </button>
 
                 {resourcesOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <Link
-                      href="/blogs"
-                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      Engineering &amp; Research Blog
-                    </Link>
-                    <Link
-                      href="/podcasts"
-                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      Tech &amp; Career Podcasts
-                    </Link>
-                    <Link
-                      href="/referral"
-                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      Refer &amp; Earn Rewards
-                    </Link>
-                    <Link
-                      href="/influencer"
-                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      Influencer Partner Program
-                    </Link>
-                    <Link
-                      href="/#faqs"
-                      className="block p-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-900 hover:text-[#0E9E83] transition-colors"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      ❓ Frequently Asked Questions
-                    </Link>
+                  <div
+                    className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-[#E5E7EB] p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      opacity: 1,
+                      zIndex: 50,
+                      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',
+                    }}
+                  >
+                    <div className="space-y-1">
+                      <Link
+                        href="/blogs"
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        style={{ color: '#1e293b' }}
+                        onClick={() => setResourcesOpen(false)}
+                      >
+                        <span className="w-6 h-6 rounded-md bg-teal-50 text-teal-600 flex items-center justify-center text-xs shrink-0 group-hover:scale-105 transition-transform">
+                          📝
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                            Engineering &amp; Research Blog
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-normal">
+                            Technical articles &amp; deep-dives
+                          </span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/podcasts"
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        style={{ color: '#1e293b' }}
+                        onClick={() => setResourcesOpen(false)}
+                      >
+                        <span className="w-6 h-6 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center text-xs shrink-0 group-hover:scale-105 transition-transform">
+                          🎙️
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                            Tech &amp; Career Podcasts
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-normal">
+                            Audio discussions &amp; advice
+                          </span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/referral"
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        style={{ color: '#1e293b' }}
+                        onClick={() => setResourcesOpen(false)}
+                      >
+                        <span className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs shrink-0 group-hover:scale-105 transition-transform">
+                          🎁
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                            Refer &amp; Earn Rewards
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-normal">
+                            Direct cash rewards &amp; discounts
+                          </span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/influencer"
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        style={{ color: '#1e293b' }}
+                        onClick={() => setResourcesOpen(false)}
+                      >
+                        <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs shrink-0 group-hover:scale-105 transition-transform">
+                          🌟
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                            Influencer Partner Program
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-normal">
+                            Creator commissions &amp; perks
+                          </span>
+                        </div>
+                      </Link>
+
+                      <div className="pt-1 mt-1 border-t border-slate-100">
+                        <Link
+                          href="/#faqs"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                          style={{ color: '#334155' }}
+                          onClick={() => setResourcesOpen(false)}
+                        >
+                          <span className="w-5 h-5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-[11px] shrink-0">
+                            ❓
+                          </span>
+                          <span className="font-medium text-slate-800 group-hover:text-[#0E9E83]">
+                            Frequently Asked Questions
+                          </span>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -370,11 +408,12 @@ export default function Navbar() {
               {/* Highlighted Saarthi Xpress CTA Pill Button */}
               <Link
                 href="/saarthi-xpress"
-                className="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-full text-xs xl:text-xs 2xl:text-sm font-bold text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 hover:from-amber-300 hover:to-yellow-300 border border-amber-500/50 shadow-2xs hover:shadow-sm transition-all inline-flex items-center gap-1.5 hover:scale-105 shrink-0"
+                className="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-full text-xs xl:text-xs 2xl:text-sm font-black bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 hover:from-amber-300 hover:to-yellow-300 border border-amber-500/60 shadow-2xs hover:shadow-sm transition-all inline-flex items-center gap-1.5 hover:scale-105 shrink-0"
+                style={{ color: '#00163d' }}
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-950 animate-ping shrink-0" />
-                <span>Saarthi Xpress</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-900 animate-ping shrink-0" />
+                <span className="font-extrabold" style={{ color: '#00163d' }}>Saarthi Xpress</span>
               </Link>
 
               {/* WhatsApp Circular Icon Button - Active & Visible */}
@@ -517,19 +556,7 @@ export default function Navbar() {
           >
             {/* Drawer Header */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-              <div className="flex items-center gap-2">
-                <Image
-                  src="/images/karyasaarthi.png"
-                  alt="Karya Saarthi"
-                  width={28}
-                  height={28}
-                  className="object-contain"
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold text-sm text-slate-900 leading-tight">Karya Saarthi</span>
-                  <span className="text-[10px] text-slate-500 font-medium">Global Project Solutions</span>
-                </div>
-              </div>
+              <FestiveLogo size={28} showBadge={true} />
               <button
                 onClick={() => setMobileOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
@@ -697,11 +724,15 @@ export default function Navbar() {
 
               {/* 5. Portfolio */}
               <Link
-                href="/#portfolio"
+                href="/portfolio"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg"
+                className={`block px-3 py-2 text-sm font-bold rounded-lg ${
+                  pathname === '/portfolio'
+                    ? 'text-[#0E9E83] bg-teal-50'
+                    : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
+                }`}
               >
-                Portfolio
+                {t('nav.portfolio', 'Portfolio')}
               </Link>
 
               {/* 6. Enterprise */}
