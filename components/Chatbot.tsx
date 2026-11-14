@@ -206,6 +206,21 @@ export default function Chatbot() {
     }
   }, [open])
 
+  // Listen for global open requests from "Talk to Saarthi" buttons across pages
+  useEffect(() => {
+    const handleGlobalOpen = (e?: Event) => {
+      setOpen(true)
+      const customEvent = e as CustomEvent<{ message?: string }>
+      if (customEvent?.detail?.message) {
+        setTimeout(() => {
+          send(customEvent.detail.message!)
+        }, 300)
+      }
+    }
+    window.addEventListener('ks-open-chatbot', handleGlobalOpen)
+    return () => window.removeEventListener('ks-open-chatbot', handleGlobalOpen)
+  }, [])
+
   const send = useCallback(async (text: string) => {
     if (!text.trim()) return
     setMessages(prev => [...prev, { role: 'user', text }])
@@ -234,7 +249,7 @@ export default function Chatbot() {
         text: m.text,
       }))
 
-      const response = await fetch('/api/chat/ai', {
+      const response = await fetch('/api/saarthi-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text, history }),
@@ -247,7 +262,7 @@ export default function Chatbot() {
         setMessages(prev => [...prev, {
           role: 'bot',
           text: data.text,
-          suggestions: ['How to start?', 'Talk to support'],
+          suggestions: data.suggestions || ['How to start?', 'Talk to support'],
         }])
       } else {
         throw new Error('Empty response')
@@ -305,9 +320,9 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-24 right-6 z-50 w-[340px] sm:w-96 overflow-hidden flex flex-col"
+            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[380px] sm:w-96 overflow-hidden flex flex-col"
             style={{
-              maxHeight: '75vh',
+              maxHeight: '78vh',
               borderRadius: 20,
               backgroundColor: 'var(--color-surface-1, #0d1117)',
               border: '1px solid var(--color-hairline, rgba(255,255,255,0.08))',
@@ -329,10 +344,10 @@ export default function Chatbot() {
                 border: '1px solid rgba(255, 184, 40, 0.4)',
               }}>🤝</div>
               <div style={{ flex: 1 }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi AI</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
-                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)' }}>Online · Replies instantly</span>
+                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)' }}>Online · AI Solutions Advisor</span>
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
