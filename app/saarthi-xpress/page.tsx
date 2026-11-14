@@ -766,7 +766,7 @@ export default function SaarthiXpressPage() {
               Need it done? Don&apos;t wait.
             </p>
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.85)', maxWidth: 480, margin: '0 auto 28px' }} className="sx-hero-desc">
-              Fast, professional help for the things you need right now — delivered within 1 to 24 hours.
+              Fast, professional help for the things you need right now, delivered within 1 to 24 hours.
             </p>
             <div style={{ position: 'relative', maxWidth: 520, margin: '0 auto' }}>
               <span
