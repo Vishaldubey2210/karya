@@ -217,7 +217,7 @@ export default function Navbar() {
               className="flex items-center text-slate-900 group shrink-0 mr-1 xl:mr-2"
               aria-label="Karya Saarthi homepage"
             >
-              <FestiveLogo size={32} showBadge={true} />
+              <FestiveLogo size={40} showBadge={true} />
             </Link>
 
             {/* Desktop Navigation Links - Ordered according to standard UX hierarchy:

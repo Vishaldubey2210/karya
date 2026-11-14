@@ -94,7 +94,7 @@ function render3dGraphic(variant) {
     case 'plagiarism_audit':
       return `
       <!-- 1. PLAGIARISM & AUDIT 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
         
         <!-- 3D Document Sheet -->
@@ -134,7 +134,7 @@ function render3dGraphic(variant) {
     case 'presentation_ppt':
       return `
       <!-- 2. PRESENTATION & PPT 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <!-- Background Slide -->
@@ -179,7 +179,7 @@ function render3dGraphic(variant) {
     case 'career_resume':
       return `
       <!-- 3. CAREER & RESUME 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <!-- 3D Resume Sheet -->
@@ -216,7 +216,7 @@ function render3dGraphic(variant) {
     case 'tech_code':
       return `
       <!-- 4. TECH & CODE 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <!-- 3D Terminal Window -->
@@ -255,7 +255,7 @@ function render3dGraphic(variant) {
     case 'business_growth':
       return `
       <!-- 5. BUSINESS & STRATEGY 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <!-- 3D Board -->
@@ -291,7 +291,7 @@ function render3dGraphic(variant) {
     case 'video_creative':
       return `
       <!-- 6. VIDEO & MULTIMEDIA 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <g transform="translate(25, 75) rotate(-6)" filter="url(#heroShadow)">
@@ -328,7 +328,7 @@ function render3dGraphic(variant) {
     case 'data_excel':
       return `
       <!-- 7. DATA & EXCEL 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <g transform="translate(25, 65) rotate(-6)" filter="url(#heroShadow)">
@@ -365,7 +365,7 @@ function render3dGraphic(variant) {
     default:
       return `
       <!-- 8. ACADEMIC SYNOPSIS & RESEARCH 3D GRAPHIC -->
-      <g transform="translate(620, 240)" filter="url(#heroShadow)">
+      <g transform="translate(640, 230)" filter="url(#heroShadow)">
         <circle cx="170" cy="220" r="170" fill="url(#tealGlow)" opacity="0.65" />
 
         <!-- 3D Speed Rocket -->
@@ -410,7 +410,15 @@ function generateDistinctPosterSvg(svc) {
     ? `₹${svc.price_min.toLocaleString('en-IN')} - ₹${svc.price_max.toLocaleString('en-IN')}`
     : (svc.price_min ? `Starts ₹${svc.price_min.toLocaleString('en-IN')}` : 'Best Price Guaranteed');
 
-  const titleSize = line2 ? 46 : 50;
+  let titleSize = line2 ? 46 : 50;
+  const maxLen = Math.max(line1.length, line2 ? line2.length : 0);
+  if (maxLen > 24) {
+    titleSize = 36;
+  } else if (maxLen > 20) {
+    titleSize = 40;
+  } else if (maxLen > 16) {
+    titleSize = 44;
+  }
   const right3dGraphic = render3dGraphic(meta.variant);
 
   return `
@@ -483,43 +491,43 @@ function generateDistinctPosterSvg(svc) {
     <line x1="300" y1="890" x2="980" y2="760" stroke-dasharray="25 35" stroke-width="2" />
   </g>
 
-  <!-- 2. TOP-LEFT LOGO: Clean, Large & Prominent White Pill Badge -->
-  <g transform="translate(56, 48)" filter="url(#heroShadow)">
-    <rect width="395" height="92" rx="46" fill="#FFFFFF" stroke="#FFB800" stroke-width="2.5" />
-    <circle cx="48" cy="46" r="36" fill="#F8FAFC" />
+  <!-- 2. TOP-LEFT LOGO: Clean, Extra-Large & Prominent White Pill Badge -->
+  <g transform="translate(48, 38)" filter="url(#heroShadow)">
+    <rect width="510" height="126" rx="63" fill="#FFFFFF" stroke="#FFB800" stroke-width="3" />
+    <circle cx="66" cy="63" r="54" fill="#F8FAFC" />
     <clipPath id="logoClip_${svc.id}">
-      <circle cx="48" cy="46" r="35" />
+      <circle cx="66" cy="63" r="53" />
     </clipPath>
-    <image href="${logoBase64}" x="12" y="10" width="72" height="72" clip-path="url(#logoClip_${svc.id})" />
+    <image href="${logoBase64}" x="13" y="10" width="106" height="106" clip-path="url(#logoClip_${svc.id})" />
 
-    <text x="96" y="44" fill="#0B192C" font-family="'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="900" letter-spacing="0.5">KARYA SAARTHI</text>
-    <text x="96" y="68" fill="#D97706" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" letter-spacing="2.2">YOUR TRUSTED WORK COMPANION</text>
+    <text x="132" y="59" fill="#0B192C" font-family="'Segoe UI', Roboto, sans-serif" font-size="29" font-weight="900" letter-spacing="0.6">KARYA SAARTHI</text>
+    <text x="132" y="88" fill="#D97706" font-family="'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="800" letter-spacing="2.2">YOUR TRUSTED WORK COMPANION</text>
   </g>
 
   <!-- Top-Right Category Pill -->
-  <g transform="translate(680, 64)">
-    <rect width="288" height="60" rx="30" fill="rgba(11, 25, 44, 0.75)" stroke="#00F0FF" stroke-width="2" filter="url(#heroShadow)" />
-    <text x="144" y="38" text-anchor="middle" fill="#00F0FF" font-family="'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="900" letter-spacing="1.5">
+  <g transform="translate(680, 56)">
+    <rect width="288" height="64" rx="32" fill="rgba(11, 25, 44, 0.75)" stroke="#00F0FF" stroke-width="2" filter="url(#heroShadow)" />
+    <text x="144" y="40" text-anchor="middle" fill="#00F0FF" font-family="'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="900" letter-spacing="1.5">
       ${escapeXml(meta.categoryTag)}
     </text>
   </g>
 
   <!-- 3. POP-OUT "⚡ 4-HOUR EXPRESS DELIVERY" HERO BADGE -->
-  <g transform="translate(56, 180)" filter="url(#badgePopGlow)">
-    <rect width="530" height="76" rx="38" fill="url(#expressGrad)" stroke="#FFE885" stroke-width="3.5" />
+  <g transform="translate(48, 192)" filter="url(#badgePopGlow)">
+    <rect width="540" height="78" rx="39" fill="url(#expressGrad)" stroke="#FFE885" stroke-width="3.5" />
     
-    <circle cx="42" cy="38" r="24" fill="#FFFFFF" />
-    <g transform="translate(30, 22)">
+    <circle cx="44" cy="39" r="25" fill="#FFFFFF" />
+    <g transform="translate(32, 23)">
       <polygon points="14,2 4,18 13,18 9,32 24,14 15,14" fill="#FF7A00" stroke="#FF4500" stroke-width="1.2" />
     </g>
 
-    <text x="82" y="48" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-size="24.5" font-weight="900" letter-spacing="1.2">
+    <text x="86" y="49" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="900" letter-spacing="1.2">
       ${escapeXml(deliveryBadge)}
     </text>
   </g>
 
   <!-- 4. LEFT-CENTER: BOLD, LARGE TYPOGRAPHY (>55% Hierarchy) -->
-  <g transform="translate(56, 315)">
+  <g transform="translate(48, 318)">
     <!-- Main Service Title Line 1 (Crisp White) -->
     <text x="0" y="55" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-size="${titleSize}" font-weight="900" letter-spacing="-0.5" filter="url(#heroShadow)">
       ${escapeXml(line1)}
