@@ -129,7 +129,7 @@ function ServicesMarketplace() {
               gradient: 'from-[#0B2545] via-[#13315C] to-[#0A1F38]',
               coverTag: (s.category || 'OFFICIAL SERVICE').toUpperCase(),
               deliverables: ['Milestone project planning', 'Verified source artifacts & deliverables', 'Expert peer review & testing', 'Revision & walkthrough support'],
-              featuredImage: s.featured_image || null,
+              featuredImage: s.featured_image || s.image_url || s.imageUrl || s.thumbnail || null,
             }
           })
           setDbServices(mapped)
@@ -685,29 +685,45 @@ function ServicesMarketplace() {
                           key={svc.id}
                           className="group relative rounded-xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 transition-all duration-300 hover:-translate-y-1 w-full text-left"
                         >
-                        {/* Compact Top Banner Cover Visual */}
-                        <div className="relative h-28 w-full bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] px-3.5 py-2.5 flex flex-col justify-between overflow-hidden border-b border-amber-400/20">
-                          {/* If admin provided featuredImage, show image; otherwise elegant brand poster */}
+                        {/* 1:1 Aspect Ratio Square Image Container with Graceful Fallback */}
+                        <div className="relative w-full aspect-square bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] p-3 flex flex-col justify-between overflow-hidden border-b border-slate-100 group-hover:border-[#0E9E83]/40 transition-colors">
+                          {/* 1:1 Square Image (object-cover prevents stretching) */}
                           {svc.featuredImage ? (
-                            <img
-                              src={svc.featuredImage}
-                              alt={svc.title}
-                              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 z-0"
-                              onError={(e) => { e.currentTarget.style.display = 'none' }}
-                            />
-                          ) : null}
-
-                          <div className="absolute -top-10 -right-10 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
+                            <>
+                              <img
+                                src={svc.featuredImage}
+                                alt={svc.title}
+                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 z-0"
+                                onError={(e) => { e.currentTarget.style.display = 'none' }}
+                              />
+                              {/* Bottom gradient overlay so rating and price text are crystal clear over any photo */}
+                              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none z-1" />
+                            </>
+                          ) : (
+                            /* Graceful brand poster fallback for services awaiting image upload */
+                            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none z-0">
+                              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                                {svc.icon || '⚡'}
+                              </div>
+                              <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-widest text-teal-300/90 font-semibold mb-1">
+                                KARYA SAARTHI • OFFICIAL
+                              </span>
+                              <h4 className="text-xs sm:text-sm font-black text-white leading-tight drop-shadow-sm line-clamp-2 px-2">
+                                {svc.coverTag || svc.title}
+                              </h4>
+                              <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
+                            </div>
+                          )}
 
                           {/* Top row: Featured badge + Heart wishlist toggle */}
-                          <div className="flex items-center justify-between relative z-10">
+                          <div className="flex items-center justify-between relative z-10 w-full">
                             {svc.isFeatured ? (
-                              <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-2xs">
+                              <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-xs">
                                 <span>★</span>
                                 <span>Featured</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 bg-black/40 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm">
+                              <span className="inline-flex items-center gap-1 bg-black/50 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm border border-white/15">
                                 {svc.icon} {svc.categoryLabel}
                               </span>
                             )}
@@ -716,32 +732,24 @@ function ServicesMarketplace() {
                             <button
                               type="button"
                               onClick={(e) => toggleWishlist(svc.id, e)}
-                              className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-sm ${
+                              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
                                 isFavorited
                                   ? 'bg-rose-500 text-white scale-110'
-                                  : 'bg-black/40 hover:bg-black/60 text-white/90 hover:text-white backdrop-blur-xs'
+                                  : 'bg-black/50 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-md border border-white/15'
                               }`}
                               title={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
                               aria-label="Wishlist"
                             >
-                              <span className="text-[10px]">{isFavorited ? '❤️' : '🤍'}</span>
+                              <span className="text-xs">{isFavorited ? '❤️' : '🤍'}</span>
                             </button>
                           </div>
 
-                          {/* Center Poster Title & Brand Watermark */}
-                          <div className="relative z-10 my-auto">
-                            <span className="text-[8px] uppercase font-mono tracking-wider text-teal-300/90 block mb-0.5">
-                              KARYA SAARTHI • OFFICIAL
+                          {/* Bottom strip in 1:1 square frame: Rating & Price Range */}
+                          <div className="relative z-10 flex items-center justify-between text-[11px] text-white font-medium pt-2 border-t border-white/20 mt-auto bg-black/35 backdrop-blur-xs -mx-3 -mb-3 px-3 py-2">
+                            <span className="truncate max-w-[50%] flex items-center gap-1 text-white/95">
+                              <span className="text-amber-400">★</span> {svc.rating} <span className="text-[10px] text-white/70">({svc.totalOrders})</span>
                             </span>
-                            <h4 className="text-sm font-black text-white leading-tight drop-shadow-sm truncate">
-                              {svc.coverTag}
-                            </h4>
-                          </div>
-
-                          {/* Bottom strip in poster */}
-                          <div className="relative z-10 flex items-center justify-between text-[10px] text-white/90 font-medium pt-1 border-t border-white/15">
-                            <span className="truncate max-w-[55%]">⭐ {svc.rating} ({svc.totalOrders})</span>
-                            <span className="font-bold text-amber-300 text-[11px] truncate text-right">
+                            <span className="font-extrabold text-[#FFB828] text-xs truncate text-right drop-shadow-xs">
                               {currencyCode === 'INR'
                                 ? (svc.priceRange ? svc.priceRange : `Starts ${svc.priceStarting || '₹10,000'}`)
                                 : `Starts ${formatPrice(svc.priceUSD)}`}

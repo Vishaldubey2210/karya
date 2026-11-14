@@ -21,6 +21,8 @@ export interface MarketplaceService {
   coverTag: string
   deliverables: string[]
   featuredImage?: string | null
+  imageUrl?: string | null
+  thumbnail?: string | null
 }
 
 export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [

@@ -194,6 +194,32 @@ export default function OperationsPage() {
     return url
   }
 
+  const [uploadingImage, setUploadingImage] = useState(false)
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setUploadingImage(true)
+    try {
+      const fd = new FormData()
+      fd.append('file', file)
+      const res = await fetch('/api/admin/services/upload', {
+        method: 'POST',
+        body: fd,
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Upload failed')
+      if (data.url) {
+        setServiceForm(p => ({ ...p, featured_image: data.url }))
+      }
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Image upload failed')
+    } finally {
+      setUploadingImage(false)
+      e.target.value = ''
+    }
+  }
+
   const fetchData = useCallback(async () => {
     setLoading(true)
     try {
@@ -909,20 +935,91 @@ export default function OperationsPage() {
                       <input value={serviceForm.delivery_days} onChange={e => setServiceForm(p => ({ ...p, delivery_days: e.target.value }))}
                         placeholder="Delivery days" type="number" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <input
-                        value={serviceForm.featured_image}
-                        onChange={e => {
-                          const converted = convertImageUrl(e.target.value.trim())
-                          setServiceForm(p => ({ ...p, featured_image: converted }))
-                        }}
-                        placeholder="Paste any image URL or Google Drive share link"
-                        className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
-                      {serviceForm.featured_image && serviceForm.featured_image.includes('lh3.googleusercontent.com') && (
-                        <p className="text-[10px] text-green-600 font-medium">✅ Google Drive link auto-converted</p>
-                      )}
-                      <input value={serviceForm.tags} onChange={e => setServiceForm(p => ({ ...p, tags: e.target.value }))}
-                        placeholder="Extra tags (comma-separated, optional)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
+                    {/* Service Image (1:1 Square Ratio) with Upload & Live Preview */}
+                    <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/70 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🖼️</span> Service Card Image (1:1 Square)
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            Square 1:1 image displayed on /services cards. Upload directly or paste any direct URL.
+                          </p>
+                        </div>
+                        {serviceForm.featured_image && (
+                          <button
+                            type="button"
+                            onClick={() => setServiceForm(p => ({ ...p, featured_image: '' }))}
+                            className="text-xs font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
+                          >
+                            ✕ Remove Image
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-center">
+                        <div className="space-y-2.5">
+                          <div className="flex gap-2">
+                            <input
+                              value={serviceForm.featured_image}
+                              onChange={e => {
+                                const converted = convertImageUrl(e.target.value.trim())
+                                setServiceForm(p => ({ ...p, featured_image: converted }))
+                              }}
+                              placeholder="Paste direct image URL or Google Drive share link"
+                              className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/30"
+                            />
+                            <label className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap">
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={handleImageUpload}
+                                className="hidden"
+                                disabled={uploadingImage}
+                              />
+                              <span>{uploadingImage ? '⏳ Uploading…' : '📁 Upload 1:1 File'}</span>
+                            </label>
+                          </div>
+                          {serviceForm.featured_image && serviceForm.featured_image.includes('lh3.googleusercontent.com') && (
+                            <p className="text-[10px] text-green-600 font-medium">✅ Google Drive share link auto-converted to direct CDN image</p>
+                          )}
+                          <input
+                            value={serviceForm.tags}
+                            onChange={e => setServiceForm(p => ({ ...p, tags: e.target.value }))}
+                            placeholder="Extra tags (comma-separated, optional)"
+                            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none"
+                          />
+                        </div>
+
+                        {/* Live 1:1 Square Preview Box */}
+                        <div className="flex items-center gap-3">
+                          <div className="relative w-28 h-28 aspect-square rounded-xl overflow-hidden border-2 border-dashed border-slate-300 bg-slate-100 flex items-center justify-center shrink-0 shadow-inner group">
+                            {serviceForm.featured_image ? (
+                              <>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={serviceForm.featured_image}
+                                  alt="1:1 Preview"
+                                  className="w-full h-full object-cover"
+                                  onError={e => { (e.currentTarget as HTMLElement).style.display = 'none' }}
+                                />
+                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <span className="text-[10px] text-white font-bold bg-black/60 px-2 py-0.5 rounded">1:1 Square</span>
+                                </div>
+                              </>
+                            ) : (
+                              <div className="text-center p-2">
+                                <span className="text-xl block opacity-40">🖼️</span>
+                                <span className="text-[9px] text-slate-400 font-bold block mt-1">1:1 Square</span>
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-slate-500 hidden sm:block max-w-[130px] leading-tight">
+                            <span className="font-semibold text-slate-700 block">1:1 Live Preview</span>
+                            Crops & displays cleanly with object-cover on /services.
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     {/* Audience Selector */}
                     <div>
@@ -964,13 +1061,6 @@ export default function OperationsPage() {
                         Active / Published
                       </label>
                     </div>
-                    {serviceForm.featured_image && (
-                      <div className="mt-1">
-                        <p className="text-xs text-slate-400 mb-1">Image preview:</p>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={serviceForm.featured_image} alt="preview" className="h-24 rounded-xl object-cover border border-slate-200" onError={e => (e.currentTarget.style.display='none')} />
-                      </div>
-                    )}
                     <div className="flex gap-3 pt-2">
                       <button disabled={savingService || !serviceForm.title} onClick={saveService}
                         className="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold cursor-pointer disabled:opacity-60">
@@ -999,9 +1089,9 @@ export default function OperationsPage() {
                   <motion.div key={s.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                     className={`bg-white rounded-2xl border shadow-sm hover:shadow-md transition-shadow overflow-hidden ${!s.is_active ? 'opacity-60' : ''} ${selectedServices.has(s.id) ? 'border-blue-400 ring-2 ring-blue-200' : s.is_featured ? 'border-accent/30' : 'border-slate-100'}`}
                     style={{ display: 'flex', flexDirection: 'column' }}>
-                    {/* Image */}
-                    <div className="relative overflow-hidden flex-shrink-0 rounded-t-2xl"
-                      style={{ aspectRatio: '16/9', background: `${CAT_COLORS[s.category] || 'var(--color-accent-blue)'}15` }}>
+                    {/* Image (1:1 Square) */}
+                    <div className="relative overflow-hidden flex-shrink-0 rounded-t-2xl aspect-square"
+                      style={{ maxHeight: 240, background: `${CAT_COLORS[s.category] || 'var(--color-accent-blue)'}15` }}>
                       {s.featured_image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={s.featured_image} alt={s.title} className="w-full h-full object-cover" onError={e => (e.currentTarget.style.display='none')} />
