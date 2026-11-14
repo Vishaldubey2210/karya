@@ -47,12 +47,13 @@ const XServiceCard = memo(function XServiceCard({
       <div
         style={{
           position: 'relative',
-          aspectRatio: '16/9',
+          aspectRatio: '1 / 1',
           background: 'linear-gradient(135deg, rgba(255,122,61,0.08), rgba(245,158,11,0.04))',
           overflow: 'hidden',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          borderBottom: '1px solid var(--color-hairline-soft)',
         }}
       >
         {svc.featured_image ? (
