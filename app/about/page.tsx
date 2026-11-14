@@ -62,16 +62,6 @@ const FALLBACK_MEMBERS: Member[] = [
   },
   {
     id: 2,
-    name: 'Pawandeep Kaur',
-    role: 'Co-Founder & Head of Project Management',
-    image_url: '/images/team/Pawandeep.jpg',
-    vision: 'To build the most efficient, transparent, and student-friendly milestone execution engine globally.',
-    mission: 'To ensure 100% on-time milestone delivery with strict quality audits and 98%+ client satisfaction.',
-    statement: "Project management is not just about tracking deadlines - it's about people. Every thesis, software build, or business plan has an ambitious student or founder behind it.",
-    expertise: ['Agile Sprints', 'Client Workflows', 'Milestone Assurance', 'Multi-Stack Delivery'],
-  },
-  {
-    id: 3,
     name: 'Damini Yadav',
     role: 'Software Engineer & Front-End Developer',
     image_url: '/images/team/damini-yadav.jpg',
@@ -81,17 +71,7 @@ const FALLBACK_MEMBERS: Member[] = [
     expertise: ['Software Engineering', 'Front-End Development', 'Next.js & React', 'Full-Stack Web Apps', 'Digital Marketing'],
   },
   {
-    id: 4,
-    name: 'Rakhi Bhatt',
-    role: 'Marketing Head',
-    image_url: '/images/team/Rakhi.jpeg',
-    vision: 'To maintain an airtight operational and growth pipeline where client inquiries receive expert technical responses within minutes.',
-    mission: 'To apply quantitative analytics and market modeling to scale outreach and maximize client ROI.',
-    statement: 'Operations and marketing form the backbone of trust. I monitor project velocity, resolve bottlenecks, and ensure every deliverable meets client specifications before release.',
-    expertise: ['Growth Strategy', 'Analytical Marketing', 'SLA Enforcement', 'Campaign Optimization'],
-  },
-  {
-    id: 5,
+    id: 3,
     name: 'Annu Priya',
     role: 'Digital Marketing Lead',
     image_url: '/images/team/annu-priya.jpg',
@@ -101,7 +81,7 @@ const FALLBACK_MEMBERS: Member[] = [
     expertise: ['Performance Marketing', 'Google Ads', 'Social Media Growth', 'SEO Strategy', 'Campaign Management'],
   },
   {
-    id: 6,
+    id: 4,
     name: 'Divya Bhalla',
     role: 'Marketing Executive & Client Relations',
     image_url: '/images/team/divya-bhalla.jpg',
@@ -534,14 +514,8 @@ export default function AboutPage() {
               <p className="text-base text-slate-700 leading-relaxed italic mb-8" style={{ color: '#334155' }}>
                 &ldquo;{data.company.mission}&rdquo;
               </p>
-              <div className="pt-6 border-t border-slate-200/80 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
-                  PK
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">Pawandeep Kaur</h4>
-                  <p className="text-xs text-emerald-600 font-medium">Co-Founder &amp; Project Head</p>
-                </div>
+              <div className="pt-6 border-t border-slate-200/80">
+                <p className="text-xs text-emerald-600 font-medium">Karya Saarthi Team</p>
               </div>
             </div>
           </div>
