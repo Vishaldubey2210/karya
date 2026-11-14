@@ -101,30 +101,6 @@ const XServiceCard = memo(function XServiceCard({
         >
           ⚡ {svc.delivery_hours}h Delivery
         </div>
-
-        {/* Rating Badge */}
-        {svc.rating && (
-          <div
-            style={{
-              position: 'absolute',
-              top: 10,
-              right: 10,
-              background: 'rgba(15, 23, 42, 0.75)',
-              backdropFilter: 'blur(4px)',
-              color: '#f59e0b',
-              fontSize: 10,
-              fontWeight: 700,
-              padding: '3px 8px',
-              borderRadius: 'var(--radius-pill)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 3,
-              zIndex: 2,
-            }}
-          >
-            ★ {svc.rating.toFixed(1)}
-          </div>
-        )}
       </div>
 
       <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
