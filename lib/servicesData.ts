@@ -19336,7 +19336,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Brand guideline alignment and typography specifications",
       "Full commercial usage rights and project source files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/motion-graphics-services.jpg",
+    "imageUrl": "/images/services/motion-graphics-services.jpg"
   },
   {
     "id": "ks-photography-services",
@@ -22514,7 +22515,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Material schedule and dimensional guidelines",
       "Full commercial usage rights and handover walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/motion-graphics-design.jpg",
+    "imageUrl": "/images/services/motion-graphics-design.jpg"
   },
   {
     "id": "ks-2d-animation-services",
@@ -40968,6 +40970,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Social media-ready assets optimized for engagement",
       "Full-source files and revision support for campaign delivery"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/motion-graphics-animation.jpg",
+    "imageUrl": "/images/services/motion-graphics-animation.jpg"
   }
 ];
