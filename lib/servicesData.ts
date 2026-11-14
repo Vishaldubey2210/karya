@@ -6909,7 +6909,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-key-distribution-protocols.jpg",
+    "imageUrl": "/images/services/quantum-key-distribution-protocols.jpg"
   },
   {
     "id": "ks-post-quantum-cryptography",
@@ -6943,7 +6944,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/post-quantum-cryptography.jpg",
+    "imageUrl": "/images/services/post-quantum-cryptography.jpg"
   },
   {
     "id": "ks-quantum-teleportation-experiments",
@@ -6977,7 +6979,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-teleportation-experiments.jpg",
+    "imageUrl": "/images/services/quantum-teleportation-experiments.jpg"
   },
   {
     "id": "ks-quantum-entanglement-studies",
@@ -7011,7 +7014,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-entanglement-studies.jpg",
+    "imageUrl": "/images/services/quantum-entanglement-studies.jpg"
   },
   {
     "id": "ks-quantum-chemistry-simulations",
@@ -7045,7 +7049,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-chemistry-simulations.jpg",
+    "imageUrl": "/images/services/quantum-chemistry-simulations.jpg"
   },
   {
     "id": "ks-quantum-material-science-projects",
@@ -7079,7 +7084,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-material-science-projects.jpg",
+    "imageUrl": "/images/services/quantum-material-science-projects.jpg"
   },
   {
     "id": "ks-quantum-drug-discovery-support",
@@ -7113,7 +7119,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-drug-discovery-support.jpg",
+    "imageUrl": "/images/services/quantum-drug-discovery-support.jpg"
   },
   {
     "id": "ks-quantum-finance-portfolio-optimization",
@@ -7147,7 +7154,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-finance-portfolio-optimization.jpg",
+    "imageUrl": "/images/services/quantum-finance-portfolio-optimization.jpg"
   },
   {
     "id": "ks-quantum-logistics-optimization",
@@ -7181,7 +7189,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-logistics-optimization.jpg",
+    "imageUrl": "/images/services/quantum-logistics-optimization.jpg"
   },
   {
     "id": "ks-quantum-cloud-services-aws-braket-ibm-q",
@@ -7215,7 +7224,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Simulation logs on real or cloud-simulated quantum backends",
       "Benchmark results comparing classical and quantum complexity"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quantum-cloud-services-aws-braket-ibm-q.jpg",
+    "imageUrl": "/images/services/quantum-cloud-services-aws-braket-ibm-q.jpg"
   },
   {
     "id": "ks-blockchain-development-ethereum-solana",
@@ -7249,7 +7259,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-development-ethereum-solana.jpg",
+    "imageUrl": "/images/services/blockchain-development-ethereum-solana.jpg"
   },
   {
     "id": "ks-smart-contract-development",
@@ -7283,7 +7294,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/smart-contract-development.jpg",
+    "imageUrl": "/images/services/smart-contract-development.jpg"
   },
   {
     "id": "ks-decentralized-application-dapp-development",
@@ -7317,7 +7329,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/decentralized-application-dapp-development.jpg",
+    "imageUrl": "/images/services/decentralized-application-dapp-development.jpg"
   },
   {
     "id": "ks-tokenomics-design-development",
@@ -7351,7 +7364,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/tokenomics-design-development.jpg",
+    "imageUrl": "/images/services/tokenomics-design-development.jpg"
   },
   {
     "id": "ks-cryptocurrency-research-analysis",
@@ -7385,7 +7399,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cryptocurrency-research-analysis.jpg",
+    "imageUrl": "/images/services/cryptocurrency-research-analysis.jpg"
   },
   {
     "id": "ks-defi-protocol-development",
@@ -7419,7 +7434,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/defi-protocol-development.jpg",
+    "imageUrl": "/images/services/defi-protocol-development.jpg"
   },
   {
     "id": "ks-nft-marketplace-development",
@@ -7453,7 +7469,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/nft-marketplace-development.jpg",
+    "imageUrl": "/images/services/nft-marketplace-development.jpg"
   },
   {
     "id": "ks-nft-art-design-services",
@@ -7487,7 +7504,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/nft-art-design-services.jpg",
+    "imageUrl": "/images/services/nft-art-design-services.jpg"
   },
   {
     "id": "ks-metaverse-development-projects",
@@ -7521,7 +7539,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/metaverse-development-projects.jpg",
+    "imageUrl": "/images/services/metaverse-development-projects.jpg"
   },
   {
     "id": "ks-web3-application-development",
@@ -7555,7 +7574,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/web3-application-development.jpg",
+    "imageUrl": "/images/services/web3-application-development.jpg"
   },
   {
     "id": "ks-dao-formation-governance-support",
@@ -7589,7 +7609,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/dao-formation-governance-support.jpg",
+    "imageUrl": "/images/services/dao-formation-governance-support.jpg"
   },
   {
     "id": "ks-crypto-wallet-development",
@@ -7623,7 +7644,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/crypto-wallet-development.jpg",
+    "imageUrl": "/images/services/crypto-wallet-development.jpg"
   },
   {
     "id": "ks-exchange-platform-development",
@@ -7657,7 +7679,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/exchange-platform-development.jpg",
+    "imageUrl": "/images/services/exchange-platform-development.jpg"
   },
   {
     "id": "ks-staking-yield-farming-protocols",
@@ -7691,7 +7714,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/staking-yield-farming-protocols.jpg",
+    "imageUrl": "/images/services/staking-yield-farming-protocols.jpg"
   },
   {
     "id": "ks-cross-chain-bridge-development",
@@ -7725,7 +7749,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cross-chain-bridge-development.jpg",
+    "imageUrl": "/images/services/cross-chain-bridge-development.jpg"
   },
   {
     "id": "ks-oracle-integration-chainlink",
@@ -7759,7 +7784,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/oracle-integration-chainlink.jpg",
+    "imageUrl": "/images/services/oracle-integration-chainlink.jpg"
   },
   {
     "id": "ks-zero-knowledge-proof-implementation",
@@ -7793,7 +7819,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/zero-knowledge-proof-implementation.jpg",
+    "imageUrl": "/images/services/zero-knowledge-proof-implementation.jpg"
   },
   {
     "id": "ks-layer-2-scaling-solutions",
@@ -7827,7 +7854,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/layer-2-scaling-solutions.jpg",
+    "imageUrl": "/images/services/layer-2-scaling-solutions.jpg"
   },
   {
     "id": "ks-blockchain-interoperability-solutions",
@@ -7861,7 +7889,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-interoperability-solutions.jpg",
+    "imageUrl": "/images/services/blockchain-interoperability-solutions.jpg"
   },
   {
     "id": "ks-decentralized-identity-solutions",
@@ -7895,7 +7924,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/decentralized-identity-solutions.jpg",
+    "imageUrl": "/images/services/decentralized-identity-solutions.jpg"
   },
   {
     "id": "ks-supply-chain-blockchain-solutions",
@@ -7929,7 +7959,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/supply-chain-blockchain-solutions.jpg",
+    "imageUrl": "/images/services/supply-chain-blockchain-solutions.jpg"
   },
   {
     "id": "ks-healthcare-blockchain-solutions",
@@ -7963,7 +7994,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/healthcare-blockchain-solutions.jpg",
+    "imageUrl": "/images/services/healthcare-blockchain-solutions.jpg"
   },
   {
     "id": "ks-voting-governance-blockchain-solutions",
@@ -7997,7 +8029,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/voting-governance-blockchain-solutions.jpg",
+    "imageUrl": "/images/services/voting-governance-blockchain-solutions.jpg"
   },
   {
     "id": "ks-real-estate-tokenization",
@@ -8031,7 +8064,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/real-estate-tokenization.jpg",
+    "imageUrl": "/images/services/real-estate-tokenization.jpg"
   },
   {
     "id": "ks-asset-tokenization-projects",
@@ -8065,7 +8099,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/asset-tokenization-projects.jpg",
+    "imageUrl": "/images/services/asset-tokenization-projects.jpg"
   },
   {
     "id": "ks-security-token-offerings",
@@ -8099,7 +8134,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/security-token-offerings.jpg",
+    "imageUrl": "/images/services/security-token-offerings.jpg"
   },
   {
     "id": "ks-blockchain-audit-security-review",
@@ -8133,7 +8169,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-audit-security-review.jpg",
+    "imageUrl": "/images/services/blockchain-audit-security-review.jpg"
   },
   {
     "id": "ks-cryptocurrency-tax-compliance",
@@ -8167,7 +8204,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cryptocurrency-tax-compliance.jpg",
+    "imageUrl": "/images/services/cryptocurrency-tax-compliance.jpg"
   },
   {
     "id": "ks-blockchain-legal-regulatory-advisory",
@@ -8201,7 +8239,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-legal-regulatory-advisory.jpg",
+    "imageUrl": "/images/services/blockchain-legal-regulatory-advisory.jpg"
   },
   {
     "id": "ks-web3-community-management",
@@ -8235,7 +8274,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/web3-community-management.jpg",
+    "imageUrl": "/images/services/web3-community-management.jpg"
   },
   {
     "id": "ks-dao-treasury-management",
@@ -8269,7 +8309,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/dao-treasury-management.jpg",
+    "imageUrl": "/images/services/dao-treasury-management.jpg"
   },
   {
     "id": "ks-blockchain-scalability-solutions",
@@ -8303,7 +8344,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-scalability-solutions.jpg",
+    "imageUrl": "/images/services/blockchain-scalability-solutions.jpg"
   },
   {
     "id": "ks-privacy-preserving-blockchain-solutions",
@@ -8337,7 +8379,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/privacy-preserving-blockchain-solutions.jpg",
+    "imageUrl": "/images/services/privacy-preserving-blockchain-solutions.jpg"
   },
   {
     "id": "ks-sustainable-blockchain-solutions",
@@ -8371,7 +8414,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/sustainable-blockchain-solutions.jpg",
+    "imageUrl": "/images/services/sustainable-blockchain-solutions.jpg"
   },
   {
     "id": "ks-blockchain-education-training",
@@ -8405,7 +8449,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/blockchain-education-training.jpg",
+    "imageUrl": "/images/services/blockchain-education-training.jpg"
   },
   {
     "id": "ks-web3-gaming-development",
@@ -8439,7 +8484,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/web3-gaming-development.jpg",
+    "imageUrl": "/images/services/web3-gaming-development.jpg"
   },
   {
     "id": "ks-nft-gaming-projects",
@@ -8473,7 +8519,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/nft-gaming-projects.jpg",
+    "imageUrl": "/images/services/nft-gaming-projects.jpg"
   },
   {
     "id": "ks-play-to-earn-game-development",
@@ -8507,7 +8554,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/play-to-earn-game-development.jpg",
+    "imageUrl": "/images/services/play-to-earn-game-development.jpg"
   },
   {
     "id": "ks-web3-social-media-platforms",
@@ -8541,7 +8589,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/web3-social-media-platforms.jpg",
+    "imageUrl": "/images/services/web3-social-media-platforms.jpg"
   },
   {
     "id": "ks-decentralized-storage-solutions-ipfs-filecoin",
@@ -8575,7 +8624,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Deployment scripts on testnet and mainnet networks",
       "Security audit report and technical documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/decentralized-storage-solutions-ipfs-filecoin.jpg",
+    "imageUrl": "/images/services/decentralized-storage-solutions-ipfs-filecoin.jpg"
   },
   {
     "id": "ks-custom-web-application-development",
@@ -13609,7 +13659,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/business-plan-writing.jpg",
+    "imageUrl": "/images/services/business-plan-writing.jpg"
   },
   {
     "id": "ks-startup-business-plan",
@@ -13642,7 +13693,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/startup-business-plan.jpg",
+    "imageUrl": "/images/services/startup-business-plan.jpg"
   },
   {
     "id": "ks-sme-business-plan",
@@ -13675,7 +13727,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/sme-business-plan.jpg",
+    "imageUrl": "/images/services/sme-business-plan.jpg"
   },
   {
     "id": "ks-corporate-business-plan",
@@ -13708,7 +13761,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/corporate-business-plan.jpg",
+    "imageUrl": "/images/services/corporate-business-plan.jpg"
   },
   {
     "id": "ks-strategic-business-plan",
@@ -13741,7 +13795,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/strategic-business-plan.jpg",
+    "imageUrl": "/images/services/strategic-business-plan.jpg"
   },
   {
     "id": "ks-operational-business-plan",
@@ -13774,7 +13829,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/operational-business-plan.jpg",
+    "imageUrl": "/images/services/operational-business-plan.jpg"
   },
   {
     "id": "ks-financial-business-plan",
@@ -13807,7 +13863,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/financial-business-plan.jpg",
+    "imageUrl": "/images/services/financial-business-plan.jpg"
   },
   {
     "id": "ks-marketing-business-plan",
@@ -13840,7 +13897,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/marketing-business-plan.jpg",
+    "imageUrl": "/images/services/marketing-business-plan.jpg"
   },
   {
     "id": "ks-sales-business-plan",
@@ -13873,7 +13931,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/sales-business-plan.jpg",
+    "imageUrl": "/images/services/sales-business-plan.jpg"
   },
   {
     "id": "ks-export-business-plan",
@@ -13906,7 +13965,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/export-business-plan.jpg",
+    "imageUrl": "/images/services/export-business-plan.jpg"
   },
   {
     "id": "ks-import-business-plan",
@@ -13939,7 +13999,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/import-business-plan.jpg",
+    "imageUrl": "/images/services/import-business-plan.jpg"
   },
   {
     "id": "ks-franchise-business-plan",
@@ -13972,7 +14033,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/franchise-business-plan.jpg",
+    "imageUrl": "/images/services/franchise-business-plan.jpg"
   },
   {
     "id": "ks-e-commerce-business-plan",
@@ -14005,7 +14067,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Market opportunity and competitive landscape analysis",
       "Investor-ready pitch deck and strategy roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/e-commerce-business-plan.jpg",
+    "imageUrl": "/images/services/e-commerce-business-plan.jpg"
   },
   {
     "id": "ks-d2c-business-plan",
@@ -14038,7 +14101,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/d2c-business-plan.jpg",
+    "imageUrl": "/images/services/d2c-business-plan.jpg"
   },
   {
     "id": "ks-b2b-business-plan",
@@ -14071,7 +14135,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/b2b-business-plan.jpg",
+    "imageUrl": "/images/services/b2b-business-plan.jpg"
   },
   {
     "id": "ks-b2c-business-plan",
@@ -14104,7 +14169,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/b2c-business-plan.jpg",
+    "imageUrl": "/images/services/b2c-business-plan.jpg"
   },
   {
     "id": "ks-pitch-deck-creation",
@@ -14137,7 +14203,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/pitch-deck-creation.jpg",
+    "imageUrl": "/images/services/pitch-deck-creation.jpg"
   },
   {
     "id": "ks-investor-pitch-deck",
@@ -14170,7 +14237,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/investor-pitch-deck.jpg",
+    "imageUrl": "/images/services/investor-pitch-deck.jpg"
   },
   {
     "id": "ks-venture-capital-pitch-deck",
@@ -14203,7 +14271,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/venture-capital-pitch-deck.jpg",
+    "imageUrl": "/images/services/venture-capital-pitch-deck.jpg"
   },
   {
     "id": "ks-angel-investor-pitch-deck",
@@ -14236,7 +14305,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/angel-investor-pitch-deck.jpg",
+    "imageUrl": "/images/services/angel-investor-pitch-deck.jpg"
   },
   {
     "id": "ks-crowdfunding-campaign-creation",
@@ -14269,7 +14339,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/crowdfunding-campaign-creation.jpg",
+    "imageUrl": "/images/services/crowdfunding-campaign-creation.jpg"
   },
   {
     "id": "ks-business-model-canvas-development",
@@ -14302,7 +14373,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/business-model-canvas-development.jpg",
+    "imageUrl": "/images/services/business-model-canvas-development.jpg"
   },
   {
     "id": "ks-lean-canvas-development",
@@ -14335,7 +14407,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/lean-canvas-development.jpg",
+    "imageUrl": "/images/services/lean-canvas-development.jpg"
   },
   {
     "id": "ks-swot-analysis-report",
@@ -14368,7 +14441,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/swot-analysis-report.jpg",
+    "imageUrl": "/images/services/swot-analysis-report.jpg"
   },
   {
     "id": "ks-pestle-analysis-report",
@@ -14401,7 +14475,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/pestle-analysis-report.jpg",
+    "imageUrl": "/images/services/pestle-analysis-report.jpg"
   },
   {
     "id": "ks-porter-s-five-forces-analysis",
@@ -14434,7 +14509,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/porter-s-five-forces-analysis.jpg",
+    "imageUrl": "/images/services/porter-s-five-forces-analysis.jpg"
   },
   {
     "id": "ks-competitor-analysis-report",
@@ -14467,7 +14543,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/competitor-analysis-report.jpg",
+    "imageUrl": "/images/services/competitor-analysis-report.jpg"
   },
   {
     "id": "ks-market-analysis-report",
@@ -14500,7 +14577,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/market-analysis-report.jpg",
+    "imageUrl": "/images/services/market-analysis-report.jpg"
   },
   {
     "id": "ks-industry-analysis-report",
@@ -14533,7 +14611,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/industry-analysis-report.jpg",
+    "imageUrl": "/images/services/industry-analysis-report.jpg"
   },
   {
     "id": "ks-feasibility-study-report",
@@ -14566,7 +14645,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/feasibility-study-report.jpg",
+    "imageUrl": "/images/services/feasibility-study-report.jpg"
   },
   {
     "id": "ks-pre-investment-study",
@@ -14599,7 +14679,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/pre-investment-study.jpg",
+    "imageUrl": "/images/services/pre-investment-study.jpg"
   },
   {
     "id": "ks-project-appraisal-report",
@@ -14632,7 +14713,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/project-appraisal-report.jpg",
+    "imageUrl": "/images/services/project-appraisal-report.jpg"
   },
   {
     "id": "ks-project-monitoring-report",
@@ -14665,7 +14747,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/project-monitoring-report.jpg",
+    "imageUrl": "/images/services/project-monitoring-report.jpg"
   },
   {
     "id": "ks-project-evaluation-report",
@@ -14698,7 +14781,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/project-evaluation-report.jpg",
+    "imageUrl": "/images/services/project-evaluation-report.jpg"
   },
   {
     "id": "ks-due-diligence-report",
@@ -14731,7 +14815,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/due-diligence-report.jpg",
+    "imageUrl": "/images/services/due-diligence-report.jpg"
   },
   {
     "id": "ks-business-valuation-report",
@@ -14764,7 +14849,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/business-valuation-report.jpg",
+    "imageUrl": "/images/services/business-valuation-report.jpg"
   },
   {
     "id": "ks-company-valuation-report",
@@ -14797,7 +14883,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/company-valuation-report.jpg",
+    "imageUrl": "/images/services/company-valuation-report.jpg"
   },
   {
     "id": "ks-asset-valuation-report",
@@ -14830,7 +14917,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/asset-valuation-report.jpg",
+    "imageUrl": "/images/services/asset-valuation-report.jpg"
   },
   {
     "id": "ks-intellectual-property-valuation",
@@ -14863,7 +14951,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/intellectual-property-valuation.jpg",
+    "imageUrl": "/images/services/intellectual-property-valuation.jpg"
   },
   {
     "id": "ks-brand-valuation-report",
@@ -14896,7 +14985,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/brand-valuation-report.jpg",
+    "imageUrl": "/images/services/brand-valuation-report.jpg"
   },
   {
     "id": "ks-mergers-acquisitions-advisory",
@@ -14929,7 +15019,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/mergers-acquisitions-advisory.jpg",
+    "imageUrl": "/images/services/mergers-acquisitions-advisory.jpg"
   },
   {
     "id": "ks-joint-venture-proposal",
@@ -14962,7 +15053,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/joint-venture-proposal.jpg",
+    "imageUrl": "/images/services/joint-venture-proposal.jpg"
   },
   {
     "id": "ks-strategic-alliance-proposal",
@@ -14995,7 +15087,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/strategic-alliance-proposal.jpg",
+    "imageUrl": "/images/services/strategic-alliance-proposal.jpg"
   },
   {
     "id": "ks-partnership-agreement-drafting",
@@ -15028,7 +15121,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/partnership-agreement-drafting.jpg",
+    "imageUrl": "/images/services/partnership-agreement-drafting.jpg"
   },
   {
     "id": "ks-shareholder-agreement-drafting",
@@ -15061,7 +15155,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/shareholder-agreement-drafting.jpg",
+    "imageUrl": "/images/services/shareholder-agreement-drafting.jpg"
   },
   {
     "id": "ks-memorandum-of-understanding",
@@ -15094,7 +15189,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/memorandum-of-understanding.jpg",
+    "imageUrl": "/images/services/memorandum-of-understanding.jpg"
   },
   {
     "id": "ks-letter-of-intent-drafting",
@@ -15127,7 +15223,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/letter-of-intent-drafting.jpg",
+    "imageUrl": "/images/services/letter-of-intent-drafting.jpg"
   },
   {
     "id": "ks-term-sheet-preparation",
@@ -15160,7 +15257,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/term-sheet-preparation.jpg",
+    "imageUrl": "/images/services/term-sheet-preparation.jpg"
   },
   {
     "id": "ks-business-process-reengineering",
@@ -15193,7 +15291,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/business-process-reengineering.jpg",
+    "imageUrl": "/images/services/business-process-reengineering.jpg"
   },
   {
     "id": "ks-operational-efficiency-consulting",
@@ -15226,7 +15325,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Stakeholder presentation deck and summary memorandum",
       "Implementation roadmap and governance milestones"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/operational-efficiency-consulting.jpg",
+    "imageUrl": "/images/services/operational-efficiency-consulting.jpg"
   },
   {
     "id": "ks-lean-six-sigma-consulting",
@@ -16927,7 +17027,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/statutory-audit-report.jpg",
+    "imageUrl": "/images/services/statutory-audit-report.jpg"
   },
   {
     "id": "ks-management-audit-report",
@@ -16960,7 +17061,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/management-audit-report.jpg",
+    "imageUrl": "/images/services/management-audit-report.jpg"
   },
   {
     "id": "ks-cost-audit-report",
@@ -16993,7 +17095,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cost-audit-report.jpg",
+    "imageUrl": "/images/services/cost-audit-report.jpg"
   },
   {
     "id": "ks-tax-audit-report",
@@ -17026,7 +17129,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/tax-audit-report.jpg",
+    "imageUrl": "/images/services/tax-audit-report.jpg"
   },
   {
     "id": "ks-forensic-audit-report",
@@ -17059,7 +17163,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/forensic-audit-report.jpg",
+    "imageUrl": "/images/services/forensic-audit-report.jpg"
   },
   {
     "id": "ks-financial-due-diligence",
@@ -17092,7 +17197,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/financial-due-diligence.jpg",
+    "imageUrl": "/images/services/financial-due-diligence.jpg"
   },
   {
     "id": "ks-credit-analysis-report",
@@ -17125,7 +17231,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/credit-analysis-report.jpg",
+    "imageUrl": "/images/services/credit-analysis-report.jpg"
   },
   {
     "id": "ks-loan-proposal-writing",
@@ -17158,7 +17265,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/loan-proposal-writing.jpg",
+    "imageUrl": "/images/services/loan-proposal-writing.jpg"
   },
   {
     "id": "ks-insurance-policy-analysis",
@@ -17191,7 +17299,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/insurance-policy-analysis.jpg",
+    "imageUrl": "/images/services/insurance-policy-analysis.jpg"
   },
   {
     "id": "ks-risk-management-report",
@@ -17224,7 +17333,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Risk evaluation notes and mitigation recommendations",
       "Handover meeting with chartered finance specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/risk-management-report.jpg",
+    "imageUrl": "/images/services/risk-management-report.jpg"
   },
   {
     "id": "ks-search-engine-optimization-seo",
@@ -20280,7 +20390,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/licensing-agreement-drafting.jpg",
+    "imageUrl": "/images/services/licensing-agreement-drafting.jpg"
   },
   {
     "id": "ks-distribution-agreement-drafting",
@@ -20314,7 +20425,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/distribution-agreement-drafting.jpg",
+    "imageUrl": "/images/services/distribution-agreement-drafting.jpg"
   },
   {
     "id": "ks-supply-chain-contract-drafting",
@@ -20348,7 +20460,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/supply-chain-contract-drafting.jpg",
+    "imageUrl": "/images/services/supply-chain-contract-drafting.jpg"
   },
   {
     "id": "ks-procurement-contract-drafting",
@@ -20382,7 +20495,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/procurement-contract-drafting.jpg",
+    "imageUrl": "/images/services/procurement-contract-drafting.jpg"
   },
   {
     "id": "ks-construction-contract-drafting",
@@ -20416,7 +20530,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/construction-contract-drafting.jpg",
+    "imageUrl": "/images/services/construction-contract-drafting.jpg"
   },
   {
     "id": "ks-real-estate-contract-drafting",
@@ -20450,7 +20565,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/real-estate-contract-drafting.jpg",
+    "imageUrl": "/images/services/real-estate-contract-drafting.jpg"
   },
   {
     "id": "ks-lease-agreement-drafting",
@@ -20484,7 +20600,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/lease-agreement-drafting.jpg",
+    "imageUrl": "/images/services/lease-agreement-drafting.jpg"
   },
   {
     "id": "ks-rental-agreement-drafting",
@@ -20518,7 +20635,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/rental-agreement-drafting.jpg",
+    "imageUrl": "/images/services/rental-agreement-drafting.jpg"
   },
   {
     "id": "ks-sale-deed-drafting",
@@ -20552,7 +20670,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/sale-deed-drafting.jpg",
+    "imageUrl": "/images/services/sale-deed-drafting.jpg"
   },
   {
     "id": "ks-gift-deed-drafting",
@@ -20586,7 +20705,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/gift-deed-drafting.jpg",
+    "imageUrl": "/images/services/gift-deed-drafting.jpg"
   },
   {
     "id": "ks-power-of-attorney-drafting",
@@ -20620,7 +20740,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/power-of-attorney-drafting.jpg",
+    "imageUrl": "/images/services/power-of-attorney-drafting.jpg"
   },
   {
     "id": "ks-affidavit-drafting-service",
@@ -20654,7 +20775,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/affidavit-drafting-service.jpg",
+    "imageUrl": "/images/services/affidavit-drafting-service.jpg"
   },
   {
     "id": "ks-legal-notice-drafting",
@@ -20688,7 +20810,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/legal-notice-drafting.jpg",
+    "imageUrl": "/images/services/legal-notice-drafting.jpg"
   },
   {
     "id": "ks-petition-drafting-service",
@@ -20722,7 +20845,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/petition-drafting-service.jpg",
+    "imageUrl": "/images/services/petition-drafting-service.jpg"
   },
   {
     "id": "ks-plaint-drafting-service",
@@ -20756,7 +20880,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/plaint-drafting-service.jpg",
+    "imageUrl": "/images/services/plaint-drafting-service.jpg"
   },
   {
     "id": "ks-written-statement-drafting",
@@ -20790,7 +20915,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/written-statement-drafting.jpg",
+    "imageUrl": "/images/services/written-statement-drafting.jpg"
   },
   {
     "id": "ks-arbitration-agreement-drafting",
@@ -20824,7 +20950,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/arbitration-agreement-drafting.jpg",
+    "imageUrl": "/images/services/arbitration-agreement-drafting.jpg"
   },
   {
     "id": "ks-mediation-agreement-drafting",
@@ -20858,7 +20985,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/mediation-agreement-drafting.jpg",
+    "imageUrl": "/images/services/mediation-agreement-drafting.jpg"
   },
   {
     "id": "ks-settlement-agreement-drafting",
@@ -20892,7 +21020,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/settlement-agreement-drafting.jpg",
+    "imageUrl": "/images/services/settlement-agreement-drafting.jpg"
   },
   {
     "id": "ks-resume-cv-writing-service",
@@ -20926,7 +21055,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/resume-cv-writing-service.jpg",
+    "imageUrl": "/images/services/resume-cv-writing-service.jpg"
   },
   {
     "id": "ks-professional-resume-writing",
@@ -20960,7 +21090,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/professional-resume-writing.jpg",
+    "imageUrl": "/images/services/professional-resume-writing.jpg"
   },
   {
     "id": "ks-executive-resume-writing",
@@ -20994,7 +21125,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/executive-resume-writing.jpg",
+    "imageUrl": "/images/services/executive-resume-writing.jpg"
   },
   {
     "id": "ks-fresher-resume-writing",
@@ -21028,7 +21160,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/fresher-resume-writing.jpg",
+    "imageUrl": "/images/services/fresher-resume-writing.jpg"
   },
   {
     "id": "ks-ats-friendly-resume-writing",
@@ -21062,7 +21195,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ats-friendly-resume-writing.jpg",
+    "imageUrl": "/images/services/ats-friendly-resume-writing.jpg"
   },
   {
     "id": "ks-linkedin-profile-optimization",
@@ -21096,7 +21230,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/linkedin-profile-optimization.jpg",
+    "imageUrl": "/images/services/linkedin-profile-optimization.jpg"
   },
   {
     "id": "ks-cover-letter-writing-service",
@@ -21130,7 +21265,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cover-letter-writing-service.jpg",
+    "imageUrl": "/images/services/cover-letter-writing-service.jpg"
   },
   {
     "id": "ks-professional-bio-writing",
@@ -21164,7 +21300,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/professional-bio-writing.jpg",
+    "imageUrl": "/images/services/professional-bio-writing.jpg"
   },
   {
     "id": "ks-job-application-assistance",
@@ -21198,7 +21335,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/job-application-assistance.jpg",
+    "imageUrl": "/images/services/job-application-assistance.jpg"
   },
   {
     "id": "ks-interview-preparation-service",
@@ -21232,7 +21370,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/interview-preparation-service.jpg",
+    "imageUrl": "/images/services/interview-preparation-service.jpg"
   },
   {
     "id": "ks-mock-interview-sessions",
@@ -21266,7 +21405,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/mock-interview-sessions.jpg",
+    "imageUrl": "/images/services/mock-interview-sessions.jpg"
   },
   {
     "id": "ks-career-counseling-service",
@@ -21300,7 +21440,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/career-counseling-service.jpg",
+    "imageUrl": "/images/services/career-counseling-service.jpg"
   },
   {
     "id": "ks-career-assessment-test",
@@ -21334,7 +21475,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/career-assessment-test.jpg",
+    "imageUrl": "/images/services/career-assessment-test.jpg"
   },
   {
     "id": "ks-psychometric-testing-service",
@@ -21368,7 +21510,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/psychometric-testing-service.jpg",
+    "imageUrl": "/images/services/psychometric-testing-service.jpg"
   },
   {
     "id": "ks-recruitment-process-outsourcing",
@@ -21402,7 +21545,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/recruitment-process-outsourcing.jpg",
+    "imageUrl": "/images/services/recruitment-process-outsourcing.jpg"
   },
   {
     "id": "ks-talent-acquisition-service",
@@ -21436,7 +21580,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/talent-acquisition-service.jpg",
+    "imageUrl": "/images/services/talent-acquisition-service.jpg"
   },
   {
     "id": "ks-executive-search-service",
@@ -21470,7 +21615,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Industry benchmark comparison and interview prep guide",
       "One-on-one consultation with senior talent advisor"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/executive-search-service.jpg",
+    "imageUrl": "/images/services/executive-search-service.jpg"
   },
   {
     "id": "ks-headhunting-service",
@@ -21504,7 +21650,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/headhunting-service.jpg",
+    "imageUrl": "/images/services/headhunting-service.jpg"
   },
   {
     "id": "ks-campus-recruitment-service",
@@ -21538,7 +21685,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/campus-recruitment-service.jpg",
+    "imageUrl": "/images/services/campus-recruitment-service.jpg"
   },
   {
     "id": "ks-job-description-writing",
@@ -21572,7 +21720,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/job-description-writing.jpg",
+    "imageUrl": "/images/services/job-description-writing.jpg"
   },
   {
     "id": "ks-employee-handbook-creation",
@@ -21606,7 +21755,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/employee-handbook-creation.jpg",
+    "imageUrl": "/images/services/employee-handbook-creation.jpg"
   },
   {
     "id": "ks-hr-policy-development",
@@ -21640,7 +21790,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/hr-policy-development.jpg",
+    "imageUrl": "/images/services/hr-policy-development.jpg"
   },
   {
     "id": "ks-training-needs-assessment",
@@ -21674,7 +21825,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/training-needs-assessment.jpg",
+    "imageUrl": "/images/services/training-needs-assessment.jpg"
   },
   {
     "id": "ks-training-program-design",
@@ -21708,7 +21860,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/training-program-design.jpg",
+    "imageUrl": "/images/services/training-program-design.jpg"
   },
   {
     "id": "ks-employee-engagement-survey",
@@ -21742,7 +21895,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/employee-engagement-survey.jpg",
+    "imageUrl": "/images/services/employee-engagement-survey.jpg"
   },
   {
     "id": "ks-exit-interview-analysis",
@@ -21776,7 +21930,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/exit-interview-analysis.jpg",
+    "imageUrl": "/images/services/exit-interview-analysis.jpg"
   },
   {
     "id": "ks-technical-writing-services",
@@ -21810,7 +21965,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/technical-writing-services.jpg",
+    "imageUrl": "/images/services/technical-writing-services.jpg"
   },
   {
     "id": "ks-user-manual-writing",
@@ -21844,7 +22000,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/user-manual-writing.jpg",
+    "imageUrl": "/images/services/user-manual-writing.jpg"
   },
   {
     "id": "ks-product-documentation",
@@ -21878,7 +22035,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/product-documentation.jpg",
+    "imageUrl": "/images/services/product-documentation.jpg"
   },
   {
     "id": "ks-grant-writing-services",
@@ -21912,7 +22070,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/grant-writing-services.jpg",
+    "imageUrl": "/images/services/grant-writing-services.jpg"
   },
   {
     "id": "ks-proposal-writing-services",
@@ -21946,7 +22105,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Implementation roadmap and stakeholder presentation notes",
       "Follow-up review meeting with qualified HR specialist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/proposal-writing-services.jpg",
+    "imageUrl": "/images/services/proposal-writing-services.jpg"
   },
   {
     "id": "ks-graphic-design-services",
@@ -23680,7 +23840,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/handmade-paper-crafts.jpg",
+    "imageUrl": "/images/services/handmade-paper-crafts.jpg"
   },
   {
     "id": "ks-origami-art-projects",
@@ -23714,7 +23875,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/origami-art-projects.jpg",
+    "imageUrl": "/images/services/origami-art-projects.jpg"
   },
   {
     "id": "ks-quilling-art-projects",
@@ -23748,7 +23910,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/quilling-art-projects.jpg",
+    "imageUrl": "/images/services/quilling-art-projects.jpg"
   },
   {
     "id": "ks-paper-mache-crafts",
@@ -23782,7 +23945,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/paper-mache-crafts.jpg",
+    "imageUrl": "/images/services/paper-mache-crafts.jpg"
   },
   {
     "id": "ks-scrapbooking-services",
@@ -23816,7 +23980,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/scrapbooking-services.jpg",
+    "imageUrl": "/images/services/scrapbooking-services.jpg"
   },
   {
     "id": "ks-card-making-services",
@@ -23850,7 +24015,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/card-making-services.jpg",
+    "imageUrl": "/images/services/card-making-services.jpg"
   },
   {
     "id": "ks-invitation-card-making",
@@ -23884,7 +24050,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/invitation-card-making.jpg",
+    "imageUrl": "/images/services/invitation-card-making.jpg"
   },
   {
     "id": "ks-wedding-card-design",
@@ -23918,7 +24085,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/wedding-card-design.jpg",
+    "imageUrl": "/images/services/wedding-card-design.jpg"
   },
   {
     "id": "ks-greeting-card-design",
@@ -23952,7 +24120,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/greeting-card-design.jpg",
+    "imageUrl": "/images/services/greeting-card-design.jpg"
   },
   {
     "id": "ks-bookmark-design-craft",
@@ -23986,7 +24155,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/bookmark-design-craft.jpg",
+    "imageUrl": "/images/services/bookmark-design-craft.jpg"
   },
   {
     "id": "ks-journal-making-services",
@@ -24020,7 +24190,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/journal-making-services.jpg",
+    "imageUrl": "/images/services/journal-making-services.jpg"
   },
   {
     "id": "ks-diary-decoration-services",
@@ -24054,7 +24225,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/diary-decoration-services.jpg",
+    "imageUrl": "/images/services/diary-decoration-services.jpg"
   },
   {
     "id": "ks-photo-album-creation",
@@ -24088,7 +24260,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/photo-album-creation.jpg",
+    "imageUrl": "/images/services/photo-album-creation.jpg"
   },
   {
     "id": "ks-memory-book-creation",
@@ -24122,7 +24295,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/memory-book-creation.jpg",
+    "imageUrl": "/images/services/memory-book-creation.jpg"
   },
   {
     "id": "ks-handmade-jewelry-design",
@@ -24156,7 +24330,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/handmade-jewelry-design.jpg",
+    "imageUrl": "/images/services/handmade-jewelry-design.jpg"
   },
   {
     "id": "ks-beaded-jewelry-making",
@@ -24190,7 +24365,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/beaded-jewelry-making.jpg",
+    "imageUrl": "/images/services/beaded-jewelry-making.jpg"
   },
   {
     "id": "ks-wire-jewelry-design",
@@ -24224,7 +24400,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/wire-jewelry-design.jpg",
+    "imageUrl": "/images/services/wire-jewelry-design.jpg"
   },
   {
     "id": "ks-polymer-clay-jewelry",
@@ -24258,7 +24435,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/polymer-clay-jewelry.jpg",
+    "imageUrl": "/images/services/polymer-clay-jewelry.jpg"
   },
   {
     "id": "ks-resin-jewelry-art",
@@ -24292,7 +24470,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/resin-jewelry-art.jpg",
+    "imageUrl": "/images/services/resin-jewelry-art.jpg"
   },
   {
     "id": "ks-handmade-soap-making",
@@ -24326,7 +24505,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/handmade-soap-making.jpg",
+    "imageUrl": "/images/services/handmade-soap-making.jpg"
   },
   {
     "id": "ks-candle-making-services",
@@ -24360,7 +24540,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/candle-making-services.jpg",
+    "imageUrl": "/images/services/candle-making-services.jpg"
   },
   {
     "id": "ks-scented-candle-design",
@@ -24394,7 +24575,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/scented-candle-design.jpg",
+    "imageUrl": "/images/services/scented-candle-design.jpg"
   },
   {
     "id": "ks-pottery-ceramics",
@@ -24428,7 +24610,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/pottery-ceramics.jpg",
+    "imageUrl": "/images/services/pottery-ceramics.jpg"
   },
   {
     "id": "ks-clay-modeling-projects",
@@ -24462,7 +24645,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/clay-modeling-projects.jpg",
+    "imageUrl": "/images/services/clay-modeling-projects.jpg"
   },
   {
     "id": "ks-terracotta-craft-design",
@@ -24496,7 +24680,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/terracotta-craft-design.jpg",
+    "imageUrl": "/images/services/terracotta-craft-design.jpg"
   },
   {
     "id": "ks-macrame-wall-hangings",
@@ -24530,7 +24715,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/macrame-wall-hangings.jpg",
+    "imageUrl": "/images/services/macrame-wall-hangings.jpg"
   },
   {
     "id": "ks-knitting-crochet-projects",
@@ -24564,7 +24750,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/knitting-crochet-projects.jpg",
+    "imageUrl": "/images/services/knitting-crochet-projects.jpg"
   },
   {
     "id": "ks-embroidery-art-projects",
@@ -24598,7 +24785,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/embroidery-art-projects.jpg",
+    "imageUrl": "/images/services/embroidery-art-projects.jpg"
   },
   {
     "id": "ks-cross-stitch-projects",
@@ -24632,7 +24820,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/cross-stitch-projects.jpg",
+    "imageUrl": "/images/services/cross-stitch-projects.jpg"
   },
   {
     "id": "ks-handmade-textile-art",
@@ -24666,7 +24855,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/handmade-textile-art.jpg",
+    "imageUrl": "/images/services/handmade-textile-art.jpg"
   },
   {
     "id": "ks-fabric-painting-projects",
@@ -24700,7 +24890,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/fabric-painting-projects.jpg",
+    "imageUrl": "/images/services/fabric-painting-projects.jpg"
   },
   {
     "id": "ks-tie-dye-projects",
@@ -24734,7 +24925,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/tie-dye-projects.jpg",
+    "imageUrl": "/images/services/tie-dye-projects.jpg"
   },
   {
     "id": "ks-block-printing-services",
@@ -24768,7 +24960,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/block-printing-services.jpg",
+    "imageUrl": "/images/services/block-printing-services.jpg"
   },
   {
     "id": "ks-screen-printing-services",
@@ -24802,7 +24995,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/screen-printing-services.jpg",
+    "imageUrl": "/images/services/screen-printing-services.jpg"
   },
   {
     "id": "ks-batik-art-projects",
@@ -24836,7 +25030,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/batik-art-projects.jpg",
+    "imageUrl": "/images/services/batik-art-projects.jpg"
   },
   {
     "id": "ks-patchwork-quilt-making",
@@ -24870,7 +25065,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/patchwork-quilt-making.jpg",
+    "imageUrl": "/images/services/patchwork-quilt-making.jpg"
   },
   {
     "id": "ks-applique-art-projects",
@@ -24904,7 +25100,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/applique-art-projects.jpg",
+    "imageUrl": "/images/services/applique-art-projects.jpg"
   },
   {
     "id": "ks-embroidery-hoop-art",
@@ -24938,7 +25135,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/embroidery-hoop-art.jpg",
+    "imageUrl": "/images/services/embroidery-hoop-art.jpg"
   },
   {
     "id": "ks-fabric-collage-art",
@@ -24972,7 +25170,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/fabric-collage-art.jpg",
+    "imageUrl": "/images/services/fabric-collage-art.jpg"
   },
   {
     "id": "ks-woven-wall-hangings",
@@ -25006,7 +25205,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/woven-wall-hangings.jpg",
+    "imageUrl": "/images/services/woven-wall-hangings.jpg"
   },
   {
     "id": "ks-hand-dyed-fabric-art",
@@ -25040,7 +25240,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-resolution photo documentation and progress logs",
       "Care instructions and packaging verification"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/hand-dyed-fabric-art.jpg",
+    "imageUrl": "/images/services/hand-dyed-fabric-art.jpg"
   },
   {
     "id": "ks-crochet-amigurumi-projects",
@@ -27046,7 +27247,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Statistical significance and attribution findings",
       "Executive slide deck and operational brief"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/program-evaluation-studies.jpg",
+    "imageUrl": "/images/services/program-evaluation-studies.jpg"
   },
   {
     "id": "ks-policy-brief-writing",
@@ -27080,7 +27282,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Strategic action matrix with timeline and budget implications",
       "Talking points and Q&A primer for senior leadership"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/policy-brief-writing.jpg",
+    "imageUrl": "/images/services/policy-brief-writing.jpg"
   },
   {
     "id": "ks-white-papers-for-government",
@@ -27114,7 +27317,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Multi-stakeholder consultation synthesis",
       "Statutory draft outline for future executive notifications"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/white-papers-for-government.jpg",
+    "imageUrl": "/images/services/white-papers-for-government.jpg"
   },
   {
     "id": "ks-consultation-papers-development",
@@ -27148,7 +27352,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Regulatory background and international precedent summary",
       "Public feedback compilation template and scoring schema"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/consultation-papers-development.jpg",
+    "imageUrl": "/images/services/consultation-papers-development.jpg"
   },
   {
     "id": "ks-parliamentary-research-support",
@@ -27182,7 +27387,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Private Member Bill research framework and statutory notes",
       "Standing Committee background brief and comparative data"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/parliamentary-research-support.jpg",
+    "imageUrl": "/images/services/parliamentary-research-support.jpg"
   },
   {
     "id": "ks-legislative-drafting-support",
@@ -27216,7 +27422,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Subordinate rule-making powers and delegation clauses",
       "Legal vetting report against constitutional provisions"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/legislative-drafting-support.jpg",
+    "imageUrl": "/images/services/legislative-drafting-support.jpg"
   },
   {
     "id": "ks-right-to-information-rti-support",
@@ -27250,7 +27457,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Second appeal petition for Central or State Information Commission",
       "Statutory timeline guidance and fee payment procedural notes"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/right-to-information-rti-support.jpg",
+    "imageUrl": "/images/services/right-to-information-rti-support.jpg"
   },
   {
     "id": "ks-public-grievance-redressal-system",
@@ -27284,7 +27492,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "SLA tracking with auto-escalation for unresolved complaints",
       "Analytics dashboard on recurring grievance root causes"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/public-grievance-redressal-system.jpg",
+    "imageUrl": "/images/services/public-grievance-redressal-system.jpg"
   },
   {
     "id": "ks-citizen-charter-development",
@@ -27318,7 +27527,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Citizen entitlement and statutory document checklist",
       "Monitoring mechanism and periodic audit framework"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/citizen-charter-development.jpg",
+    "imageUrl": "/images/services/citizen-charter-development.jpg"
   },
   {
     "id": "ks-service-delivery-standards",
@@ -27352,7 +27562,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Internal audit checklist and compliance scoring rubric",
       "Public satisfaction survey toolkit and quarterly review template"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/service-delivery-standards.jpg",
+    "imageUrl": "/images/services/service-delivery-standards.jpg"
   },
   {
     "id": "ks-citizen-satisfaction-surveys",
@@ -27386,7 +27597,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Statistical satisfaction index analysis across demographics",
       "Prioritized civic improvement recommendations report"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/citizen-satisfaction-surveys.jpg",
+    "imageUrl": "/images/services/citizen-satisfaction-surveys.jpg"
   },
   {
     "id": "ks-public-consultation-facilitation",
@@ -27420,7 +27632,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Public consultation summary report with dissenting perspectives",
       "Media briefing statement and transparency documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/public-consultation-facilitation.jpg",
+    "imageUrl": "/images/services/public-consultation-facilitation.jpg"
   },
   {
     "id": "ks-stakeholder-engagement-services",
@@ -27454,7 +27667,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Bilateral consultation interview transcripts and synthesis",
       "Ongoing consensus-building and conflict resolution roadmap"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/stakeholder-engagement-services.jpg",
+    "imageUrl": "/images/services/stakeholder-engagement-services.jpg"
   },
   {
     "id": "ks-participatory-planning-support",
@@ -27488,7 +27702,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Ward and village level development plan documentation",
       "Monitoring committee establishment and training guide"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/participatory-planning-support.jpg",
+    "imageUrl": "/images/services/participatory-planning-support.jpg"
   },
   {
     "id": "ks-decentralized-planning-support",
@@ -27522,7 +27737,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Inter-tier local government coordination framework",
       "Performance tracking indicators and annual plan documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/decentralized-planning-support.jpg",
+    "imageUrl": "/images/services/decentralized-planning-support.jpg"
   },
   {
     "id": "ks-infrastructure-project-reports",
@@ -27556,7 +27772,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Statutory clearance roadmap (Forest, Wildlife, CRZ)",
       "Public-Private Partnership (PPP) concession structuring options"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/infrastructure-project-reports.jpg",
+    "imageUrl": "/images/services/infrastructure-project-reports.jpg"
   },
   {
     "id": "ks-road-development-project-reports",
@@ -27590,7 +27807,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Land acquisition schedule and utility relocation plan",
       "Road safety audit report and bill of quantities (BOQ)"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/road-development-project-reports.jpg",
+    "imageUrl": "/images/services/road-development-project-reports.jpg"
   },
   {
     "id": "ks-railway-development-reports",
@@ -27624,7 +27842,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Signaling, electrification, and rolling stock requirement outline",
       "Capital cost estimations and funding structure models"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/railway-development-reports.jpg",
+    "imageUrl": "/images/services/railway-development-reports.jpg"
   },
   {
     "id": "ks-airport-development-reports",
@@ -27658,7 +27877,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Obstacle Limitation Surfaces (OLS) survey review",
       "Terminal building architectural concept and cost estimation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/airport-development-reports.jpg",
+    "imageUrl": "/images/services/airport-development-reports.jpg"
   },
   {
     "id": "ks-port-development-reports",
@@ -27692,7 +27912,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Berth layout, breakwater, and capital dredging estimates",
       "Coastal Regulation Zone (CRZ) clearance documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/port-development-reports.jpg",
+    "imageUrl": "/images/services/port-development-reports.jpg"
   },
   {
     "id": "ks-urban-development-plans",
@@ -27726,7 +27947,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Urban flood risk mitigation and drainage master plan",
       "Building bye-laws revision and municipal enforcement guide"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/urban-development-plans.jpg",
+    "imageUrl": "/images/services/urban-development-plans.jpg"
   },
   {
     "id": "ks-hospital-project-reports",
@@ -27759,7 +27981,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Capital expenditure (CAPEX) and OPEX financial model",
       "NABH and statutory accreditation readiness checklist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/hospital-project-reports.jpg",
+    "imageUrl": "/images/services/hospital-project-reports.jpg"
   },
   {
     "id": "ks-healthcare-facility-planning",
@@ -27792,7 +28015,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Medical gas pipeline system (MGPS) load and routing design",
       "Patient and biomedical waste circulation flow charts"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/healthcare-facility-planning.jpg",
+    "imageUrl": "/images/services/healthcare-facility-planning.jpg"
   },
   {
     "id": "ks-medical-equipment-procurement-plans",
@@ -27825,7 +28049,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Total Cost of Ownership (TCO) and warranty/AMC lifecycle model",
       "Equipment installation, testing, and commissioning protocol"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/medical-equipment-procurement-plans.jpg",
+    "imageUrl": "/images/services/medical-equipment-procurement-plans.jpg"
   },
   {
     "id": "ks-healthcare-it-systems",
@@ -27858,7 +28083,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Laboratory Information System (LIS) automated analyzer bridge",
       "Clinical data privacy compliance report (HIPAA/DISHA)"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/healthcare-it-systems.jpg",
+    "imageUrl": "/images/services/healthcare-it-systems.jpg"
   },
   {
     "id": "ks-hospital-management-system",
@@ -27891,7 +28117,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "In-patient bed management and nursing station console",
       "Pharmacy inventory and automated prescription tracking"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/hospital-management-system.jpg",
+    "imageUrl": "/images/services/hospital-management-system.jpg"
   },
   {
     "id": "ks-electronic-health-records-system",
@@ -27924,7 +28151,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Encrypted longitudinal patient health record timeline",
       "Patient mobile consent artifact and record access portal"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/electronic-health-records-system.jpg",
+    "imageUrl": "/images/services/electronic-health-records-system.jpg"
   },
   {
     "id": "ks-telemedicine-platform-development",
@@ -27957,7 +28185,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Appointment calendar sync and automated SMS reminders",
       "Patient vitals monitoring and laboratory report upload tool"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/telemedicine-platform-development.jpg",
+    "imageUrl": "/images/services/telemedicine-platform-development.jpg"
   },
   {
     "id": "ks-health-insurance-documentation",
@@ -27990,7 +28219,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Hospital tariff schedule and cashless package documentation",
       "IRDAI regulatory compliance and medical record audit checklist"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/health-insurance-documentation.jpg",
+    "imageUrl": "/images/services/health-insurance-documentation.jpg"
   },
   {
     "id": "ks-medical-research-projects",
@@ -28024,7 +28254,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Multivariate statistical analysis and survival curves",
       "Publication-ready manuscript formatted for indexed medical journals"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/medical-research-projects.jpg",
+    "imageUrl": "/images/services/medical-research-projects.jpg"
   },
   {
     "id": "ks-clinical-trial-management",
@@ -28058,7 +28289,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Electronic Data Capture (EDC) setup and validation",
       "Serious Adverse Event (SAE) reporting and safety monitoring SOPs"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/clinical-trial-management.jpg",
+    "imageUrl": "/images/services/clinical-trial-management.jpg"
   },
   {
     "id": "ks-public-health-program-design",
@@ -28091,7 +28323,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Community health worker training curriculum and SOPs",
       "Monitoring and evaluation (M&E) dashboard design"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/public-health-program-design.jpg",
+    "imageUrl": "/images/services/public-health-program-design.jpg"
   },
   {
     "id": "ks-disease-surveillance-systems",
@@ -28124,7 +28357,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Automated anomaly detection for disease outbreak early warning",
       "Integrated Disease Surveillance Programme (IDSP) compliance exports"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/disease-surveillance-systems.jpg",
+    "imageUrl": "/images/services/disease-surveillance-systems.jpg"
   },
   {
     "id": "ks-health-awareness-campaigns",
@@ -28157,7 +28391,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Doctor-reviewed preventive health fact sheets and FAQs",
       "Community outreach and volunteer engagement guide"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/health-awareness-campaigns.jpg",
+    "imageUrl": "/images/services/health-awareness-campaigns.jpg"
   },
   {
     "id": "ks-nutrition-program-development",
@@ -28190,7 +28425,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Nutrition counseling manual for Anganwadi workers",
       "Impact monitoring toolkit with anthropometric tracking"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/nutrition-program-development.jpg",
+    "imageUrl": "/images/services/nutrition-program-development.jpg"
   },
   {
     "id": "ks-mental-health-program-design",
@@ -28223,7 +28459,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Standardized clinical screening tools (PHQ-9, GAD-7) integration",
       "Tele-mental health helpline protocol and escalation SOPs"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/mental-health-program-design.jpg",
+    "imageUrl": "/images/services/mental-health-program-design.jpg"
   },
   {
     "id": "ks-maternity-health-programs",
@@ -28256,7 +28493,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Postpartum care and lactation counseling framework",
       "Maternal death surveillance and response (MDSR) audit tool"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/maternity-health-programs.jpg",
+    "imageUrl": "/images/services/maternity-health-programs.jpg"
   },
   {
     "id": "ks-child-health-programs",
@@ -28289,7 +28527,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Pediatric immunization tracking and catch-up schedule tool",
       "Childhood illness integrated management (IMNCI) guidelines"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/child-health-programs.jpg",
+    "imageUrl": "/images/services/child-health-programs.jpg"
   },
   {
     "id": "ks-elderly-care-programs",
@@ -28322,7 +28561,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Fall risk evaluation and home modification safety checklist",
       "Elderly mental health and dementia support network design"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/elderly-care-programs.jpg",
+    "imageUrl": "/images/services/elderly-care-programs.jpg"
   },
   {
     "id": "ks-disability-support-programs",
@@ -28355,7 +28595,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Vocational skill training and supported employment framework",
       "Unique Disability ID (UDID) registration assistance workflow"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/disability-support-programs.jpg",
+    "imageUrl": "/images/services/disability-support-programs.jpg"
   },
   {
     "id": "ks-rehabilitation-program-design",
@@ -28388,7 +28629,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Home exercise regimen and patient education manual",
       "Occupational therapy adaptation recommendations"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/rehabilitation-program-design.jpg",
+    "imageUrl": "/images/services/rehabilitation-program-design.jpg"
   },
   {
     "id": "ks-clinical-research-paper-writing",
@@ -28422,7 +28664,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Target journal selection and submission cover letter",
       "Peer review response letter and revision support"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/clinical-research-paper-writing.jpg",
+    "imageUrl": "/images/services/clinical-research-paper-writing.jpg"
   },
   {
     "id": "ks-medical-thesis-writing",
@@ -28456,7 +28699,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "SPSS statistical analysis with Kaplan-Meier and logistic regressions",
       "Viva voce defense slide deck and mock question preparation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/medical-thesis-writing.jpg",
+    "imageUrl": "/images/services/medical-thesis-writing.jpg"
   },
   {
     "id": "ks-nursing-research-projects",
@@ -28490,7 +28734,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Descriptive and inferential statistical analysis",
       "Plagiarism check report and reference formatting (APA/Vancouver)"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/nursing-research-projects.jpg",
+    "imageUrl": "/images/services/nursing-research-projects.jpg"
   },
   {
     "id": "ks-pharmacy-research-projects",
@@ -28524,7 +28769,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "In vitro dissolution profiling and kinetic modeling charts",
       "Pharmacopoeia compliant testing methodology write-up"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/pharmacy-research-projects.jpg",
+    "imageUrl": "/images/services/pharmacy-research-projects.jpg"
   },
   {
     "id": "ks-dental-research-projects",
@@ -28558,7 +28804,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Microbiological or biomaterial tensile strength statistical analysis",
       "Journal publication abstract and manuscript formatting"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/dental-research-projects.jpg",
+    "imageUrl": "/images/services/dental-research-projects.jpg"
   },
   {
     "id": "ks-epidemiology-research-projects",
@@ -33779,7 +34026,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Short-term and vector database episodic memory integration",
       "Unit and integration test benchmarks for goal completion accuracy"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/autonomous-ai-agent-development.jpg",
+    "imageUrl": "/images/services/autonomous-ai-agent-development.jpg"
   },
   {
     "id": "ks-multi-agent-system-design-implementation",
@@ -33812,7 +34060,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Supervisor routing logic and deadlock prevention mechanisms",
       "Comprehensive telemetry, cost tracking, and execution visualizer"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/multi-agent-system-design-implementation.jpg",
+    "imageUrl": "/images/services/multi-agent-system-design-implementation.jpg"
   },
   {
     "id": "ks-agentic-ai-workflow-automation",
@@ -33845,7 +34094,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Human-in-the-loop (HITL) approval review checkpoints",
       "Production deployment on cloud serverless infrastructure"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/agentic-ai-workflow-automation.jpg",
+    "imageUrl": "/images/services/agentic-ai-workflow-automation.jpg"
   },
   {
     "id": "ks-conversational-ai-for-youth-mental-wellness",
@@ -33878,7 +34128,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Crisis helpline automated warm-transfer and escalation protocols",
       "Clinical psychologist validation and privacy HIPAA compliance report"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/conversational-ai-for-youth-mental-wellness.jpg",
+    "imageUrl": "/images/services/conversational-ai-for-youth-mental-wellness.jpg"
   },
   {
     "id": "ks-ai-assisted-artisan-marketplace-platform",
@@ -33911,7 +34162,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Artisan heritage storytelling and marketing copy generator",
       "Integrated UPI payments, logistics tracking, and order management"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-assisted-artisan-marketplace-platform.jpg",
+    "imageUrl": "/images/services/ai-assisted-artisan-marketplace-platform.jpg"
   },
   {
     "id": "ks-retrieval-augmented-legal-document-intelligence-system",
