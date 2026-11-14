@@ -640,8 +640,13 @@ export default function SaarthiXpressPage() {
     setCurrentPage(newPage)
 
     if (gridSectionRef.current) {
-      const topPos = gridSectionRef.current.getBoundingClientRect().top + window.scrollY - 90
-      window.scrollTo({ top: topPos, behavior: 'smooth' })
+      const navHeight =
+        typeof window !== 'undefined'
+          ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navbar-height')) ||
+            (window.innerWidth < 768 ? 210 : 120)
+          : 120
+      const topPos = gridSectionRef.current.getBoundingClientRect().top + window.scrollY - navHeight - 16
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' })
     }
   }
 
@@ -658,7 +663,13 @@ export default function SaarthiXpressPage() {
   return (
     <>
       <Navbar />
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', paddingTop: 168 }}>
+      <div
+        className="w-full overflow-x-hidden min-h-screen bg-white"
+        style={{
+          paddingTop: 'calc(var(--navbar-height, 195px) + 20px)',
+          backgroundColor: '#ffffff',
+        }}
+      >
         {/* ── Hero ─────────────────────────────── */}
         <div
           style={{
@@ -856,7 +867,7 @@ export default function SaarthiXpressPage() {
         </div>
 
         {/* ── Category Pills ──────────────────── */}
-        <div style={{ padding: '20px 32px 0', maxWidth: 1360, width: '100%', margin: '0 auto' }}>
+        <div className="px-4 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto pt-4 sm:pt-6">
           <div
             style={{
               display: 'flex',
@@ -894,47 +905,30 @@ export default function SaarthiXpressPage() {
         {/* ── Main Content ────────────────────── */}
         <div
           ref={gridSectionRef}
-          style={{ maxWidth: 1360, width: '100%', margin: '0 auto', padding: '24px 32px 48px' }}
+          className="px-4 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto py-5 sm:py-8 lg:py-12"
         >
-          <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }} className="sx-layout">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full sx-layout">
             {/* Cards Grid Container */}
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <h2
+                    className="text-lg sm:text-xl font-extrabold text-slate-900 m-0 tracking-tight"
                     style={{
-                      fontSize: 20,
-                      fontWeight: 800,
-                      color: 'var(--color-ink)',
                       fontFamily: 'var(--font-display)',
-                      margin: 0,
                     }}
                   >
-                    <span style={{ color: '#f59e0b' }}>⚡ Saarthi Express</span> — Quick Services
+                    <span className="text-amber-500">⚡ Saarthi Express</span> — Quick Services
                   </h2>
                   {isFetching && (
-                    <span
-                      style={{
-                        fontSize: 11,
-                        color: '#f59e0b',
-                        fontWeight: 600,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 4,
-                      }}
-                    >
+                    <span className="text-xs text-amber-500 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                       <span className="sx-pulse-dot" /> Updating…
                     </span>
                   )}
                 </div>
                 <Link
                   href="/services"
-                  style={{
-                    fontSize: 12,
-                    color: 'var(--color-accent-blue)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                  }}
+                  className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline self-start sm:self-auto"
                 >
                   View All Services →
                 </Link>
@@ -958,13 +952,10 @@ export default function SaarthiXpressPage() {
               {isInitialLoading && displayedServices.length === 0 ? (
                 // Only on initial mount if zero data is cached
                 <div
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full sx-grid"
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: 16,
-                    minHeight: 740,
+                    minHeight: 500,
                   }}
-                  className="sx-grid"
                 >
                   {Array.from({ length: 6 }).map((_, i) => (
                     <ServiceCardSkeleton key={i} />
@@ -1017,18 +1008,15 @@ export default function SaarthiXpressPage() {
               ) : (
                 // Smoothly displayed cards: previous data stays visible during pagination/filtering
                 <div
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full sx-grid"
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: 16,
-                    minHeight: 740,
+                    minHeight: 500,
                     opacity: isFetching ? 0.78 : 1,
                     transition: 'opacity 0.2s ease',
                   }}
-                  className="sx-grid"
                 >
                   {displayedServices.map((svc) => (
-                    <div key={svc.id} className="sx-card-wrapper">
+                    <div key={svc.id} className="sx-card-wrapper w-full">
                       <XServiceCard svc={svc} onEnquire={handleEnquire} />
                     </div>
                   ))}
@@ -1038,18 +1026,7 @@ export default function SaarthiXpressPage() {
               {/* ── Enhanced Pagination Bar ── */}
               {totalPages > 1 && (
                 <div
-                  style={{
-                    marginTop: 32,
-                    padding: '16px 20px',
-                    backgroundColor: 'var(--color-surface-1)',
-                    border: '1px solid var(--color-hairline-soft)',
-                    borderRadius: 'var(--radius-lg)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: 12,
-                  }}
+                  className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/80 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
                 >
                   <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', margin: 0, fontWeight: 500 }}>
                     Showing <strong style={{ color: 'var(--color-ink)' }}>{startIndex + 1}</strong> –{' '}
@@ -1057,7 +1034,7 @@ export default function SaarthiXpressPage() {
                     <strong style={{ color: '#f59e0b' }}>{totalItems}</strong> express services
                   </p>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div className="flex items-center justify-center flex-wrap gap-1.5">
                     <button
                       type="button"
                       disabled={currentPage <= 1}
@@ -1145,10 +1122,48 @@ export default function SaarthiXpressPage() {
                   </div>
                 </div>
               )}
+
+              {/* Why Saarthi Express Section (Mobile & Tablet) */}
+              <div className="xl:hidden mt-8 w-full bg-slate-50 border border-slate-200/80 rounded-xl p-4 sm:p-5">
+                <p className="text-sm font-extrabold text-amber-600 mb-3.5 flex items-center gap-1.5 font-sans">
+                  <span>⚡</span> Why Saarthi Express?
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {WHY_REASONS.map((r) => (
+                    <div key={r.title} className="flex items-start gap-3 bg-white p-3 rounded-lg border border-slate-200/60 shadow-2xs">
+                      <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0 border border-teal-200">
+                        {r.icon}
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900 mb-0.5">{r.title}</p>
+                        <p className="text-[11px] text-slate-500 leading-snug">{r.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row gap-2.5">
+                  <a
+                    href="https://wa.me/918595025753"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 shadow-sm"
+                  >
+                    💬 Talk to Saarthi
+                  </a>
+                  <a
+                    href="https://discord.gg/7radnduAQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-indigo-500 font-bold text-xs bg-indigo-50 border border-indigo-200"
+                  >
+                    Join Discord
+                  </a>
+                </div>
+              </div>
             </div>
 
-            {/* Why Saarthi Xpress Sidebar */}
-            <div style={{ width: 220, flexShrink: 0, position: 'sticky', top: 88 }} className="sx-sidebar">
+            {/* Why Saarthi Xpress Sidebar (Desktop only) */}
+            <div className="hidden xl:block w-[240px] shrink-0 sticky top-28 sx-sidebar">
               <div
                 style={{
                   backgroundColor: 'var(--color-surface-1)',
@@ -1700,14 +1715,34 @@ export default function SaarthiXpressPage() {
         }
 
         .sx-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
+          display: grid !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          gap: 20px;
         }
-        @media (max-width: 1024px) { .sx-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 640px) { .sx-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 900px) { .sx-sidebar { display: none; } }
-        @media (max-width: 768px) { .sx-layout { flex-direction: column; } }
+        @media (max-width: 1024px) {
+          .sx-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 16px;
+          }
+          .sx-layout {
+            flex-direction: column !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .sx-grid {
+            grid-template-columns: 1fr !important;
+            gap: 16px;
+          }
+          .sx-badge-trails,
+          .sx-runner-trails {
+            display: none !important;
+          }
+        }
+        @media (max-width: 1280px) {
+          .sx-sidebar {
+            display: none !important;
+          }
+        }
       `}</style>
     </>
   )
