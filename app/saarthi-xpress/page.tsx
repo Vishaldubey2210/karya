@@ -842,7 +842,7 @@ export default function SaarthiXpressPage() {
         </div>
 
         {/* ── Category Pills ──────────────────── */}
-        <div className="px-4 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto pt-4 sm:pt-6">
+        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '16px 24px 0', width: '100%', boxSizing: 'border-box' }}>
           <div
             style={{
               display: 'flex',
@@ -880,335 +880,254 @@ export default function SaarthiXpressPage() {
         {/* ── Main Content ────────────────────── */}
         <div
           ref={gridSectionRef}
-          className="px-4 sm:px-6 lg:px-8 max-w-[1360px] w-full mx-auto py-5 sm:py-8 lg:py-12"
+          style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 24px 48px', width: '100%', boxSizing: 'border-box' }}
         >
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start w-full sx-layout">
-            {/* Cards Grid Container */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2
-                    className="text-lg sm:text-xl font-extrabold text-slate-900 m-0 tracking-tight"
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                    }}
-                  >
-                    <span className="text-amber-500">⚡ Saarthi Express</span> — Quick Services
-                  </h2>
-                  {isFetching && (
-                    <span className="text-xs text-amber-500 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                      <span className="sx-pulse-dot" /> Updating…
-                    </span>
-                  )}
-                </div>
-                <Link
-                  href="/services"
-                  className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline self-start sm:self-auto"
-                >
-                  View All Services →
-                </Link>
-              </div>
-
-              {/* Progress Indicator when background fetching in progress */}
-              <div
-                style={{
-                  height: 2,
-                  width: '100%',
-                  borderRadius: 1,
-                  backgroundColor: isFetching ? 'transparent' : 'transparent',
-                  marginBottom: 16,
-                  overflow: 'hidden',
-                }}
-              >
-                {isFetching && <div className="sx-top-progress" />}
-              </div>
-
-              {/* Stale-While-Revalidate Cards Rendering (Never goes blank white) */}
-              {isInitialLoading && displayedServices.length === 0 ? (
-                // Only on initial mount if zero data is cached
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full sx-grid"
+          <div className="w-full">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2
+                  className="text-lg sm:text-xl font-extrabold text-slate-900 m-0 tracking-tight"
                   style={{
-                    minHeight: 500,
-                  }}
-                >
-                  {Array.from({ length: 6 }).map((_, i) => (
-                    <ServiceCardSkeleton key={i} />
-                  ))}
-                </div>
-              ) : displayedServices.length === 0 ? (
-                // No Results Fallback
-                <div
-                  style={{
-                    textAlign: 'center',
-                    padding: '60px 24px',
-                    backgroundColor: 'var(--color-surface-1)',
-                    border: '1px solid var(--color-hairline-soft)',
-                    borderRadius: 'var(--radius-xl)',
-                    minHeight: 340,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <span style={{ fontSize: 44, display: 'block', marginBottom: 14 }}>⚡</span>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 8 }}>
-                    No express services match your filter
-                  </h3>
-                  <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 20 }}>
-                    Try searching for another keyword or ask us directly for custom 4-hour delivery.
-                  </p>
-                  <a
-                    href="https://wa.me/918595025753"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '10px 24px',
-                      borderRadius: 'var(--radius-pill)',
-                      background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-                      color: '#fff',
-                      fontWeight: 700,
-                      fontSize: 13,
-                      textDecoration: 'none',
-                      boxShadow: '0 4px 14px rgba(255,122,61,0.35)',
-                    }}
-                  >
-                    📱 WhatsApp Us
-                  </a>
-                </div>
-              ) : (
-                // Smoothly displayed cards: previous data stays visible during pagination/filtering
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full sx-grid"
-                  style={{
-                    minHeight: 500,
-                    opacity: isFetching ? 0.78 : 1,
-                    transition: 'opacity 0.2s ease',
-                  }}
-                >
-                  {displayedServices.map((svc) => (
-                    <div key={svc.id} className="sx-card-wrapper w-full">
-                      <XServiceCard svc={svc} onEnquire={handleEnquire} />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* ── Enhanced Pagination Bar ── */}
-              {totalPages > 1 && (
-                <div
-                  className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/80 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
-                >
-                  <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', margin: 0, fontWeight: 500 }}>
-                    Showing <strong style={{ color: 'var(--color-ink)' }}>{startIndex + 1}</strong> –{' '}
-                    <strong style={{ color: 'var(--color-ink)' }}>{endIndex}</strong> of{' '}
-                    <strong style={{ color: '#f59e0b' }}>{totalItems}</strong> express services
-                  </p>
-
-                  <div className="flex items-center justify-center flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      disabled={currentPage <= 1}
-                      onClick={() => handlePageChange(currentPage - 1)}
-                      style={{
-                        padding: '6px 14px',
-                        borderRadius: 'var(--radius-sm)',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        border: '1px solid var(--color-hairline)',
-                        backgroundColor: currentPage <= 1 ? 'var(--color-surface-2)' : 'var(--color-surface-1)',
-                        color: currentPage <= 1 ? 'var(--color-ink-muted)' : 'var(--color-ink)',
-                        cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
-                        opacity: currentPage <= 1 ? 0.5 : 1,
-                        transition: 'all 0.15s',
-                      }}
-                    >
-                      ← Prev
-                    </button>
-
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
-                      // Compact pagination logic if more than 6 pages
-                      if (totalPages > 6) {
-                        if (p !== 1 && p !== totalPages && Math.abs(p - currentPage) > 1) {
-                          if (p === 2 || p === totalPages - 1) {
-                            return (
-                              <span key={p} style={{ padding: '0 4px', color: 'var(--color-ink-muted)', fontSize: 12 }}>
-                                …
-                              </span>
-                            )
-                          }
-                          return null
-                        }
-                      }
-
-                      const isActive = p === currentPage
-                      return (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => handlePageChange(p)}
-                          style={{
-                            width: 32,
-                            height: 32,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            borderRadius: 'var(--radius-sm)',
-                            fontSize: 12,
-                            fontWeight: 700,
-                            cursor: 'pointer',
-                            border: isActive ? 'none' : '1px solid var(--color-hairline)',
-                            background: isActive
-                              ? 'linear-gradient(135deg, #ff7a3d, #f59e0b)'
-                              : 'var(--color-surface-1)',
-                            color: isActive ? '#fff' : 'var(--color-ink)',
-                            boxShadow: isActive ? '0 2px 8px rgba(255,122,61,0.3)' : 'none',
-                            transition: 'all 0.15s',
-                          }}
-                        >
-                          {p}
-                        </button>
-                      )
-                    })}
-
-                    <button
-                      type="button"
-                      disabled={currentPage >= totalPages}
-                      onClick={() => handlePageChange(currentPage + 1)}
-                      style={{
-                        padding: '6px 14px',
-                        borderRadius: 'var(--radius-sm)',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        border: '1px solid var(--color-hairline)',
-                        backgroundColor: currentPage >= totalPages ? 'var(--color-surface-2)' : 'var(--color-surface-1)',
-                        color: currentPage >= totalPages ? 'var(--color-ink-muted)' : 'var(--color-ink)',
-                        cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
-                        opacity: currentPage >= totalPages ? 0.5 : 1,
-                        transition: 'all 0.15s',
-                      }}
-                    >
-                      Next →
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Why Saarthi Express Section (Mobile & Tablet) */}
-              <div className="xl:hidden mt-8 w-full bg-slate-50 border border-slate-200/80 rounded-xl p-4 sm:p-5">
-                <p className="text-sm font-extrabold text-amber-600 mb-3.5 flex items-center gap-1.5 font-sans">
-                  <span>⚡</span> Why Saarthi Express?
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {WHY_REASONS.map((r) => (
-                    <div key={r.title} className="flex items-start gap-3 bg-white p-3 rounded-lg border border-slate-200/60 shadow-2xs">
-                      <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0 border border-teal-200">
-                        {r.icon}
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-slate-900 mb-0.5">{r.title}</p>
-                        <p className="text-[11px] text-slate-500 leading-snug">{r.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 pt-3 border-t border-slate-200/70">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenChat()}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 shadow-sm border-0 cursor-pointer transition-transform hover:scale-[1.02]"
-                  >
-                    💬 Talk to Saarthi (AI)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Why Saarthi Xpress Sidebar (Desktop only) */}
-            <div className="hidden xl:block w-[240px] shrink-0 sticky top-28 sx-sidebar">
-              <div
-                style={{
-                  backgroundColor: 'var(--color-surface-1)',
-                  border: '1px solid rgba(255,122,61,0.2)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: 20,
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: 13,
-                    fontWeight: 800,
-                    color: '#f59e0b',
-                    marginBottom: 16,
                     fontFamily: 'var(--font-display)',
                   }}
                 >
-                  Why Saarthi Express?
+                  <span className="text-amber-500">⚡ Saarthi Express</span> — Quick Services
+                </h2>
+                {isFetching && (
+                  <span className="text-xs text-amber-500 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                    <span className="sx-pulse-dot" /> Updating…
+                  </span>
+                )}
+              </div>
+              <Link
+                href="/services"
+                className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline self-start sm:self-auto"
+              >
+                View All Services →
+              </Link>
+            </div>
+
+            {/* Progress Indicator when background fetching in progress */}
+            <div
+              style={{
+                height: 2,
+                width: '100%',
+                borderRadius: 1,
+                backgroundColor: isFetching ? 'transparent' : 'transparent',
+                marginBottom: 16,
+                overflow: 'hidden',
+              }}
+            >
+              {isFetching && <div className="sx-top-progress" />}
+            </div>
+
+            {/* Stale-While-Revalidate Cards Rendering (Never goes blank white) */}
+            {isInitialLoading && displayedServices.length === 0 ? (
+              // Only on initial mount if zero data is cached
+              <div
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full sx-grid"
+                style={{
+                  minHeight: 500,
+                }}
+              >
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <ServiceCardSkeleton key={i} />
+                ))}
+              </div>
+            ) : displayedServices.length === 0 ? (
+              // No Results Fallback
+              <div
+                style={{
+                  textAlign: 'center',
+                  padding: '60px 24px',
+                  backgroundColor: 'var(--color-surface-1)',
+                  border: '1px solid var(--color-hairline-soft)',
+                  borderRadius: 'var(--radius-xl)',
+                  minHeight: 340,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <span style={{ fontSize: 44, display: 'block', marginBottom: 14 }}>⚡</span>
+                <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 8 }}>
+                  No express services match your filter
+                </h3>
+                <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginBottom: 20 }}>
+                  Try searching for another keyword or ask us directly for custom 4-hour delivery.
                 </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  {WHY_REASONS.map((r) => (
-                    <div key={r.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }} className="sx-why-item">
-                      <div
+                <a
+                  href="https://wa.me/918595025753"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '10px 24px',
+                    borderRadius: 'var(--radius-pill)',
+                    background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: 13,
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 14px rgba(255,122,61,0.35)',
+                  }}
+                >
+                  📱 WhatsApp Us
+                </a>
+              </div>
+            ) : (
+              // Smoothly displayed cards: 3 equal-width columns on desktop, 2 on tablet, 1 on mobile
+              <div
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full sx-grid"
+                style={{
+                  minHeight: 500,
+                  opacity: isFetching ? 0.78 : 1,
+                  transition: 'opacity 0.2s ease',
+                }}
+              >
+                {displayedServices.map((svc) => (
+                  <div key={svc.id} className="sx-card-wrapper w-full">
+                    <XServiceCard svc={svc} onEnquire={handleEnquire} />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ── Enhanced Pagination Bar ── */}
+            {totalPages > 1 && (
+              <div
+                className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/80 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
+              >
+                <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', margin: 0, fontWeight: 500 }}>
+                  Showing <strong style={{ color: 'var(--color-ink)' }}>{startIndex + 1}</strong> –{' '}
+                  <strong style={{ color: 'var(--color-ink)' }}>{endIndex}</strong> of{' '}
+                  <strong style={{ color: '#f59e0b' }}>{totalItems}</strong> express services
+                </p>
+
+                <div className="flex items-center justify-center flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    disabled={currentPage <= 1}
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    style={{
+                      padding: '6px 14px',
+                      borderRadius: 'var(--radius-sm)',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      border: '1px solid var(--color-hairline)',
+                      backgroundColor: currentPage <= 1 ? 'var(--color-surface-2)' : 'var(--color-surface-1)',
+                      color: currentPage <= 1 ? 'var(--color-ink-muted)' : 'var(--color-ink)',
+                      cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
+                      opacity: currentPage <= 1 ? 0.5 : 1,
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    ← Prev
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+                    // Compact pagination logic if more than 6 pages
+                    if (totalPages > 6) {
+                      if (p !== 1 && p !== totalPages && Math.abs(p - currentPage) > 1) {
+                        if (p === 2 || p === totalPages - 1) {
+                          return (
+                            <span key={p} style={{ padding: '0 4px', color: 'var(--color-ink-muted)', fontSize: 12 }}>
+                              …
+                            </span>
+                          )
+                        }
+                        return null
+                      }
+                    }
+
+                    const isActive = p === currentPage
+                    return (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => handlePageChange(p)}
                         style={{
                           width: 32,
                           height: 32,
-                          borderRadius: 8,
-                          background: 'rgba(14, 158, 131, 0.12)',
-                          color: '#0E9E83',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: 16,
-                          flexShrink: 0,
-                          border: '1px solid rgba(14, 158, 131, 0.3)',
+                          borderRadius: 'var(--radius-sm)',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          border: isActive ? 'none' : '1px solid var(--color-hairline)',
+                          background: isActive
+                            ? 'linear-gradient(135deg, #ff7a3d, #f59e0b)'
+                            : 'var(--color-surface-1)',
+                          color: isActive ? '#fff' : 'var(--color-ink)',
+                          boxShadow: isActive ? '0 2px 8px rgba(255,122,61,0.3)' : 'none',
+                          transition: 'all 0.15s',
                         }}
-                        className="sx-why-icon"
                       >
-                        {r.icon}
-                      </div>
-                      <div>
-                        <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 2 }}>
-                          {r.title}
-                        </p>
-                        <p style={{ fontSize: 11, color: 'var(--color-ink-muted)', lineHeight: 1.4 }}>{r.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div
-                  style={{
-                    marginTop: 24,
-                    paddingTop: 20,
-                    borderTop: '1px solid var(--color-hairline-soft)',
-                  }}
-                >
+                        {p}
+                      </button>
+                    )
+                  })}
+
                   <button
                     type="button"
-                    onClick={() => handleOpenChat()}
+                    disabled={currentPage >= totalPages}
+                    onClick={() => handlePageChange(currentPage + 1)}
                     style={{
-                      display: 'block',
-                      width: '100%',
-                      textAlign: 'center',
-                      padding: '11px 16px',
-                      borderRadius: 'var(--radius-pill)',
-                      background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-                      color: '#fff',
-                      fontWeight: 700,
+                      padding: '6px 14px',
+                      borderRadius: 'var(--radius-sm)',
                       fontSize: 12,
-                      border: 'none',
-                      cursor: 'pointer',
-                      transition: 'box-shadow 0.2s, transform 0.2s',
-                      boxShadow: '0 4px 14px rgba(255,122,61,0.35)',
+                      fontWeight: 600,
+                      border: '1px solid var(--color-hairline)',
+                      backgroundColor: currentPage >= totalPages ? 'var(--color-surface-2)' : 'var(--color-surface-1)',
+                      color: currentPage >= totalPages ? 'var(--color-ink-muted)' : 'var(--color-ink)',
+                      cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
+                      opacity: currentPage >= totalPages ? 0.5 : 1,
+                      transition: 'all 0.15s',
                     }}
-                    className="sx-talk-btn"
                   >
-                    💬 Talk to Saarthi (AI)
+                    Next →
                   </button>
                 </div>
+              </div>
+            )}
+
+            {/* Why Saarthi Express Section (Balanced, full-width below pagination) */}
+            <div className="mt-10 w-full bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                    <span className="text-amber-500">⚡</span> Why Choose Saarthi Express?
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1 mb-0">
+                    Guaranteed turnaround, expert specialists, and strict quality assurance on every order.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleOpenChat()}
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 shadow-md border-0 cursor-pointer transition-transform hover:scale-[1.02] shrink-0"
+                >
+                  💬 Talk to Saarthi (AI)
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {WHY_REASONS.map((r) => (
+                  <div key={r.title} className="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-slate-200/70 shadow-2xs">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg shrink-0 border border-teal-200">
+                      {r.icon}
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-900 mb-1">{r.title}</p>
+                      <p className="text-[11px] text-slate-500 leading-relaxed mb-0">{r.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
