@@ -112,13 +112,14 @@ const XServiceCard = memo(function XServiceCard({
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
               color: '#f59e0b',
+              flexShrink: 0,
             }}
           >
             {svc.category}
           </span>
           {svc.price_min && (
-            <span style={{ fontSize: 12, fontWeight: 800, color: '#0E9E83' }}>
-              ₹{svc.price_min.toLocaleString('en-IN')}
+            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#0E9E83', whiteSpace: 'nowrap' }}>
+              ₹{svc.price_min.toLocaleString('en-IN')}{svc.price_max ? ` - ₹${svc.price_max.toLocaleString('en-IN')}` : ''}
             </span>
           )}
         </div>
@@ -312,7 +313,14 @@ function EnquiryModal({ svc, onClose }: { svc: XService; onClose: () => void }) 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div>
                 <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)' }}>⚡ Quick Request</h3>
-                <p style={{ fontSize: 11, color: '#f59e0b', marginTop: 2 }}>{svc.title}</p>
+                <p style={{ fontSize: 11, color: '#f59e0b', marginTop: 2 }}>
+                  {svc.title}
+                  {svc.price_min && (
+                    <span style={{ marginLeft: 6, color: '#0E9E83', fontWeight: 700 }}>
+                      (₹{svc.price_min.toLocaleString('en-IN')}{svc.price_max ? ` - ₹${svc.price_max.toLocaleString('en-IN')}` : ''})
+                    </span>
+                  )}
+                </p>
               </div>
               <button
                 onClick={onClose}
