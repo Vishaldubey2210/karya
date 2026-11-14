@@ -235,7 +235,8 @@ html {
   background-color: #ffffff !important;
   color: #0f172a !important;
   overflow-x: hidden;
-  max-width: 100vw;
+  max-width: 100%;
+  width: 100%;
 }
 
 body {
@@ -247,7 +248,8 @@ body {
   color: #0f172a !important;
   background-color: #ffffff !important;
   overflow-x: hidden;
-  max-width: 100vw;
+  max-width: 100%;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -1607,4 +1609,22 @@ body {
 /* High-contrast CTA override */
 .cta-dark-card h1, .cta-dark-card h2, .cta-dark-card h3, .cta-dark-card h4, .cta-dark-card h5, .cta-dark-card h6 {
   color: #ffffff !important;
+}
+
+/* Navigation bar links clean state (ensures transparent background & no blue highlight rings) */
+.desktop-nav-link {
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.desktop-nav-link:hover {
+  background-color: #f8fafc !important;
+}
+.desktop-nav-link:focus,
+.desktop-nav-link:focus-visible,
+.desktop-nav-link:active {
+  outline: none !important;
+  box-shadow: none !important;
 }

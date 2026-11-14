@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import PortfolioLiveDemoModal from './PortfolioLiveDemoModal'
 
 interface CaseStudy {
   id: string
@@ -119,6 +120,7 @@ const CASE_STUDIES: CaseStudy[] = [
 
 export default function PortfolioCaseStudies() {
   const [activeTab, setActiveTab] = useState<string>('all')
+  const [activeDemoStudy, setActiveDemoStudy] = useState<CaseStudy | null>(null)
 
   const filteredStudies =
     activeTab === 'all'
@@ -140,10 +142,15 @@ export default function PortfolioCaseStudies() {
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── Centered Header ("Beech me") ───────────────────── */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
-            Real Work &amp; Transparent Solutions
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
+              Real Work &amp; Transparent Solutions
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-3.5 py-1.5 rounded-full shadow-2xs">
+              💼 View Our Portfolio &amp; Live Demos
+            </span>
+          </div>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
             style={{ color: '#0f172a' }}
@@ -329,14 +336,14 @@ export default function PortfolioCaseStudies() {
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
                     </a>
-                    <a
-                      href={study.isExternal ? study.link : 'https://www.karyasaarthi.net/'}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setActiveDemoStudy(study)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm border border-emerald-500 shadow-xs hover:shadow-md transition-all cursor-pointer"
                     >
+                      <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                       <span>Live Demo &rarr;</span>
-                    </a>
+                    </button>
                   </div>
 
                   <span className="text-[11px] sm:text-xs font-bold text-[#0B2545]">
@@ -349,16 +356,22 @@ export default function PortfolioCaseStudies() {
         </div>
 
         {/* ── Bottom Centered Call to Action ──────────────────── */}
-        <div className="mt-14 text-center">
+        <div className="mt-14 text-center px-2">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white border-2 border-[#0B2545] text-[#0B2545] font-bold text-sm shadow-xs hover:shadow-md hover:bg-[#0B2545] hover:text-white transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 max-w-full px-4 sm:px-6 py-3 rounded-2xl bg-white border-2 border-[#0B2545] text-[#0B2545] font-bold text-xs sm:text-sm shadow-xs hover:shadow-md hover:bg-[#0B2545] hover:text-white transition-all cursor-pointer text-center leading-snug"
           >
             <span>Have a specific project or thesis requirement? Request an Estimate</span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
+
+      {/* ── Interactive Live Demo Modal for Projects ── */}
+      <PortfolioLiveDemoModal
+        study={activeDemoStudy}
+        onClose={() => setActiveDemoStudy(null)}
+      />
     </section>
   )
 }

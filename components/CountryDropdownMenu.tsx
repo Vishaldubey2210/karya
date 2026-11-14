@@ -121,7 +121,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer border shadow-2xs ${
+        className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-md text-[10.5px] sm:text-[11px] font-medium transition-all cursor-pointer border shadow-2xs ${
           isOpen
             ? 'bg-slate-800 border-teal-400 text-white shadow-teal-500/20'
             : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700/80 hover:border-teal-400/50 text-slate-200'
@@ -134,13 +134,16 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
         <span className="text-xs">🌐</span>
         <span className="font-semibold text-white tracking-tight flex items-center gap-1">
           <span>{activeCountry.flag}</span>
-          <span>{activeCountry.name}</span>
+          <span className="max-w-[70px] xs:max-w-[100px] sm:max-w-none truncate">{activeCountry.name}</span>
         </span>
-        <span className="text-amber-300 font-mono text-[10.5px] font-bold">
+        <span className="text-amber-300 font-mono text-[10px] sm:text-[10.5px] font-bold">
           ({currencySymbol.trim()} {currencyCode})
         </span>
-        <span className="text-[10px] text-teal-400 font-bold ml-0.5">
+        <span className="hidden sm:inline text-[10px] text-teal-400 font-bold ml-0.5">
           195 Countries ▾
+        </span>
+        <span className="sm:hidden text-[10px] text-teal-400 font-bold">
+          ▾
         </span>
       </button>
 

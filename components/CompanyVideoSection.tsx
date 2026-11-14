@@ -71,10 +71,10 @@ export default function CompanyVideoSection() {
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
-            How We Deliver &amp; Teach
+            Academic • Tech • Digital • Business
           </span>
           <h2
             className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
@@ -90,21 +90,21 @@ export default function CompanyVideoSection() {
           </p>
         </div>
 
-        {/* Clean Apple / macOS Browser Window Frame */}
-        <div className="relative w-full mx-auto">
+        {/* Clean, Centered Browser Window Frame (Framed Container) */}
+        <div className="relative w-full max-w-5xl lg:max-w-6xl mx-auto px-2 sm:px-4">
           {/* Subtle backdrop ambient glow */}
           <div
             aria-hidden="true"
-            className="absolute -inset-1 bg-gradient-to-r from-teal-500/20 via-amber-400/15 to-teal-500/20 rounded-3xl blur-xl opacity-70 pointer-events-none -z-10"
+            className="absolute -inset-1 bg-gradient-to-r from-teal-500/15 via-amber-400/10 to-teal-500/15 rounded-3xl blur-xl opacity-60 pointer-events-none -z-10"
           />
 
-          <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden transition-all duration-300">
+          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xl overflow-hidden transition-all duration-300">
             {/* macOS Chrome Header Bar with Traffic Lights */}
-            <div className="flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3.5 bg-slate-100/90 border-b border-slate-200 gap-2">
+            <div className="flex items-center justify-between px-3 sm:px-5 py-2.5 sm:py-3 bg-slate-100/90 border-b border-slate-200 gap-2">
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] inline-block shadow-xs cursor-pointer shrink-0" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e] inline-block shadow-xs cursor-pointer shrink-0" />
-                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f] inline-block shadow-xs cursor-pointer shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] inline-block shadow-2xs cursor-pointer shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e] inline-block shadow-2xs cursor-pointer shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f] inline-block shadow-2xs cursor-pointer shrink-0" />
                 <div className="hidden sm:flex items-center gap-1.5 ml-2.5 px-3 py-1 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 font-mono w-64 truncate">
                   <span className="text-emerald-600 text-xs">🔒</span>
                   <span>https://karyasaarthi.com/workflow</span>
@@ -130,8 +130,8 @@ export default function CompanyVideoSection() {
               </div>
             </div>
 
-            {/* Video Container (Edge-to-edge inside macOS frame) */}
-            <div className="relative aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/8] bg-slate-950 flex items-center justify-center group overflow-hidden w-full">
+            {/* Video Container (Aspect 16:9, clean framed video) */}
+            <div className="relative aspect-video bg-slate-950 flex items-center justify-center group overflow-hidden w-full">
               <video
                 ref={videoRef}
                 src="/images/karyasaarthi_v2.mp4"

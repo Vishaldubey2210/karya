@@ -40629,5 +40629,40 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Standard operating procedures (SOPs) for municipal sanitation worker health and safety"
     ],
     "featuredImage": null
+  },
+  // Official Verified Service #1210: Motion Graphics & Animation
+  {
+    "id": "ks-motion-graphics-animation",
+    "title": "Motion Graphics & Animation",
+    "slug": "motion-graphics-animation",
+    "category": "marketing",
+    "categoryLabel": "Marketing & Digital Services",
+    "shortDescription": "Bring your ideas to life with stunning 2D/3D animations, explainer videos, logo animations, and high-converting social media visuals. Perfect for elevating your brand's digital presence.",
+    "audiences": [
+      "all",
+      "students",
+      "professionals",
+      "businesses"
+    ],
+    "deliveryDays": "4d",
+    "deliveryDaysNum": 4,
+    "priceStarting": "₹3,000",
+    "priceRange": "₹3,000 - ₹40,000",
+    "priceINR_Min": 3000,
+    "priceINR_Max": 40000,
+    "priceUSD": 36,
+    "isFeatured": false,
+    "rating": 4.9,
+    "totalOrders": 87,
+    "icon": "🎬",
+    "gradient": "from-navy via-slate-900 to-rose-950",
+    "coverTag": "MOTION GRAPHICS & ANIMATION",
+    "deliverables": [
+      "High-quality 2D or 3D animated visuals tailored to your brand",
+      "Explainer videos and logo animation sequences",
+      "Social media-ready assets optimized for engagement",
+      "Full-source files and revision support for campaign delivery"
+    ],
+    "featuredImage": null
   }
 ];
