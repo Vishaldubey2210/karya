@@ -93,7 +93,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/generative-ai-content-creation.jpg",
+    "imageUrl": "/images/services/generative-ai-content-creation.jpg"
   },
   {
     "id": "ks-large-language-model-llm-fine-tuning",
@@ -127,7 +128,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Accuracy evaluation benchmark",
       "REST API wrapper & documentation"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/large-language-model-llm-fine-tuning.jpg",
+    "imageUrl": "/images/services/large-language-model-llm-fine-tuning.jpg"
   },
   {
     "id": "ks-ai-powered-automation-workflow",
@@ -161,7 +163,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-automation-workflow.jpg",
+    "imageUrl": "/images/services/ai-powered-automation-workflow.jpg"
   },
   {
     "id": "ks-machine-learning-model-development",
@@ -195,7 +198,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/machine-learning-model-development.jpg",
+    "imageUrl": "/images/services/machine-learning-model-development.jpg"
   },
   {
     "id": "ks-deep-learning-neural-networks",
@@ -229,7 +233,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/deep-learning-neural-networks.jpg",
+    "imageUrl": "/images/services/deep-learning-neural-networks.jpg"
   },
   {
     "id": "ks-natural-language-processing-nlp-projects",
@@ -263,7 +268,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/natural-language-processing-nlp-projects.jpg",
+    "imageUrl": "/images/services/natural-language-processing-nlp-projects.jpg"
   },
   {
     "id": "ks-computer-vision-image-recognition",
@@ -297,8 +303,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": "/images/services/computer-vision.svg",
-    "imageUrl": "/images/services/computer-vision.svg"
+    "featuredImage": "/images/services/computer-vision-image-recognition.jpg",
+    "imageUrl": "/images/services/computer-vision-image-recognition.jpg"
   },
   {
     "id": "ks-ai-powered-data-analytics-insights",
@@ -332,7 +338,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-data-analytics-insights.jpg",
+    "imageUrl": "/images/services/ai-powered-data-analytics-insights.jpg"
   },
   {
     "id": "ks-reinforcement-learning-projects",
@@ -366,7 +373,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/reinforcement-learning-projects.jpg",
+    "imageUrl": "/images/services/reinforcement-learning-projects.jpg"
   },
   {
     "id": "ks-ai-agents-autonomous-systems",
@@ -400,8 +408,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": "/images/services/ai-agents.svg",
-    "imageUrl": "/images/services/ai-agents.svg"
+    "featuredImage": "/images/services/ai-agents-autonomous-systems.jpg",
+    "imageUrl": "/images/services/ai-agents-autonomous-systems.jpg"
   },
   {
     "id": "ks-prompt-engineering-services",
@@ -435,7 +443,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/prompt-engineering-services.jpg",
+    "imageUrl": "/images/services/prompt-engineering-services.jpg"
   },
   {
     "id": "ks-ai-content-moderation-systems",
@@ -469,7 +478,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-content-moderation-systems.jpg",
+    "imageUrl": "/images/services/ai-content-moderation-systems.jpg"
   },
   {
     "id": "ks-ai-powered-recommendation-engines",
@@ -503,7 +513,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-recommendation-engines.jpg",
+    "imageUrl": "/images/services/ai-powered-recommendation-engines.jpg"
   },
   {
     "id": "ks-ai-driven-sentiment-analysis",
@@ -537,7 +548,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-driven-sentiment-analysis.jpg",
+    "imageUrl": "/images/services/ai-driven-sentiment-analysis.jpg"
   },
   {
     "id": "ks-predictive-analytics-with-ai",
@@ -571,7 +583,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/predictive-analytics-with-ai.jpg",
+    "imageUrl": "/images/services/predictive-analytics-with-ai.jpg"
   },
   {
     "id": "ks-time-series-forecasting-with-ai",
@@ -605,7 +618,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/time-series-forecasting-with-ai.jpg",
+    "imageUrl": "/images/services/time-series-forecasting-with-ai.jpg"
   },
   {
     "id": "ks-anomaly-detection-systems",
@@ -639,7 +653,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/anomaly-detection-systems.jpg",
+    "imageUrl": "/images/services/anomaly-detection-systems.jpg"
   },
   {
     "id": "ks-ai-powered-fraud-detection",
@@ -673,7 +688,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-fraud-detection.jpg",
+    "imageUrl": "/images/services/ai-powered-fraud-detection.jpg"
   },
   {
     "id": "ks-ai-driven-customer-support-bots",
@@ -707,7 +723,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-driven-customer-support-bots.jpg",
+    "imageUrl": "/images/services/ai-driven-customer-support-bots.jpg"
   },
   {
     "id": "ks-ai-powered-resume-screening-systems",
@@ -741,7 +758,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-resume-screening-systems.jpg",
+    "imageUrl": "/images/services/ai-powered-resume-screening-systems.jpg"
   },
   {
     "id": "ks-ai-powered-medical-diagnosis-support",
@@ -775,8 +793,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": "/images/services/medical-ai.svg",
-    "imageUrl": "/images/services/medical-ai.svg"
+    "featuredImage": "/images/services/ai-powered-medical-diagnosis-support.jpg",
+    "imageUrl": "/images/services/ai-powered-medical-diagnosis-support.jpg"
   },
   {
     "id": "ks-ai-driven-drug-discovery-support",
@@ -810,8 +828,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": "/images/services/drug-discovery.svg",
-    "imageUrl": "/images/services/drug-discovery.svg"
+    "featuredImage": "/images/services/ai-driven-drug-discovery-support.jpg",
+    "imageUrl": "/images/services/ai-driven-drug-discovery-support.jpg"
   },
   {
     "id": "ks-ai-powered-legal-document-analysis",
@@ -845,7 +863,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-legal-document-analysis.jpg",
+    "imageUrl": "/images/services/ai-powered-legal-document-analysis.jpg"
   },
   {
     "id": "ks-ai-powered-financial-trading-bots",
@@ -879,8 +898,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intent classification dataset",
       "Admin conversation log console"
     ],
-    "featuredImage": "/images/services/trading-bots.svg",
-    "imageUrl": "/images/services/trading-bots.svg"
+    "featuredImage": "/images/services/ai-powered-financial-trading-bots.jpg",
+    "imageUrl": "/images/services/ai-powered-financial-trading-bots.jpg"
   },
   {
     "id": "ks-ai-powered-portfolio-management",
@@ -914,7 +933,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-portfolio-management.jpg",
+    "imageUrl": "/images/services/ai-powered-portfolio-management.jpg"
   },
   {
     "id": "ks-ai-powered-supply-chain-optimization",
@@ -948,7 +968,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-supply-chain-optimization.jpg",
+    "imageUrl": "/images/services/ai-powered-supply-chain-optimization.jpg"
   },
   {
     "id": "ks-ai-powered-logistics-route-optimization",
@@ -982,7 +1003,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-logistics-route-optimization.jpg",
+    "imageUrl": "/images/services/ai-powered-logistics-route-optimization.jpg"
   },
   {
     "id": "ks-ai-powered-inventory-management",
@@ -1016,7 +1038,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-inventory-management.jpg",
+    "imageUrl": "/images/services/ai-powered-inventory-management.jpg"
   },
   {
     "id": "ks-ai-powered-demand-forecasting",
@@ -1050,7 +1073,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-demand-forecasting.jpg",
+    "imageUrl": "/images/services/ai-powered-demand-forecasting.jpg"
   },
   {
     "id": "ks-ai-powered-pricing-optimization",
@@ -1084,7 +1108,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-pricing-optimization.jpg",
+    "imageUrl": "/images/services/ai-powered-pricing-optimization.jpg"
   },
   {
     "id": "ks-ai-powered-dynamic-pricing-models",
@@ -1118,7 +1143,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-dynamic-pricing-models.jpg",
+    "imageUrl": "/images/services/ai-powered-dynamic-pricing-models.jpg"
   },
   {
     "id": "ks-ai-powered-customer-segmentation",
@@ -1152,7 +1178,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-customer-segmentation.jpg",
+    "imageUrl": "/images/services/ai-powered-customer-segmentation.jpg"
   },
   {
     "id": "ks-ai-powered-churn-prediction",
@@ -1186,7 +1213,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-churn-prediction.jpg",
+    "imageUrl": "/images/services/ai-powered-churn-prediction.jpg"
   },
   {
     "id": "ks-ai-powered-lead-scoring",
@@ -1220,7 +1248,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-lead-scoring.jpg",
+    "imageUrl": "/images/services/ai-powered-lead-scoring.jpg"
   },
   {
     "id": "ks-ai-powered-sales-forecasting",
@@ -1254,7 +1283,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-sales-forecasting.jpg",
+    "imageUrl": "/images/services/ai-powered-sales-forecasting.jpg"
   },
   {
     "id": "ks-ai-powered-marketing-attribution",
@@ -1288,7 +1318,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-marketing-attribution.jpg",
+    "imageUrl": "/images/services/ai-powered-marketing-attribution.jpg"
   },
   {
     "id": "ks-ai-powered-ad-targeting-optimization",
@@ -1322,7 +1353,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-ad-targeting-optimization.jpg",
+    "imageUrl": "/images/services/ai-powered-ad-targeting-optimization.jpg"
   },
   {
     "id": "ks-ai-powered-social-media-analytics",
@@ -1356,7 +1388,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-social-media-analytics.jpg",
+    "imageUrl": "/images/services/ai-powered-social-media-analytics.jpg"
   },
   {
     "id": "ks-ai-powered-content-personalization",
@@ -1390,7 +1423,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-content-personalization.jpg",
+    "imageUrl": "/images/services/ai-powered-content-personalization.jpg"
   },
   {
     "id": "ks-ai-powered-email-marketing-automation",
@@ -1424,7 +1458,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-email-marketing-automation.jpg",
+    "imageUrl": "/images/services/ai-powered-email-marketing-automation.jpg"
   },
   {
     "id": "ks-ai-powered-voice-assistants-development",
@@ -1458,7 +1493,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-voice-assistants-development.jpg",
+    "imageUrl": "/images/services/ai-powered-voice-assistants-development.jpg"
   },
   {
     "id": "ks-ai-powered-speech-to-text-systems",
@@ -1492,7 +1528,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-speech-to-text-systems.jpg",
+    "imageUrl": "/images/services/ai-powered-speech-to-text-systems.jpg"
   },
   {
     "id": "ks-ai-powered-text-to-speech-systems",
@@ -1526,7 +1563,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-text-to-speech-systems.jpg",
+    "imageUrl": "/images/services/ai-powered-text-to-speech-systems.jpg"
   },
   {
     "id": "ks-ai-powered-image-generation-dall-e-stable-diffusion",
@@ -1560,7 +1598,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-image-generation-dall-e-stable-diffusion.jpg",
+    "imageUrl": "/images/services/ai-powered-image-generation-dall-e-stable-diffusion.jpg"
   },
   {
     "id": "ks-ai-powered-video-generation-editing",
@@ -1594,7 +1633,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-video-generation-editing.jpg",
+    "imageUrl": "/images/services/ai-powered-video-generation-editing.jpg"
   },
   {
     "id": "ks-ai-powered-music-generation",
@@ -1628,7 +1668,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-music-generation.jpg",
+    "imageUrl": "/images/services/ai-powered-music-generation.jpg"
   },
   {
     "id": "ks-ai-powered-code-generation-review",
@@ -1662,7 +1703,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-code-generation-review.jpg",
+    "imageUrl": "/images/services/ai-powered-code-generation-review.jpg"
   },
   {
     "id": "ks-ai-powered-testing-qa-automation",
@@ -1696,7 +1738,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-testing-qa-automation.jpg",
+    "imageUrl": "/images/services/ai-powered-testing-qa-automation.jpg"
   },
   {
     "id": "ks-ai-powered-devops-automation",
@@ -1730,7 +1773,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": null
+    "featuredImage": "/images/services/ai-powered-devops-automation.jpg",
+    "imageUrl": "/images/services/ai-powered-devops-automation.jpg"
   },
   {
     "id": "ks-explainable-ai-xai-projects",
