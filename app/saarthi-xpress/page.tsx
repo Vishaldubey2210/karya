@@ -235,7 +235,7 @@ const XServiceCard = memo(function XServiceCard({
             onClick={() => onEnquire(svc)}
             className="w-full py-2.5 px-4 rounded-xl bg-[#ff7a3d] hover:bg-[#f0611e] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
           >
-            <span>Book Now</span>
+            <span>Get Started</span>
             <span className="font-extrabold transition-transform group-hover:translate-x-1">→</span>
           </button>
         </div>

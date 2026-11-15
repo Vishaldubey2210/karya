@@ -408,7 +408,7 @@ export default function Footer() {
         </div>
 
         {/* Apple-style "More ways to connect" Section */}
-        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-700 font-normal">
+        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-700 font-normal pl-0 sm:pl-14 lg:pl-0">
           More ways to connect:{' '}
           <a href="tel:+918595025753" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
             Call +91-8595025753
