@@ -36,108 +36,130 @@ interface ServiceVisual {
   gradient: string
   glowColor: string
   accentPill: string
+  headline: string
 }
 
 function getServiceBannerVisual(svc: XService): ServiceVisual {
   const t = (svc.title || '').toLowerCase()
   const c = (svc.category || '').toLowerCase()
 
-  // 1. Plagiarism & AI Detection / Content Polish
-  if (t.includes('plagiarism') || t.includes('turnitin') || t.includes('humanis') || t.includes('detector') || t.includes('originality')) {
+  // 1. Plagiarism & Turnitin
+  if (t.includes('plagiarism') || t.includes('turnitin') || t.includes('originality')) {
     return {
       icon: '🛡️',
-      gradient: 'from-[#0B1E36] via-[#102A4E] to-[#1E3A5F]',
+      gradient: 'from-[#071322] via-[#0B1E36] to-[#0D384D]',
       glowColor: 'rgba(56, 189, 248, 0.35)',
       accentPill: 'Originality & Audit',
+      headline: '100% Originality & Clean Report',
     }
   }
 
-  // 2. Academic & Research (Thesis, Synopsis, Citation, Dissertation, Proposal, Paper)
+  // 2. AI Detection & Humanisation
+  if (t.includes('humanis') || t.includes('detector') || t.includes('ai content')) {
+    return {
+      icon: '🤖',
+      gradient: 'from-[#081729] via-[#0E2442] to-[#123954]',
+      glowColor: 'rgba(56, 189, 248, 0.35)',
+      accentPill: 'AI Content Polish',
+      headline: 'AI Detection Bypass & Polish',
+    }
+  }
+
+  // 3. Academic & Research (Thesis, Synopsis, Citation, Dissertation, Proposal, Paper)
   if (c.includes('academic') || t.includes('thesis') || t.includes('synopsis') || t.includes('citation') || t.includes('research') || t.includes('dissertation') || t.includes('paper') || t.includes('lab') || t.includes('assignment') || t.includes('literature') || t.includes('bibliography') || t.includes('exam')) {
     return {
       icon: '🎓',
-      gradient: 'from-[#0B1E36] via-[#132E52] to-[#1B436D]',
+      gradient: 'from-[#09182B] via-[#0F2848] to-[#153D66]',
       glowColor: 'rgba(96, 165, 250, 0.35)',
       accentPill: 'Academic & Research',
+      headline: 'Academic Excellence, Delivered Fast',
     }
   }
 
-  // 3. Presentations & Slides (PPT, Viva, Pitch)
+  // 4. Presentations & Slides (PPT, Viva, Pitch)
   if (t.includes('ppt') || t.includes('presentation') || t.includes('slide') || t.includes('pitch') || t.includes('viva') || t.includes('deck')) {
     return {
       icon: '📊',
-      gradient: 'from-[#17202A] via-[#212F3D] to-[#2C3E50]',
+      gradient: 'from-[#121A24] via-[#1A2634] to-[#24374A]',
       glowColor: 'rgba(251, 191, 36, 0.35)',
       accentPill: 'Presentation & Deck',
+      headline: 'Viva Presentation & Corporate PPT',
     }
   }
 
-  // 4. Video, Reels, Motion & Audio
+  // 5. Video, Reels, Motion & Audio
   if (t.includes('video') || t.includes('reel') || t.includes('short') || t.includes('motion') || t.includes('animation') || t.includes('audio') || t.includes('podcast') || t.includes('subtitl') || t.includes('caption')) {
     return {
       icon: '🎬',
-      gradient: 'from-[#1A1A2E] via-[#16213E] to-[#0F3460]',
+      gradient: 'from-[#141528] via-[#182038] to-[#102F54]',
       glowColor: 'rgba(236, 72, 153, 0.35)',
       accentPill: 'Video & Animation',
+      headline: 'Motion Graphics & Video Services',
     }
   }
 
-  // 5. Design, Branding, Logo & Creative
+  // 6. Design, Branding, Logo & Creative
   if (c.includes('design') || t.includes('logo') || t.includes('flyer') || t.includes('poster') || t.includes('infographic') || t.includes('banner') || t.includes('thumbnail') || t.includes('card') || t.includes('retouch') || t.includes('cover') || t.includes('vector')) {
     return {
       icon: '🎨',
-      gradient: 'from-[#1E1B2E] via-[#2A2342] to-[#3B2F5C]',
+      gradient: 'from-[#171424] via-[#221C38] to-[#30264E]',
       glowColor: 'rgba(168, 85, 247, 0.35)',
       accentPill: 'Design & Creative',
+      headline: 'Creative & High-CTR Brand Design',
     }
   }
 
-  // 6. Resume, Career & Professional
+  // 7. Resume, Career & Professional
   if (c.includes('career') || t.includes('resume') || t.includes('cv') || t.includes('ats') || t.includes('cover letter') || t.includes('linkedin') || t.includes('sop') || t.includes('lor') || t.includes('interview') || t.includes('bio') || t.includes('salary')) {
     return {
       icon: '💼',
-      gradient: 'from-[#0B2545] via-[#13315C] to-[#134074]',
+      gradient: 'from-[#081C33] via-[#0E2749] to-[#133A66]',
       glowColor: 'rgba(45, 212, 191, 0.35)',
       accentPill: 'Career & Profile',
+      headline: 'Fast, Professional & ATS-Ready',
     }
   }
 
-  // 7. Tech, Code, Web & Dev
+  // 8. Tech, Code, Web & Dev
   if (c.includes('tech') || t.includes('wordpress') || t.includes('shopify') || t.includes('speed') || t.includes('python') || t.includes('api') || t.includes('html') || t.includes('css') || t.includes('bug') || t.includes('domain') || t.includes('hosting') || t.includes('analytics') || t.includes('ssl') || t.includes('ui')) {
     return {
       icon: '💻',
-      gradient: 'from-[#0A192F] via-[#112240] to-[#233554]',
+      gradient: 'from-[#081528] via-[#0E1E38] to-[#1A2E4C]',
       glowColor: 'rgba(56, 189, 248, 0.35)',
       accentPill: 'Web & Tech Fix',
+      headline: 'Rapid Web, UI & Code Debug',
     }
   }
 
-  // 8. Business, Legal, Strategy & Analysis
+  // 9. Business, Legal, Strategy & Analysis
   if (c.includes('business') || c.includes('legal') || t.includes('business plan') || t.includes('swot') || t.includes('competitor') || t.includes('canvas') || t.includes('nda') || t.includes('policy') || t.includes('contract') || t.includes('persona') || t.includes('sales')) {
     return {
       icon: '📈',
-      gradient: 'from-[#0F2027] via-[#203A43] to-[#2C5364]',
+      gradient: 'from-[#0A1B22] via-[#162E37] to-[#214352]',
       glowColor: 'rgba(52, 211, 153, 0.35)',
       accentPill: 'Business & Strategy',
+      headline: 'Strategic Executive Planning',
     }
   }
 
-  // 9. Data, Excel, Documents & Transcription
+  // 10. Data, Excel, Documents & Transcription
   if (t.includes('excel') || t.includes('data') || t.includes('ocr') || t.includes('transcription') || t.includes('pdf') || t.includes('cleaning') || t.includes('document')) {
     return {
       icon: '📑',
-      gradient: 'from-[#0C1B2A] via-[#1B3044] to-[#2B4C6F]',
+      gradient: 'from-[#091724] via-[#13273B] to-[#1E3F5E]',
       glowColor: 'rgba(34, 211, 238, 0.35)',
       accentPill: 'Data & Documents',
+      headline: 'Accurate Data & Document Systems',
     }
   }
 
   // Default Express Service
   return {
     icon: '⚡',
-    gradient: 'from-[#0B1E36] via-[#13315C] to-[#1E3A5F]',
+    gradient: 'from-[#071322] via-[#0B1E36] to-[#0D384D]',
     glowColor: 'rgba(245, 158, 11, 0.35)',
     accentPill: svc.category || 'Express Service',
+    headline: 'Fast, Professional & Reliable',
   }
 }
 
@@ -149,7 +171,7 @@ const XServiceCard = memo(function XServiceCard({
   svc: XService
   onEnquire: (s: XService) => void
 }) {
-  const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours} Hrs` : '24 Hrs'
+  const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours}h` : '4h'
   const visual = getServiceBannerVisual(svc)
   const priceDisplay = svc.price_min
     ? svc.price_max
@@ -159,46 +181,112 @@ const XServiceCard = memo(function XServiceCard({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
-      {/* Clean, Modern, Minimalist Header Banner (Zero visual clutter, large centered icon) */}
-      <div className={`relative aspect-[16/9] w-full bg-gradient-to-br ${visual.gradient} overflow-hidden flex items-center justify-center`}>
-        {/* Subtle Ambient Radial Glow */}
+      {/* ── Custom High-Impact Graphic Banner (Large Logo, Bold Title, Big Contact Details) ── */}
+      <div className={`relative h-56 sm:h-60 w-full bg-gradient-to-br ${visual.gradient} overflow-hidden flex flex-col justify-between p-3 sm:p-3.5 select-none border-b border-slate-700/60`}>
+        {/* Subtle Ambient Radial Glows */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="absolute -top-10 -right-10 w-44 h-44 rounded-full pointer-events-none"
           style={{
-            background: `radial-gradient(circle at 50% 50%, ${visual.glowColor} 0%, transparent 70%)`,
+            background: `radial-gradient(circle, ${visual.glowColor} 0%, transparent 70%)`,
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle, rgba(255, 122, 61, 0.15) 0%, transparent 70%)',
           }}
         />
 
-        {/* Subtle Background Accent Rings */}
-        <div
-          aria-hidden="true"
-          className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full border border-white/5 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-6 -top-6 w-24 h-24 rounded-full border border-white/5 pointer-events-none"
-        />
+        {/* 1. TOP BAR: Enlarge Logo (1.5x) + Top-Right "✦ 4 Hours Delivery" Badge */}
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          {/* Logo Badge (1.5x larger, handshake emblem) */}
+          <div className="flex items-center gap-2 bg-slate-950/75 backdrop-blur-md pl-1 pr-3 py-1 rounded-full border border-white/20 shadow-xs">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center p-0.5 border border-amber-400/90 shadow-2xs shrink-0 overflow-hidden">
+              <Image
+                src="/images/karyasaarthi-logo-hd.jpg"
+                alt="Karya Saarthi"
+                width={36}
+                height={36}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col text-left leading-tight">
+              <span className="text-xs sm:text-[13px] font-black text-white tracking-wider uppercase">
+                Karya Saarthi
+              </span>
+              <span className="text-[7.5px] sm:text-[8.5px] font-extrabold text-amber-400 tracking-wider uppercase">
+                Your Trusted Companion
+              </span>
+            </div>
+          </div>
 
-        {/* Large Centered Icon / Illustration */}
-        <div className="relative z-1 flex flex-col items-center justify-center group-hover:scale-110 transition-transform duration-300">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 flex items-center justify-center text-3xl sm:text-4xl shadow-inner">
-            <span className="drop-shadow-md select-none">{visual.icon}</span>
+          {/* Top-Right "✦ 4 Hours Delivery" Badge (Bold & Crisp) */}
+          <div className="shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border border-amber-300 shadow-sm uppercase tracking-tight">
+              <span>✦</span> 4 Hours Delivery
+            </span>
           </div>
         </div>
 
-        {/* Clean Turnaround Time Badge (e.g. ⚡ 24 Hrs or ⚡ 4 Hrs) */}
-        <div className="absolute top-2.5 right-2.5 z-10">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 text-amber-400 border border-amber-400/30 backdrop-blur-md shadow-xs">
-            <span>⚡</span> {deliveryBadge}
-          </span>
+        {/* 2. CENTER SECTION: Spacious, High-Impact & Zero Clutter */}
+        <div className="relative z-10 flex flex-col items-center justify-center my-auto text-center px-1">
+          {/* Value Proposition Headline */}
+          <p className="text-xs sm:text-sm font-black text-cyan-200 uppercase tracking-wider mb-2 drop-shadow-sm flex items-center justify-center gap-1.5 line-clamp-1">
+            <span className="text-sm">{visual.icon}</span>
+            <span>{visual.headline}</span>
+          </p>
+
+          {/* Large Bold Main Service Title Pill */}
+          <div className="w-full max-w-[96%] bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-slate-950 font-black text-sm sm:text-[15px] md:text-base px-3.5 py-2 rounded-xl shadow-lg border border-amber-300 text-center leading-snug tracking-tight">
+            <span className="line-clamp-2">{svc.title}</span>
+          </div>
+
+          {/* Clean Assurance Strip */}
+          <div className="mt-2.5 flex items-center justify-center gap-2.5 text-[10px] sm:text-[11px] text-slate-300 font-semibold tracking-wide">
+            <span className="inline-flex items-center gap-1">
+              <span className="text-emerald-400 font-bold">✓</span> 100% Verified
+            </span>
+            <span className="text-slate-500">•</span>
+            <span className="inline-flex items-center gap-1">
+              <span className="text-cyan-400 font-bold">⚡</span> Rapid Turnaround
+            </span>
+            <span className="text-slate-500">•</span>
+            <span className="inline-flex items-center gap-1">
+              <span className="text-amber-400 font-bold">🔒</span> Strict NDA
+            </span>
+          </div>
         </div>
 
-        {/* Clean Category / Domain Pill Tag */}
-        <div className="absolute bottom-2.5 left-2.5 z-10">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-slate-800 shadow-xs backdrop-blur-sm">
-            {visual.accentPill}
-          </span>
+        {/* 3. BOTTOM FOOTER STRIP: Enlarged Contact Details (Email, Phone & Website) */}
+        <div className="relative z-10 -mx-3 -mb-3 sm:-mx-3.5 sm:-mb-3.5 bg-slate-950/95 border-t border-slate-700/80 px-2.5 sm:px-3 py-1.5 sm:py-2 flex flex-col gap-1 text-slate-200">
+          <div className="flex items-center justify-between gap-1.5">
+            {/* Email */}
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-cyan-400 text-xs shrink-0">✉</span>
+              <span className="text-xs font-bold text-white tracking-tight truncate">
+                support@karyasaarthi.com
+              </span>
+            </div>
+
+            {/* Phone */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="text-amber-400 text-xs shrink-0">📞</span>
+              <span className="text-xs font-extrabold text-amber-300 tracking-tight">
+                +91-8595025753
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-slate-400 pt-0.5 border-t border-slate-800/90">
+            <span className="text-teal-300 font-bold flex items-center gap-1">
+              <span>🌐</span> www.karyasaarthi.com
+            </span>
+            <span className="text-amber-400 font-extrabold uppercase tracking-wider text-[9px] sm:text-[10px] bg-amber-400/10 px-1.5 py-0.5 rounded border border-amber-400/30">
+              Express Delivery
+            </span>
+          </div>
         </div>
       </div>
 
@@ -248,7 +336,7 @@ const XServiceCard = memo(function XServiceCard({
 const ServiceCardSkeleton = memo(function ServiceCardSkeleton() {
   return (
     <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[340px] sx-skeleton-card">
-      <div className="relative aspect-[16/9] bg-slate-100 sx-shimmer" />
+      <div className="relative h-56 sm:h-60 bg-slate-100 sx-shimmer" />
       <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
         <div className="flex justify-between items-center">
           <div className="w-1/3 h-3 rounded bg-slate-100 sx-shimmer" />
