@@ -20,7 +20,7 @@ const WHY_REASONS = [
   { icon: '💰', title: 'Transparent Pricing', desc: 'Upfront estimates with no hidden fees' },
   { icon: '🔒', title: 'Secure & Confidential', desc: 'Strict non-disclosure on all deliverables' },
   { icon: '⭐', title: '120+ Quick Services', desc: 'Academic, code, design & business in one place' },
-  { icon: '🎧', title: '24/7 Dedicated Support', desc: 'Round-the-clock assistance for urgent queries' },
+  { icon: '🎧', title: '24/7 Live Support', desc: 'Round-the-clock assistance and instant response for urgent queries' },
 ]
 
 const HOW_IT_WORKS_STEPS = [
@@ -30,6 +30,117 @@ const HOW_IT_WORKS_STEPS = [
   { step: '04', title: 'Review & Download', desc: 'Inspect your verified deliverables, request tweaks, and approve.', icon: '✅' },
 ]
 
+// ── Clean Modern Minimalist Header Banner Visual Resolver ───────────────────
+interface ServiceVisual {
+  icon: string
+  gradient: string
+  glowColor: string
+  accentPill: string
+}
+
+function getServiceBannerVisual(svc: XService): ServiceVisual {
+  const t = (svc.title || '').toLowerCase()
+  const c = (svc.category || '').toLowerCase()
+
+  // 1. Plagiarism & AI Detection / Content Polish
+  if (t.includes('plagiarism') || t.includes('turnitin') || t.includes('humanis') || t.includes('detector') || t.includes('originality')) {
+    return {
+      icon: '🛡️',
+      gradient: 'from-[#0B1E36] via-[#102A4E] to-[#1E3A5F]',
+      glowColor: 'rgba(56, 189, 248, 0.35)',
+      accentPill: 'Originality & Audit',
+    }
+  }
+
+  // 2. Academic & Research (Thesis, Synopsis, Citation, Dissertation, Proposal, Paper)
+  if (c.includes('academic') || t.includes('thesis') || t.includes('synopsis') || t.includes('citation') || t.includes('research') || t.includes('dissertation') || t.includes('paper') || t.includes('lab') || t.includes('assignment') || t.includes('literature') || t.includes('bibliography') || t.includes('exam')) {
+    return {
+      icon: '🎓',
+      gradient: 'from-[#0B1E36] via-[#132E52] to-[#1B436D]',
+      glowColor: 'rgba(96, 165, 250, 0.35)',
+      accentPill: 'Academic & Research',
+    }
+  }
+
+  // 3. Presentations & Slides (PPT, Viva, Pitch)
+  if (t.includes('ppt') || t.includes('presentation') || t.includes('slide') || t.includes('pitch') || t.includes('viva') || t.includes('deck')) {
+    return {
+      icon: '📊',
+      gradient: 'from-[#17202A] via-[#212F3D] to-[#2C3E50]',
+      glowColor: 'rgba(251, 191, 36, 0.35)',
+      accentPill: 'Presentation & Deck',
+    }
+  }
+
+  // 4. Video, Reels, Motion & Audio
+  if (t.includes('video') || t.includes('reel') || t.includes('short') || t.includes('motion') || t.includes('animation') || t.includes('audio') || t.includes('podcast') || t.includes('subtitl') || t.includes('caption')) {
+    return {
+      icon: '🎬',
+      gradient: 'from-[#1A1A2E] via-[#16213E] to-[#0F3460]',
+      glowColor: 'rgba(236, 72, 153, 0.35)',
+      accentPill: 'Video & Animation',
+    }
+  }
+
+  // 5. Design, Branding, Logo & Creative
+  if (c.includes('design') || t.includes('logo') || t.includes('flyer') || t.includes('poster') || t.includes('infographic') || t.includes('banner') || t.includes('thumbnail') || t.includes('card') || t.includes('retouch') || t.includes('cover') || t.includes('vector')) {
+    return {
+      icon: '🎨',
+      gradient: 'from-[#1E1B2E] via-[#2A2342] to-[#3B2F5C]',
+      glowColor: 'rgba(168, 85, 247, 0.35)',
+      accentPill: 'Design & Creative',
+    }
+  }
+
+  // 6. Resume, Career & Professional
+  if (c.includes('career') || t.includes('resume') || t.includes('cv') || t.includes('ats') || t.includes('cover letter') || t.includes('linkedin') || t.includes('sop') || t.includes('lor') || t.includes('interview') || t.includes('bio') || t.includes('salary')) {
+    return {
+      icon: '💼',
+      gradient: 'from-[#0B2545] via-[#13315C] to-[#134074]',
+      glowColor: 'rgba(45, 212, 191, 0.35)',
+      accentPill: 'Career & Profile',
+    }
+  }
+
+  // 7. Tech, Code, Web & Dev
+  if (c.includes('tech') || t.includes('wordpress') || t.includes('shopify') || t.includes('speed') || t.includes('python') || t.includes('api') || t.includes('html') || t.includes('css') || t.includes('bug') || t.includes('domain') || t.includes('hosting') || t.includes('analytics') || t.includes('ssl') || t.includes('ui')) {
+    return {
+      icon: '💻',
+      gradient: 'from-[#0A192F] via-[#112240] to-[#233554]',
+      glowColor: 'rgba(56, 189, 248, 0.35)',
+      accentPill: 'Web & Tech Fix',
+    }
+  }
+
+  // 8. Business, Legal, Strategy & Analysis
+  if (c.includes('business') || c.includes('legal') || t.includes('business plan') || t.includes('swot') || t.includes('competitor') || t.includes('canvas') || t.includes('nda') || t.includes('policy') || t.includes('contract') || t.includes('persona') || t.includes('sales')) {
+    return {
+      icon: '📈',
+      gradient: 'from-[#0F2027] via-[#203A43] to-[#2C5364]',
+      glowColor: 'rgba(52, 211, 153, 0.35)',
+      accentPill: 'Business & Strategy',
+    }
+  }
+
+  // 9. Data, Excel, Documents & Transcription
+  if (t.includes('excel') || t.includes('data') || t.includes('ocr') || t.includes('transcription') || t.includes('pdf') || t.includes('cleaning') || t.includes('document')) {
+    return {
+      icon: '📑',
+      gradient: 'from-[#0C1B2A] via-[#1B3044] to-[#2B4C6F]',
+      glowColor: 'rgba(34, 211, 238, 0.35)',
+      accentPill: 'Data & Documents',
+    }
+  }
+
+  // Default Express Service
+  return {
+    icon: '⚡',
+    gradient: 'from-[#0B1E36] via-[#13315C] to-[#1E3A5F]',
+    glowColor: 'rgba(245, 158, 11, 0.35)',
+    accentPill: svc.category || 'Express Service',
+  }
+}
+
 // ── Memoized Service Card Component (Eliminates Unnecessary Re-renders) ───────
 const XServiceCard = memo(function XServiceCard({
   svc,
@@ -38,7 +149,8 @@ const XServiceCard = memo(function XServiceCard({
   svc: XService
   onEnquire: (s: XService) => void
 }) {
-  const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours} Hrs Delivery` : '4 Hrs Delivery'
+  const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours} Hrs` : '24 Hrs'
+  const visual = getServiceBannerVisual(svc)
   const priceDisplay = svc.price_min
     ? svc.price_max
       ? `₹${svc.price_min.toLocaleString('en-IN')} - ₹${svc.price_max.toLocaleString('en-IN')}`
@@ -47,34 +159,45 @@ const XServiceCard = memo(function XServiceCard({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
-      {/* Thumbnail with Turnaround Time Badge & Category Tag */}
-      <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
-        {svc.featured_image ? (
-          <Image
-            src={svc.featured_image}
-            alt={svc.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-amber-400">
-            ⚡
-          </div>
-        )}
+      {/* Clean, Modern, Minimalist Header Banner (Zero visual clutter, large centered icon) */}
+      <div className={`relative aspect-[16/9] w-full bg-gradient-to-br ${visual.gradient} overflow-hidden flex items-center justify-center`}>
+        {/* Subtle Ambient Radial Glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle at 50% 50%, ${visual.glowColor} 0%, transparent 70%)`,
+          }}
+        />
 
-        {/* Turnaround Time Badge */}
+        {/* Subtle Background Accent Rings */}
+        <div
+          aria-hidden="true"
+          className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full border border-white/5 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -left-6 -top-6 w-24 h-24 rounded-full border border-white/5 pointer-events-none"
+        />
+
+        {/* Large Centered Icon / Illustration */}
+        <div className="relative z-1 flex flex-col items-center justify-center group-hover:scale-110 transition-transform duration-300">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 flex items-center justify-center text-3xl sm:text-4xl shadow-inner">
+            <span className="drop-shadow-md select-none">{visual.icon}</span>
+          </div>
+        </div>
+
+        {/* Clean Turnaround Time Badge (e.g. ⚡ 24 Hrs or ⚡ 4 Hrs) */}
         <div className="absolute top-2.5 right-2.5 z-10">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 text-amber-400 border border-amber-400/30 backdrop-blur-md shadow-xs">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/80 text-amber-400 border border-amber-400/30 backdrop-blur-md shadow-xs">
             <span>⚡</span> {deliveryBadge}
           </span>
         </div>
 
-        {/* Category Pill Tag */}
+        {/* Clean Category / Domain Pill Tag */}
         <div className="absolute bottom-2.5 left-2.5 z-10">
           <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-slate-800 shadow-xs backdrop-blur-sm">
-            {svc.category}
+            {visual.accentPill}
           </span>
         </div>
       </div>
@@ -96,7 +219,7 @@ const XServiceCard = memo(function XServiceCard({
           </p>
         </div>
 
-        {/* Card Footer: Starting Price in ₹ + Primary Orange Book Now CTA */}
+        {/* Card Footer: Starting Price in ₹ + Proper Clickable Solid Orange Button */}
         <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5 mt-auto">
           <div className="flex items-baseline justify-between">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
@@ -110,10 +233,10 @@ const XServiceCard = memo(function XServiceCard({
           <button
             type="button"
             onClick={() => onEnquire(svc)}
-            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#ff7a3d] hover:bg-[#f0611e] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
           >
             <span>Book Now</span>
-            <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            <span className="font-extrabold transition-transform group-hover:translate-x-1">→</span>
           </button>
         </div>
       </div>
@@ -124,8 +247,8 @@ const XServiceCard = memo(function XServiceCard({
 // ── Fixed-Height Skeleton Card (Zero Layout Shift) ───────────────────────────
 const ServiceCardSkeleton = memo(function ServiceCardSkeleton() {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[360px] sx-skeleton-card">
-      <div className="relative aspect-[16/10] bg-slate-100 sx-shimmer" />
+    <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[340px] sx-skeleton-card">
+      <div className="relative aspect-[16/9] bg-slate-100 sx-shimmer" />
       <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
         <div className="flex justify-between items-center">
           <div className="w-1/3 h-3 rounded bg-slate-100 sx-shimmer" />

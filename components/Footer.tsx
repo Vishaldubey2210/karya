@@ -99,7 +99,7 @@ export default function Footer() {
       className="bg-[#f5f5f7] text-[#6e6e73] border-t border-[#d2d2d7]/70 text-xs leading-relaxed"
       style={{ backgroundColor: '#f5f5f7', color: '#6e6e73' }}
     >
-      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-32 sm:pb-36 lg:pb-40 relative z-10">
         {/* Normalized Top Disclaimers / Footnotes */}
         <div className="pb-5 mb-8 border-b border-[#d2d2d7]/60 space-y-2 text-xs text-gray-700 leading-relaxed font-normal">
           <p>
@@ -395,7 +395,7 @@ export default function Footer() {
         </div>
 
         {/* Corporate Registration & Tax Strip - Moved to Bottom */}
-        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-0 sm:pl-14 lg:pl-0">
           <span className="font-semibold text-[#1d1d1f]">Karyanex Private Limited</span>
           <span className="text-slate-300">•</span>
           <span>Operating Brand: <strong className="text-[#1d1d1f]">Karya Saarthi</strong></span>
@@ -421,7 +421,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row: Copyright + Inline Legal Links + Region */}
-        <div className="pt-4 border-t border-[#d2d2d7]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="pt-4 border-t border-[#d2d2d7]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500 pl-0 sm:pl-14 lg:pl-0">
           <div className="flex items-center gap-2">
             <div className="relative w-5 h-5 rounded-md overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-2xs flex-shrink-0">
               <Image
