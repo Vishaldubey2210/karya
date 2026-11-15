@@ -54,12 +54,15 @@ export async function POST(request: Request) {
     const {
       title, category, short_description, description,
       price_min, price_max, delivery_days,
-      tags, is_featured, is_active, featured_image
+      tags, is_featured, is_active, featured_image,
+      imageUrl, image_url, thumbnail
     } = body
 
     if (!title || !category) {
       return NextResponse.json({ error: 'title and category are required' }, { status: 400 })
     }
+
+    const imageVal = featured_image || imageUrl || image_url || thumbnail || null
 
     const slug = title.toLowerCase()
       .replace(/[^a-z0-9\s]/g, '')
@@ -81,7 +84,7 @@ export async function POST(request: Request) {
         tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map((t: string) => t.trim()).filter(Boolean) : []),
         is_featured: Boolean(is_featured),
         is_active: is_active !== false,
-        featured_image: convertImageUrl(featured_image),
+        featured_image: convertImageUrl(imageVal),
         rating: 0,
         total_orders: 0,
       })
@@ -122,7 +125,8 @@ export async function PATCH(request: Request) {
     if (raw.delivery_days !== undefined) patch.delivery_days = Number(raw.delivery_days) || 3
     if (raw.is_featured !== undefined) patch.is_featured = Boolean(raw.is_featured)
     if (raw.is_active !== undefined) patch.is_active = Boolean(raw.is_active)
-    if ('featured_image' in raw) patch.featured_image = convertImageUrl(raw.featured_image)
+    const patchImage = raw.featured_image !== undefined ? raw.featured_image : (raw.imageUrl !== undefined ? raw.imageUrl : (raw.image_url !== undefined ? raw.image_url : raw.thumbnail))
+    if (patchImage !== undefined) patch.featured_image = convertImageUrl(patchImage)
     if (raw.tags !== undefined) {
       patch.tags = typeof raw.tags === 'string'
         ? raw.tags.split(',').map((t: string) => t.trim()).filter(Boolean)

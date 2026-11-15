@@ -217,12 +217,12 @@ export default function Navbar() {
               className="flex items-center text-slate-900 group shrink-0 mr-1 xl:mr-2"
               aria-label="Karya Saarthi homepage"
             >
-              <FestiveLogo size={32} showBadge={true} />
+              <FestiveLogo size={40} showBadge={true} />
             </Link>
 
             {/* Desktop Navigation Links - Ordered according to standard UX hierarchy:
                 1. Home  2. About Us  3. Services  4. How It Works  5. Portfolio  6. Enterprise  7. Resources */}
-            <div className="hidden xl:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 whitespace-nowrap min-w-0">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 whitespace-nowrap min-w-0">
               {/* 1. Home */}
               <Link
                 href="/"
@@ -404,7 +404,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Actions & CTAs (Far Right) */}
-            <div className="hidden xl:flex items-center gap-1.5 xl:gap-2 2xl:gap-2.5 shrink-0 whitespace-nowrap ml-auto">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2 2xl:gap-2.5 shrink-0 whitespace-nowrap ml-auto">
               {/* Highlighted Saarthi Xpress CTA Pill Button */}
               <Link
                 href="/saarthi-xpress"
@@ -416,7 +416,7 @@ export default function Navbar() {
                 <span className="font-extrabold" style={{ color: '#00163d' }}>Saarthi Xpress</span>
               </Link>
 
-              {/* WhatsApp Circular Icon Button - Active & Visible */}
+              {/* WhatsApp Circular Icon Button - Active & Visible on xl+ */}
               <a
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
@@ -425,7 +425,7 @@ export default function Navbar() {
                   backgroundColor: '#25D366',
                   color: '#ffffff',
                 }}
-                className="w-8 h-8 2xl:w-9 2xl:h-9 rounded-full flex items-center justify-center text-white shadow-xs hover:opacity-95 hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="hidden xl:flex w-8 h-8 2xl:w-9 2xl:h-9 rounded-full items-center justify-center text-white shadow-xs hover:opacity-95 hover:scale-105 transition-all shrink-0 cursor-pointer"
                 title="Chat on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
@@ -440,10 +440,10 @@ export default function Navbar() {
                 </svg>
               </a>
 
-              {/* Mail (Email) Circular Icon Button - Active & Visible */}
+              {/* Mail (Email) Circular Icon Button - Active & Visible on xl+ */}
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="w-8 h-8 2xl:w-9 2xl:h-9 rounded-full flex items-center justify-center bg-[#0B2545] hover:bg-[#0E9E83] text-white shadow-xs hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="hidden xl:flex w-8 h-8 2xl:w-9 2xl:h-9 rounded-full items-center justify-center bg-[#0B2545] hover:bg-[#0E9E83] text-white shadow-xs hover:scale-105 transition-all shrink-0 cursor-pointer"
                 title="Send an email (support@karyasaarthi.com)"
                 aria-label="Email Support (support@karyasaarthi.com)"
               >
@@ -500,7 +500,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Actions: WhatsApp quick icon + Hamburger */}
-            <div className="flex xl:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2">
               <a
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
@@ -547,7 +547,7 @@ export default function Navbar() {
       {/* ── Mobile Menu Drawer ───────────────────────────────── */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 xl:hidden bg-slate-900/50 backdrop-blur-sm"
+          className="fixed inset-0 z-50 lg:hidden bg-slate-900/50 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         >
           <div
@@ -678,7 +678,7 @@ export default function Navbar() {
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2 text-sm font-bold rounded-lg ${
+                className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-bold rounded-lg transition-colors ${
                   pathname === '/'
                     ? 'text-[#0E9E83] bg-teal-50'
                     : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
@@ -691,7 +691,7 @@ export default function Navbar() {
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2 text-sm font-bold rounded-lg ${
+                className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-bold rounded-lg transition-colors ${
                   pathname === '/about'
                     ? 'text-[#0E9E83] bg-teal-50'
                     : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
@@ -704,7 +704,7 @@ export default function Navbar() {
               <Link
                 href="/services"
                 onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2 text-sm font-bold rounded-lg ${
+                className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-bold rounded-lg transition-colors ${
                   pathname === '/services'
                     ? 'text-[#0E9E83] bg-teal-50'
                     : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
@@ -717,7 +717,7 @@ export default function Navbar() {
               <Link
                 href="/#workflow"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg"
+                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg transition-colors"
               >
                 {t('nav.howItWorks', 'How It Works')}
               </Link>
@@ -726,7 +726,7 @@ export default function Navbar() {
               <Link
                 href="/portfolio"
                 onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2 text-sm font-bold rounded-lg ${
+                className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-bold rounded-lg transition-colors ${
                   pathname === '/portfolio'
                     ? 'text-[#0E9E83] bg-teal-50'
                     : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
@@ -739,7 +739,7 @@ export default function Navbar() {
               <Link
                 href="/contact?type=enterprise"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg"
+                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg transition-colors"
               >
                 {t('nav.enterprise', 'Enterprise')}
               </Link>
@@ -752,35 +752,35 @@ export default function Navbar() {
                 <Link
                   href="/blogs"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
                 >
                   Engineering &amp; Research Blog
                 </Link>
                 <Link
                   href="/podcasts"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
                 >
                   Tech &amp; Career Podcasts
                 </Link>
                 <Link
                   href="/referral"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-slate-50 rounded-lg transition-colors"
                 >
                   Refer &amp; Earn Rewards
                 </Link>
                 <Link
                   href="/influencer"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-slate-50 rounded-lg transition-colors"
                 >
                   Influencer Partner Program
                 </Link>
                 <Link
                   href="/#faqs"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
                 >
                   ❓ Frequently Asked Questions
                 </Link>
@@ -794,7 +794,7 @@ export default function Navbar() {
                   setMobileOpen(false)
                   setEstimateOpen(true)
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white font-bold text-xs text-center shadow-xs transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white font-bold text-xs text-center shadow-xs transition-colors cursor-pointer"
               >
                 {t('nav.getEstimate', 'Get Project Estimate')}
               </button>
@@ -804,7 +804,7 @@ export default function Navbar() {
                   <Link
                     href={getDashboardLink()}
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 py-2 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold text-center"
+                    className="flex-1 min-h-[44px] flex items-center justify-center py-2 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold text-center"
                   >
                     Dashboard
                   </Link>
@@ -813,7 +813,7 @@ export default function Navbar() {
                       handleLogout()
                       setMobileOpen(false)
                     }}
-                    className="py-2 px-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-medium"
+                    className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-medium"
                   >
                     Logout
                   </button>
@@ -822,7 +822,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="block w-full py-2 text-center rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold shadow-xs transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center text-center rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold shadow-xs transition-colors"
                 >
                   Sign In
                 </Link>

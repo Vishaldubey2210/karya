@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="xai-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081226"/>
+      <stop offset="50%" stop-color="#0F2744"/>
+      <stop offset="100%" stop-color="#183B6B"/>
+    </linearGradient>
+    <linearGradient id="xai-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#xai-bg)"/>
+  <rect x="32" y="28" width="448" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+  <circle cx="52" cy="46" r="10" fill="url(#gold)"/>
+  <text x="52" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle">KS</text>
+  <text x="72" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="1">KARYA SAARTHI</text>
+  <text x="460" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="end" letter-spacing="1">AUDIT &amp; COMPLIANCE</text>
+  <rect x="32" y="82" width="110" height="24" rx="6" fill="url(#gold)"/>
+  <text x="87" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">MODEL AUDIT</text>
+  <text x="32" y="145" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">EXPLAINABLE AI (XAI)</text>
+  <text x="32" y="180" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="url(#xai-accent)">TRANSPARENCY SUITE</text>
+  <text x="32" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">(SHAP Values, LIME Interpretability, Regulatory Compliance)</text>
+  <g transform="translate(32, 226)">
+    <rect width="448" height="150" rx="12" fill="#061826" fill-opacity="0.75" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.5"/>
+    <text x="24" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">Feature: Credit Score</text>
+    <rect x="150" y="26" width="170" height="16" rx="4" fill="#0E9E83"/>
+    <text x="330" y="39" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#0E9E83">+0.42 (High)</text>
+    <text x="24" y="74" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">Feature: Debt Ratio</text>
+    <rect x="150" y="62" width="130" height="16" rx="4" fill="#EF4444"/>
+    <text x="290" y="75" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#EF4444">-0.31 (Impact)</text>
+    <text x="24" y="110" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">Feature: Tenure</text>
+    <rect x="150" y="98" width="100" height="16" rx="4" fill="#0E9E83"/>
+    <text x="260" y="111" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#0E9E83">+0.25 (Pos)</text>
+    <text x="24" y="138" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#94A3B8">EU AI Act &amp; RBI Model Governance Ready</text>
+  </g>
+  <g transform="translate(32, 395)">
+    <rect x="0" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="51" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🔍 SHAP Beeswarm</text>
+    <rect x="112" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="163" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📊 LIME Explanations</text>
+    <rect x="224" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="275" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">⚖️ Bias Detection</text>
+    <rect x="336" y="0" width="112" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="392" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📑 Full Audit PDF</text>
+  </g>
+  <rect x="32" y="438" width="448" height="44" rx="10" fill="url(#gold)"/>
+  <text x="256" y="465" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">GET XAI AUDIT &amp; IMPLEMENTATION →</text>
+</svg>

@@ -63,9 +63,8 @@ export async function GET(request: Request) {
   const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|avif|bmp)(\?.*)?$/i
   const SUPABASE_STORAGE = /supabase\.(co|in).*\/storage\//i
   const GOOGLE_DRIVE = /lh3\.googleusercontent\.com/i
-  const sanitized = (data || []).map(svc => ({
-    ...svc,
-    featured_image: (() => {
+  const sanitized = (data || []).map(svc => {
+    const cleanImg = (() => {
       const img = svc.featured_image
       if (!img) return null
       if (SUPABASE_STORAGE.test(img)) return img
@@ -74,7 +73,14 @@ export async function GET(request: Request) {
       if (IMAGE_EXT.test(img)) return img
       return null
     })()
-  }))
+
+    return {
+      ...svc,
+      featured_image: cleanImg,
+      imageUrl: cleanImg,
+      thumbnail: cleanImg,
+    }
+  })
 
   return NextResponse.json({ services: sanitized, total: count || 0, page, limit })
   } catch (err) {

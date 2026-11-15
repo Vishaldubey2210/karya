@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061826"/>
+      <stop offset="50%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#13315C"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0E9E83"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="32" y="28" width="448" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
+  <circle cx="52" cy="46" r="10" fill="url(#gold)"/>
+  <text x="52" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle">KS</text>
+  <text x="72" y="50" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="1">KARYA SAARTHI</text>
+  <text x="460" y="50" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#00E5FF" text-anchor="end" letter-spacing="1">OFFICIAL SERVICE</text>
+  <rect x="32" y="82" width="130" height="24" rx="6" fill="url(#gold)"/>
+  <text x="97" y="98" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">ALGORITHMIC BOT</text>
+  <text x="32" y="145" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">FINANCIAL TRADING</text>
+  <text x="32" y="180" font-family="system-ui, sans-serif" font-size="28" font-weight="900" fill="url(#accent)">BOT DEVELOPMENT</text>
+  <text x="32" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">(NSE, Binance, Zerodha, Interactive Brokers APIs)</text>
+  <g transform="translate(32, 226)">
+    <rect width="448" height="150" rx="12" fill="#061826" fill-opacity="0.75" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="1.5"/>
+    <line x1="45" y1="40" x2="45" y2="110" stroke="#0E9E83" stroke-width="2"/>
+    <rect x="38" y="55" width="14" height="40" rx="2" fill="#0E9E83"/>
+    <line x1="85" y1="20" x2="85" y2="95" stroke="#0E9E83" stroke-width="2"/>
+    <rect x="78" y="35" width="14" height="45" rx="2" fill="#0E9E83"/>
+    <line x1="125" y1="50" x2="125" y2="125" stroke="#EF4444" stroke-width="2"/>
+    <rect x="118" y="65" width="14" height="35" rx="2" fill="#EF4444"/>
+    <line x1="165" y1="30" x2="165" y2="100" stroke="#0E9E83" stroke-width="2"/>
+    <rect x="158" y="45" width="14" height="35" rx="2" fill="#0E9E83"/>
+    <line x1="205" y1="15" x2="205" y2="85" stroke="#0E9E83" stroke-width="2"/>
+    <rect x="198" y="25" width="14" height="40" rx="2" fill="#0E9E83"/>
+    <path d="M 30 110 Q 90 70 150 75 T 260 35 T 360 45 T 425 20" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round"/>
+    <rect x="255" y="52" width="175" height="80" rx="8" fill="#13315C" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="268" y="75" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">WIN RATE</text>
+    <text x="418" y="75" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#00E5FF" text-anchor="end">78.4%</text>
+    <text x="268" y="97" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">EXECUTION SPEED</text>
+    <text x="418" y="97" font-family="system-ui, sans-serif" font-size="12" font-weight="900" fill="#0E9E83" text-anchor="end">&lt; 12ms</text>
+    <text x="268" y="119" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">RISK CONTROLS</text>
+    <text x="418" y="119" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#FFD700" text-anchor="end">STOP-LOSS GATE</text>
+  </g>
+  <g transform="translate(32, 395)">
+    <rect x="0" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="51" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">⚡ Real-time Stream</text>
+    <rect x="112" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="163" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🛡️ Risk Gates</text>
+    <rect x="224" y="0" width="102" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="275" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">📊 Backtested 5Y</text>
+    <rect x="336" y="0" width="112" height="26" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="392" y="17" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2E8F0" text-anchor="middle">🔐 Full Source IP</text>
+  </g>
+  <rect x="32" y="438" width="448" height="44" rx="10" fill="url(#gold)"/>
+  <text x="256" y="465" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#061826" text-anchor="middle" letter-spacing="0.5">GET YOUR QUANT TRADING BOT TODAY →</text>
+</svg>
