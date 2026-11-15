@@ -796,7 +796,7 @@ function ServicesMarketplace() {
                             <button
                               type="button"
                               onClick={() => openQuoteForService(svc.title)}
-                              className="px-2.5 py-1 rounded-lg bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-[11px] shadow-2xs border border-amber-400/25 transition-all hover:scale-102 cursor-pointer whitespace-nowrap shrink-0"
+                              className="px-3 py-1.5 rounded-lg bg-[#ff7a3d] hover:bg-[#f0611e] text-white font-bold text-xs shadow-2xs transition-all hover:scale-102 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               Get Started →
                             </button>

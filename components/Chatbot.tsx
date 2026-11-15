@@ -286,18 +286,7 @@ export default function Chatbot() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center text-2xl cursor-pointer transition-colors border-0 outline-none ring-0 shadow-none"
-        style={{
-          width: '56px',
-          height: '56px',
-          backgroundColor: '#0B2545',
-          color: '#ffffff',
-          borderRadius: '9999px',
-          border: 'none',
-          boxShadow: 'none',
-          outline: 'none',
-          filter: 'none',
-        }}
+        className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition-colors bg-[#0B2545] text-white border-0 outline-none ring-0 shadow-none"
         aria-label={open ? 'Close chat' : 'Open chat'}
       >
         <AnimatePresence mode="wait">
