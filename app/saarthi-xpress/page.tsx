@@ -171,6 +171,8 @@ const XServiceCard = memo(function XServiceCard({
   svc: XService
   onEnquire: (s: XService) => void
 }) {
+  const [imgError, setImgError] = useState(false)
+  const imageSrc = svc.featured_image || `/images/saarthi-xpress/${svc.slug}.jpg`
   const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours}h` : '4h'
   const visual = getServiceBannerVisual(svc)
   const priceDisplay = svc.price_min
@@ -181,113 +183,77 @@ const XServiceCard = memo(function XServiceCard({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
-      {/* ── Custom High-Impact Graphic Banner (Large Logo, Bold Title, Big Contact Details) ── */}
-      <div className={`relative h-56 sm:h-60 w-full bg-gradient-to-br ${visual.gradient} overflow-hidden flex flex-col justify-between p-3 sm:p-3.5 select-none border-b border-slate-700/60`}>
-        {/* Subtle Ambient Radial Glows */}
-        <div
-          aria-hidden="true"
-          className="absolute -top-10 -right-10 w-44 h-44 rounded-full pointer-events-none"
-          style={{
-            background: `radial-gradient(circle, ${visual.glowColor} 0%, transparent 70%)`,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(255, 122, 61, 0.15) 0%, transparent 70%)',
-          }}
-        />
+      {/* ── Square Shape Image Container (1:1 Aspect Ratio, Full Image, Zero Cropping of Logo or Details) ── */}
+      <div className="relative aspect-square w-full bg-[#071220] overflow-hidden border-b border-slate-200/80">
+        {!imgError && imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={svc.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            className="object-contain w-full h-full"
+            onError={() => setImgError(true)}
+            priority={false}
+          />
+        ) : (
+          /* High-impact CSS banner fallback if image file fails to load */
+          <div className={`relative w-full h-full bg-gradient-to-br ${visual.gradient} overflow-hidden flex flex-col justify-between p-3.5 select-none`}>
+            {/* Top Bar: Logo + 4h Delivery */}
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 bg-slate-950/75 backdrop-blur-md pl-1 pr-3 py-1 rounded-full border border-white/20 shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center p-0.5 border border-amber-400/90 shadow-2xs shrink-0 overflow-hidden">
+                  <Image
+                    src="/images/karyasaarthi-logo-hd.jpg"
+                    alt="Karya Saarthi"
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-col text-left leading-tight">
+                  <span className="text-xs font-black text-white tracking-wider uppercase">
+                    Karya Saarthi
+                  </span>
+                  <span className="text-[7.5px] font-extrabold text-amber-400 tracking-wider uppercase">
+                    Your Trusted Companion
+                  </span>
+                </div>
+              </div>
 
-        {/* 1. TOP BAR: Enlarge Logo (1.5x) + Top-Right "✦ 4 Hours Delivery" Badge */}
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          {/* Logo Badge (1.5x larger, handshake emblem) */}
-          <div className="flex items-center gap-2 bg-slate-950/75 backdrop-blur-md pl-1 pr-3 py-1 rounded-full border border-white/20 shadow-xs">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center p-0.5 border border-amber-400/90 shadow-2xs shrink-0 overflow-hidden">
-              <Image
-                src="/images/karyasaarthi-logo-hd.jpg"
-                alt="Karya Saarthi"
-                width={36}
-                height={36}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col text-left leading-tight">
-              <span className="text-xs sm:text-[13px] font-black text-white tracking-wider uppercase">
-                Karya Saarthi
-              </span>
-              <span className="text-[7.5px] sm:text-[8.5px] font-extrabold text-amber-400 tracking-wider uppercase">
-                Your Trusted Companion
-              </span>
-            </div>
-          </div>
-
-          {/* Top-Right "✦ 4 Hours Delivery" Badge (Bold & Crisp) */}
-          <div className="shrink-0">
-            <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border border-amber-300 shadow-sm uppercase tracking-tight">
-              <span>✦</span> 4 Hours Delivery
-            </span>
-          </div>
-        </div>
-
-        {/* 2. CENTER SECTION: Spacious, High-Impact & Zero Clutter */}
-        <div className="relative z-10 flex flex-col items-center justify-center my-auto text-center px-1">
-          {/* Value Proposition Headline */}
-          <p className="text-xs sm:text-sm font-black text-cyan-200 uppercase tracking-wider mb-2 drop-shadow-sm flex items-center justify-center gap-1.5 line-clamp-1">
-            <span className="text-sm">{visual.icon}</span>
-            <span>{visual.headline}</span>
-          </p>
-
-          {/* Large Bold Main Service Title Pill */}
-          <div className="w-full max-w-[96%] bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-slate-950 font-black text-sm sm:text-[15px] md:text-base px-3.5 py-2 rounded-xl shadow-lg border border-amber-300 text-center leading-snug tracking-tight">
-            <span className="line-clamp-2">{svc.title}</span>
-          </div>
-
-          {/* Clean Assurance Strip */}
-          <div className="mt-2.5 flex items-center justify-center gap-2.5 text-[10px] sm:text-[11px] text-slate-300 font-semibold tracking-wide">
-            <span className="inline-flex items-center gap-1">
-              <span className="text-emerald-400 font-bold">✓</span> 100% Verified
-            </span>
-            <span className="text-slate-500">•</span>
-            <span className="inline-flex items-center gap-1">
-              <span className="text-cyan-400 font-bold">⚡</span> Rapid Turnaround
-            </span>
-            <span className="text-slate-500">•</span>
-            <span className="inline-flex items-center gap-1">
-              <span className="text-amber-400 font-bold">🔒</span> Strict NDA
-            </span>
-          </div>
-        </div>
-
-        {/* 3. BOTTOM FOOTER STRIP: Enlarged Contact Details (Email, Phone & Website) */}
-        <div className="relative z-10 -mx-3 -mb-3 sm:-mx-3.5 sm:-mb-3.5 bg-slate-950/95 border-t border-slate-700/80 px-2.5 sm:px-3 py-1.5 sm:py-2 flex flex-col gap-1 text-slate-200">
-          <div className="flex items-center justify-between gap-1.5">
-            {/* Email */}
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-cyan-400 text-xs shrink-0">✉</span>
-              <span className="text-xs font-bold text-white tracking-tight truncate">
-                support@karyasaarthi.com
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border border-amber-300 shadow-sm uppercase tracking-tight">
+                <span>✦</span> {deliveryBadge} Delivery
               </span>
             </div>
 
-            {/* Phone */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-amber-400 text-xs shrink-0">📞</span>
-              <span className="text-xs font-extrabold text-amber-300 tracking-tight">
-                +91-8595025753
-              </span>
+            {/* Center Section: Value Headline + Service Title */}
+            <div className="relative z-10 flex flex-col items-center justify-center my-auto text-center px-1">
+              <p className="text-xs font-black text-cyan-200 uppercase tracking-wider mb-2 drop-shadow-sm flex items-center justify-center gap-1.5 line-clamp-1">
+                <span>{visual.icon}</span>
+                <span>{visual.headline}</span>
+              </p>
+
+              <div className="w-full max-w-[96%] bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-slate-950 font-black text-sm px-3.5 py-2 rounded-xl shadow-lg border border-amber-300 text-center leading-snug tracking-tight">
+                <span className="line-clamp-2">{svc.title}</span>
+              </div>
+
+              <div className="mt-2.5 flex items-center justify-center gap-2 text-[10px] text-slate-300 font-semibold tracking-wide">
+                <span>✓ 100% Verified</span> • <span>⚡ Rapid Turnaround</span> • <span>🔒 Strict NDA</span>
+              </div>
+            </div>
+
+            {/* Bottom Contact Details Strip */}
+            <div className="relative z-10 -mx-3.5 -mb-3.5 bg-slate-950/95 border-t border-slate-700/80 px-3 py-1.5 flex flex-col gap-1 text-slate-200">
+              <div className="flex items-center justify-between gap-1.5 text-xs">
+                <span className="text-white font-bold truncate">✉ support@karyasaarthi.com</span>
+                <span className="text-amber-300 font-extrabold shrink-0">📞 +91-8595025753</span>
+              </div>
+              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5 border-t border-slate-800/90">
+                <span className="text-teal-300 font-bold">🌐 www.karyasaarthi.com</span>
+                <span className="text-amber-400 font-extrabold uppercase">Express Delivery</span>
+              </div>
             </div>
           </div>
-
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-slate-400 pt-0.5 border-t border-slate-800/90">
-            <span className="text-teal-300 font-bold flex items-center gap-1">
-              <span>🌐</span> www.karyasaarthi.com
-            </span>
-            <span className="text-amber-400 font-extrabold uppercase tracking-wider text-[9px] sm:text-[10px] bg-amber-400/10 px-1.5 py-0.5 rounded border border-amber-400/30">
-              Express Delivery
-            </span>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Card Content */}
@@ -323,7 +289,7 @@ const XServiceCard = memo(function XServiceCard({
             onClick={() => onEnquire(svc)}
             className="w-full py-2.5 px-4 rounded-xl bg-[#ff7a3d] hover:bg-[#f0611e] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
           >
-            <span>Get Started</span>
+            <span>Book Now</span>
             <span className="font-extrabold transition-transform group-hover:translate-x-1">→</span>
           </button>
         </div>
@@ -336,7 +302,7 @@ const XServiceCard = memo(function XServiceCard({
 const ServiceCardSkeleton = memo(function ServiceCardSkeleton() {
   return (
     <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[340px] sx-skeleton-card">
-      <div className="relative h-56 sm:h-60 bg-slate-100 sx-shimmer" />
+      <div className="relative aspect-square bg-slate-100 sx-shimmer" />
       <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
         <div className="flex justify-between items-center">
           <div className="w-1/3 h-3 rounded bg-slate-100 sx-shimmer" />
