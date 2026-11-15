@@ -16,13 +16,10 @@ export interface XService {
 
 export const CATEGORY_PILLS = [
   'All',
-  'PPTs',
-  'Reels',
-  'Designs',
-  'Resumes',
-  'Research',
-  'Documents',
-  'Marketing',
+  'Web & App Dev',
+  'Design & Branding',
+  'Academic',
+  'Business & Legal',
 ] as const
 
 export const DEFAULT_EXPRESS_SERVICES: XService[] = [
@@ -146,12 +143,59 @@ export const DEFAULT_EXPRESS_SERVICES: XService[] = [
 
 export function matchesCategory(svc: XService, category: string): boolean {
   if (!category || category === 'All') return true
-  const cat = category.toLowerCase()
+  const cat = category.toLowerCase().trim()
   const title = (svc.title || '').toLowerCase()
   const desc = (svc.short_description || '').toLowerCase()
   const svcCat = (svc.category || '').toLowerCase()
   const tags = (svc.tags || []).map((t) => t.toLowerCase())
 
+  if (cat === 'web & app dev' || cat.includes('web') || cat.includes('app') || cat.includes('dev')) {
+    return (
+      svcCat === 'tech' ||
+      title.includes('web') || title.includes('app') || title.includes('dev') || title.includes('python') ||
+      title.includes('api') || title.includes('html') || title.includes('css') || title.includes('wordpress') ||
+      title.includes('shopify') || title.includes('speed') || title.includes('bug') || title.includes('chrome') ||
+      title.includes('analytics') || title.includes('pixel') || title.includes('ssl') || title.includes('domain') ||
+      title.includes('hosting') || title.includes('malware') || tags.some((t) => ['web', 'app', 'code', 'python', 'api', 'tech'].includes(t))
+    )
+  }
+
+  if (cat === 'design & branding' || cat.includes('design') || cat.includes('branding')) {
+    return (
+      svcCat === 'design' ||
+      title.includes('design') || title.includes('branding') || title.includes('logo') || title.includes('ppt') ||
+      title.includes('presentation') || title.includes('poster') || title.includes('flyer') || title.includes('card') ||
+      title.includes('banner') || title.includes('thumbnail') || title.includes('infographic') || title.includes('ui') ||
+      title.includes('figma') || title.includes('mockup') || title.includes('video') || title.includes('reel') ||
+      title.includes('motion') || title.includes('animation') || title.includes('podcast') || title.includes('vector') ||
+      title.includes('retouch') || tags.some((t) => ['design', 'video', 'branding', 'ppt'].includes(t))
+    )
+  }
+
+  if (cat === 'academic') {
+    return (
+      svcCat === 'academic' ||
+      title.includes('academic') || title.includes('thesis') || title.includes('research') || title.includes('paper') ||
+      title.includes('plagiarism') || title.includes('synopsis') || title.includes('citation') || title.includes('viva') ||
+      title.includes('dissertation') || title.includes('proofreading') || title.includes('abstract') || title.includes('assignment') ||
+      title.includes('lab') || title.includes('literature') || title.includes('annotated') || title.includes('methodology') ||
+      title.includes('conference') || title.includes('journal') || tags.some((t) => ['academic', 'thesis', 'research'].includes(t))
+    )
+  }
+
+  if (cat === 'business & legal' || cat.includes('business') || cat.includes('legal')) {
+    return (
+      svcCat === 'business' || svcCat === 'career' || svcCat === 'legal' || svcCat === 'content' ||
+      title.includes('business') || title.includes('legal') || title.includes('nda') || title.includes('policy') ||
+      title.includes('resume') || title.includes('cv') || title.includes('ats') || title.includes('cover letter') ||
+      title.includes('interview') || title.includes('pitch') || title.includes('swot') || title.includes('competitor') ||
+      title.includes('sales') || title.includes('excel') || title.includes('data') || title.includes('email') ||
+      title.includes('crm') || title.includes('sop') || title.includes('bio') || title.includes('lor') ||
+      title.includes('contract') || title.includes('persona') || tags.some((t) => ['business', 'career', 'legal', 'resume'].includes(t))
+    )
+  }
+
+  // Legacy category support
   if (cat === 'ppts' || cat === 'ppt') {
     return title.includes('ppt') || title.includes('presentation') || desc.includes('presentation') || tags.includes('ppt')
   }

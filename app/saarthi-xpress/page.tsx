@@ -20,6 +20,14 @@ const WHY_REASONS = [
   { icon: '💰', title: 'Transparent Pricing', desc: 'Upfront estimates with no hidden fees' },
   { icon: '🔒', title: 'Secure & Confidential', desc: 'Strict non-disclosure on all deliverables' },
   { icon: '⭐', title: '120+ Quick Services', desc: 'Academic, code, design & business in one place' },
+  { icon: '🎧', title: '24/7 Dedicated Support', desc: 'Round-the-clock assistance for urgent queries' },
+]
+
+const HOW_IT_WORKS_STEPS = [
+  { step: '01', title: 'Choose Service', desc: 'Pick your required express solution from our 116+ curated services.', icon: '🔍' },
+  { step: '02', title: 'Share Requirements', desc: 'Submit your files, project guidelines, and target delivery deadline.', icon: '📋' },
+  { step: '03', title: 'Fast Execution', desc: 'Matched instantly with vetted domain experts for rapid completion.', icon: '⚡' },
+  { step: '04', title: 'Review & Download', desc: 'Inspect your verified deliverables, request tweaks, and approve.', icon: '✅' },
 ]
 
 // ── Memoized Service Card Component (Eliminates Unnecessary Re-renders) ───────
@@ -30,127 +38,84 @@ const XServiceCard = memo(function XServiceCard({
   svc: XService
   onEnquire: (s: XService) => void
 }) {
+  const deliveryBadge = svc.delivery_hours ? `${svc.delivery_hours} Hrs Delivery` : '4 Hrs Delivery'
+  const priceDisplay = svc.price_min
+    ? svc.price_max
+      ? `₹${svc.price_min.toLocaleString('en-IN')} - ₹${svc.price_max.toLocaleString('en-IN')}`
+      : `Starts ₹${svc.price_min.toLocaleString('en-IN')}`
+    : 'Best Quote'
+
   return (
-    <div
-      style={{
-        backgroundColor: 'var(--color-surface-1)',
-        border: '1px solid var(--color-hairline-soft)',
-        borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        minHeight: 360,
-      }}
-      className="sx-card"
-    >
-      <div
-        style={{
-          position: 'relative',
-          aspectRatio: '1 / 1',
-          background: 'linear-gradient(135deg, rgba(255,122,61,0.08), rgba(245,158,11,0.04))',
-          overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderBottom: '1px solid var(--color-hairline-soft)',
-        }}
-      >
+    <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+      {/* Thumbnail with Turnaround Time Badge & Category Tag */}
+      <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
         {svc.featured_image ? (
           <Image
             src={svc.featured_image}
             alt={svc.title}
             fill
-            style={{ objectFit: 'cover' }}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             loading="lazy"
           />
         ) : (
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 38,
-              opacity: 0.5,
-              userSelect: 'none',
-              background: 'radial-gradient(circle at center, rgba(255,122,61,0.12), transparent 70%)',
-            }}
-          >
+          <div className="w-full h-full flex items-center justify-center text-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-amber-400">
             ⚡
           </div>
         )}
-      </div>
 
-      <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 800,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              color: '#f59e0b',
-              flexShrink: 0,
-            }}
-          >
-            {svc.category}
+        {/* Turnaround Time Badge */}
+        <div className="absolute top-2.5 right-2.5 z-10">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 text-amber-400 border border-amber-400/30 backdrop-blur-md shadow-xs">
+            <span>⚡</span> {deliveryBadge}
           </span>
-          {svc.price_min && (
-            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#0E9E83', whiteSpace: 'nowrap' }}>
-              ₹{svc.price_min.toLocaleString('en-IN')}{svc.price_max ? ` - ₹${svc.price_max.toLocaleString('en-IN')}` : ''}
-            </span>
-          )}
         </div>
 
-        <h3
-          style={{
-            fontSize: 13,
-            fontWeight: 700,
-            color: 'var(--color-ink)',
-            marginBottom: 6,
-            lineHeight: 1.35,
-          }}
-        >
-          {svc.title}
-        </h3>
+        {/* Category Pill Tag */}
+        <div className="absolute bottom-2.5 left-2.5 z-10">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-slate-800 shadow-xs backdrop-blur-sm">
+            {svc.category}
+          </span>
+        </div>
+      </div>
 
-        <p
-          style={{
-            fontSize: 11,
-            color: 'var(--color-ink-muted)',
-            flex: 1,
-            marginBottom: 12,
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-            lineHeight: 1.45,
-          }}
-        >
-          {svc.short_description}
-        </p>
+      {/* Card Content */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+        <div>
+          {/* Service Title */}
+          <h3
+            className="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5 group-hover:text-orange-600 transition-colors"
+            title={svc.title}
+          >
+            {svc.title}
+          </h3>
 
-        <button
-          onClick={() => onEnquire(svc)}
-          className="sx-btn"
-          style={{
-            width: '100%',
-            padding: '9px 16px',
-            borderRadius: 'var(--radius-sm)',
-            fontSize: 12,
-            fontWeight: 700,
-            background: 'var(--color-surface-2)',
-            color: 'var(--color-ink)',
-            border: '1px solid var(--color-hairline)',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-          }}
-        >
-          Get Started <span className="sx-btn-arrow">→</span>
-        </button>
+          {/* 2-line Description */}
+          <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 m-0">
+            {svc.short_description}
+          </p>
+        </div>
+
+        {/* Card Footer: Starting Price in ₹ + Primary Orange Book Now CTA */}
+        <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5 mt-auto">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              {svc.price_max ? 'Price' : 'Starting at'}
+            </span>
+            <span className="text-sm sm:text-base font-extrabold text-emerald-600">
+              {priceDisplay}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onEnquire(svc)}
+            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
+          >
+            <span>Book Now</span>
+            <span className="transition-transform group-hover:translate-x-0.5">→</span>
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -159,36 +124,17 @@ const XServiceCard = memo(function XServiceCard({
 // ── Fixed-Height Skeleton Card (Zero Layout Shift) ───────────────────────────
 const ServiceCardSkeleton = memo(function ServiceCardSkeleton() {
   return (
-    <div
-      style={{
-        backgroundColor: 'var(--color-surface-1)',
-        border: '1px solid var(--color-hairline-soft)',
-        borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        minHeight: 360,
-      }}
-      className="sx-skeleton-card"
-    >
-      <div
-        style={{
-          position: 'relative',
-          aspectRatio: '16/9',
-          backgroundColor: '#f1f5f9',
-        }}
-        className="sx-shimmer"
-      />
-      <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ width: '32%', height: 11, borderRadius: 4, backgroundColor: '#f1f5f9' }} className="sx-shimmer" />
-          <div style={{ width: '22%', height: 12, borderRadius: 4, backgroundColor: '#f1f5f9' }} className="sx-shimmer" />
+    <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[360px] sx-skeleton-card">
+      <div className="relative aspect-[16/10] bg-slate-100 sx-shimmer" />
+      <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+        <div className="flex justify-between items-center">
+          <div className="w-1/3 h-3 rounded bg-slate-100 sx-shimmer" />
+          <div className="w-1/4 h-3 rounded bg-slate-100 sx-shimmer" />
         </div>
-        <div style={{ width: '85%', height: 14, borderRadius: 4, backgroundColor: '#f1f5f9' }} className="sx-shimmer" />
-        <div style={{ width: '96%', height: 11, borderRadius: 4, backgroundColor: '#f1f5f9' }} className="sx-shimmer" />
-        <div style={{ width: '65%', height: 11, borderRadius: 4, backgroundColor: '#f1f5f9', marginBottom: 12 }} className="sx-shimmer" />
-        <div style={{ marginTop: 'auto', width: '100%', height: 36, borderRadius: 8, backgroundColor: '#f1f5f9' }} className="sx-shimmer" />
+        <div className="w-4/5 h-4 rounded bg-slate-100 sx-shimmer" />
+        <div className="w-full h-3 rounded bg-slate-100 sx-shimmer" />
+        <div className="w-2/3 h-3 rounded bg-slate-100 sx-shimmer mb-3" />
+        <div className="mt-auto w-full h-9 rounded-xl bg-slate-100 sx-shimmer" />
       </div>
     </div>
   )
@@ -841,69 +787,77 @@ export default function SaarthiXpressPage() {
           ))}
         </div>
 
-        {/* ── Category Pills ──────────────────── */}
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '16px 24px 0', width: '100%', boxSizing: 'border-box' }}>
-          <div
-            style={{
-              display: 'flex',
-              gap: 8,
-              overflowX: 'auto',
-              paddingBottom: 4,
-              scrollbarWidth: 'none',
-            }}
-          >
-            {CATEGORY_PILLS.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => handleCategorySelect(cat)}
-                style={{
-                  flexShrink: 0,
-                  padding: '7px 15px',
-                  borderRadius: 'var(--radius-pill)',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  border: `1px solid ${catFilter === cat ? '#f59e0b' : 'var(--color-hairline)'}`,
-                  backgroundColor: catFilter === cat ? 'rgba(245,158,11,0.14)' : 'var(--color-surface-1)',
-                  color: catFilter === cat ? '#f59e0b' : 'var(--color-ink-muted)',
-                  boxShadow: catFilter === cat ? '0 2px 10px rgba(245,158,11,0.18)' : 'none',
-                  transition: 'all 0.18s ease-in-out',
-                }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Main Content ────────────────────── */}
+        {/* ── Main Content Section with Search & Grid ── */}
         <div
           ref={gridSectionRef}
-          style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 24px 48px', width: '100%', boxSizing: 'border-box' }}
+          style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 24px 60px', width: '100%', boxSizing: 'border-box' }}
         >
           <div className="w-full">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            {/* ── Search Input & Category Filters Bar ── */}
+            <div className="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-slate-50/90 p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
+              {/* Category Filter Pills (All, Web & App Dev, Design & Branding, Academic, Business & Legal) */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none shrink-0">
+                {CATEGORY_PILLS.map((cat) => {
+                  const isActive = catFilter === cat
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => handleCategorySelect(cat)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer border ${
+                        isActive
+                          ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-xs'
+                          : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 border-slate-200'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Sleek Search Input Bar */}
+              <div className="relative min-w-[260px] md:max-w-[320px] w-full">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+                  🔍
+                </span>
+                <input
+                  type="text"
+                  placeholder="Search express services…"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 transition-all"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Status Header: Count & View Full Catalog */}
+            <div className="flex items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h2
-                  className="text-lg sm:text-xl font-extrabold text-slate-900 m-0 tracking-tight"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                  }}
-                >
-                  <span className="text-amber-500">⚡ Saarthi Express</span> — Quick Services
-                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 m-0 font-medium">
+                  Showing <strong className="text-slate-900">{totalItems > 0 ? startIndex + 1 : 0}–{endIndex}</strong> of{' '}
+                  <strong className="text-orange-600 font-bold">{totalItems}</strong> express services
+                </p>
                 {isFetching && (
-                  <span className="text-xs text-amber-500 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span className="text-[11px] text-amber-600 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                     <span className="sx-pulse-dot" /> Updating…
                   </span>
                 )}
               </div>
               <Link
                 href="/services"
-                className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline self-start sm:self-auto"
+                className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline"
               >
-                View All Services →
+                View Full Catalog →
               </Link>
             </div>
 
@@ -921,16 +875,13 @@ export default function SaarthiXpressPage() {
               {isFetching && <div className="sx-top-progress" />}
             </div>
 
-            {/* Stale-While-Revalidate Cards Rendering (Never goes blank white) */}
+            {/* Stale-While-Revalidate Cards Rendering in 4-column responsive grid (12 cards per page) */}
             {isInitialLoading && displayedServices.length === 0 ? (
-              // Only on initial mount if zero data is cached
               <div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full sx-grid"
-                style={{
-                  minHeight: 500,
-                }}
+                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 w-full"
+                style={{ minHeight: 500 }}
               >
-                {Array.from({ length: 6 }).map((_, i) => (
+                {Array.from({ length: 8 }).map((_, i) => (
                   <ServiceCardSkeleton key={i} />
                 ))}
               </div>
@@ -979,9 +930,9 @@ export default function SaarthiXpressPage() {
                 </a>
               </div>
             ) : (
-              // Smoothly displayed cards: 3 equal-width columns on desktop, 2 on tablet, 1 on mobile
+              // 4-Column Responsive Grid (12 cards per page)
               <div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full sx-grid"
+                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 w-full"
                 style={{
                   minHeight: 500,
                   opacity: isFetching ? 0.78 : 1,
@@ -989,7 +940,7 @@ export default function SaarthiXpressPage() {
                 }}
               >
                 {displayedServices.map((svc) => (
-                  <div key={svc.id} className="sx-card-wrapper w-full">
+                  <div key={svc.id} className="w-full">
                     <XServiceCard svc={svc} onEnquire={handleEnquire} />
                   </div>
                 ))}
@@ -999,7 +950,7 @@ export default function SaarthiXpressPage() {
             {/* ── Enhanced Pagination Bar ── */}
             {totalPages > 1 && (
               <div
-                className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/80 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
+                className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/90 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
               >
                 <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', margin: 0, fontWeight: 500 }}>
                   Showing <strong style={{ color: 'var(--color-ink)' }}>{startIndex + 1}</strong> –{' '}
@@ -1029,7 +980,6 @@ export default function SaarthiXpressPage() {
                   </button>
 
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
-                    // Compact pagination logic if more than 6 pages
                     if (totalPages > 6) {
                       if (p !== 1 && p !== totalPages && Math.abs(p - currentPage) > 1) {
                         if (p === 2 || p === totalPages - 1) {
@@ -1096,8 +1046,8 @@ export default function SaarthiXpressPage() {
               </div>
             )}
 
-            {/* Why Saarthi Express Section (Balanced, full-width below pagination) */}
-            <div className="mt-10 w-full bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8">
+            {/* ── Why Choose Saarthi Express? (Symmetrical 3x2 Grid) ── */}
+            <div className="mt-14 w-full bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 m-0 flex items-center gap-2">
@@ -1110,21 +1060,25 @@ export default function SaarthiXpressPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenChat()}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 shadow-md border-0 cursor-pointer transition-transform hover:scale-[1.02] shrink-0"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md border-0 cursor-pointer transition-transform hover:scale-[1.02] shrink-0"
                 >
                   💬 Talk to Saarthi (AI)
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Symmetrical 3x2 Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {WHY_REASONS.map((r) => (
-                  <div key={r.title} className="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-slate-200/70 shadow-2xs">
-                    <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg shrink-0 border border-teal-200">
+                  <div
+                    key={r.title}
+                    className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex items-start gap-4 group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shrink-0 border border-orange-200/70 group-hover:scale-105 transition-transform">
                       {r.icon}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-slate-900 mb-1">{r.title}</p>
-                      <p className="text-[11px] text-slate-500 leading-relaxed mb-0">{r.desc}</p>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-1">{r.title}</h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed m-0">{r.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -1133,139 +1087,96 @@ export default function SaarthiXpressPage() {
           </div>
         </div>
 
-        {/* ── How It Works ────────────────────── */}
-        <div
-          style={{
-            background: 'var(--color-surface-1)',
-            borderTop: '1px solid var(--color-hairline-soft)',
-            padding: '48px 32px',
-          }}
-        >
-          <h2
-            style={{
-              textAlign: 'center',
-              fontSize: 24,
-              fontWeight: 800,
-              marginBottom: 40,
-              fontFamily: 'var(--font-display)',
-              color: 'var(--color-ink)',
-            }}
-          >
-            How It Works
-          </h2>
-          <div
-            style={{
-              display: 'flex',
-              gap: 32,
-              justifyContent: 'center',
-              maxWidth: 800,
-              margin: '0 auto',
-              flexWrap: 'wrap',
-            }}
-          >
-            {[
-              ['1', 'Place Order', 'Select service & tell us what you need'],
-              ['2', 'Expert Assigned', 'Matched with vetted specialist in minutes'],
-              ['3', 'Get Delivered', 'Receive high quality delivery in 1 to 24 hours'],
-            ].map(([n, t, d]) => (
-              <div key={n} style={{ flex: '1 1 200px', textAlign: 'center' }}>
-                <div
-                  style={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-                    color: '#fff',
-                    fontSize: 24,
-                    fontWeight: 800,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    margin: '0 auto 16px',
-                    boxShadow: '0 8px 24px rgba(255,122,61,0.3)',
-                  }}
-                >
-                  {n}
-                </div>
-                <p style={{ fontWeight: 800, fontSize: 16, marginBottom: 4, color: 'var(--color-ink)' }}>{t}</p>
-                <p style={{ fontSize: 13, color: 'var(--color-ink-muted)' }}>{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Urgent CTA Banner ─────────────── */}
-        <div
-          style={{
-            backgroundColor: 'var(--color-surface-1)',
-            borderTop: '1px solid var(--color-hairline-soft)',
-            padding: '40px 32px',
-            textAlign: 'center',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 700,
-              margin: '0 auto',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 20,
-            }}
-          >
-            <div style={{ textAlign: 'left' }}>
-              <p
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  color: '#f59e0b',
-                  marginBottom: 6,
-                }}
-              >
-                🚀 Need something urgent?
-              </p>
-              <h3
-                style={{
-                  fontSize: 22,
-                  fontWeight: 800,
-                  color: 'var(--color-ink)',
-                  fontFamily: 'var(--font-display)',
-                  letterSpacing: '-0.8px',
-                  marginBottom: 6,
-                }}
-              >
-                Tell us what you need
-              </h3>
-              <p style={{ fontSize: 13, color: 'var(--color-ink-muted)' }}>
-                Our Saarthi Express team will deliver it — fast!
+        {/* ── How It Works (4-Step Horizontal Process Flow) ── */}
+        <section className="py-16 sm:py-20 bg-slate-50/70 border-t border-slate-200/80">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-orange-600 bg-orange-100/70 px-3 py-1 rounded-full border border-orange-200/60">
+                Simple 4-Step Process
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-2 tracking-tight">
+                How Saarthi Express Works
+              </h2>
+              <p className="text-slate-500 text-xs sm:text-sm m-0">
+                From order placement to final handover in as little as 1 to 24 hours.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => handleOpenChat('I need express delivery help with my project')}
-              className="sx-cta-btn"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '14px 28px',
-                borderRadius: 'var(--radius-pill)',
-                background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)',
-                color: '#fff',
-                fontWeight: 700,
-                fontSize: 14,
-                border: 'none',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 4px 20px rgba(255,122,61,0.4)',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-              }}
-            >
-              💬 Talk to Your Saarthi (AI) →
-            </button>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+              {HOW_IT_WORKS_STEPS.map((s, idx) => (
+                <div
+                  key={s.step}
+                  className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col items-center text-center group"
+                >
+                  {/* Step Number Badge */}
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white font-extrabold text-base flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                    {s.step}
+                  </div>
+
+                  {/* Step Icon */}
+                  <div className="text-2xl mb-2">{s.icon}</div>
+
+                  {/* Step Title */}
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1.5">
+                    {s.title}
+                  </h3>
+
+                  {/* Step Description */}
+                  <p className="text-slate-500 text-xs leading-relaxed m-0">
+                    {s.desc}
+                  </p>
+
+                  {/* Connecting Arrow for desktop (between cards 1->2, 2->3, 3->4) */}
+                  {idx < 3 && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white border border-slate-300 text-slate-400 items-center justify-center text-xs shadow-xs font-bold"
+                    >
+                      →
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Urgent CTA Banner (with Proper Bottom Spacing) ── */}
+        <div className="bg-white border-t border-slate-200/80 py-12 px-6 sm:px-8 pb-28">
+          <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl relative overflow-hidden">
+            <div
+              aria-hidden
+              className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-gradient-to-br from-orange-500/20 to-amber-500/10 blur-3xl pointer-events-none"
+            />
+            <div className="relative z-10 text-center md:text-left">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">
+                🚀 Need something custom & urgent?
+              </span>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-1 mb-2 tracking-tight">
+                Tell us what you need done right now
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-sm m-0 max-w-lg">
+                Our Saarthi Express team will assign a vetted specialist and begin delivery immediately.
+              </p>
+            </div>
+
+            <div className="relative z-10 flex items-center gap-3 shrink-0 flex-wrap justify-center">
+              <a
+                href="https://wa.me/918595025753"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold text-xs bg-emerald-600 hover:bg-emerald-700 shadow-md transition-transform hover:scale-[1.02] text-decoration-none"
+              >
+                <span>📱 WhatsApp Us</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleOpenChat('I need express delivery help with my project')}
+                className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md transition-transform hover:scale-[1.02] cursor-pointer border-0"
+              >
+                <span>💬 Talk to Your Saarthi (AI) →</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
