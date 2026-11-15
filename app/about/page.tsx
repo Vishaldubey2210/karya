@@ -63,12 +63,12 @@ const FALLBACK_MEMBERS: Member[] = [
   {
     id: 2,
     name: 'Damini Yadav',
-    role: 'Software Engineer & Front-End Developer',
+    role: 'Co-founder & Software Engineer',
     image_url: '/images/team/damini-yadav.jpg',
-    vision: 'To engineer modern, high-performance web architectures and intuitive digital platforms that drive technological excellence.',
-    mission: 'To deliver scalable Next.js and full-stack software solutions with production-grade engineering and unmatched reliability.',
-    statement: 'Technology should empower people. At Karya Saarthi, I craft high-velocity frontend systems, real-time dashboards, and secure digital infrastructure with precision and care.',
-    expertise: ['Software Engineering', 'Front-End Development', 'Next.js & React', 'Full-Stack Web Apps', 'Digital Marketing'],
+    vision: 'To engineer resilient, high-performance digital ecosystems and empower users through accessible, cutting-edge software architecture.',
+    mission: 'To drive visionary technical innovation, architecting scalable full-stack platforms and high-velocity digital solutions that scale seamlessly.',
+    statement: 'Technology and visionary execution empower real growth. As Co-founder and Software Engineer, I architect scalable full-stack infrastructure, high-velocity digital systems, and intuitive user experiences with precision and purpose.',
+    expertise: ['Co-founder', 'Software Engineering', 'Technical Architecture', 'Next.js & React', 'Full-Stack Solutions'],
   },
   {
     id: 3,
