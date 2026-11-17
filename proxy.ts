@@ -21,6 +21,11 @@ function isAdminHost(req: NextRequest): boolean {
   return host.startsWith('admin.')
 }
 
+function isLocalDevHost(req: NextRequest): boolean {
+  const host = (req.headers.get('host') || '').toLowerCase()
+  return host.startsWith('localhost:') || host === 'localhost' || host.startsWith('127.0.0.1')
+}
+
 const ADMIN_DOMAIN =
   process.env.NEXT_PUBLIC_ADMIN_DOMAIN || 'https://admin.karyasaarthi.com'
 
@@ -72,6 +77,7 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const ip = getIP(request)
   const adminHost = isAdminHost(request)
+  const localDev = isLocalDevHost(request)
 
   // ─── Skip rate limiting & auth for Next.js internals ───────────────────
   if (
@@ -112,8 +118,8 @@ export async function proxy(request: NextRequest) {
     // Everything else (including /admin/*, /api/*, /staff-login, /dashboard, /vendor)
     // falls through to the normal auth logic below.
 
-  } else {
-    // ── karyasaarthi.com (main public site) ────────────────────────────
+  } else if (!localDev) {
+    // ── karyasaarthi.com (main public site in production) ───────────────
     //
     // Block /admin/* → redirect to admin subdomain
     if (pathname.startsWith('/admin')) {
@@ -346,7 +352,7 @@ export async function proxy(request: NextRequest) {
         // On admin host: redirect to /login (which rewrites to /staff-login)
         // On main host: /admin/* was already redirected to admin domain above
         const loginUrl = pathname.startsWith('/admin')
-          ? (adminHost ? '/login' : ADMIN_DOMAIN + '/login')
+          ? (adminHost ? '/login' : localDev ? '/staff-login' : ADMIN_DOMAIN + '/login')
           : '/login'
         return withRefresh(NextResponse.redirect(new URL(loginUrl, request.url)))
       }
@@ -356,7 +362,11 @@ export async function proxy(request: NextRequest) {
       return withRefresh(NextResponse.next())
     }
     if (pathname.startsWith('/admin')) {
-      return withRefresh(NextResponse.redirect(new URL(adminHost ? '/login' : ADMIN_DOMAIN + '/login', request.url)))
+      return withRefresh(
+        NextResponse.redirect(
+          new URL(adminHost ? '/login' : localDev ? '/staff-login' : ADMIN_DOMAIN + '/login', request.url)
+        )
+      )
     }
     return withRefresh(NextResponse.next())
   }
