@@ -7,23 +7,75 @@ import { useRouter, useSearchParams } from 'next/navigation'
 
 type SignupStep = 'form' | 'otp' | 'complete'
 
-const PW_STRENGTH_COLORS = ['transparent', '#ef4444', '#f59e0b', '#22c55e']
+const PW_STRENGTH_COLORS = ['transparent', '#EF4444', '#F2A900', '#159B83']
+const PW_STRENGTH_LABELS = ['', 'Weak', 'Medium', 'Strong']
 const PW_STRENGTH_WIDTHS = ['0%', '33%', '66%', '100%']
+
+const SIGNUP_BENEFITS = [
+  {
+    title: '500+ Happy Clients',
+    desc: 'Trusted by students, founders, and enterprise teams worldwide.',
+  },
+  {
+    title: 'Expert Assistance 24/7',
+    desc: 'Direct coordination with domain specialists and project leads.',
+  },
+  {
+    title: '100% Secure & Confidential',
+    desc: 'Protected by strict NDA commitments and client-owned IP rights.',
+  },
+  {
+    title: 'Money Back Guarantee',
+    desc: 'Transparent milestone-protected delivery with zero hidden fees.',
+  },
+]
+
+/* ── Minimal Crisp Outline Icons ─────────────────────────────── */
+function EyeIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+function EyeOffIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+      <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+      <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+      <path d="m2 2 20 20" />
+    </svg>
+  )
+}
+
+function ShieldCheckIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  )
+}
 
 function SignupContent() {
   const router       = useRouter()
   const searchParams = useSearchParams()
   const pillar       = searchParams.get('pillar')
 
-  const [loading,   setLoading]   = useState(false)
-  const [error,     setError]     = useState('')
-  const [success,   setSuccess]   = useState('')
+  const [loading,    setLoading]    = useState(false)
+  const [error,      setError]      = useState('')
+  const [success,    setSuccess]    = useState('')
   const [pwStrength, setPwStrength] = useState(0)
-  const [regType,   setRegType]   = useState<string>(pillar || 'customer')
-  const [step,      setStep]      = useState<SignupStep>('form')
-  const [otp,       setOtp]       = useState(['', '', '', '', '', ''])
-  const [countdown, setCountdown] = useState(0)
-  const [formData,  setFormData]  = useState<Record<string, string>>({})
+  const [showPw,     setShowPw]     = useState(false)
+  const [showCpw,    setShowCpw]    = useState(false)
+  const [regType,    setRegType]    = useState<string>(pillar || 'customer')
+  const [step,       setStep]       = useState<SignupStep>('form')
+  const [otp,        setOtp]        = useState(['', '', '', '', '', ''])
+  const [countdown,  setCountdown]  = useState(0)
+  const [formData,   setFormData]   = useState<Record<string, string>>({})
 
   useEffect(() => {
     if (countdown > 0) {
@@ -110,210 +162,538 @@ function SignupContent() {
     setLoading(false)
   }
 
-  /* ── Shared form field style ─────────────────────────────── */
-  const inputStyle: React.CSSProperties = {
-    display: 'block', width: '100%', boxSizing: 'border-box',
-    backgroundColor: 'var(--color-surface-1)', color: 'var(--color-ink)',
-    fontSize: 'var(--text-body-sm-size)', fontWeight: 'var(--text-body-sm-weight)',
-    padding: '10px 14px', borderRadius: 'var(--radius-md)',
-    border: '1px solid var(--color-hairline)', outline: 'none',
-    transition: 'border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)',
-    fontFamily: 'var(--font-body)',
-  }
+  const inputClass =
+    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', display: 'flex', alignItems: 'stretch' }}>
+    <div
+      className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row items-stretch text-[#1E293B]"
+      style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
+    >
+      {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
+      <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 xl:p-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+        {/* Signature Subtle Brand Dot-Dot Pattern */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
+            backgroundSize: '24px 24px',
+            opacity: 0.14,
+          }}
+        />
+        {/* Soft Atmospheric Brand Glows (Blue + Teal + Minimal Gold) */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-28 -left-28 w-[460px] h-[460px] bg-gradient-to-br from-[#286A9B]/10 via-[#159B83]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-28 -right-24 w-[420px] h-[420px] bg-gradient-to-tl from-[#159B83]/10 via-[#F2A900]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+        />
 
-      {/* Left panel */}
-      <div className="signup-left" style={{ flex: 1, padding: '64px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid var(--color-hairline-soft)' }}>
-        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', marginBottom: 64 }}>
-          <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={24} height={24} style={{ borderRadius: 4 }} />
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', letterSpacing: '-0.4px' }}>Karya Saarthi</span>
-        </Link>
-        <h1 className="text-display-lg" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 16 }}>
-          Join Karya Saarthi
-        </h1>
-        <p className="text-body-lg" style={{ color: 'var(--color-ink-muted)', maxWidth: 340, marginBottom: 48 }}>
-          Thousands of students and businesses trust us. Your journey starts here.
-        </p>
-        {['500+ Happy Clients', 'Expert Assistance 24/7', '100% Secure & Confidential', 'Money Back Guarantee'].map(f => (
-          <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-            <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--color-semantic-success)', flexShrink: 0 }} />
-            <span className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>{f}</span>
+        {/* Top Bar: Official Brand Logo + Refined Outline Actions (Desktop) */}
+        <div className="relative z-10 hidden lg:flex items-center justify-between gap-4">
+          <Link href="/" className="inline-flex items-center gap-3 group" aria-label="Karya Saarthi Homepage">
+            <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 p-1.5 flex items-center justify-center shadow-[0_2px_8px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 group-hover:scale-105 transition-all">
+              <Image
+                src="/images/karyasaarthi.png"
+                alt="Karya Saarthi"
+                width={30}
+                height={30}
+                className="object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-base tracking-tight text-[#172B45] leading-tight">
+                Karya Saarthi
+              </span>
+              <span className="text-[11px] text-[#64748B] font-medium tracking-wide">
+                Global Project Solutions
+              </span>
+            </div>
+          </Link>
+
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold text-[#172B45] hover:text-[#159B83] bg-white hover:bg-teal-50/50 border border-slate-200/90 hover:border-[#159B83]/40 shadow-[0_1px_2px_rgba(23,43,69,0.04)] transition-all hover:-translate-x-0.5"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Back to Website</span>
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex h-9 items-center justify-center px-3.5 rounded-xl text-xs font-bold text-[#159B83] hover:text-white bg-white hover:bg-[#159B83] border border-[#159B83]/45 hover:border-[#159B83] shadow-[0_1px_2px_rgba(21,155,131,0.08)] transition-all"
+            >
+              Sign In
+            </Link>
           </div>
-        ))}
-      </div>
+        </div>
 
-      {/* Right panel: forms */}
-      <div className="signup-right" style={{ width: 520, flexShrink: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '64px 48px', overflowY: 'auto' }}>
+        {/* Center Content: Two-Tone Heading, Benefits Card & 3 Brand Metric Cards */}
+        <div className="relative z-10 my-auto py-6 lg:py-8 max-w-xl mx-auto lg:mx-0 w-full">
+          {/* Pulsing Teal Eyebrow Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+            </span>
+            <span>Start Your Project Journey</span>
+          </div>
 
-        {step === 'form' && (
-          <>
-            <div className="mobile-logo">
-              <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', marginBottom: 32 }}>
-                <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={24} height={24} style={{ borderRadius: 4 }} />
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', letterSpacing: '-0.4px' }}>Karya Saarthi</span>
-              </Link>
-            </div>
-            
-            <div style={{ marginBottom: 28 }}>
-              <h2 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 8 }}>Create account</h2>
-              <p className="text-body" style={{ color: 'var(--color-ink-muted)' }}>
-                Already have one?{' '}
-                <Link href="/login" style={{ color: 'var(--color-accent-blue)', textDecoration: 'none', fontWeight: 500 }}>Sign in</Link>
-              </p>
-            </div>
+          <h1
+            className="text-3xl sm:text-4xl xl:text-[44px] 2xl:text-5xl font-extrabold tracking-tight text-[#172B45] leading-[1.14] mb-4"
+            style={{ color: '#172B45', fontWeight: 800 }}
+          >
+            Join{' '}
+            <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+              Karya Saarthi
+            </span>
+            <span className="text-[#F2A900]" style={{ color: '#F2A900' }}>.</span>
+          </h1>
 
-            {/* Account type toggle */}
-            {!pillar && (
-              <div style={{ display: 'flex', backgroundColor: 'var(--color-surface-1)', borderRadius: 'var(--radius-pill)', padding: 4, marginBottom: 24, gap: 4 }}>
-                {[{ key: 'customer', label: 'Customer' }, { key: 'vendor', label: 'Vendor' }].map(tab => (
-                  <button
-                    key={tab.key} type="button"
-                    onClick={() => { setRegType(tab.key); setError('') }}
-                    style={{
-                      flex: 1, padding: '8px 0', borderRadius: 'var(--radius-pill)', border: 'none', cursor: 'pointer',
-                      fontSize: 'var(--text-body-sm-size)', fontWeight: 500,
-                      backgroundColor: regType === tab.key ? 'var(--color-surface-2)' : 'transparent',
-                      color: regType === tab.key ? 'var(--color-ink)' : 'var(--color-ink-muted)',
-                      transition: 'all var(--dur-normal) var(--ease-out)',
-                    }}
-                  >{tab.label}</button>
-                ))}
-              </div>
-            )}
+          <p className="text-sm xl:text-[15px] text-[#64748B] leading-relaxed mb-7 font-medium max-w-lg" style={{ color: '#64748B' }}>
+            Thousands of students and businesses trust us. Your journey starts here.
+          </p>
 
-            {!pillar && regType === 'vendor' && (
-              <div style={{ backgroundColor: 'rgba(56, 189, 248, 0.08)', borderLeft: '3px solid var(--color-accent-blue)', padding: '12px 14px', borderRadius: 6, marginBottom: 16 }}>
-                <p className="text-body-sm" style={{ color: '#38bdf8', margin: 0 }}>
-                  ✨ <strong>Vendor Onboarding:</strong> After creating and verifying your account, you&apos;ll be directed to complete our quick 3-step application (Basic Info, Work Samples & Written Questions).
-                </p>
-              </div>
-            )}
+          {/* Premium White Value & Assurance Card */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
 
-            {error && <div style={{ backgroundColor: '#1a0808', border: '1px solid #7f1d1d', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: 16 }}><p className="text-body-sm" style={{ color: '#fca5a5' }}>⚠ {error}</p></div>}
-
-            <form onSubmit={handleSendOTP} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <div>
-                  <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>Full Name</label>
-                  <input type="text" name="fullname" placeholder="Jane Doe" required style={inputStyle} />
-                </div>
-                <div>
-                  <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>Phone</label>
-                  <input type="tel" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required style={inputStyle} />
-                </div>
-              </div>
-              <div>
-                <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>Email</label>
-                <input type="email" name="email" placeholder="name@example.com" required style={inputStyle} />
-              </div>
-              {!pillar && regType === 'customer' && (
-                <div>
-                  <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>I am a…</label>
-                  <select name="user_type" required defaultValue="" style={{ ...inputStyle, color: 'var(--color-ink-muted)' }}>
-                    <option value="" disabled>Select type</option>
-                    <option value="student">Student</option>
-                    <option value="business">Business Owner</option>
-                    <option value="professional">Professional</option>
-                    <option value="freelancer">Freelancer</option>
-                  </select>
-                </div>
-              )}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <div>
-                  <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>Password</label>
-                  <input type="password" name="password" placeholder="Min. 6 chars" minLength={6} required onChange={handlePasswordChange} style={inputStyle} />
-                  <div style={{ marginTop: 6, height: 3, backgroundColor: 'var(--color-surface-2)', borderRadius: 2 }}>
-                    <div style={{ height: '100%', borderRadius: 2, width: PW_STRENGTH_WIDTHS[pwStrength], backgroundColor: PW_STRENGTH_COLORS[pwStrength], transition: 'width 300ms var(--ease-out), background-color 300ms var(--ease-out)' }} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {SIGNUP_BENEFITS.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/75 hover:border-[#159B83]/35 transition-colors flex items-start gap-2.5"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#159B83]/12 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
+                    ✓
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#172B45] leading-snug">{item.title}</p>
+                    <p className="text-[11px] text-[#64748B] leading-relaxed mt-0.5">{item.desc}</p>
                   </div>
                 </div>
-                <div>
-                  <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 5 }}>Confirm Password</label>
-                  <input type="password" name="confirm_password" placeholder="Repeat password" minLength={6} required style={inputStyle} />
-                </div>
-              </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', marginTop: 4 }}>
-                <input type="checkbox" required style={{ accentColor: 'var(--color-accent-blue)', width: 14, height: 14 }} />
-                <span className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>I agree to the <Link href="/terms" style={{ color: 'var(--color-accent-blue)', textDecoration: 'none' }}>Terms</Link> & <Link href="/privacy" style={{ color: 'var(--color-accent-blue)', textDecoration: 'none' }}>Privacy Policy</Link></span>
-              </label>
-              <button type="submit" disabled={loading} className="btn-primary" style={{ justifyContent: 'center', width: '100%', marginTop: 4, opacity: loading ? 0.6 : 1 }}>
-                {loading ? 'Sending OTP…' : 'Verify Email & Continue →'}
-              </button>
-            </form>
-          </>
-        )}
-
-        {step === 'otp' && (
-          <div>
-            <h2 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 8 }}>Verify email</h2>
-            <p className="text-body" style={{ color: 'var(--color-ink-muted)', marginBottom: 28 }}>
-              Enter the 6-digit code sent to <strong style={{ color: 'var(--color-ink)' }}>{formData.email}</strong>
-            </p>
-            {error && <div style={{ backgroundColor: '#1a0808', border: '1px solid #7f1d1d', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: 16 }}><p className="text-body-sm" style={{ color: '#fca5a5' }}>⚠ {error}</p></div>}
-            <form onSubmit={handleVerifyAndSignup} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }} onPaste={handleOtpPaste}>
-                {otp.map((digit, i) => (
-                  <input
-                    key={i} id={`signup-otp-${i}`} type="text" inputMode="numeric" maxLength={1} value={digit}
-                    onChange={e => handleOtpChange(i, e.target.value)} onKeyDown={e => handleOtpKeyDown(i, e)} autoFocus={i === 0}
-                    style={{
-                      width: 44, height: 52, textAlign: 'center',
-                      fontSize: 20, fontWeight: 700,
-                      backgroundColor: 'var(--color-surface-1)', color: 'var(--color-ink)',
-                      border: `2px solid ${digit ? 'var(--color-accent-blue)' : 'var(--color-hairline)'}`,
-                      borderRadius: 'var(--radius-md)', outline: 'none',
-                      transition: 'border-color var(--dur-fast) var(--ease-out)',
-                    }}
-                  />
-                ))}
-              </div>
-              <div style={{ textAlign: 'center' }}>
-                {countdown > 0 ? (
-                  <span className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>Resend in <strong style={{ color: 'var(--color-ink)' }}>{countdown}s</strong></span>
-                ) : (
-                  <button type="button" onClick={handleResend} disabled={loading} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-accent-blue)', fontSize: 'var(--text-body-sm-size)', fontWeight: 500 }}>Resend OTP</button>
-                )}
-              </div>
-              <button type="submit" disabled={loading || otp.join('').length !== 6} className="btn-primary" style={{ justifyContent: 'center', width: '100%', opacity: (loading || otp.join('').length !== 6) ? 0.5 : 1 }}>
-                {loading ? 'Creating account…' : 'Verify & Create Account →'}
-              </button>
-              <button type="button" onClick={() => { setStep('form'); setOtp(['', '', '', '', '', '']); setError('') }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-ink-muted)', fontSize: 'var(--text-body-sm-size)' }}>
-                ← Back to form
-              </button>
-            </form>
+              ))}
+            </div>
           </div>
-        )}
 
-        {step === 'complete' && (
-          <div style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: 48, marginBottom: 20 }}>🎉</p>
-            <h2 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 12 }}>You&apos;re in!</h2>
-            {success && <p className="text-body" style={{ color: 'var(--color-semantic-success)', marginBottom: 24 }}>{success}</p>}
-            <Link href="/login" className="btn-primary">Go to Sign in →</Link>
+          {/* 3 Elegant White Brand Statistics Cards */}
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
+              <p className="text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight" style={{ color: '#172B45' }}>500+</p>
+              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
+              <p className="text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight" style={{ color: '#D99400' }}>98.6%</p>
+              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
+              <p className="text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight" style={{ color: '#159B83' }}>100%</p>
+              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
+            </div>
           </div>
-        )}
+        </div>
 
+        {/* Bottom Corporate Accreditation Ribbon (Clear of bottom-left floating WhatsApp icon) */}
+        <div className="relative z-10 pt-4 mt-4 lg:mt-0 lg:pl-14 border-t border-slate-200/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2">
+          <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span>GSTIN: <strong className="font-mono text-[#172B45] font-semibold">10AAMCK8870B1ZN</strong></span>
+        </div>
       </div>
 
-      <style>{`
-        .mobile-logo { display: none; }
-        @media (max-width: 900px) { .signup-left { display: none !important; } .signup-right { width: 100% !important; max-width: 520px; margin: 0 auto; padding: 40px 24px !important; } .mobile-logo { display: block; } }
-        select option { background-color: #1c1c1c; color: #ffffff; }
-      `}</style>
+      {/* ── Right Panel: Clean Centered White Signup Form ─────────────────── */}
+      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-14 py-8 sm:py-12 lg:py-12 bg-white overflow-y-auto">
+        <div className="max-w-[460px] w-full mx-auto">
+          {/* Mobile Top Brand & Return Bar */}
+          <div className="lg:hidden flex items-center justify-between mb-7 pb-4 border-b border-slate-200/90">
+            <Link href="/" className="inline-flex shrink-0 items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 p-1 flex items-center justify-center shadow-2xs">
+                <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={24} height={24} className="object-contain" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-extrabold text-sm text-[#172B45] leading-tight">Karya Saarthi</span>
+                <span className="text-[10px] text-[#64748B] font-medium">Global Project Solutions</span>
+              </div>
+            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/"
+                className="inline-flex h-8 items-center px-2.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#172B45] hover:border-[#159B83]/40 hover:text-[#159B83] transition-colors"
+              >
+                ← Home
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex h-8 items-center justify-center px-3 rounded-lg border border-[#159B83] text-[#159B83] hover:bg-[#159B83] hover:text-white text-xs font-bold transition-colors"
+              >
+                Sign In
+              </Link>
+            </div>
+          </div>
+
+          {step === 'form' && (
+            <>
+              {/* Form Header */}
+              <div className="mb-6">
+                <h2
+                  className="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight mb-1.5"
+                  style={{ fontWeight: 800 }}
+                >
+                  <span className="text-[#172B45]" style={{ color: '#172B45' }}>Create </span>
+                  <span className="text-[#159B83]" style={{ color: '#159B83' }}>Account</span>
+                </h2>
+                <p className="text-sm text-[#64748B]" style={{ color: '#64748B' }}>
+                  Already have one?{' '}
+                  <Link
+                    href="/login"
+                    className="text-[#159B83] hover:text-[#172B45] font-bold hover:underline underline-offset-2 transition-colors"
+                  >
+                    Sign in →
+                  </Link>
+                </p>
+              </div>
+
+              {/* Account Type Toggle (Customer / Vendor) */}
+              {!pillar && (
+                <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] mb-5">
+                  {[{ key: 'customer', label: 'Customer' }, { key: 'vendor', label: 'Vendor' }].map(tab => {
+                    const active = regType === tab.key
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => { setRegType(tab.key); setError('') }}
+                        className={`py-2 rounded-lg text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${
+                          active
+                            ? 'bg-[#172B45] text-white shadow-xs'
+                            : 'text-[#64748B] hover:text-[#172B45] hover:bg-white/70'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+
+              {/* Vendor Onboarding Notice */}
+              {!pillar && regType === 'vendor' && (
+                <div className="mb-5 rounded-xl bg-teal-50/75 border border-[#159B83]/25 border-l-4 border-l-[#159B83] px-3.5 py-3">
+                  <p className="text-xs text-[#172B45] leading-relaxed">
+                    ✨ <strong className="font-bold text-[#172B45]">Vendor Onboarding:</strong> After creating and verifying your account, you&apos;ll be directed to complete our quick 3-step application (Basic Info, Work Samples &amp; Written Questions).
+                  </p>
+                </div>
+              )}
+
+              {/* Error Alert */}
+              {error && (
+                <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
+                  <span className="text-rose-600 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
+                </div>
+              )}
+
+              {/* Registration Form */}
+              <form onSubmit={handleSendOTP} className="space-y-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="signup-fullname" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      id="signup-fullname"
+                      type="text"
+                      name="fullname"
+                      placeholder="Jane Doe"
+                      required
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="signup-phone" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                      Phone
+                    </label>
+                    <input
+                      id="signup-phone"
+                      type="tel"
+                      name="phone"
+                      placeholder="10-digit number"
+                      pattern="[0-9]{10}"
+                      required
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="signup-email" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    id="signup-email"
+                    type="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    required
+                    className={inputClass}
+                  />
+                </div>
+
+                {!pillar && regType === 'customer' && (
+                  <div>
+                    <label htmlFor="signup-user-type" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                      I am a…
+                    </label>
+                    <select
+                      id="signup-user-type"
+                      name="user_type"
+                      required
+                      defaultValue=""
+                      className={`${inputClass} cursor-pointer`}
+                    >
+                      <option value="" disabled>Select type</option>
+                      <option value="student">Student</option>
+                      <option value="business">Business Owner</option>
+                      <option value="professional">Professional</option>
+                      <option value="freelancer">Freelancer</option>
+                    </select>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="signup-password" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="signup-password"
+                        type={showPw ? 'text' : 'password'}
+                        name="password"
+                        placeholder="Min. 6 chars"
+                        minLength={6}
+                        required
+                        onChange={handlePasswordChange}
+                        className={`${inputClass} pr-10`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPw((v) => !v)}
+                        aria-label={showPw ? 'Hide password' : 'Show password'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#159B83] transition-colors cursor-pointer"
+                      >
+                        {showPw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
+                      </button>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{ width: PW_STRENGTH_WIDTHS[pwStrength], backgroundColor: PW_STRENGTH_COLORS[pwStrength] }}
+                        />
+                      </div>
+                      {pwStrength > 0 && (
+                        <span className="text-[10px] font-bold" style={{ color: PW_STRENGTH_COLORS[pwStrength] }}>
+                          {PW_STRENGTH_LABELS[pwStrength]}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="signup-confirm-password" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                      Confirm Password
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="signup-confirm-password"
+                        type={showCpw ? 'text' : 'password'}
+                        name="confirm_password"
+                        placeholder="Repeat password"
+                        minLength={6}
+                        required
+                        className={`${inputClass} pr-10`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowCpw((v) => !v)}
+                        aria-label={showCpw ? 'Hide confirm password' : 'Show confirm password'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#159B83] transition-colors cursor-pointer"
+                      >
+                        {showCpw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <label className="flex items-start gap-2.5 cursor-pointer pt-1 select-none">
+                  <input
+                    type="checkbox"
+                    required
+                    className="w-4 h-4 mt-0.5 rounded border-slate-300 text-[#159B83] accent-[#159B83] focus:ring-[#159B83] cursor-pointer shrink-0"
+                  />
+                  <span className="text-xs text-[#64748B] leading-relaxed">
+                    I agree to the{' '}
+                    <Link href="/terms" className="font-semibold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 transition-colors">
+                      Terms
+                    </Link>{' '}
+                    &amp;{' '}
+                    <Link href="/privacy" className="font-semibold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 transition-colors">
+                      Privacy Policy
+                    </Link>
+                  </span>
+                </label>
+
+                {/* Primary CTA: Brand Teal (#159B83) → Hover Deep Navy (#172B45) + Gold Arrow */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="group/cta w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2 mt-1"
+                >
+                  {loading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/35 border-t-white rounded-full animate-spin" />
+                      <span>Sending OTP…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Verify Email &amp; Continue</span>
+                      <span aria-hidden="true" className="transition-all duration-200 group-hover/cta:translate-x-1 group-hover/cta:text-[#F2A900]">→</span>
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {/* Security Footnote */}
+              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
+                <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
+                <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
+              </div>
+            </>
+          )}
+
+          {step === 'otp' && (
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-4">
+                <span>Step 2 of 2 • Email Verification</span>
+              </div>
+              <h2
+                className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#172B45] mb-2"
+                style={{ color: '#172B45', fontWeight: 800 }}
+              >
+                Verify <span className="text-[#159B83]">Email</span>
+              </h2>
+              <p className="text-sm text-[#64748B] mb-6 leading-relaxed">
+                Enter the 6-digit code sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong>
+              </p>
+
+              {error && (
+                <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
+                  <span className="text-rose-600 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
+                </div>
+              )}
+
+              <form onSubmit={handleVerifyAndSignup} className="space-y-5">
+                <div className="flex gap-2 sm:gap-2.5 justify-center" onPaste={handleOtpPaste}>
+                  {otp.map((digit, i) => (
+                    <input
+                      key={i}
+                      id={`signup-otp-${i}`}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={1}
+                      value={digit}
+                      onChange={e => handleOtpChange(i, e.target.value)}
+                      onKeyDown={e => handleOtpKeyDown(i, e)}
+                      autoFocus={i === 0}
+                      className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
+                        digit ? 'border-[#159B83]' : 'border-[#E2E8F0] focus:border-[#159B83]'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="text-center text-xs text-[#64748B]">
+                  {countdown > 0 ? (
+                    <span>Resend code in <strong className="text-[#172B45] font-bold">{countdown}s</strong></span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleResend}
+                      disabled={loading}
+                      className="font-bold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 cursor-pointer transition-colors"
+                    >
+                      Resend OTP
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading || otp.join('').length !== 6}
+                  className="group/verify w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  {loading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/35 border-t-white rounded-full animate-spin" />
+                      <span>Creating account…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Verify &amp; Create Account</span>
+                      <span aria-hidden="true" className="transition-all duration-200 group-hover/verify:translate-x-1 group-hover/verify:text-[#F2A900]">→</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => { setStep('form'); setOtp(['', '', '', '', '', '']); setError('') }}
+                  className="w-full py-2 text-xs font-semibold text-[#64748B] hover:text-[#172B45] cursor-pointer transition-colors"
+                >
+                  ← Back to form
+                </button>
+              </form>
+            </div>
+          )}
+
+          {step === 'complete' && (
+            <div className="text-center py-4">
+              <div className="w-16 h-16 rounded-2xl bg-teal-50 border border-[#159B83]/25 text-3xl flex items-center justify-center mx-auto mb-5">
+                🎉
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] mb-2">You&apos;re in!</h2>
+              {success && <p className="text-sm font-medium text-[#159B83] mb-6">{success}</p>}
+              <Link
+                href="/login"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#159B83] hover:bg-[#172B45] text-white font-bold text-sm shadow-md transition-all"
+              >
+                <span>Go to Sign in</span>
+                <span>→</span>
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div className="skeleton" style={{ width: 320, height: 400, borderRadius: 'var(--radius-xl)' }} />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+          <div className="w-10 h-10 border-4 border-teal-200 border-t-[#159B83] rounded-full animate-spin" />
+        </div>
+      }
+    >
       <SignupContent />
     </Suspense>
   )
 }
-
