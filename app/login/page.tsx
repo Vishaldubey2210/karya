@@ -300,6 +300,17 @@ function LoginContent() {
       {/* ── Right Panel: Clean Centered White Login Form ─────────────────── */}
       <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white">
         <div className="max-w-[450px] w-full mx-auto">
+          {/* Quick Back to Create Account Button */}
+          <div className="mb-5">
+            <Link
+              href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
+              className="group/back inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#E2E8F0] hover:border-[#159B83] text-xs font-bold shadow-[0_1px_3px_rgba(23,43,69,0.05)] hover:shadow-[0_6px_16px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+            >
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover/back:-translate-x-0.5">←</span>
+              <span>Back to Create Account</span>
+            </Link>
+          </div>
+
           {/* Form Header */}
           <div className="mb-7">
             <h2

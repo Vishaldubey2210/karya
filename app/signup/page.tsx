@@ -201,7 +201,18 @@ function SignupContent() {
 
           {/* Center Content: Two-Tone Heading, Benefits Card & 3 Brand Metric Cards */}
           <div className="relative z-10 my-auto py-4 lg:py-6 max-w-xl mx-auto lg:mx-0 w-full">
-          {/* Pulsing Teal Eyebrow Badge */}
+            {/* Back to Admin Portal Button */}
+            <div className="mb-5">
+              <Link
+                href="/staff-login"
+                className="group/adminback inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs font-bold shadow-[0_2px_8px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+              >
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover/adminback:-translate-x-0.5">←</span>
+                <span>Back to Admin Portal</span>
+              </Link>
+            </div>
+
+            {/* Pulsing Teal Eyebrow Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-60" />
@@ -280,7 +291,7 @@ function SignupContent() {
           {step === 'form' && (
             <>
               {/* Form Header */}
-              <div className="mb-6">
+              <div className="mb-5">
                 <h2
                   className="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight mb-1.5"
                   style={{ fontWeight: 800 }}
@@ -288,14 +299,8 @@ function SignupContent() {
                   <span className="text-[#172B45]" style={{ color: '#172B45' }}>Create </span>
                   <span className="text-[#159B83]" style={{ color: '#159B83' }}>Account</span>
                 </h2>
-                <p className="text-sm text-[#64748B]" style={{ color: '#64748B' }}>
-                  Already have one?{' '}
-                  <Link
-                    href="/login"
-                    className="text-[#159B83] hover:text-[#172B45] font-bold hover:underline underline-offset-2 transition-colors"
-                  >
-                    Sign in →
-                  </Link>
+                <p className="text-xs sm:text-[13px] text-[#64748B]" style={{ color: '#64748B' }}>
+                  Fill in your details below to start your Karya Saarthi workspace.
                 </p>
               </div>
 
@@ -508,6 +513,20 @@ function SignupContent() {
                   )}
                 </button>
               </form>
+
+              {/* Prominent Full-Width "Already have an account? Sign In" Big Button */}
+              <div className="mt-5 pt-5 border-t border-slate-100 text-center">
+                <p className="text-xs font-semibold text-[#64748B] mb-2.5">
+                  Already have an account?
+                </p>
+                <Link
+                  href="/login"
+                  className="group/signinbig w-full h-11 px-5 rounded-xl bg-white hover:bg-[#172B45] active:bg-[#286A9B] border-2 border-[#172B45]/80 hover:border-[#172B45] text-[#172B45] hover:text-white font-bold text-sm shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_8px_20px_rgba(23,43,69,0.24)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2"
+                >
+                  <span>Sign In</span>
+                  <span aria-hidden="true" className="transition-all duration-200 group-hover/signinbig:translate-x-1 group-hover/signinbig:text-[#F2A900]">→</span>
+                </Link>
+              </div>
 
               {/* Security Footnote */}
               <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">

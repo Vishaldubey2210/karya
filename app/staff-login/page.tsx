@@ -175,6 +175,17 @@ export default function StaffLoginPage() {
           className="absolute bottom-12 right-1/4 w-[320px] h-[220px] bg-[#F2A900]/8 rounded-full blur-3xl pointer-events-none"
         />
 
+        {/* Back to Home Page Button (Aligned cleanly above centered Login Card) */}
+        <div className="relative z-10 w-full max-w-[450px] mx-auto mb-4 flex items-center justify-start">
+          <Link
+            href="/"
+            className="group/homeback inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs sm:text-[13px] font-bold shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+          >
+            <span aria-hidden="true" className="transition-transform duration-200 group-hover/homeback:-translate-x-0.5">←</span>
+            <span>Back to Home</span>
+          </Link>
+        </div>
+
         {/* Centered White Login Card (Max 450px) */}
         <section
           aria-label="Karya Saarthi Sign In"
