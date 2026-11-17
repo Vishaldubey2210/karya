@@ -1,5 +1,7 @@
 'use client'
 
+// Feature #4: Unified 4-Column Apple-Style Enterprise Footer, Governance Links & Compliance Bar - Damini Yadav
+
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
