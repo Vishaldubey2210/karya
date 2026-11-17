@@ -461,7 +461,7 @@ function ContactForm() {
                       <select
                         value={form.dialCode}
                         onChange={(e) => setForm({ ...form, dialCode: e.target.value })}
-                        className="h-11 px-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] cursor-pointer shrink-0 transition-all"
+                        className="h-11 px-2 sm:px-2.5 max-w-[96px] sm:max-w-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] cursor-pointer shrink-0 transition-all"
                         aria-label="Country calling code"
                       >
                         {DIAL_CODES.map((d) => (
@@ -483,7 +483,7 @@ function ContactForm() {
 
                 {/* Requirements Textarea */}
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
                     <label className="block text-xs font-semibold text-[#172B45]">
                       Project Scope, Requirements &amp; Target Deadlines <span className="text-[#159B83] font-bold">*</span>
                     </label>

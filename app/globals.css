@@ -907,17 +907,17 @@ html, body { overflow-x: clip; max-width: 100vw; }
   }
 }
 
-/* ── Universal section padding clamp ─────────────────────────────────── */
-/* Every section that uses var(--space-xl) for L/R padding gets 16px min on mobile */
+/* ── Universal section overflow clamp (preserves card padding & shadows) ── */
 @media (max-width: 640px) {
-  section {
-    padding-left:  max(16px, env(safe-area-inset-left))  !important;
-    padding-right: max(16px, env(safe-area-inset-right)) !important;
+  main > section,
+  body > section {
+    padding-left:  max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
   }
-  /* Inner containers should never overflow */
-  section > div, section > .t-container {
+  /* Inner containers should never create horizontal page scrollbars */
+  section > .t-container {
     max-width: 100% !important;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

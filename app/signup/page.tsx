@@ -171,7 +171,7 @@ function SignupContent() {
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
-      <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 xl:p-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+      <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:pb-10 xl:p-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
         {/* Signature Subtle Brand Dot-Dot Pattern */}
         <div
           aria-hidden="true"
@@ -280,18 +280,18 @@ function SignupContent() {
           </div>
 
           {/* 3 Elegant White Brand Statistics Cards */}
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
-              <p className="text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight" style={{ color: '#172B45' }}>500+</p>
-              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight" style={{ color: '#172B45' }}>500+</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
-              <p className="text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight" style={{ color: '#D99400' }}>98.6%</p>
-              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight" style={{ color: '#D99400' }}>98.6%</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
-              <p className="text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight" style={{ color: '#159B83' }}>100%</p>
-              <p className="text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight" style={{ color: '#159B83' }}>100%</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
             </div>
           </div>
         </div>

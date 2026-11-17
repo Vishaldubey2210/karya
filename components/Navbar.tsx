@@ -147,10 +147,10 @@ export default function Navbar() {
         <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
 
         {/* ── Slim, Refined Top Utility Bar ─────────────────── */}
-        <div className="bg-slate-950 text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-slate-800/80 transition-colors">
-          <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto flex items-center justify-between gap-3">
+        <div className="bg-slate-950 text-slate-300 text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-6 border-b border-slate-800/80 transition-colors">
+          <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0">
             {/* Left: Official Contact Phone & Email */}
-            <div className="flex items-center gap-3 sm:gap-6 shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-6 min-w-0 shrink">
               {/* Phone / Call */}
               <a
                 href="tel:+918595025753"
@@ -492,8 +492,15 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Mobile Actions: WhatsApp quick icon + Hamburger */}
-            <div className="flex lg:hidden items-center gap-2">
+            {/* Mobile & Tablet Actions: Quick Estimate (sm+) + WhatsApp + Hamburger */}
+            <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setEstimateOpen(true)}
+                className="hidden sm:inline-flex h-9 px-3 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white text-xs font-bold items-center justify-center shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Get Estimate
+              </button>
               <a
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
@@ -502,7 +509,7 @@ export default function Navbar() {
                   backgroundColor: '#25D366',
                   color: '#ffffff',
                 }}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-white shadow-2xs hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-2xs hover:scale-105 transition-all shrink-0 cursor-pointer"
                 title="Chat on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
