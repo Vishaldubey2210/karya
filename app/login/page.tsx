@@ -1,5 +1,7 @@
 'use client'
 
+// Karya Saarthi Official Portal — Unified Corporate Light Theme, Brand Identity & Responsive Release
+
 import Link from 'next/link'
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
