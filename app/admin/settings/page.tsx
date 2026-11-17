@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { motion } from '@/lib/motion'
 
 interface Profile {
@@ -57,8 +58,36 @@ export default function AdminSettingsPage() {
     <div className="space-y-6 max-w-2xl">
       <div>
         <h1 className="text-2xl font-bold text-navy font-heading">⚙️ Settings</h1>
-        <p className="text-slate-500 text-sm mt-1">Manage your profile and password</p>
+        <p className="text-slate-500 text-sm mt-1">Manage your profile, security, and platform configurations</p>
       </div>
+
+      {/* Quick Navigation to Payment Gateways Module */}
+      <Link
+        href="/admin/settings/payment-gateways"
+        className="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#159B83]/60 shadow-sm hover:shadow-md transition-all"
+      >
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-11 h-11 rounded-xl bg-[#172B45] text-white flex items-center justify-center text-lg shrink-0 shadow-xs">
+            💳
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-[#172B45] text-sm sm:text-base group-hover:text-[#159B83] transition-colors">
+                Payment Gateways
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#159B83] border border-[#159B83]/25">
+                Razorpay &amp; More
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Configure Razorpay, Stripe, PayU, Cashfree, or PhonePe and preview customer checkout UI.
+            </p>
+          </div>
+        </div>
+        <span className="text-xs font-bold text-[#159B83] group-hover:translate-x-1 transition-transform shrink-0">
+          Manage →
+        </span>
+      </Link>
 
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
         <h3 className="font-bold text-navy text-lg mb-4 font-heading">👤 Profile</h3>

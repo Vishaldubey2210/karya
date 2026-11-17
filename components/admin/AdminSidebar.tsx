@@ -216,7 +216,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
     ],
   })
 
-  // ── Super Admin only: Settings & Access ─────────────
+  // ── Super Admin only: Platform ──────────────────────
   if (isSuperAdmin) {
     all.push({
       title: 'Platform',
@@ -225,7 +225,17 @@ function buildNavGroups(user: UserData): NavGroup[] {
         { icon: '📩', label: 'Staff Requests', href: '/admin/staff-requests' },
         { icon: '📢', label: 'Announcements', href: '/admin/announcements' },
         { icon: '🏠', label: 'Homepage Styling', href: '/admin/homepage' },
-        { icon: '⚙️', label: 'Settings', href: '/admin/settings' },
+      ],
+    })
+  }
+
+  // ── Settings (Super Admin & Finance) ────────────────
+  if (isSuperAdmin || dept === 'finance') {
+    all.push({
+      title: 'Settings',
+      items: [
+        { icon: '⚙️', label: 'General & Security', href: '/admin/settings' },
+        { icon: '💳', label: 'Payment Gateways', href: '/admin/settings/payment-gateways' },
       ],
     })
   }
@@ -266,7 +276,7 @@ export default function AdminSidebar({ user }: { user: UserData }) {
   const isActive = (href: string) => {
     // Strip query params for comparison
     const hrefPath = href.split('?')[0]
-    if (hrefPath === '/admin') return pathname === '/admin'
+    if (hrefPath === '/admin' || hrefPath === '/admin/settings') return pathname === hrefPath
     return pathname === hrefPath || pathname.startsWith(hrefPath + '/')
   }
 
