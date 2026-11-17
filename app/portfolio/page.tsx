@@ -21,16 +21,26 @@ export default function PortfolioPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-white pt-24 sm:pt-28 md:pt-32">
-        {/* ── Portfolio Hero Header (Light Theme) ─────────────── */}
-        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-14 sm:pb-18 border-b border-slate-200/80 bg-gradient-to-b from-slate-50 via-slate-100/40 to-white">
+        {/* ── Portfolio Hero Header (Light Theme with Signature Dot-Dot Pattern) ── */}
+        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-14 sm:pb-18 border-b border-slate-200/80 bg-white">
+          {/* Signature Home Dot-Dot Background Pattern */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+              backgroundSize: '24px 24px',
+              opacity: 0.16,
+            }}
+          />
           {/* Soft decorative background accents */}
           <div
             aria-hidden="true"
-            className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-teal-50/70 rounded-full blur-3xl pointer-events-none -z-10"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-amber-50/60 rounded-full blur-3xl pointer-events-none -z-10"
+            className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-teal-100/25 rounded-full blur-3xl pointer-events-none"
           />
 
           <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

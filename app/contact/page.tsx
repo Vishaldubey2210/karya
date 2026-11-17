@@ -568,14 +568,24 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-slate-50/40 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
-        {/* Ambient Top Glow (Linear / Stripe style) */}
+      <main className="min-h-screen bg-white pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
+        {/* Signature Home Dot-Dot Background Pattern */}
         <div
           aria-hidden="true"
-          className="absolute top-12 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-teal-50/40 rounded-full blur-3xl pointer-events-none -z-10"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+            backgroundSize: '24px 24px',
+            opacity: 0.16,
+          }}
+        />
+        {/* Ambient Top Glow matching Home Hero */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
         />
 
-        <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
               <div className="text-center py-24 text-slate-500 text-sm">

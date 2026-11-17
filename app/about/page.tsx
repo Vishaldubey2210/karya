@@ -268,8 +268,23 @@ export default function AboutPage() {
 
       <main className="pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-20" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* ── 1. Hero Header: Rich, Full & Authoritative ───────── */}
-        <section className="relative px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 bg-linear-to-b from-slate-50 via-slate-100/40 to-white">
-          <div className="max-w-5xl mx-auto">
+        <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 bg-white">
+          {/* Signature Home Dot-Dot Background Pattern */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+              backgroundSize: '24px 24px',
+              opacity: 0.16,
+            }}
+          />
+          {/* Soft atmospheric radial glows matching Home Hero */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
+          />
+          <div className="relative z-10 max-w-5xl mx-auto">
             {/* Top Corporate Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50/90 border border-teal-200 text-teal-900 shadow-2xs mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

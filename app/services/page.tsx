@@ -487,27 +487,39 @@ function ServicesMarketplace() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50/60 text-slate-900 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
+      <main className="min-h-screen bg-white text-slate-900 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
+        {/* Signature Home Dot-Dot Background Pattern */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none -z-10"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+            backgroundSize: '24px 24px',
+            opacity: 0.16,
+          }}
+        />
+        {/* Soft atmospheric radial glow matching Home Hero */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
         />
 
-        <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header Banner */}
-          <div className="mb-8 md:mb-10 text-left pt-2 sm:pt-4">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full shadow-2xs">
-                Verified Technical Services Catalog
+        <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header Banner (Centered like Home Hero) */}
+          <div className="mb-8 md:mb-10 text-center max-w-4xl mx-auto pt-4 sm:pt-6">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-teal-50/90 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
+                <span>Verified Technical Services Catalog</span>
               </span>
               <span className="text-xs font-semibold text-slate-500">
                 • {currentServices.length} Services Available
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>
-              Explore Specialized Services
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight" style={{ color: '#0f172a' }}>
+              Explore <span className="text-[#0E9E83]">Specialized Services</span>
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl leading-relaxed" style={{ color: '#475569' }}>
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 mt-3 max-w-3xl mx-auto leading-relaxed" style={{ color: '#475569' }}>
               Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
             </p>
           </div>

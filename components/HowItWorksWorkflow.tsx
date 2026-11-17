@@ -40,16 +40,26 @@ export default function HowItWorksWorkflow() {
   return (
     <section id="workflow"
       aria-label="How Karya Saarthi Works"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 border-b border-slate-200 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white border-b border-slate-200 relative overflow-hidden"
     >
       <div id="how-it-works" className="scroll-mt-44 md:scroll-mt-52" />
+      {/* Signature Home Dot-Dot Background Pattern */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+          backgroundSize: '24px 24px',
+          opacity: 0.14,
+        }}
+      />
       {/* Background ambient lighting */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-teal-50/40 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-teal-100/35 rounded-full blur-3xl pointer-events-none"
       />
 
-      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
