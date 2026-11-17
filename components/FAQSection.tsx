@@ -84,65 +84,92 @@ export default function FAQSection() {
     <section
       id="faqs"
       aria-label="Frequently Asked Questions"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white border-b border-slate-200"
+      className="relative overflow-hidden scroll-mt-44 md:scroll-mt-52 py-20 sm:py-24 md:py-28 bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200/80"
+      style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div id="faq" className="scroll-mt-44 md:scroll-mt-52" />
+
+      {/* Subtle Signature Dotted Background (Matches Influencer & Referral Reference Pages) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(#159B83 1.4px, transparent 1.4px)',
+          backgroundSize: '26px 26px',
+          opacity: 0.1,
+        }}
+      />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs font-semibold">
-            Answers & Clarifications
+      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Refined Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#159B83] bg-teal-50/90 border border-[#159B83]/25 px-3.5 py-1.5 rounded-full shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#159B83]" />
+            <span>Answers &amp; Clarifications</span>
           </span>
+
           <h2
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] mt-5 mb-3.5 tracking-tight leading-[1.15]"
+            style={{ color: '#172B45' }}
           >
-            Frequently Asked Questions
+            Frequently Asked{' '}
+            <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+              Questions
+            </span>
           </h2>
+
           <p
-            className="text-sm sm:text-base text-slate-700 mt-2 font-normal"
-            style={{ color: '#334155' }}
+            className="text-sm sm:text-base text-[#64748B] leading-relaxed font-normal"
+            style={{ color: '#64748B' }}
           >
             Clear information regarding our services, workflows, estimates, revisions, and confidentiality policies.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-3.5">
+        {/* Minimal, Elegant FAQ Accordion List */}
+        <div className="max-w-3xl mx-auto space-y-4">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx
             return (
               <div
                 key={idx}
-                className={`rounded-2xl transition-all duration-200 overflow-hidden ${
+                className={`rounded-2xl bg-white transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'border-2 border-[#0E9E83] bg-white shadow-md'
-                    : 'border border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs'
+                    ? 'border border-[#159B83] ring-2 ring-[#159B83]/12 shadow-md shadow-[#172B45]/[0.05]'
+                    : 'border border-slate-200/90 hover:border-[#159B83]/45 shadow-2xs hover:shadow-sm'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E9E83] transition-colors group"
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] transition-colors group"
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
                 >
-                  <span
-                    className={`text-sm sm:text-base font-bold pr-4 transition-colors ${
-                      isOpen ? 'text-[#0B2545]' : 'text-slate-900 group-hover:text-[#0E9E83]'
-                    }`}
-                    style={{ color: isOpen ? '#00163d' : '#0f172a' }}
-                  >
-                    {faq.q}
-                  </span>
+                  <div className="space-y-1 pr-2">
+                    <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#159B83]">
+                      {faq.category}
+                    </span>
+                    <span
+                      className={`block text-sm sm:text-base font-bold leading-snug transition-colors ${
+                        isOpen ? 'text-[#172B45]' : 'text-[#1E293B] group-hover:text-[#159B83]'
+                      }`}
+                    >
+                      {faq.q}
+                    </span>
+                  </div>
+
+                  {/* Teal Expand / Collapse Circle Button */}
                   <span
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
                       isOpen
-                        ? 'bg-[#0E9E83] text-white shadow-xs'
-                        : 'bg-slate-100 border border-slate-200 text-slate-500 group-hover:bg-[#0E9E83]/10 group-hover:text-[#0E9E83] group-hover:border-[#0E9E83]/30'
+                        ? 'bg-[#159B83] text-white shadow-xs'
+                        : 'bg-teal-50/80 border border-[#159B83]/25 text-[#159B83] group-hover:bg-[#159B83] group-hover:text-white group-hover:border-[#159B83]'
                     }`}
                     aria-hidden="true"
                   >
@@ -161,10 +188,12 @@ export default function FAQSection() {
                 {isOpen && (
                   <div
                     id={`faq-answer-${idx}`}
-                    className="px-5 pb-6 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4 animate-in fade-in slide-in-from-top-1 duration-200"
-                    style={{ color: '#334155' }}
+                    className="px-5 pb-6 sm:px-6 sm:pb-7 border-t border-slate-100 pt-4 animate-in fade-in slide-in-from-top-1 duration-200"
                   >
-                    <div className="whitespace-pre-line leading-relaxed text-slate-700 font-normal space-y-2" style={{ color: '#334155' }}>
+                    <div
+                      className="whitespace-pre-line text-[13.5px] sm:text-[15px] leading-[1.75] text-[#475569] font-normal"
+                      style={{ color: '#475569' }}
+                    >
                       {faq.a}
                     </div>
                   </div>
@@ -174,18 +203,19 @@ export default function FAQSection() {
           })}
         </div>
 
-        <div className="text-center mt-12 text-xs text-slate-500">
+        {/* Clean Direct Support Footer Line */}
+        <div className="text-center mt-12 text-xs sm:text-[13px] text-[#64748B]">
           Have an unlisted question? Reach our team directly at{' '}
           <a
             href="mailto:support@karyasaarthi.com"
-            className="text-[#0E9E83] hover:text-[#0B826B] font-semibold hover:underline"
+            className="text-[#159B83] hover:text-[#172B45] font-semibold hover:underline underline-offset-4 transition-colors"
           >
             support@karyasaarthi.com
           </a>{' '}
           or call{' '}
           <a
             href="tel:+918595025753"
-            className="text-[#0E9E83] hover:text-[#0B826B] font-semibold hover:underline"
+            className="text-[#159B83] hover:text-[#172B45] font-semibold hover:underline underline-offset-4 transition-colors"
           >
             +91-8595025753
           </a>

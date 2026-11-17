@@ -18,9 +18,47 @@ interface PodcastEvent {
 }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  upcoming:  { label: 'Upcoming',  color: '#0B2545', bg: '#EFF6FF', border: '#BFDBFE' },
+  upcoming:  { label: 'Upcoming',    color: '#172B45', bg: '#EFF6FF', border: '#BFDBFE' },
   live:      { label: '🔴 Live Now', color: '#DC2626', bg: '#FEE2E2', border: '#FECACA' },
-  completed: { label: 'Completed', color: '#475569', bg: '#F1F5F9', border: '#E2E8F0' },
+  completed: { label: 'Completed',   color: '#475569', bg: '#F1F5F9', border: '#E2E8F0' },
+}
+
+function SearchOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+  )
+}
+
+function CalendarOutlineIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+      <line x1="16" x2="16" y1="2" y2="6" />
+      <line x1="8" x2="8" y1="2" y2="6" />
+      <line x1="3" x2="21" y1="10" y2="10" />
+    </svg>
+  )
 }
 
 function daysLeft(iso: string) {
@@ -48,27 +86,31 @@ function CountdownBadge({ date }: { date: string }) {
   const dl = daysLeft(date)
   if (dl > 30) return null
   if (dl <= 0) return (
-    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-600 text-white animate-pulse shadow-2xs">🔴 Today!</span>
+    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-600 text-white animate-pulse shadow-2xs">
+      🔴 Today!
+    </span>
   )
   if (dl > 1) return (
-    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">⏱ {dl}d left</span>
+    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-[#172B45] border border-slate-200 shadow-2xs">
+      ⏱ {dl}d left
+    </span>
   )
   return (
-    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums shadow-2xs">
-      ⏰ {String(time.h).padStart(2,'0')}:{String(time.m).padStart(2,'0')}:{String(time.s).padStart(2,'0')}
+    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FFFBEB] text-[#9A6700] border border-[#F2A900]/40 tabular-nums shadow-2xs">
+      ⏰ {String(time.h).padStart(2, '0')}:{String(time.m).padStart(2, '0')}:{String(time.s).padStart(2, '0')}
     </span>
   )
 }
 
-function SoundWave({ active = true, color = '#0E9E83' }: { active?: boolean; color?: string }) {
+function SoundWave({ active = true, color = '#159B83' }: { active?: boolean; color?: string }) {
   return (
-    <div className="flex items-end gap-[3px]" style={{ height: 32 }}>
+    <div className="flex items-end gap-[3px]" style={{ height: 28 }} aria-hidden="true">
       {[4, 7, 12, 18, 14, 10, 16, 8, 13, 6, 15, 11, 9, 17, 7].map((h, i) => (
         <motion.div
           key={i}
           className="w-[3px] rounded-full"
-          style={{ background: color, height: h, opacity: active ? 1 : 0.3 }}
-          animate={active ? { height: [h, h * 1.8, h * 0.5, h * 1.4, h] } : {}}
+          style={{ background: color, height: h, opacity: active ? 1 : 0.35 }}
+          animate={active ? { height: [h, h * 1.75, h * 0.5, h * 1.35, h] } : {}}
           transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.07, ease: 'easeInOut' }}
         />
       ))}
@@ -84,127 +126,228 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
   const filtered = useMemo(() => {
     return initialPodcasts.filter(ep => {
       if (filter !== 'all' && ep.status !== filter) return false
-      if (search && !ep.title.toLowerCase().includes(search.toLowerCase()) &&
-          !ep.short_description?.toLowerCase().includes(search.toLowerCase())) return false
+      if (
+        search &&
+        !ep.title.toLowerCase().includes(search.toLowerCase()) &&
+        !ep.short_description?.toLowerCase().includes(search.toLowerCase()) &&
+        !ep.guest_name?.toLowerCase().includes(search.toLowerCase())
+      ) {
+        return false
+      }
       return true
     })
   }, [initialPodcasts, filter, search])
 
-  const featured = useMemo(() =>
-    initialPodcasts.find(ep => ep.status === 'live') || initialPodcasts.find(ep => ep.status === 'upcoming') || initialPodcasts[0],
+  const featured = useMemo(
+    () =>
+      initialPodcasts.find(ep => ep.status === 'live') ||
+      initialPodcasts.find(ep => ep.status === 'upcoming') ||
+      initialPodcasts[0],
     [initialPodcasts]
   )
   const liveCount = useMemo(() => initialPodcasts.filter(ep => ep.status === 'live').length, [initialPodcasts])
   const upcomingCount = useMemo(() => initialPodcasts.filter(ep => ep.status === 'upcoming').length, [initialPodcasts])
   const totalEpisodes = initialPodcasts.length
 
-  return (
-    <div className="min-h-screen bg-white text-slate-900" style={{ backgroundColor: '#ffffff', color: '#0f172a' }}>
+  const isFeaturedPlaying = featured ? playingId === featured.id : false
 
-      {/* ── 1. Hero Section (Light Theme) ── */}
-      <section className="relative overflow-hidden pt-44 sm:pt-48 md:pt-52 lg:pt-56 pb-16 lg:pb-20 border-b border-slate-200/80 bg-gradient-to-b from-slate-50 via-slate-100/40 to-white">
-        {/* Soft decorative background accents */}
+  return (
+    <div
+      className="min-h-screen bg-[#F8FAFC] text-[#1E293B]"
+      style={{
+        paddingTop: 'calc(var(--navbar-height, 148px))',
+        fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
+      }}
+    >
+      {/* ── 1. Two-Column Balanced Hero Section (Influencer & Referral Design System) ── */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-slate-100/75 py-12 sm:py-16 lg:py-20 border-b border-slate-200/80">
+        {/* Signature Subtle Dotted Background Pattern */}
         <div
           aria-hidden="true"
-          className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-teal-50/70 rounded-full blur-3xl pointer-events-none -z-10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-amber-50/60 rounded-full blur-3xl pointer-events-none -z-10"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
+            backgroundSize: '24px 24px',
+            opacity: 0.14,
+          }}
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-            <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="flex-1 text-center lg:text-left">
-              {/* Badge */}
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 border border-teal-200 text-teal-900 shadow-2xs mb-5">
-                <span className="w-2 h-2 rounded-full bg-[#0E9E83] animate-pulse" />
-                🎙️ Karya Saarthi Podcasts
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* LEFT COLUMN: Title, Description, Stats & Waveform */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="lg:col-span-7 text-center lg:text-left"
+            >
+              {/* Brand Pill Badge */}
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] shadow-2xs mb-6">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+                </span>
+                <span>🎙️ Karya Saarthi Podcasts</span>
               </span>
 
-              {/* Title */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-4 leading-[1.1]" style={{ color: '#0f172a' }}>
-                Listen, Learn<br />& <span className="text-[#0E9E83]">Grow</span>
+              {/* Main Heading with Teal Highlight on "Grow" */}
+              <h1
+                className="text-3xl sm:text-5xl lg:text-[54px] font-black text-[#172B45] tracking-tight mb-5 leading-[1.12]"
+                style={{ color: '#172B45' }}
+              >
+                Listen, Learn &amp;{' '}
+                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+                  Grow
+                </span>
               </h1>
 
-              {/* Subtitle */}
-              <p className="text-slate-600 text-base sm:text-lg max-w-xl mb-8 leading-relaxed font-normal" style={{ color: '#475569' }}>
+              {/* Introductory Description */}
+              <p
+                className="text-[#64748B] text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal"
+                style={{ color: '#64748B' }}
+              >
                 Expert conversations, industry insights, and inspiring stories — curated by Karya Saarthi for ambitious students, researchers, and engineering teams.
               </p>
 
-              {/* Stats badges */}
-              <div className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
+              {/* Three Statistics Cards */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto lg:mx-0 mb-8">
                 {[
-                  { n: totalEpisodes, label: 'Total Episodes' },
-                  { n: upcomingCount, label: 'Upcoming' },
-                  { n: liveCount, label: 'Live Now' },
+                  { n: totalEpisodes, label: 'Total Episodes', accent: '#172B45' },
+                  { n: upcomingCount, label: 'Upcoming', accent: '#286A9B' },
+                  { n: liveCount, label: 'Live Now', accent: '#159B83' },
                 ].map(s => (
-                  <div key={s.label} className="bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-2xs text-center min-w-[110px]">
-                    <p className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">{s.n}</p>
-                    <p className="text-slate-500 text-xs font-medium mt-0.5">{s.label}</p>
+                  <div
+                    key={s.label}
+                    className="bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 shadow-xs text-center hover:border-[#159B83]/40 transition-colors"
+                  >
+                    <p
+                      className="text-2xl sm:text-3xl font-black tracking-tight"
+                      style={{ color: s.accent }}
+                    >
+                      {s.n}
+                    </p>
+                    <p className="text-[#64748B] text-[11px] font-semibold mt-0.5">{s.label}</p>
                   </div>
                 ))}
               </div>
 
-              {/* Live soundwave status */}
-              <div className="flex items-center gap-3 justify-center lg:justify-start">
-                <SoundWave active={liveCount > 0} color="#0E9E83" />
-                <span className="text-teal-900 text-xs font-semibold bg-teal-50 px-3 py-1 rounded-full border border-teal-200/80">
+              {/* Audio Waveform Decoration & Upcoming Sessions Message */}
+              <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                <SoundWave active={liveCount > 0 || isFeaturedPlaying} color="#159B83" />
+                <span className="text-[#172B45] text-xs font-semibold">
                   {liveCount > 0 ? '🔴 Live right now!' : 'Stay tuned for upcoming live sessions'}
                 </span>
               </div>
             </motion.div>
 
-            {/* Featured Episode Card */}
+            {/* RIGHT COLUMN: Featured Episode Card */}
             {featured && (
-              <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}
-                className="w-full lg:w-[420px] rounded-3xl p-6 sm:p-7 bg-white border border-teal-200/90 shadow-xl shadow-teal-950/5 relative overflow-hidden text-left">
-                <div className="flex items-center justify-between gap-2 mb-3.5">
-                  {featured.status === 'live' ? (
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-red-600 text-white animate-pulse shadow-xs">🔴 LIVE NOW</span>
-                  ) : (
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-amber-50 border border-amber-200 text-amber-900 shadow-2xs">⭐ Featured Episode</span>
-                  )}
-                  {featured.registration_fee === 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 border border-teal-200 text-teal-800">100% Free</span>
-                  )}
-                </div>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="lg:col-span-5"
+              >
+                <div className="w-full rounded-3xl p-6 sm:p-7 bg-white border border-[#159B83]/35 shadow-lg shadow-[#172B45]/[0.06] relative overflow-hidden text-left">
+                  {/* Refined Top Brand Hairline */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
+                  />
 
-                <h3 className="font-bold text-slate-900 text-lg sm:text-xl mb-2 line-clamp-2 leading-snug" style={{ color: '#0f172a' }}>
-                  {featured.title}
-                </h3>
-                <p className="text-slate-600 text-xs sm:text-sm mb-4 line-clamp-3 leading-relaxed" style={{ color: '#475569' }}>
-                  {featured.short_description}
-                </p>
+                  {/* Top Badges */}
+                  <div className="flex items-center justify-between gap-2 mb-4 pt-1">
+                    {featured.status === 'live' ? (
+                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-red-600 text-white animate-pulse shadow-2xs">
+                        🔴 LIVE NOW
+                      </span>
+                    ) : (
+                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-[#F2A900]/15 border border-[#F2A900]/35 text-[#9A6700]">
+                        ⭐ Featured Episode
+                      </span>
+                    )}
+                    {featured.registration_fee === 0 && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-teal-50 border border-[#159B83]/25 text-[#159B83]">
+                        Free
+                      </span>
+                    )}
+                  </div>
 
-                <p className="text-[#0E9E83] text-xs font-bold mb-5 flex items-center gap-1.5">
-                  <span>📅</span>
-                  <span>{new Date(featured.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                </p>
-
-                <div className="p-3 bg-slate-50 border border-slate-100 rounded-xl mb-5 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-700">Audio Preview</span>
-                  <SoundWave active={featured.status === 'live'} color="#0E9E83" />
-                </div>
-
-                <div className="flex items-center gap-3">
-                  {featured.meeting_link && (
-                    <a
-                      href={featured.meeting_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#0E9E83] hover:bg-[#0B826B] shadow-xs transition-colors cursor-pointer"
-                    >
-                      <span>🎧</span>
-                      <span>{featured.status === 'live' ? 'Join Live' : 'Listen Now'}</span>
-                    </a>
-                  )}
-                  <Link
-                    href={`/events/${featured.id}`}
-                    className="py-2.5 px-4 rounded-xl text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors"
+                  {/* Episode Title & Description */}
+                  <h2
+                    className="font-extrabold text-[#172B45] text-lg sm:text-xl mb-2.5 line-clamp-2 leading-snug"
+                    style={{ color: '#172B45' }}
                   >
-                    Details
-                  </Link>
+                    {featured.title}
+                  </h2>
+                  <p
+                    className="text-[#64748B] text-xs sm:text-sm mb-4 line-clamp-3 leading-relaxed"
+                    style={{ color: '#64748B' }}
+                  >
+                    {featured.short_description}
+                  </p>
+
+                  {/* Episode Date */}
+                  <p className="text-[#159B83] text-xs font-bold mb-5 inline-flex items-center gap-1.5">
+                    <CalendarOutlineIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {new Date(featured.event_date).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </p>
+
+                  {/* Audio Preview Section */}
+                  <div className="p-3.5 bg-[#F8FAFC] border border-slate-200/80 rounded-2xl mb-5 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#172B45]">Audio Preview</span>
+                      <SoundWave active={featured.status === 'live' || isFeaturedPlaying} color="#159B83" />
+                    </div>
+                    {isFeaturedPlaying && featured.audio_url && (
+                      <audio
+                        controls
+                        autoPlay
+                        src={featured.audio_url}
+                        className="w-full h-9 rounded-lg"
+                      />
+                    )}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex items-center gap-3">
+                    {featured.audio_url ? (
+                      <button
+                        type="button"
+                        onClick={() => setPlayingId(isFeaturedPlaying ? null : featured.id)}
+                        className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white shadow-xs transition-all cursor-pointer ${
+                          isFeaturedPlaying
+                            ? 'bg-[#172B45] hover:bg-[#286A9B]'
+                            : 'bg-[#159B83] hover:bg-[#117F6B]'
+                        }`}
+                      >
+                        <span>{isFeaturedPlaying ? '⏸' : '🎧'}</span>
+                        <span>{isFeaturedPlaying ? 'Pause Preview' : 'Listen Now'}</span>
+                      </button>
+                    ) : featured.meeting_link ? (
+                      <a
+                        href={featured.meeting_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#159B83] hover:bg-[#117F6B] shadow-xs transition-colors cursor-pointer"
+                      >
+                        <span>🎧</span>
+                        <span>{featured.status === 'live' ? 'Join Live' : 'Listen Now'}</span>
+                      </a>
+                    ) : null}
+                    <Link
+                      href={`/events/${featured.id}`}
+                      className="py-2.5 px-4 rounded-xl text-xs font-bold text-[#172B45] bg-white border border-[#172B45]/25 hover:border-[#159B83] hover:text-[#159B83] hover:bg-teal-50/40 transition-colors"
+                    >
+                      Details
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -212,38 +355,50 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
         </div>
       </section>
 
-      {/* ── 2. Content & Search Section ── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row gap-4 mb-8">
-          {/* Search Box */}
-          <div className="relative flex-1">
+      {/* ── 2. Search, Filters & Podcast Episodes Grid ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        {/* Elevated White Filter Toolbar */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-4 flex flex-col lg:flex-row gap-3.5 mb-8 items-stretch lg:items-center justify-between"
+        >
+          {/* Search Input */}
+          <div className="relative flex-1 lg:max-w-md">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]">
+              <SearchOutlineIcon className="w-4 h-4" />
+            </span>
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search episodes, guests, topics..."
-              className="w-full pl-11 pr-4 py-3 rounded-2xl text-sm bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0E9E83] focus:ring-2 focus:ring-[#0E9E83]/15 shadow-2xs transition-all"
+              aria-label="Search podcast episodes"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200 text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 focus:bg-white transition-all"
             />
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base">🔍</span>
           </div>
 
           {/* Filter Pills */}
           <div className="flex gap-2 flex-wrap items-center">
             {(['all', 'upcoming', 'live', 'completed'] as const).map(s => {
-              const cfg = s === 'all' ? { label: 'All Episodes' }
-                : s === 'live' ? { label: '🔴 Live' }
-                : s === 'upcoming' ? { label: 'Upcoming' }
-                : { label: 'Completed' }
+              const cfg =
+                s === 'all'
+                  ? { label: 'All Episodes' }
+                  : s === 'live'
+                  ? { label: '🔴 Live' }
+                  : s === 'upcoming'
+                  ? { label: 'Upcoming' }
+                  : { label: 'Completed' }
               const isActive = filter === s
               return (
                 <button
                   key={s}
                   type="button"
                   onClick={() => setFilter(s)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#0B2545] text-white shadow-xs border border-[#0B2545]'
-                      : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200'
+                      ? 'bg-[#172B45] text-white shadow-xs border border-[#172B45]'
+                      : 'bg-[#F8FAFC] text-[#475569] hover:text-[#172B45] hover:bg-teal-50/60 border border-slate-200/80 hover:border-[#159B83]/40'
                   }`}
                 >
                   {cfg.label}
@@ -253,27 +408,38 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
           </div>
         </motion.div>
 
-        <p className="text-slate-500 text-xs font-semibold mb-6">
-          Showing {filtered.length} episode{filtered.length !== 1 ? 's' : ''}
+        <p className="text-[#64748B] text-xs font-semibold mb-6">
+          Showing <strong className="text-[#172B45] font-bold">{filtered.length}</strong> episode
+          {filtered.length !== 1 ? 's' : ''}
         </p>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-20 bg-slate-50 border border-slate-200 rounded-3xl p-8 max-w-lg mx-auto">
-            <span className="text-5xl block mb-3">🎙️</span>
-            <p className="text-slate-900 text-lg font-bold mb-1">No episodes found</p>
-            <p className="text-slate-500 text-sm mb-6">Try adjusting your search query or switching filters.</p>
+          <div className="text-center py-20 bg-white border border-slate-200/90 rounded-3xl p-8 max-w-lg mx-auto shadow-xs">
+            <span className="text-4xl block mb-3">🎙️</span>
+            <p className="text-[#172B45] text-lg font-bold mb-1">No episodes found</p>
+            <p className="text-[#64748B] text-sm mb-6">
+              Try adjusting your search query or switching filters.
+            </p>
             <button
               type="button"
-              onClick={() => { setFilter('all'); setSearch('') }}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#0B2545] hover:bg-[#13315C] shadow-xs cursor-pointer transition-colors"
+              onClick={() => {
+                setFilter('all')
+                setSearch('')
+              }}
+              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#159B83] hover:bg-[#117F6B] shadow-xs cursor-pointer transition-colors"
             >
               Reset Filters
             </button>
           </div>
         ) : (
           <AnimatePresence mode="wait">
-            <motion.div key={filter} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <motion.div
+              key={filter}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+            >
               {filtered.map((ep, i) => {
                 const sc = STATUS_CFG[ep.status] || STATUS_CFG.upcoming
                 const isLive = ep.status === 'live'
@@ -283,25 +449,37 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                 return (
                   <motion.div
                     key={ep.id}
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/60 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden text-left"
+                    transition={{ delay: i * 0.04 }}
+                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#159B83]/50 shadow-xs hover:shadow-lg hover:shadow-[#172B45]/[0.06] hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden text-left"
                   >
-                    {/* Header Thumbnail Graphic */}
-                    <div className="relative h-44 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38]">
-                      {/* Subtle pattern overlay */}
+                    {/* Brand Corporate Blue-Navy Audio Header */}
+                    <div
+                      className="relative h-44 flex items-center justify-center overflow-hidden"
+                      style={{
+                        background: 'linear-gradient(135deg, #172B45 0%, #1E446D 55%, #286A9B 100%)',
+                      }}
+                    >
+                      {/* Subtle dot pattern */}
                       <div
-                        className="absolute inset-0 opacity-10"
-                        style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '18px 18px' }}
+                        className="absolute inset-0 opacity-15"
+                        style={{
+                          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
+                          backgroundSize: '20px 20px',
+                        }}
                       />
 
-                      {/* Play/Pause Button Overlay on Hover */}
-                      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} bg-black/35 backdrop-blur-[2px]`}>
+                      {/* Play/Pause Interactive Overlay */}
+                      <div
+                        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
+                          isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                        } bg-[#172B45]/45 backdrop-blur-[2px]`}
+                      >
                         <button
                           type="button"
                           onClick={() => setPlayingId(isPlaying ? null : ep.id)}
-                          className="w-14 h-14 rounded-full flex items-center justify-center shadow-2xl cursor-pointer transition-transform hover:scale-110 bg-[#0E9E83] hover:bg-[#0B826B] text-white"
+                          className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] hover:bg-[#117F6B] text-white"
                           aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
                         >
                           {isPlaying ? (
@@ -312,12 +490,16 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         </button>
                       </div>
 
-                      {/* Animated SoundWave on Header */}
-                      <div className={`transition-opacity ${isPlaying || isLive ? 'opacity-100' : 'opacity-80 group-hover:opacity-0'}`}>
-                        <SoundWave active={isPlaying || isLive} color={isLive ? '#FCA5A5' : '#14B8A6'} />
+                      {/* Animated SoundWave */}
+                      <div
+                        className={`transition-opacity ${
+                          isPlaying || isLive ? 'opacity-100' : 'opacity-85 group-hover:opacity-0'
+                        }`}
+                      >
+                        <SoundWave active={isPlaying || isLive} color={isLive ? '#FCA5A5' : '#5EEAD4'} />
                       </div>
 
-                      {/* Status Badges top-left */}
+                      {/* Top-left Status Badge */}
                       <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                         <span
                           className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs"
@@ -330,7 +512,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                       {/* Top-right Badges */}
                       <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
                         {ep.registration_fee === 0 && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#0E9E83] text-white shadow-2xs">
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] text-white shadow-2xs">
                             FREE
                           </span>
                         )}
@@ -339,7 +521,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
                       {/* Episode code tag bottom-left */}
                       {ep.title.match(/^EP\d+/i) && (
-                        <div className="absolute bottom-2.5 left-3 text-white/50 text-[11px] font-mono font-bold tracking-wider">
+                        <div className="absolute bottom-2.5 left-3 text-white/60 text-[11px] font-mono font-bold tracking-wider">
                           {ep.title.match(/^(EP\d+)/i)?.[1]}
                         </div>
                       )}
@@ -347,28 +529,39 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
                     {/* Card Body */}
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-[#0E9E83] text-xs font-bold mb-1.5 flex items-center gap-1">
-                        <span>📅</span>
-                        <span>{new Date(ep.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                      <p className="text-[#159B83] text-xs font-bold mb-2 inline-flex items-center gap-1.5">
+                        <CalendarOutlineIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          {new Date(ep.event_date).toLocaleDateString('en-IN', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                          })}
+                        </span>
                       </p>
 
                       <h3
-                        className="font-bold text-slate-900 text-base font-heading mb-2 line-clamp-2 group-hover:text-[#0B2545] transition-colors flex-1"
-                        style={{ color: '#0f172a' }}
+                        className="font-bold text-[#172B45] text-base mb-2.5 line-clamp-2 group-hover:text-[#286A9B] transition-colors flex-1 leading-snug"
+                        style={{ color: '#172B45' }}
                       >
                         {ep.title}
                       </h3>
 
                       {ep.guest_name && (
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="w-5 h-5 rounded-full bg-teal-50 border border-teal-200 text-[#0E9E83] flex items-center justify-center text-[10px] font-bold shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] flex items-center justify-center text-[10.5px] font-bold shrink-0">
                             {ep.guest_name.charAt(0)}
                           </span>
-                          <span className="text-slate-700 text-xs font-semibold truncate">{ep.guest_name}</span>
+                          <span className="text-[#1E293B] text-xs font-semibold truncate">
+                            {ep.guest_name}
+                          </span>
                         </div>
                       )}
 
-                      <p className="text-slate-600 text-xs sm:text-sm mb-4 line-clamp-2 leading-relaxed" style={{ color: '#475569' }}>
+                      <p
+                        className="text-[#64748B] text-xs sm:text-[13px] mb-4 line-clamp-2 leading-relaxed"
+                        style={{ color: '#64748B' }}
+                      >
                         {ep.short_description}
                       </p>
 
@@ -377,7 +570,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                           {ep.tags.slice(0, 3).map(t => (
                             <span
                               key={t}
-                              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200"
+                              className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F8FAFC] text-[#475569] border border-slate-200"
                             >
                               #{t}
                             </span>
@@ -385,21 +578,26 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         </div>
                       )}
 
-                      {/* Audio Player if playing */}
+                      {/* Working HTML5 Audio Player */}
                       {isPlaying && ep.audio_url && (
                         <div className="mt-auto mb-4">
-                          <audio controls autoPlay src={ep.audio_url} className="w-full h-10 rounded-lg shadow-inner bg-slate-100" />
+                          <audio
+                            controls
+                            autoPlay
+                            src={ep.audio_url}
+                            className="w-full h-10 rounded-lg bg-slate-100"
+                          />
                         </div>
                       )}
 
                       {/* Action Buttons */}
-                      <div className="flex items-center gap-2 mt-auto pt-2 border-t border-slate-100">
+                      <div className="flex items-center gap-2 mt-auto pt-3 border-t border-slate-100">
                         {ep.meeting_link && !ep.audio_url ? (
                           <a
                             href={ep.meeting_link}
                             target="_blank"
-                            rel="noreferrer"
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#0E9E83] hover:bg-[#0B826B] shadow-xs transition-colors cursor-pointer"
+                            rel="noopener noreferrer"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#159B83] hover:bg-[#117F6B] shadow-xs transition-colors cursor-pointer"
                           >
                             <span>🎧</span>
                             <span>{isLive ? 'Join Live' : 'Listen'}</span>
@@ -409,7 +607,9 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                             type="button"
                             onClick={() => setPlayingId(isPlaying ? null : ep.id)}
                             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white transition-colors cursor-pointer shadow-xs ${
-                              isPlaying ? 'bg-red-600 hover:bg-red-700' : 'bg-[#0E9E83] hover:bg-[#0B826B]'
+                              isPlaying
+                                ? 'bg-[#172B45] hover:bg-[#286A9B]'
+                                : 'bg-[#159B83] hover:bg-[#117F6B]'
                             }`}
                           >
                             {isPlaying ? '⏸ Stop' : '▶ Play Episode'}
@@ -417,14 +617,14 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         ) : (
                           <Link
                             href={`/events/${ep.id}`}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#0B2545] hover:bg-[#13315C] transition-colors"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#172B45] hover:bg-[#286A9B] transition-colors"
                           >
                             View Episode
                           </Link>
                         )}
                         <Link
                           href={`/events/${ep.id}`}
-                          className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                          className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] border border-slate-200 text-[#172B45] hover:border-[#159B83]/50 hover:text-[#159B83] transition-colors"
                         >
                           Info
                         </Link>
@@ -437,33 +637,48 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
           </AnimatePresence>
         )}
 
-        {/* ── 3. Subscribe Newsletter Banner (Light Theme) ── */}
+        {/* ── 3. Clean Light-Themed Subscribe Card (Avoids double dark block above PageCTABanner) ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] text-white border border-[#0E9E83]/30 shadow-xl"
+          className="mt-16 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden bg-white border border-slate-200/90 shadow-md shadow-[#172B45]/[0.04]"
         >
-          {/* Subtle glow */}
+          {/* Top Brand Accent Hairline */}
           <div
             aria-hidden="true"
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-40 rounded-full blur-3xl opacity-20 bg-[#0E9E83]"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
           />
-          <div className="relative z-10">
+          {/* Subtle dotted background */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(#159B83 1.4px, transparent 1.4px)',
+              backgroundSize: '26px 26px',
+              opacity: 0.08,
+            }}
+          />
+
+          <div className="relative z-10 max-w-xl mx-auto">
             <div className="flex justify-center mb-4">
-              <SoundWave active color="#0E9E83" />
+              <SoundWave active color="#159B83" />
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-heading mb-3 tracking-tight">
+            <h2
+              className="text-2xl sm:text-3xl font-extrabold text-[#172B45] mb-3 tracking-tight"
+              style={{ color: '#172B45' }}
+            >
               🔔 Never Miss an Episode
             </h2>
-            <p className="text-white/70 mb-7 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+            <p className="text-[#64748B] mb-7 text-sm sm:text-base leading-relaxed">
               Subscribe to receive instant notifications about new podcast releases, upcoming live defense workshops, and executive interviews.
             </p>
             <Link
               href="/#newsletter"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white text-sm bg-[#0E9E83] hover:bg-[#0B826B] shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white text-sm bg-[#159B83] hover:bg-[#117F6B] shadow-md shadow-[#159B83]/20 hover:-translate-y-0.5 transition-all"
             >
-              Subscribe Now →
+              <span>Subscribe Now</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </motion.div>
