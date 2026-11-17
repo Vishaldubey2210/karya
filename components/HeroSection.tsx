@@ -102,7 +102,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-              className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 lg:gap-14 text-xs sm:text-sm text-slate-700 font-semibold mb-10"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:gap-10 lg:gap-14 text-xs sm:text-sm text-slate-700 font-semibold mb-8 sm:mb-10"
             >
               <span className="inline-flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-teal-50 border border-teal-200 text-teal-600 font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">✓</span>

@@ -65,21 +65,21 @@ function CompareContent() {
       {/* Header */}
       <div className="bg-white border-b border-slate-100 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-navy font-heading">📊 Compare Services</h1>
+              <h1 className="text-lg sm:text-xl font-bold text-navy font-heading">📊 Compare Services</h1>
               <p className="text-slate-400 text-xs mt-0.5">Side-by-side comparison of {services.length} service{services.length > 1 ? 's' : ''}</p>
             </div>
-            <Link href="/services" className="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 font-medium">
+            <Link href="/services" className="px-3.5 sm:px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-600 hover:bg-slate-50 font-medium whitespace-nowrap">
               ← Back to Marketplace
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
         {/* Service cards side-by-side */}
-        <div className={`grid gap-6 mb-8 ${services.length === 2 ? 'grid-cols-2' : services.length === 3 ? 'grid-cols-3' : 'grid-cols-1'}`}>
+        <div className={`grid gap-4 sm:gap-6 mb-8 ${services.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : services.length === 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1'}`}>
           {services.map((s, i) => (
             <motion.div key={s.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative">

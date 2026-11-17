@@ -170,7 +170,7 @@ export default function Footer() {
       className="bg-[#F8FAFC] text-[#64748B] border-t border-slate-200/90 text-xs leading-relaxed"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-14 sm:pb-14 relative z-10">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-14 relative z-10">
 
         {/* ── Official Footnote / Disclaimer Section (100% Preserved) ── */}
         <div className="w-full mb-12 px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(23,43,69,0.03)]">
