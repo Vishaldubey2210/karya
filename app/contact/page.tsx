@@ -306,8 +306,8 @@ function ContactForm() {
         </div>
       </div>
 
-      {/* ── Main Two-Column Centered Container (items-start eliminates empty form void) ── */}
-      <div className="w-full flex flex-col lg:flex-row gap-7 lg:gap-8 items-start justify-center">
+      {/* ── Main Two-Column Centered Container (Balanced Bottom Alignment) ── */}
+      <div className="w-full flex flex-col lg:flex-row gap-7 lg:gap-8 items-start lg:items-stretch justify-center">
         {/* ── Left Column: Interactive Project Requirements Form + Enterprise Blueprint (58%) ── */}
         <div className="w-full lg:w-[58%] flex flex-col gap-6">
           <form
@@ -525,8 +525,9 @@ function ContactForm() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="relative bg-white rounded-3xl border border-[#E2E8F0] shadow-md shadow-[#172B45]/[0.04] p-6 sm:p-8 overflow-hidden"
+            className="relative flex-1 flex flex-col justify-between bg-white rounded-3xl border border-[#E2E8F0] shadow-md shadow-[#172B45]/[0.04] p-6 sm:p-8 overflow-hidden"
           >
+            <div>
             {/* Subtle Brand Top Accent Hairline */}
             <div
               aria-hidden="true"
@@ -602,6 +603,7 @@ function ContactForm() {
             </div>
 
             {/* Bottom Corporate Procurement & Portfolio Strip */}
+            </div>
             <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
               <span className="text-[#475569] font-medium flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#F2A900] shrink-0" />
@@ -763,6 +765,56 @@ function ContactForm() {
               ))}
             </div>
           </div>
+
+          {/* Card 4: Enterprise Compliance & Global Billing (Perfectly Aligns Bottom Edge) */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4 }}
+            className="relative flex-1 flex flex-col justify-between bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-6 overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#159B83] via-[#286A9B] to-[#172B45]"
+            />
+
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <span className="text-[11px] uppercase font-bold tracking-wider text-[#172B45]">
+                  Enterprise Compliance &amp; Billing
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full">
+                  Verified
+                </span>
+              </div>
+
+              <div className="space-y-2 text-[11.5px] text-[#64748B]">
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
+                  <span className="font-medium text-[#64748B]">Registered Entity</span>
+                  <span className="font-bold text-[#172B45] text-right">Karyanex Private Limited</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
+                  <span className="font-medium text-[#64748B]">Tax &amp; Billing</span>
+                  <span className="font-semibold text-[#172B45] text-right">GST Invoices • Multi-Currency</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 pt-1.5">
+                  <span className="font-medium text-[#64748B]">IP &amp; Contracts</span>
+                  <span className="font-semibold text-[#159B83] text-right">Mutual NDA &amp; Full IP Transfer</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
+              <span className="text-[#64748B] font-mono">CIN: U85500BR2026PTC085054</span>
+              <Link
+                href="/privacy"
+                className="font-bold text-[#286A9B] hover:text-[#159B83] transition-colors whitespace-nowrap"
+              >
+                Governance →
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
