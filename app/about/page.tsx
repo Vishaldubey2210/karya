@@ -749,17 +749,58 @@ export default function AboutPage() {
 
         {/* ── 9. Official Registered Credentials ──────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">
-          <div className="p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-300 shadow-sm max-w-4xl mx-auto space-y-3.5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider bg-[#0B2545]/10 border border-[#0B2545]/20 px-3 py-1 rounded-full mb-1">
-              <span>🏛️</span>
-              <span>Verified Corporate Entity</span>
+          <div className="relative overflow-hidden p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#ECFDF5]/60 border border-[#286A9B]/20 shadow-md shadow-[#172B45]/5 max-w-4xl mx-auto space-y-4">
+            {/* Subtle Brand Top Accent Strip */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#0E9E83]"
+            />
+
+            {/* Soft corner brand glow */}
+            <div
+              aria-hidden="true"
+              className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#0E9E83]/10 blur-3xl pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-[#286A9B]/10 blur-3xl pointer-events-none"
+            />
+
+            <div className="relative z-10 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0E9E83] uppercase tracking-wider bg-teal-50 border border-[#0E9E83]/30 px-3.5 py-1.5 rounded-full shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-[#0E9E83]" />
+                <span>🏛️ Verified Corporate Entity</span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#172B45]">
+                Karyanex Private Limited{' '}
+                <span className="text-[#F2A900] mx-1">•</span>{' '}
+                <span className="text-[#0E9E83]">Official Registry Details</span>
+              </h3>
+
+              {/* Highlighted CIN & GSTIN Credential Badges */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#286A9B]/25 text-xs shadow-2xs">
+                  <span className="font-bold text-[#286A9B] uppercase tracking-wider">CIN:</span>
+                  <span className="font-mono font-bold text-[#172B45]">U85500BR2026PTC085054</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#0E9E83]/30 text-xs shadow-2xs">
+                  <span className="font-bold text-[#0E9E83] uppercase tracking-wider">GSTIN:</span>
+                  <span className="font-mono font-bold text-[#172B45]">10AAMCK8870B1ZN</span>
+                </span>
+              </div>
+
+              <p className="text-sm sm:text-base text-[#475569] max-w-3xl mx-auto leading-relaxed font-normal">
+                Karya Saarthi operates as a registered corporate entity under{' '}
+                <strong className="font-bold text-[#172B45]">Karyanex Private Limited</strong>. Registered office:{' '}
+                <span className="text-[#1E293B] font-medium">
+                  Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi 110084, IN
+                </span>
+                . All projects are governed under Indian contract law,{' '}
+                <span className="text-[#0E9E83] font-semibold">verified NDAs</span>, and{' '}
+                <span className="text-[#286A9B] font-semibold">international client escrow agreements</span>.
+              </p>
             </div>
-            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight" style={{ color: '#0f172a' }}>
-              Karyanex Private Limited • Official Registry Details
-            </h3>
-            <p className="text-sm sm:text-base text-gray-800 max-w-3xl mx-auto leading-relaxed font-normal">
-              Karya Saarthi operates as a registered corporate entity under <strong className="font-bold text-slate-900">Karyanex Private Limited</strong> (CIN: <span className="font-mono font-semibold text-slate-900">U85500BR2026PTC085054</span> | GSTIN: <span className="font-mono font-semibold text-slate-900">10AAMCK8870B1ZN</span>). Registered office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi 110084, IN. All projects are governed under Indian contract law, verified NDAs, and international client escrow agreements.
-            </p>
           </div>
         </section>
       </main>
