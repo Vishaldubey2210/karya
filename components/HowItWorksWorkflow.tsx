@@ -115,53 +115,45 @@ export default function HowItWorksWorkflow() {
           })}
         </div>
 
-        {/* Action Callout Banner - Premium Navy Blue Background */}
+        {/* Action Callout Banner - Clean Modern Light Theme */}
         <div
-          className="relative overflow-hidden mt-16 p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-[#0B2545] via-[#13315C] to-[#0B2545] border border-amber-400/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left"
+          className="relative overflow-hidden mt-16 p-6 sm:p-10 rounded-3xl border border-[#E2E8F0] shadow-md flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left"
+          style={{
+            background: 'linear-gradient(135deg, #F8FAFC 0%, #ECFDF5 100%)',
+          }}
         >
-          {/* Ambient illumination glow effects */}
+          {/* Soft light ambient illumination glow effects */}
           <div
             aria-hidden="true"
-            className="absolute -top-24 -right-24 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-24 -right-24 w-80 h-80 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"
+            className="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-200/25 rounded-full blur-3xl pointer-events-none"
           />
 
           <div className="relative z-10 max-w-xl">
-            {/* Pill Tag with Transparent Gold Background (Zero border) */}
-            <span
-              className="inline-flex items-center text-[11px] uppercase font-extrabold tracking-wider px-3.5 py-1.5 rounded-full mb-3.5 shadow-2xs"
-              style={{
-                color: '#FFDF80',
-                backgroundColor: 'rgba(255, 184, 40, 0.2)',
-                border: 'none',
-              }}
-            >
+            {/* Soft Warm Amber Eyebrow Badge */}
+            <span className="inline-flex items-center text-[11px] uppercase font-extrabold tracking-wider px-3.5 py-1.5 rounded-full mb-3.5 shadow-2xs bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">
               {t('cta.tag', 'Custom Requirements Welcome')}
             </span>
 
             {/* Main Headline */}
-            <h4
-              className="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug drop-shadow-xs"
-            >
+            <h4 className="text-[#0F172A] text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug">
               {t('cta.title', 'Have an unconventional or multi-disciplinary project?')}
             </h4>
 
             {/* Description */}
-            <p
-              className="text-sm sm:text-base mt-3 font-normal leading-relaxed text-slate-200"
-            >
+            <p className="text-sm sm:text-base mt-3 font-normal leading-relaxed text-[#475569]">
               {t('cta.desc', 'Tell our technical specialists what you need and we will evaluate technical scope, milestones, and feasibility up front.')}
             </p>
           </div>
 
-          {/* Action Button - High Contrast Teal Green with White Text & Tight Arrow */}
+          {/* Action Button - Vibrant Emerald Brand Accent with Crisp White Text */}
           <div className="relative z-10 shrink-0 w-full md:w-auto flex justify-center md:justify-end">
             <Link
               href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm text-white bg-[#0E9E83] hover:bg-[#0B826B] shadow-lg shadow-[#0E9E83]/30 transition-all duration-200 hover:scale-105 whitespace-nowrap group cursor-pointer border border-[#0E9E83]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm text-[#FFFFFF] bg-[#059669] hover:bg-[#047857] shadow-md shadow-emerald-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap group cursor-pointer border border-[#059669]"
             >
               <span>{t('cta.btn', 'Speak with an Expert')}</span>
               <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200 font-bold">→</span>
