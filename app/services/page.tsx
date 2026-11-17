@@ -568,7 +568,13 @@ function ServicesMarketplace() {
           {/* Layout: Sidebar Filter (< lg drawer, >= lg sticky column) + Grid */}
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-7 items-start w-full">
             {/* Desktop Sticky Sidebar */}
-            <aside className="hidden lg:block w-64 xl:w-72 shrink-0 sticky top-28 space-y-5 max-h-[calc(100vh-8rem)] overflow-y-auto pr-1 scrollbar-thin">
+            <aside
+              className="hidden lg:block w-64 xl:w-72 shrink-0 sticky space-y-5 overflow-y-auto pr-1 scrollbar-thin"
+              style={{
+                top: 'calc(var(--navbar-height, 148px) + 16px)',
+                maxHeight: 'calc(100vh - var(--navbar-height, 148px) - 32px)',
+              }}
+            >
               {renderSidebarFilters()}
             </aside>
 
