@@ -224,14 +224,14 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
               <p className="text-[11px] text-slate-500 mt-0.5">Verified Governance Document</p>
             </div>
 
-            {/* Card 3: Grievance Officer - Chiranjeevi, Marketing Head */}
+            {/* Card 3: Grievance Officer - Chiranjeevi, Management Head */}
             <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:shadow-md transition-shadow">
               <div className="flex items-center gap-1.5 text-slate-400 mb-1">
                 <Scale className="w-3.5 h-3.5 text-amber-600" />
                 <p className="text-[11px] uppercase font-bold tracking-wider text-slate-500">Grievance Officer</p>
               </div>
               <p className="text-sm font-bold text-slate-900 leading-snug">Chiranjeevi</p>
-              <p className="text-[11px] font-semibold text-amber-700 mt-0.5">Marketing Head</p>
+              <p className="text-[11px] font-semibold text-amber-700 mt-0.5">Management Head</p>
             </div>
 
             {/* Card 4: Official Contact (Email & Phone) */}
@@ -375,7 +375,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     <tr className="hover:bg-white transition-colors">
                       <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Grievance Officer</td>
                       <td className="p-3.5 sm:p-4">
-                        <span className="font-semibold text-slate-900">Chiranjeevi, Marketing Head</span> •{' '}
+                        <span className="font-semibold text-slate-900">Chiranjeevi, Management Head</span> •{' '}
                         <a href="mailto:info@karyasaarthi.com" className="text-[#0071E3] hover:underline font-medium">
                           info@karyasaarthi.com
                         </a>{' '}
@@ -992,7 +992,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </div>
                     <div>
                       <h3 className="text-lg sm:text-xl font-bold text-slate-900">Chiranjeevi</h3>
-                      <p className="text-xs sm:text-sm text-teal-700 font-bold">Marketing Head &amp; Designated Grievance Officer</p>
+                      <p className="text-xs sm:text-sm text-teal-700 font-bold">Management Head &amp; Designated Grievance Officer</p>
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 w-fit">
