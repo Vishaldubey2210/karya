@@ -80,17 +80,19 @@ export default function Footer() {
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
 
-        {/* ── Apple-Style Top Footnotes / Disclaimers ───────────── */}
-        <div className="mb-10 pb-6 border-b border-[#D2D2D7]/70 text-[11px] text-slate-500 space-y-2 leading-relaxed">
-          <p>
-            1. Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
-          </p>
-          <p>
-            2. Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. Quotes are fixed with zero undisclosed charges.
-          </p>
-          <p>
-            3. All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
-          </p>
+        {/* ── 3. Refined Top Footnote / Disclaimer Box (Constrained max-w-5xl) ── */}
+        <div className="mb-10 p-4 sm:p-5 rounded-2xl bg-white/70 border border-[#D2D2D7]/70 shadow-2xs max-w-5xl">
+          <div className="text-[11px] text-slate-500 space-y-2 leading-relaxed font-normal">
+            <p>
+              <strong className="text-slate-700 font-semibold">1. Scope of Guidance:</strong> Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
+            </p>
+            <p>
+              <strong className="text-slate-700 font-semibold">2. Service Feasibility:</strong> Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. Quotes are fixed with zero undisclosed charges.
+            </p>
+            <p>
+              <strong className="text-slate-700 font-semibold">3. Confidentiality &amp; IP:</strong> All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
+            </p>
+          </div>
         </div>
 
         {/* ── 1. Main Footer Grid (4-Column Enterprise Layout) ──── */}
@@ -222,7 +224,7 @@ export default function Footer() {
                   href="/about"
                   className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
                 >
-                  About Us
+                  About Us &amp; Mission
                 </Link>
               </li>
               <li>
@@ -239,6 +241,24 @@ export default function Footer() {
                   className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
                 >
                   Portfolio &amp; Case Studies
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://career.karyasaarthi.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
+                >
+                  Career Opportunities
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/vendor-apply"
+                  className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
+                >
+                  Become a Domain Specialist
                 </Link>
               </li>
               <li>
@@ -300,6 +320,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/cookie-policy"
+                  className="text-slate-700 hover:text-teal-700 font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
+                >
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/grievance"
                   className="text-slate-700 hover:text-teal-700 font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
                 >
@@ -310,29 +338,31 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ── Bottom Corporate & Copyright Bar ─────────────────── */}
-        <div className="pt-6 border-t border-[#D2D2D7]/70 flex flex-col md:flex-row md:items-center justify-between gap-3 text-[11px] text-slate-500">
-          {/* Left: Entity & CIN */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-semibold text-slate-800">Karyanex Private Limited</span>
+        {/* ── 2. Bottom Corporate, Compliance & Address Bar ─────── */}
+        <div className="pt-6 border-t border-[#D2D2D7]/70 space-y-3 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-slate-600 leading-relaxed">
+            <span className="font-semibold text-slate-900">Karyanex Private Limited</span>
             <span className="text-slate-300">|</span>
             <span>Operating Brand: <strong className="text-slate-800">Karya Saarthi</strong></span>
             <span className="text-slate-300">|</span>
             <span>CIN: <strong className="text-slate-800 font-mono">U85500BR2026PTC085054</strong></span>
+            <span className="text-slate-300">|</span>
+            <span>GSTIN: <strong className="text-slate-800 font-mono">10AAMCK8870B1ZN</strong></span>
+            <span className="text-slate-300">|</span>
+            <span>Corporate Office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India</span>
           </div>
 
-          {/* Right: Copyright + Country Selector */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/60">
             <span>© {currentYear} Karyanex Private Limited. All rights reserved.</span>
-            <span className="text-slate-300 hidden sm:inline">•</span>
+
             <button
               type="button"
               onClick={() => setIsCountryModalOpen(true)}
-              className="flex items-center gap-1 font-medium text-slate-700 hover:text-teal-700 transition-colors cursor-pointer group"
+              className="flex items-center gap-1.5 font-medium text-slate-700 hover:text-teal-700 transition-colors cursor-pointer group w-fit"
               title="Choose from 195 countries"
             >
-              <span>🌐</span>
-              <span>{country.flag} {country.name}</span>
+              <span className="group-hover:scale-110 transition-transform">🌐</span>
+              <span>Globally Providing Services ({country.flag} {country.name})</span>
               <span className="text-[10px] text-teal-600">▾</span>
             </button>
           </div>
