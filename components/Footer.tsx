@@ -138,7 +138,7 @@ function GlobeOutlineIcon({ className = 'w-3.5 h-3.5' }: { className?: string })
 const SOCIAL_MEDIA_ITEMS = [
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/karya-saarthi-693a01369',
+    href: 'https://in.linkedin.com/company/karya-saarthi',
     ariaLabel: 'Connect with Karya Saarthi on LinkedIn',
     icon: <LinkedInOutlineIcon className="w-4 h-4" />,
   },
