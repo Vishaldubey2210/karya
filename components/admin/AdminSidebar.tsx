@@ -229,16 +229,14 @@ function buildNavGroups(user: UserData): NavGroup[] {
     })
   }
 
-  // ── Settings (Super Admin & Finance) ────────────────
-  if (isSuperAdmin || dept === 'finance') {
-    all.push({
-      title: 'Settings',
-      items: [
-        { icon: '⚙️', label: 'General & Security', href: '/admin/settings' },
-        { icon: '💳', label: 'Payment Gateways', href: '/admin/settings/payment-gateways' },
-      ],
-    })
-  }
+  // ── Settings (Visible to Admin Portal Staff) ─────────
+  all.push({
+    title: 'Settings',
+    items: [
+      { icon: '⚙️', label: 'General & Security', href: '/admin/settings' },
+      { icon: '💳', label: 'Payment Gateways', href: '/admin/settings/payment-gateways' },
+    ],
+  })
 
   return all
 }
@@ -246,7 +244,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
 export default function AdminSidebar({ user }: { user: UserData }) {
   const pathname = usePathname()
   const router = useRouter()
-  const [expanded, setExpanded] = useState<Set<string>>(new Set(['Overview', 'CRM', 'Projects']))
+  const [expanded, setExpanded] = useState<Set<string>>(new Set(['Overview', 'CRM', 'Projects', 'Settings']))
   const [mobileOpen, setMobileOpen] = useState(false)
   const [notifications, setNotifications] = useState(0)
 
