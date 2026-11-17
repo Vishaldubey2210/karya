@@ -101,20 +101,20 @@ export default function Footer() {
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-32 sm:pb-36 lg:pb-40 relative z-10">
         {/* Normalized Top Disclaimers / Footnotes */}
-        <div className="pb-5 mb-8 border-b border-[#d2d2d7]/60 space-y-2 text-xs text-gray-700 leading-relaxed font-normal">
-          <p>
+        <div className="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4 rounded-2xl border border-[#d2d2d7]/70 bg-white/80 p-4 sm:p-5 text-xs text-slate-600 leading-relaxed shadow-sm">
+          <p className="border-l-2 border-teal-500/60 pl-3">
             1. Karya Saarthi operates as an international project solutions provider and academic methodology advisory. All guidance, codebase walkthroughs, and documentation are delivered strictly for legitimate educational and implementation purposes.
           </p>
-          <p>
+          <p className="border-l-2 border-teal-500/60 pl-3">
             2. Saarthi Xpress fast-track deliverables are subject to preliminary technical feasibility evaluation and specialist availability. Transparent milestone quotes are provided in advance without undisclosed charges.
           </p>
-          <p>
+          <p className="border-l-2 border-teal-500/60 pl-3">
             3. All client code repositories, intellectual property, proprietary data, and research materials remain 100% confidential and client-owned under standard non-disclosure terms.
           </p>
         </div>
 
         {/* Footer Brand Identity & Social Media Strip */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 mb-8 border-b border-[#d2d2d7]/60">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 rounded-2xl border border-[#d2d2d7]/70 bg-white/80 px-4 py-5 sm:px-5 mb-6 shadow-sm">
           <Link href="/" className="flex items-center gap-3 group shrink-0" aria-label="Karya Saarthi homepage">
             <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-xs group-hover:scale-105 transition-transform">
               <Image
@@ -157,9 +157,9 @@ export default function Footer() {
         </div>
 
         {/* Directory Navigation Columns */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 pb-10 text-xs">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 items-start gap-4 sm:gap-5 pb-8 text-xs">
           {/* Column 1: Solutions */}
-          <div>
+          <div className="rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
               Solutions &amp; Services
             </h4>
@@ -196,7 +196,7 @@ export default function Footer() {
               <span>🌐</span>
               <span>{t('footer.globalHeading', 'Globally Providing Services')}</span>
             </h4>
-            <ul className="space-y-1.5 text-[11px] text-slate-500">
+            <ul className="space-y-2 text-xs text-slate-500">
               <li className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                 <span className="font-semibold text-slate-700">{t('footer.global195', '195 Countries Supported')}</span>
@@ -208,7 +208,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Learning & Knowledge Hub */}
-          <div>
+          <div className="rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
               Learning &amp; Resources
             </h4>
@@ -243,7 +243,7 @@ export default function Footer() {
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mt-6 mb-2 text-xs">
               Methodology
             </h4>
-            <ul className="space-y-1.5 text-[11px] text-slate-500">
+            <ul className="space-y-2 text-xs text-slate-500">
               <li>Structured Sprint Roadmaps</li>
               <li>Code Architecture Reviews</li>
               <li>Interactive Viva Defense Prep</li>
@@ -251,7 +251,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Company */}
-          <div>
+          <div className="rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
               About Karya Saarthi
             </h4>
@@ -316,9 +316,9 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Trust, Security & Compliance */}
-          <div>
+          <div className="rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
-              Trust &amp; Policies
+              Trust &amp; Policy
             </h4>
             <ul className="space-y-2">
               <li>
@@ -333,50 +333,39 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Academic &amp; Fair Use Disclaimer
+                  Academics and Fair Use Disclaimer
                 </Link>
               </li>
               <li>
-                <Link href="/contact?topic=refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
+                <Link href="/refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
                   Refund &amp; Scope Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/#faq" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Confidentiality Standards
-                </Link>
-              </li>
-              <li>
-                <Link href="/sitemap.xml" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Site Map
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Column 5: Direct Contact */}
-          <div className="col-span-1 xs:col-span-2 sm:col-span-1">
+          <div className="col-span-1 xs:col-span-2 sm:col-span-1 rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
             <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
               Direct Contact
             </h4>
             <div className="space-y-2.5 text-xs">
               <p>
-                <a
-                  href="tel:+918595025753"
-                  className="hover:text-[#0E9E83] font-medium text-slate-800 hover:underline transition-colors flex items-center gap-2 group"
-                >
+                <span className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 shadow-2xs">
                     <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                   </span>
-                  <span>+91-8595025753</span>
-                </a>
+                  <span className="font-medium text-slate-800">
+                    <a href="tel:+918595025753" className="text-blue-700 hover:text-blue-800 hover:underline transition-colors">+91 85950 25753</a>
+                  </span>
+                </span>
               </p>
               <p>
                 <a
                   href="mailto:support@karyasaarthi.com"
-                  className="hover:text-[#0E9E83] hover:underline transition-colors flex items-center gap-2 group text-slate-700"
+                  className="text-teal-700 hover:text-teal-800 hover:underline transition-colors flex items-center gap-2 group"
                 >
                   <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 shadow-2xs">
                     <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" fill="currentColor">
@@ -395,7 +384,7 @@ export default function Footer() {
         </div>
 
         {/* Corporate Registration & Tax Strip - Moved to Bottom */}
-        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-[11px] sm:text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-0 sm:pl-14 lg:pl-0">
+        <div className="pt-4 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-0 sm:pl-14 lg:pl-0">
           <span className="font-semibold text-[#1d1d1f]">Karyanex Private Limited</span>
           <span className="text-slate-300">•</span>
           <span>Operating Brand: <strong className="text-[#1d1d1f]">Karya Saarthi</strong></span>
@@ -408,20 +397,24 @@ export default function Footer() {
         </div>
 
         {/* Apple-style "More ways to connect" Section */}
-        <div className="pt-2 pb-4 border-t border-[#d2d2d7]/60 text-xs text-slate-700 font-normal pl-0 sm:pl-14 lg:pl-0">
-          More ways to connect:{' '}
-          <a href="tel:+918595025753" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
-            Call +91-8595025753
-          </a>{' '}
-          or{' '}
-          <a href="mailto:support@karyasaarthi.com" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
-            email our solutions desk
-          </a>
-          . {t('footer.servingAcross', 'Globally Providing Services across 195 countries with 24/7 dedicated support.')}
+        <div className="mt-1 rounded-xl border border-[#d2d2d7]/60 bg-white/75 px-4 py-3 text-xs text-slate-700 font-normal flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            More ways to connect:{' '}
+            <a href="tel:+918595025753" className="text-blue-700 hover:text-blue-800 font-medium hover:underline">
+              Call: +91 85950 25753
+            </a>,{' '}
+            <a href="mailto:support@karyasaarthi.com" className="text-teal-700 hover:text-teal-800 font-medium hover:underline">
+              Email: support@karyasaarthi.com
+            </a>
+            .
+          </p>
+          <p className="sm:text-right">
+            {t('footer.servingAcross', 'Services provided globally across 195 countries with 24/7 dedicated support.')}
+          </p>
         </div>
 
         {/* Bottom Row: Copyright + Inline Legal Links + Region */}
-        <div className="pt-4 border-t border-[#d2d2d7]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500 pl-0 sm:pl-14 lg:pl-0">
+        <div className="pt-4 mt-4 border-t border-[#d2d2d7]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <div className="relative w-5 h-5 rounded-md overflow-hidden border border-[#d2d2d7] bg-white flex items-center justify-center p-0.5 shadow-2xs flex-shrink-0">
               <Image
@@ -435,16 +428,16 @@ export default function Footer() {
             <span>Copyright © {currentYear} Karyanex Private Limited (Karya Saarthi). All rights reserved.</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
             <Link href="/privacy" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Privacy Policy</Link>
-            <span className="text-slate-300">|</span>
-            <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Terms of Use</Link>
-            <span className="text-slate-300">|</span>
-            <Link href="/contact?topic=refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Sales &amp; Refunds</Link>
-            <span className="text-slate-300">|</span>
-            <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Legal &amp; Fair Use</Link>
-            <span className="text-slate-300">|</span>
-            <Link href="/sitemap.xml" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Site Map</Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Terms of Service</Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Academics &amp; Fair Use</Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Refund &amp; Scope</Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/policies" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Governance Center</Link>
           </div>
 
           <button

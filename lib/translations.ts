@@ -241,7 +241,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     "footer.globalRemote": "Worldwide Remote Delivery",
     "footer.globalSupport": "24/7 Multi-Timezone Technical Support",
     "footer.globalMilestone": "Structured Milestone Execution",
-    "footer.servingAcross": "Globally Providing Services across 195 countries with 24/7 dedicated support.",
+    "footer.servingAcross": "Services provided globally across 195 countries with 24/7 dedicated support.",
     "footer.allRights": "All rights reserved.",
     "footer.privacy": "Privacy Policy",
     "footer.terms": "Terms of Service",
