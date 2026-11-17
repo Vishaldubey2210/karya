@@ -198,8 +198,8 @@ export default function Navbar() {
         <nav
           className={`w-full transition-all duration-200 border-b ${
             scrolled
-              ? 'bg-white/95 backdrop-blur-md border-slate-200/90 shadow-xs'
-              : 'bg-white/90 backdrop-blur-md border-slate-200/70'
+              ? 'bg-white/95 backdrop-blur-md border-slate-200/90 shadow-sm'
+              : 'bg-white/95 backdrop-blur-md border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]'
           }`}
           aria-label="Main navigation"
         >
@@ -219,7 +219,9 @@ export default function Navbar() {
               {/* 1. Home */}
               <Link
                 href="/"
-                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
+                className={`desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none ${
+                  pathname === '/' ? 'text-[#0E9E83]' : ''
+                }`}
               >
                 {t('nav.home', 'Home')}
               </Link>
@@ -227,7 +229,9 @@ export default function Navbar() {
               {/* 2. About Us */}
               <Link
                 href="/about"
-                className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
+                className={`desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none ${
+                  pathname === '/about' ? 'text-[#0E9E83]' : ''
+                }`}
               >
                 {t('nav.about', 'About Us')}
               </Link>
@@ -402,12 +406,12 @@ export default function Navbar() {
               {/* Highlighted Saarthi Xpress CTA Pill Button */}
               <Link
                 href="/saarthi-xpress"
-                className="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-full text-xs xl:text-xs 2xl:text-sm font-black bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 hover:from-amber-300 hover:to-yellow-300 border border-amber-500/60 shadow-2xs hover:shadow-sm transition-all inline-flex items-center gap-1.5 hover:scale-105 shrink-0"
-                style={{ color: '#00163d' }}
+                className="h-9 px-3 xl:px-3.5 rounded-full text-xs 2xl:text-sm font-black bg-gradient-to-r from-[#F2A900] via-amber-400 to-[#F2A900] hover:from-amber-400 hover:to-amber-300 border border-amber-500/60 shadow-2xs hover:shadow-sm transition-all inline-flex items-center gap-1.5 hover:scale-[1.02] shrink-0"
+                style={{ color: '#172B45' }}
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-900 animate-ping shrink-0" />
-                <span className="font-extrabold" style={{ color: '#00163d' }}>Saarthi Xpress</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#172B45] animate-ping shrink-0" />
+                <span className="font-extrabold" style={{ color: '#172B45' }}>Saarthi Xpress</span>
               </Link>
 
               {/* WhatsApp Circular Icon Button - Active & Visible on xl+ */}
@@ -419,7 +423,7 @@ export default function Navbar() {
                   backgroundColor: '#25D366',
                   color: '#ffffff',
                 }}
-                className="hidden xl:flex w-8 h-8 2xl:w-9 2xl:h-9 rounded-full items-center justify-center text-white shadow-xs hover:opacity-95 hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="hidden xl:flex w-9 h-9 rounded-full items-center justify-center text-white shadow-xs hover:bg-[#1EBE5D] hover:scale-105 transition-all shrink-0 cursor-pointer"
                 title="Chat on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
@@ -437,7 +441,7 @@ export default function Navbar() {
               {/* Mail (Email) Circular Icon Button - Active & Visible on xl+ */}
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="hidden xl:flex w-8 h-8 2xl:w-9 2xl:h-9 rounded-full items-center justify-center bg-[#0B2545] hover:bg-[#0E9E83] text-white shadow-xs hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="hidden xl:flex w-9 h-9 rounded-full items-center justify-center bg-[#172B45] hover:bg-[#0E9E83] text-white shadow-xs hover:scale-105 transition-all shrink-0 cursor-pointer"
                 title="Send an email (support@karyasaarthi.com)"
                 aria-label="Email Support (support@karyasaarthi.com)"
               >
@@ -454,13 +458,13 @@ export default function Navbar() {
                 <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
                   <Link
                     href={getDashboardLink()}
-                    className="px-3 xl:px-3.5 py-1.5 xl:py-2 text-xs xl:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors shrink-0"
+                    className="h-9 px-3.5 text-xs xl:text-sm font-semibold rounded-xl bg-[#172B45] text-white hover:bg-[#1E3A5F] transition-colors inline-flex items-center justify-center shrink-0"
                   >
                     Dashboard
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 rounded-xl transition-colors cursor-pointer shrink-0"
+                    className="h-9 px-3 text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 rounded-xl transition-colors inline-flex items-center justify-center cursor-pointer shrink-0"
                   >
                     Logout
                   </button>
@@ -469,13 +473,13 @@ export default function Navbar() {
                 <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
                   <Link
                     href="/login"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-xs 2xl:text-sm font-bold rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white border border-[#0B2545] shadow-xs hover:shadow transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                    className="h-9 px-3 xl:px-3.5 text-xs 2xl:text-sm font-bold rounded-xl bg-[#172B45] hover:bg-[#286A9B] text-white border border-[#172B45] shadow-xs hover:shadow transition-all inline-flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     {t('nav.signin', 'Sign In')}
                   </Link>
                   <button
                     onClick={() => setEstimateOpen(true)}
-                    className="px-2.5 xl:px-3.5 2xl:px-4 py-1.5 xl:py-2 text-xs xl:text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap flex items-center gap-1"
+                    className="h-9 px-3.5 xl:px-4 text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1"
                   >
 
                     {/* Adaptive label: concise on screens < 1800px to guarantee zero cutoff across all 195 countries */}
