@@ -2,8 +2,8 @@
 
 import React, { useState, useCallback, Suspense } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import Navbar from '@/components/Navbar'
 
 interface WorkSample {
   url: string
@@ -228,30 +228,29 @@ function VendorApplyContent() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)', display: 'flex', flexDirection: 'column', color: 'var(--color-ink)' }}>
-      {/* Header */}
-      <header style={{
-        padding: '24px 32px',
-        borderBottom: '1px solid var(--color-hairline-soft)',
-        backgroundColor: 'var(--color-canvas)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      }}>
-        <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={32} height={32} style={{ borderRadius: 6 }} />
-          <div>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, color: 'var(--color-ink)', letterSpacing: '-0.4px', display: 'block' }}>Karya Saarthi</span>
-            <span style={{ fontSize: 12, color: 'var(--color-ink-muted)' }}>Vendor Application Portal</span>
-          </div>
-        </Link>
-        <Link href="/login" className="btn-secondary" style={{ fontSize: 13, padding: '8px 16px', textDecoration: 'none' }}>
-          Back to Login
-        </Link>
-      </header>
+    <div
+      className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1E293B] relative overflow-x-clip"
+      style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
+    >
+      {/* Existing Global Karya Saarthi Website Header (100% Reused) */}
+      <Navbar />
+
+      {/* Signature Subtle Brand Dot-Dot Pattern */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(#159B83 1.45px, transparent 1.45px)',
+          backgroundSize: '24px 24px',
+          opacity: 0.12,
+        }}
+      />
 
       {/* Main Container */}
-      <main style={{ flex: 1, maxWidth: 760, width: '100%', margin: '0 auto', padding: '40px 24px 80px' }}>
+      <main
+        className="relative z-10 flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pb-24"
+        style={{ paddingTop: 'calc(var(--navbar-height, 156px) + 32px)' }}
+      >
         {/* Progress bar */}
         {currentStep !== 'success' && (
           <div style={{ marginBottom: 36 }}>

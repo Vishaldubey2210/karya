@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import Navbar from '@/components/Navbar'
 
 const PILLAR_CONFIG: Record<string, { title: string; subtitle: string; icon: string; accentColor: string }> = {
   campus:     { title: 'Campus Saarthi',     subtitle: 'Empowering Students',        icon: '🎓', accentColor: '#286A9B' },
@@ -145,72 +145,40 @@ function LoginContent() {
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row items-stretch text-[#1E293B]"
+      className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1E293B]"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
-      {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
-      <div className="order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:pb-10 xl:p-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
-        {/* Signature Subtle Brand Dot-Dot Pattern */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
-            backgroundSize: '24px 24px',
-            opacity: 0.14,
-          }}
-        />
-        {/* Soft Atmospheric Brand Glows (Subtle Blue & Teal) */}
-        <div
-          aria-hidden="true"
-          className="absolute -top-28 -left-28 w-[460px] h-[460px] bg-gradient-to-br from-[#286A9B]/10 via-[#159B83]/8 to-transparent rounded-full blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-28 -right-24 w-[420px] h-[420px] bg-gradient-to-tl from-[#159B83]/10 via-[#F2A900]/8 to-transparent rounded-full blur-3xl pointer-events-none"
-        />
+      {/* ── Existing Global Karya Saarthi Website Header (100% Reused) ── */}
+      <Navbar />
 
-        {/* Top Bar: Brand Identity & Refined Outline Actions (Desktop) */}
-        <div className="relative z-10 hidden lg:flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-3 group" aria-label="Karya Saarthi Homepage">
-            <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 p-1.5 flex items-center justify-center shadow-[0_2px_8px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 group-hover:scale-105 transition-all">
-              <Image
-                src="/images/karyasaarthi.png"
-                alt="Karya Saarthi"
-                width={30}
-                height={30}
-                className="object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base tracking-tight text-[#172B45] leading-tight">
-                Karya Saarthi
-              </span>
-              <span className="text-[11px] text-[#64748B] font-medium tracking-wide">
-                Global Project Solutions
-              </span>
-            </div>
-          </Link>
+      <div
+        className="flex-1 flex flex-col lg:flex-row items-stretch"
+        style={{ paddingTop: 'var(--navbar-height, 148px)' }}
+      >
+        {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
+        <div className="order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+          {/* Signature Subtle Brand Dot-Dot Pattern */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
+              backgroundSize: '24px 24px',
+              opacity: 0.14,
+            }}
+          />
+          {/* Soft Atmospheric Brand Glows (Subtle Blue & Teal) */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-28 -left-28 w-[460px] h-[460px] bg-gradient-to-br from-[#286A9B]/10 via-[#159B83]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-28 -right-24 w-[420px] h-[420px] bg-gradient-to-tl from-[#159B83]/10 via-[#F2A900]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+          />
 
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/"
-              className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold text-[#172B45] hover:text-[#159B83] bg-white hover:bg-teal-50/50 border border-slate-200/90 hover:border-[#159B83]/40 shadow-[0_1px_2px_rgba(23,43,69,0.04)] transition-all hover:-translate-x-0.5"
-            >
-              <span aria-hidden="true">←</span>
-              <span>Back to Website</span>
-            </Link>
-            <Link
-              href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-              className="inline-flex h-9 items-center justify-center px-3.5 rounded-xl text-xs font-bold text-[#159B83] hover:text-white bg-white hover:bg-[#159B83] border border-[#159B83]/45 hover:border-[#159B83] shadow-[0_1px_2px_rgba(21,155,131,0.08)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] focus-visible:ring-offset-2"
-            >
-              Sign Up
-            </Link>
-          </div>
-        </div>
-
-        {/* Center Content: Headline, White Workspace Preview Card & 3 Brand Stats */}
-        <div className="relative z-10 my-auto py-6 lg:py-8 max-w-xl mx-auto lg:mx-0 w-full">
+          {/* Center Content: Headline, White Workspace Preview Card & 3 Brand Stats */}
+          <div className="relative z-10 my-auto py-4 lg:py-6 max-w-xl mx-auto lg:mx-0 w-full">
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
             <span className="relative flex h-2 w-2">
@@ -330,35 +298,8 @@ function LoginContent() {
       </div>
 
       {/* ── Right Panel: Clean Centered White Login Form ─────────────────── */}
-      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-12 lg:py-14 bg-white">
+      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white">
         <div className="max-w-[450px] w-full mx-auto">
-          {/* Mobile Top Brand & Return Link */}
-          <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-slate-200/90">
-            <Link href="/" className="inline-flex shrink-0 items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 p-1 flex items-center justify-center shadow-2xs">
-                <Image src="/images/karyasaarthi.png" alt="Karya Saarthi" width={24} height={24} className="object-contain" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-sm text-[#172B45] leading-tight">Karya Saarthi</span>
-                <span className="text-[10px] text-[#64748B] font-medium">Global Project Solutions</span>
-              </div>
-            </Link>
-            <div className="flex items-center gap-2">
-              <Link
-                href="/"
-                className="inline-flex h-8 items-center px-2.5 rounded-lg border border-slate-200 text-xs font-semibold text-[#172B45] hover:border-[#159B83]/40 hover:text-[#159B83] transition-colors"
-              >
-                ← Home
-              </Link>
-              <Link
-                href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-                className="inline-flex h-8 items-center justify-center px-3 rounded-lg border border-[#159B83] text-[#159B83] hover:bg-[#159B83] hover:text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] focus-visible:ring-offset-2"
-              >
-                Sign Up
-              </Link>
-            </div>
-          </div>
-
           {/* Form Header */}
           <div className="mb-7">
             <h2
@@ -493,7 +434,7 @@ function LoginContent() {
             <button
               type="submit"
               disabled={loading}
-              className="group/submit w-full py-3.5 px-4 rounded-xl bg-[#159B83] hover:bg-[#11826D] active:bg-[#172B45] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.25)] hover:shadow-[0_8px_22px_rgba(21,155,131,0.32)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60 disabled:pointer-events-none"
+              className="group/submit w-full py-3.5 px-4 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60 disabled:pointer-events-none"
             >
               {loading ? (
                 <>
@@ -503,7 +444,7 @@ function LoginContent() {
               ) : (
                 <>
                   <span>Sign in to Workspace</span>
-                  <span aria-hidden="true" className="transition-transform duration-200 group-hover/submit:translate-x-0.5">→</span>
+                  <span aria-hidden="true" className="transition-all duration-200 group-hover/submit:translate-x-1 group-hover/submit:text-[#F2A900]">→</span>
                 </>
               )}
             </button>
@@ -544,6 +485,7 @@ function LoginContent() {
             <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )
