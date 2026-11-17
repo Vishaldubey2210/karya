@@ -60,20 +60,20 @@ export default function HowItWorksWorkflow() {
       />
 
       <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-xs">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
             {t('how.badge', 'Clear, Predictable Workflow')}
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mt-4 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 mt-4 tracking-tight leading-[1.12]"
+            style={{ color: '#0f172a', fontWeight: 800 }}
           >
             {t('how.title', 'How It Works')}
           </h2>
           <p
-            className="text-base sm:text-lg text-slate-700 mt-3 font-normal max-w-xl mx-auto"
-            style={{ color: '#334155' }}
+            className="text-base sm:text-lg md:text-xl text-slate-700 mt-4 font-medium max-w-2xl mx-auto leading-relaxed"
+            style={{ color: '#334155', fontWeight: 500 }}
           >
             {t('how.desc', 'A transparent four-step process designed to turn complex objectives into high-quality, verified results.')}
           </p>
