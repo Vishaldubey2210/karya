@@ -55,6 +55,15 @@ function ArrowRightIcon({ className = 'w-4 h-4' }: { className?: string }) {
   )
 }
 
+function ShieldCheckIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  )
+}
+
 export default function StaffLoginPage() {
   const router = useRouter()
 
@@ -135,7 +144,7 @@ export default function StaffLoginPage() {
 
   return (
     <div
-      className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#1E293B]"
+      className="min-h-screen flex flex-col bg-gradient-to-b from-[#F8FAFC] via-white to-[#F4F8FB] text-[#1E293B]"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       {/* ── Existing Global Karya Saarthi Website Header (100% Reused) ── */}
@@ -143,40 +152,44 @@ export default function StaffLoginPage() {
 
       {/* ── Centered Premium Branded Login Section ────────────────────── */}
       <main
-        className="flex-1 relative flex items-center justify-center px-4 sm:px-6 pb-24 sm:pb-28 overflow-x-clip"
-        style={{ paddingTop: 'calc(var(--navbar-height, 152px) + 32px)' }}
+        className="flex-1 relative flex flex-col items-center justify-center px-4 sm:px-6 pb-24 sm:pb-28 overflow-x-clip"
+        style={{ paddingTop: 'calc(var(--navbar-height, 165px) + 48px)' }}
       >
         {/* Signature Subtle Dotted Brand Pattern */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(#159B83 1.45px, transparent 1.45px)',
+            backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
             backgroundSize: '24px 24px',
-            opacity: 0.12,
+            opacity: 0.14,
           }}
         />
-        {/* Soft Atmospheric Brand Glows */}
+        {/* Soft Atmospheric Brand Glows (Blue + Teal + Minimal Gold) */}
         <div
           aria-hidden="true"
-          className="absolute top-12 left-1/2 -translate-x-1/2 w-[680px] h-[360px] bg-gradient-to-b from-[#286A9B]/10 via-[#159B83]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute top-20 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-[#286A9B]/12 via-[#159B83]/9 to-transparent rounded-full blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-12 right-1/4 w-[320px] h-[220px] bg-[#F2A900]/8 rounded-full blur-3xl pointer-events-none"
         />
 
         {/* Centered White Login Card (Max 450px) */}
         <section
           aria-label="Karya Saarthi Sign In"
-          className="relative z-10 w-full max-w-[450px] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_40px_rgba(23,43,69,0.08)] overflow-hidden ks-login-fade-in"
+          className="relative z-10 w-full max-w-[450px] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_18px_48px_rgba(23,43,69,0.09)] overflow-hidden ks-login-fade-in"
         >
-          {/* Subtle Brand Accent Top Hairline */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
+          {/* Crisp 3-Tone Corporate Brand Accent Top Bar */}
+          <div className="h-[4px] w-full bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
 
           <div className="px-6 py-8 sm:px-9 sm:py-9">
-            {/* A. Official Karya Saarthi Logo */}
-            <div className="flex justify-center mb-5 ks-login-logo-in">
+            {/* A. Official Karya Saarthi Logo + Brand Eyebrow Pill */}
+            <div className="flex flex-col items-center mb-5 ks-login-logo-in">
               <Link
                 href="/"
                 aria-label="Karya Saarthi Homepage"
-                className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_14px_rgba(23,43,69,0.07)] p-2 flex items-center justify-center hover:border-[#159B83]/40 hover:scale-[1.03] transition-all duration-200"
+                className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 ring-4 ring-[#159B83]/8 shadow-[0_6px_20px_rgba(23,43,69,0.08)] p-2 flex items-center justify-center hover:border-[#159B83]/50 hover:ring-[#159B83]/18 hover:scale-[1.04] transition-all duration-200 mb-3.5"
               >
                 <Image
                   src="/images/karyasaarthi.png"
@@ -187,16 +200,34 @@ export default function StaffLoginPage() {
                   className="object-contain"
                 />
               </Link>
+
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-[10.5px] font-bold uppercase tracking-[0.09em]">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-70" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#159B83]" />
+                </span>
+                <span>Karya Saarthi Official Portal</span>
+              </span>
             </div>
 
-            {/* B. Main Heading & C. Supporting Heading */}
+            {/* B. Styled Two-Tone + Gold "Welcome Back!" Heading & C. Supporting Heading */}
             <div className="text-center mb-7">
               <h1
-                className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#172B45] leading-tight mb-1.5"
-                style={{ color: '#172B45', fontWeight: 800 }}
+                className="text-[28px] sm:text-[32px] font-extrabold tracking-tight leading-tight"
+                style={{ fontWeight: 800 }}
               >
-                Welcome Back!
+                <span className="text-[#172B45]" style={{ color: '#172B45' }}>
+                  Welcome{' '}
+                </span>
+                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+                  Back
+                </span>
+                <span className="text-[#F2A900]" style={{ color: '#F2A900' }}>
+                  !
+                </span>
               </h1>
+              {/* Subtle Signature 3-Color Brand Accent Divider */}
+              <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900] mx-auto mt-2.5 mb-2.5" />
               <p className="text-sm text-[#64748B] font-medium" style={{ color: '#64748B' }}>
                 Sign in to your Karya Saarthi account
               </p>
@@ -251,7 +282,7 @@ export default function StaffLoginPage() {
                     autoFocus
                     autoComplete="email"
                     placeholder="Enter your email address"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200"
                   />
                 </div>
               </div>
@@ -278,13 +309,13 @@ export default function StaffLoginPage() {
                     required
                     autoComplete="current-password"
                     placeholder="Enter your password"
-                    className="w-full h-11 pl-10 pr-11 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all"
+                    className="w-full h-11 pl-10 pr-11 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#64748B] hover:text-[#159B83] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#64748B] hover:text-[#159B83] hover:bg-teal-50/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] cursor-pointer"
                   >
                     {showPassword ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                   </button>
@@ -308,17 +339,17 @@ export default function StaffLoginPage() {
 
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-semibold text-[#159B83] hover:text-[#11826D] hover:underline underline-offset-2 transition-colors"
+                  className="text-xs font-semibold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 transition-colors duration-200"
                 >
                   Forgot Password?
                 </Link>
               </div>
 
-              {/* G. Primary Sign In Button (Teal Green #159B83) */}
+              {/* G. Primary Sign In Button (Teal #159B83 → Hover Deep Navy #172B45 + Gold Arrow) */}
               <button
                 type="submit"
                 disabled={loading}
-                className="group/signin w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#11826D] active:bg-[#172B45] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.25)] hover:shadow-[0_10px_24px_rgba(21,155,131,0.32)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2 mt-1"
+                className="group/signin w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2 mt-1"
               >
                 {loading ? (
                   <>
@@ -328,39 +359,39 @@ export default function StaffLoginPage() {
                 ) : (
                   <>
                     <span>Sign In</span>
-                    <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover/signin:translate-x-0.5" />
+                    <ArrowRightIcon className="w-4 h-4 transition-all duration-200 group-hover/signin:translate-x-1 group-hover/signin:text-[#F2A900]" />
                   </>
                 )}
               </button>
             </form>
 
-            {/* H. Account Registration Section (Public Customer Signup ONLY) */}
+            {/* H. Account Registration Section (Public Customer Signup ONLY — Rich Fill Color-Change on Hover) */}
             <div className="mt-6 pt-6 border-t border-slate-100 text-center">
               <p className="text-xs font-medium text-[#64748B] mb-3">
                 New to Karya Saarthi?
               </p>
               <Link
                 href="/signup"
-                className="group/signup w-full h-10 px-4 rounded-xl bg-white hover:bg-[#159B83]/6 border border-[#159B83]/40 hover:border-[#159B83] text-[#159B83] hover:text-[#11826D] font-bold text-xs sm:text-[13px] transition-all duration-200 inline-flex items-center justify-center gap-1.5"
+                className="group/signup w-full h-11 px-4 rounded-xl bg-white hover:bg-[#159B83] active:bg-[#172B45] border-2 border-[#159B83]/50 hover:border-[#159B83] text-[#159B83] hover:text-white font-bold text-xs sm:text-[13px] shadow-[0_2px_8px_rgba(21,155,131,0.06)] hover:shadow-[0_8px_20px_rgba(21,155,131,0.26)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-1.5"
               >
                 <span>Create an Account</span>
-                <span aria-hidden="true" className="transition-transform duration-200 group-hover/signup:translate-x-0.5">→</span>
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover/signup:translate-x-1">→</span>
               </Link>
             </div>
 
-            {/* I. Legal Disclaimer (Exact Existing Footer Routes) */}
+            {/* I. Legal Disclaimer (Links carry ?from=staff-login so Terms/Privacy show a Back to Admin Sign In button) */}
             <p className="mt-6 text-[11px] leading-relaxed text-[#64748B] text-center">
               By signing in, you agree to our{' '}
               <Link
-                href="/terms"
-                className="font-semibold text-[#286A9B] hover:text-[#159B83] underline decoration-[#286A9B]/35 hover:decoration-[#159B83] underline-offset-2 transition-colors"
+                href="/terms?from=staff-login"
+                className="font-semibold text-[#286A9B] hover:text-[#159B83] underline decoration-[#286A9B]/35 hover:decoration-[#159B83] underline-offset-2 transition-colors duration-200"
               >
                 Terms of Services
               </Link>{' '}
               and{' '}
               <Link
-                href="/privacy"
-                className="font-semibold text-[#286A9B] hover:text-[#159B83] underline decoration-[#286A9B]/35 hover:decoration-[#159B83] underline-offset-2 transition-colors"
+                href="/privacy?from=staff-login"
+                className="font-semibold text-[#286A9B] hover:text-[#159B83] underline decoration-[#286A9B]/35 hover:decoration-[#159B83] underline-offset-2 transition-colors duration-200"
               >
                 Privacy Policy
               </Link>
@@ -368,6 +399,18 @@ export default function StaffLoginPage() {
             </p>
           </div>
         </section>
+
+        {/* Subtle Enterprise Security Trust Strip Below Card */}
+        <div className="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#64748B] font-medium px-4 text-center">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83]" />
+            <span>Encrypted Authentication</span>
+          </span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span>Role-Based Access Control</span>
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          <span className="text-[#172B45] font-semibold">Karyanex Private Limited</span>
+        </div>
       </main>
 
       {/* Lightweight Entrance Animations (Respects prefers-reduced-motion) */}

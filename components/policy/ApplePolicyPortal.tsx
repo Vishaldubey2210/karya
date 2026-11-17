@@ -62,6 +62,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
   const router = useRouter()
   const searchParams = useSearchParams()
   const tabParam = searchParams?.get('tab') as PolicyTabId | null
+  const fromParam = searchParams?.get('from')
   const [activeTab, setActiveTab] = useState<PolicyTabId>(tabParam || defaultTab)
   const [searchQuery, setSearchQuery] = useState('')
   const [copiedLink, setCopiedLink] = useState(false)
@@ -147,6 +148,36 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
         <div className="absolute top-24 right-10 w-[380px] h-[280px] bg-gradient-to-bl from-teal-100/50 via-emerald-100/40 to-sky-100/30 blur-[90px] pointer-events-none rounded-full" />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Top-Left Back Navigation Button (Returns directly to Admin/User Sign In when navigated from login) */}
+          <div className="flex items-center justify-start mb-5">
+            {fromParam === 'staff-login' ? (
+              <Link
+                href="/staff-login"
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs sm:text-[13px] font-bold shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+              >
+                <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                <span>Back to Admin Sign In</span>
+              </Link>
+            ) : fromParam === 'login' ? (
+              <Link
+                href="/login"
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs sm:text-[13px] font-bold shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+              >
+                <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                <span>Back to Sign In</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleGoBack}
+                className="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#172B45] text-[#172B45] hover:text-white border border-slate-200/90 hover:border-[#172B45] text-xs font-bold shadow-2xs transition-all duration-200 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                <span>Back</span>
+              </button>
+            )}
+          </div>
+
           {/* Corporate Header Pill */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-teal-200/90 text-teal-900 shadow-xs mb-6 transition-all hover:border-teal-400">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
