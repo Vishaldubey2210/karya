@@ -7,7 +7,7 @@ import ApplePolicyPortal from '@/components/policy/ApplePolicyPortal'
 export const metadata: Metadata = {
   title: 'Grievance Redressal | Karya Saarthi • Karyanex Private Limited',
   description:
-    'Statutory Grievance Redressal Mechanism under IT Act 2000 & Consumer Protection E-Commerce Rules 2020. Designated Officer: Chiranjeevi (Marketing Head). 48-hour acknowledgement, 30-day resolution SLA.',
+    'Statutory Grievance Redressal Mechanism under IT Act 2000 & Consumer Protection E-Commerce Rules 2020. Designated Officer: Chiranjeevi (Management Head). 48-hour acknowledgement, 30-day resolution SLA.',
 }
 
 export default function GrievancePage() {
