@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import crypto from 'crypto'
 import {
   generateInfluencerCode,
   generateStudentCode,
@@ -85,15 +86,43 @@ export async function POST(req: NextRequest) {
     const randomDigits = Math.floor(100000 + Math.random() * 900000)
     const dashboardPassword = `KS#${randomDigits}`
 
-    // Try saving to Supabase if table exists, graceful fallback
+    // Handle KYC Document file upload to Supabase Storage if base64 provided
+    let documentUrl: string | null = null
+    if (body.govIdFileBase64 && typeof body.govIdFileBase64 === 'string') {
+      try {
+        const parts = body.govIdFileBase64.split(';base64,')
+        const contentType = parts[0]?.replace('data:', '') || 'application/octet-stream'
+        const base64Data = parts[1] || body.govIdFileBase64
+        const buffer = Buffer.from(base64Data, 'base64')
+        const ext = govIdFileName ? govIdFileName.split('.').pop() : 'png'
+        const cleanEmail = finalEmail.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)
+        const storagePath = `${cleanEmail}/${Date.now()}_KYC.${ext}`
+
+        const supabase = await createClient()
+        const { data: uploadData, error: upErr } = await supabase.storage
+          .from('influencer-documents')
+          .upload(storagePath, buffer, { contentType, upsert: true })
+
+        if (!upErr && uploadData) {
+          const { data: pubData } = supabase.storage
+            .from('influencer-documents')
+            .getPublicUrl(uploadData.path)
+          documentUrl = pubData.publicUrl
+        }
+      } catch (uploadErr) {
+        console.warn('KYC document upload notice:', uploadErr)
+      }
+    }
+
+    // Direct Save to Supabase Influencers Table
     try {
       const supabase = await createClient()
-      await supabase.from('influencer_registrations').insert({
-        first_name: finalFullName.slice(0, 150),
-        last_name: '',
-        email: finalEmail.slice(0, 200),
-        contact_number: finalWhatsApp.slice(0, 30),
-        whatsapp_number: finalWhatsApp.slice(0, 30),
+      const insertPayload = {
+        id: crypto.randomUUID(),
+        name: finalFullName,
+        email: finalEmail,
+        phone: finalWhatsApp,
+        whatsapp_number: finalWhatsApp,
         country: country ? String(country).slice(0, 100) : 'India',
         city: finalCityState.slice(0, 100),
         social_platform: finalPlatform.slice(0, 100),
@@ -101,13 +130,66 @@ export async function POST(req: NextRequest) {
         follower_count: followerCount ? String(followerCount).slice(0, 50) : '',
         niche: niche ? String(niche).slice(0, 100) : '',
         influencer_code: influencerCode,
-        commission_rate: '10% Flat',
-        audience_discount: '20%',
-        status: 'approved',
+        commission_rate: 10.0,
+        discount_percent: 20.0,
+        total_earnings: 0.0,
+        pending_payout: 0.0,
+        paid_earnings: 0.0,
+        total_referrals: 0,
+        successful_conversions: 0,
+        upi_id: upiId || null,
+        bank_name: bankName || null,
+        account_number: accountNumber || null,
+        ifsc_code: ifscCode || null,
+        pan_number: panNumber || (govIdType === 'PAN Card' ? govIdNumber : null),
+        gov_id_type: govIdType || null,
+        gov_id_number: govIdNumber || null,
+        document_url: documentUrl,
+        document_name: govIdFileName || null,
+        form_source: 'https://karyasaarthi.com/influencer',
+        kyc_status: documentUrl ? 'PENDING' : 'APPROVED',
+        status: 'ACTIVE',
         created_at: new Date().toISOString(),
-      })
+        updated_at: new Date().toISOString(),
+      }
+
+      const { error: insErr } = await supabase.from('Influencers').insert(insertPayload)
+      if (insErr) {
+        console.warn('Supabase Influencers insert notice:', insErr.message)
+      }
     } catch (err) {
-      console.warn('Supabase influencer save notice (fallback mode active):', err)
+      console.warn('Supabase influencer save notice:', err)
+    }
+
+    // Also forward to CRM API endpoint
+    try {
+      const crmUrl = process.env.NEXT_PUBLIC_CRM_URL || 'https://crm.karyasaarthi.com'
+      fetch(`${crmUrl}/api/influencer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: finalFullName,
+          email: finalEmail,
+          whatsappNumber: finalWhatsApp,
+          socialPlatform: finalPlatform,
+          profileLink,
+          followerCount,
+          niche,
+          city: finalCityState,
+          country,
+          customCode: influencerCode,
+          upiId,
+          bankName,
+          accountNumber,
+          ifscCode,
+          gov_id_type: govIdType,
+          gov_id_number: govIdNumber,
+          document_name: govIdFileName,
+          form_source: 'https://karyasaarthi.com/influencer',
+        }),
+      }).catch(() => {})
+    } catch (e) {
+      // Ignore CRM network timeout
     }
 
     return NextResponse.json({
