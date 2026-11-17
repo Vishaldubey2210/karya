@@ -6,6 +6,11 @@ import { useLanguage } from '@/context/LanguageContext'
 export default function HowItWorksWorkflow() {
   const { t } = useLanguage()
 
+  const howTitle = t('how.title', 'How It Works')
+  const titleParts = howTitle.trim().split(/\s+/)
+  const accentWord = titleParts.length > 1 ? titleParts.pop() : ''
+  const primaryTitle = titleParts.join(' ')
+
   const steps = [
     {
       step: '01',
@@ -61,15 +66,26 @@ export default function HowItWorksWorkflow() {
 
       <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
-            {t('how.badge', 'Clear, Predictable Workflow')}
-          </span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] shadow-2xs mb-5">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+            </span>
+            <span>{t('how.badge', 'Clear, Predictable Workflow')}</span>
+          </div>
           <h2
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 mt-4 tracking-tight leading-[1.12]"
-            style={{ color: '#0f172a', fontWeight: 800 }}
+            className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#172B45] tracking-tight leading-[1.12]"
+            style={{ color: '#172B45', fontWeight: 800 }}
           >
-            {t('how.title', 'How It Works')}
+            {primaryTitle}
+            {accentWord && (
+              <>
+                {' '}
+                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+                  {accentWord}
+                </span>
+              </>
+            )}
           </h2>
           <p
             className="text-base sm:text-lg md:text-xl text-slate-700 mt-4 font-medium max-w-2xl mx-auto leading-relaxed"
