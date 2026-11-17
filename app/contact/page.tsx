@@ -3,8 +3,38 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+
+const ENTERPRISE_METRICS = [
+  { value: '99.4%', label: 'On-Time Milestone SLA', color: '#172B45' },
+  { value: '< 24h', label: 'Architect Scoping', color: '#159B83' },
+  { value: '195+', label: 'Countries Served', color: '#286A9B' },
+]
+
+const ENTERPRISE_BLUEPRINT = [
+  {
+    step: '01',
+    title: 'Discovery & Mutual NDA',
+    desc: 'Signed confidentiality agreement, technical feasibility review, and security compliance alignment.',
+  },
+  {
+    step: '02',
+    title: 'Dedicated Specialist Pod',
+    desc: 'Curated senior engineers, PhD researchers, or technical leads matched to your stack & domain.',
+  },
+  {
+    step: '03',
+    title: 'Milestone Sprint Execution',
+    desc: 'Transparent weekly checkpoints, staging builds, and live architecture reviews with zero blind spots.',
+  },
+  {
+    step: '04',
+    title: 'Full IP Handover & SLA',
+    desc: '100% client-owned code & documentation, guided team walkthroughs, and retainer support options.',
+  },
+]
 
 const SERVICE_CATEGORIES = [
   { id: 'academic', name: 'Academic & Research Support', short: 'Academic & Research', icon: '🎓' },
@@ -278,8 +308,8 @@ function ContactForm() {
 
       {/* ── Main Two-Column Centered Container (items-start eliminates empty form void) ── */}
       <div className="w-full flex flex-col lg:flex-row gap-7 lg:gap-8 items-start justify-center">
-        {/* ── Left Column: Interactive Project Requirements Form (58%) ── */}
-        <div className="w-full lg:w-[58%]">
+        {/* ── Left Column: Interactive Project Requirements Form + Enterprise Blueprint (58%) ── */}
+        <div className="w-full lg:w-[58%] flex flex-col gap-6">
           <form
             onSubmit={handleSubmit}
             className="relative bg-white rounded-3xl border border-[#E2E8F0] shadow-lg shadow-[#172B45]/[0.05] p-6 sm:p-8 lg:p-9 transition-all duration-200 overflow-hidden"
@@ -488,6 +518,103 @@ function ContactForm() {
               </button>
             </div>
           </form>
+
+          {/* ── Enterprise Execution & Onboarding Blueprint Card (Balances Left & Right Columns) ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="relative bg-white rounded-3xl border border-[#E2E8F0] shadow-md shadow-[#172B45]/[0.04] p-6 sm:p-8 overflow-hidden"
+          >
+            {/* Subtle Brand Top Accent Hairline */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
+            />
+
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+              <div>
+                <h3
+                  className="text-base sm:text-lg font-extrabold text-[#172B45] tracking-tight"
+                  style={{ color: '#172B45' }}
+                >
+                  Enterprise Execution &amp; Onboarding Blueprint
+                </h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  Structured delivery pipeline built for institutions, startups, and global teams.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-50 text-[#159B83] border border-[#159B83]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#159B83] animate-pulse" />
+                <span>Enterprise Ready</span>
+              </span>
+            </div>
+
+            {/* 3 Enterprise KPI Metrics */}
+            <div className="grid grid-cols-3 gap-3 mb-5">
+              {ENTERPRISE_METRICS.map((m, idx) => (
+                <motion.div
+                  key={m.label}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  whileHover={{ y: -2 }}
+                  className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#159B83]/40 p-3.5 text-center transition-colors"
+                >
+                  <p className="text-lg sm:text-xl font-black tracking-tight" style={{ color: m.color }}>
+                    {m.value}
+                  </p>
+                  <p className="text-[10.5px] sm:text-[11px] font-semibold text-[#64748B] mt-0.5 leading-tight">
+                    {m.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* 4-Step Animated Enterprise Pipeline Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+              {ENTERPRISE_BLUEPRINT.map((item, idx) => (
+                <motion.div
+                  key={item.step}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: idx * 0.07 }}
+                  whileHover={{ y: -2 }}
+                  className="group p-4 rounded-2xl bg-[#F8FAFC] hover:bg-teal-50/40 border border-[#E2E8F0] hover:border-[#159B83]/45 transition-all"
+                >
+                  <div className="flex items-center gap-2.5 mb-1.5">
+                    <span className="w-6 h-6 rounded-lg bg-[#172B45] group-hover:bg-[#159B83] text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0 transition-colors">
+                      {item.step}
+                    </span>
+                    <h4 className="text-xs sm:text-[13px] font-bold text-[#172B45] leading-snug">
+                      {item.title}
+                    </h4>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-[#64748B] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Bottom Corporate Procurement & Portfolio Strip */}
+            <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+              <span className="text-[#475569] font-medium flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#F2A900] shrink-0" />
+                <span>Custom POs, GST Invoices &amp; Institutional Escrow Supported</span>
+              </span>
+              <Link
+                href="/portfolio"
+                className="font-bold text-[#159B83] hover:text-[#172B45] transition-colors whitespace-nowrap shrink-0"
+              >
+                Explore Case Studies →
+              </Link>
+            </div>
+          </motion.div>
         </div>
 
         {/* ── Right Column: Light Theme Support, Directory & Standards (42%) ── */}
