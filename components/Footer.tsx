@@ -347,8 +347,9 @@ export default function Footer() {
         </div>
 
         {/* ── 2. Bottom Corporate, Compliance & Address Bar ─────── */}
-        <div className="pt-6 border-t border-[#D2D2D7]/70 space-y-3 text-[11px] text-slate-500">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-slate-600 leading-relaxed">
+        <div className="pt-6 border-t border-[#D2D2D7]/70 space-y-2.5 text-[11px] text-slate-500 sm:pr-16 lg:pr-20">
+          {/* Line 1: Entity, Brand, CIN & GSTIN */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600 leading-relaxed">
             <span className="font-semibold text-slate-900">Karyanex Private Limited</span>
             <span className="text-slate-300">|</span>
             <span>Operating Brand: <strong className="text-slate-800">Karya Saarthi</strong></span>
@@ -356,11 +357,15 @@ export default function Footer() {
             <span>CIN: <strong className="text-slate-800 font-mono">U85500BR2026PTC085054</strong></span>
             <span className="text-slate-300">|</span>
             <span>GSTIN: <strong className="text-slate-800 font-mono">10AAMCK8870B1ZN</strong></span>
-            <span className="text-slate-300">|</span>
+          </div>
+
+          {/* Line 2: Corporate Office Address */}
+          <div className="text-slate-600 leading-relaxed">
             <span>Corporate Office: Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/60">
+          {/* Line 3: Copyright & Region Selector */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2.5 border-t border-slate-200/60">
             <span>© {currentYear} Karyanex Private Limited. All rights reserved.</span>
 
             <button
