@@ -17,7 +17,7 @@ const SERVICE_CATEGORIES = [
 
 const CONTACT_CHANNELS = [
   {
-    icon: '📞',
+    id: 'phone' as const,
     label: 'Verified Phone',
     value: '+91-8595025753',
     link: 'tel:+918595025753',
@@ -25,7 +25,7 @@ const CONTACT_CHANNELS = [
     desc: 'Mon – Sat: 9:00 AM – 7:00 PM IST (WhatsApp inquiries active)',
   },
   {
-    icon: '✉️',
+    id: 'email' as const,
     label: 'Official Support Email',
     value: 'support@karyasaarthi.com',
     link: 'mailto:support@karyasaarthi.com',
@@ -33,7 +33,7 @@ const CONTACT_CHANNELS = [
     desc: 'Average response time: within 1 business day',
   },
   {
-    icon: '📍',
+    id: 'office' as const,
     label: 'Registered Office',
     value: 'Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi - 110084, IN',
     link: null,
@@ -43,11 +43,77 @@ const CONTACT_CHANNELS = [
 ]
 
 const TRUST_POINTS = [
-  { icon: '🔒', title: '100% Strict NDA', desc: 'Your project brief, datasets, and codebase remain strictly confidential.' },
-  { icon: '⚡', title: 'Rapid Scoping', desc: 'Direct technical evaluation and milestone roadmap within 24 hours.' },
-  { icon: '🎯', title: 'Domain-Matched Team', desc: 'Assigned to qualified computer scientists, researchers, or marketers.' },
-  { icon: '🛡️', title: 'Revision Support', desc: 'Structured post-delivery walkthroughs and agreed revision policies.' },
+  { id: 'nda' as const, title: '100% Strict NDA', desc: 'Your project brief, datasets, and codebase remain strictly confidential.' },
+  { id: 'scoping' as const, title: 'Rapid Scoping', desc: 'Direct technical evaluation and milestone roadmap within 24 hours.' },
+  { id: 'team' as const, title: 'Domain-Matched Team', desc: 'Assigned to qualified computer scientists, researchers, or marketers.' },
+  { id: 'revision' as const, title: 'Revision Support', desc: 'Structured post-delivery walkthroughs and agreed revision policies.' },
 ]
+
+function ChannelOutlineIcon({ type }: { type: 'phone' | 'email' | 'office' }) {
+  if (type === 'phone') {
+    return (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    )
+  }
+  if (type === 'email') {
+    return (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  )
+}
+
+function StandardOutlineIcon({ type }: { type: 'nda' | 'scoping' | 'team' | 'revision' }) {
+  if (type === 'nda') {
+    return (
+      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+    )
+  }
+  if (type === 'scoping') {
+    return (
+      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
+    )
+  }
+  if (type === 'team') {
+    return (
+      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="6" />
+        <circle cx="12" cy="12" r="2" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  )
+}
+
+function WhatsAppOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  )
+}
 
 const DIAL_CODES = [
   { code: '+1', country: 'US / Canada', flag: '🇺🇸' },
@@ -167,90 +233,93 @@ function ContactForm() {
   return (
     <div className="w-full max-w-6xl mx-auto">
       {/* ── Page Hero Header (Centered) ─────────────────────────── */}
-      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 pt-2 sm:pt-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50 border border-teal-200 text-teal-800 shadow-xs mb-4">
+      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 pt-2 sm:pt-4">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] shadow-2xs mb-5">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
           </span>
-          Global Scoping & Technical Inquiries
+          <span>Global Scoping &amp; Technical Inquiries</span>
         </div>
 
         <h1
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-4"
-          style={{ color: '#0f172a' }}
+          className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#172B45] leading-[1.15] mb-4"
+          style={{ color: '#172B45' }}
         >
-          Let’s Build Something Exceptional Together
+          Let’s Build Something{' '}
+          <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+            Exceptional Together
+          </span>
         </h1>
 
         <p
-          className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
-          style={{ color: '#475569' }}
+          className="text-sm sm:text-base md:text-lg text-[#64748B] leading-relaxed font-normal max-w-2xl mx-auto"
+          style={{ color: '#64748B' }}
         >
           Have a complex technical project, postgraduate research inquiry, or institutional requirement? Share your brief to receive an honest technical assessment and milestone roadmap.
         </p>
 
         {/* Quick Micro-Trust Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-6 pt-6 border-t border-slate-200/70 text-xs text-slate-500 font-medium">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 mt-6 pt-6 border-t border-slate-200/80 text-xs sm:text-[13px] text-[#64748B] font-medium">
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-emerald-500 font-bold">✓</span>
-            Strict NDA Confidentiality
+            <span className="text-[#159B83] font-bold">✓</span>
+            <span>Strict NDA Confidentiality</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-[#0E9E83] font-bold">✓</span>
-            Guaranteed Response &lt; 24h
+            <span className="text-[#159B83] font-bold">✓</span>
+            <span>Guaranteed Response &lt; 24h</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-amber-500 font-bold">✓</span>
-            Direct Specialist Collaboration
+            <span className="text-[#F2A900] font-bold">✓</span>
+            <span>Direct Specialist Collaboration</span>
           </span>
         </div>
       </div>
 
-      {/* ── Main Two-Column Centered Container ─────────────────────── */}
-      <div className="w-full flex flex-col lg:flex-row gap-8 lg:gap-10 items-stretch justify-center">
-        {/* ── Left Column: Interactive Form (58%) ─────────────────── */}
-        <div className="w-full lg:w-[58%] flex flex-col">
+      {/* ── Main Two-Column Centered Container (items-start eliminates empty form void) ── */}
+      <div className="w-full flex flex-col lg:flex-row gap-7 lg:gap-8 items-start justify-center">
+        {/* ── Left Column: Interactive Project Requirements Form (58%) ── */}
+        <div className="w-full lg:w-[58%]">
           <form
             onSubmit={handleSubmit}
-            className="group relative h-full bg-white rounded-3xl border border-slate-200/90 hover:border-teal-300 shadow-xl shadow-slate-200/40 p-7 sm:p-10 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+            className="relative bg-white rounded-3xl border border-[#E2E8F0] shadow-lg shadow-[#172B45]/[0.05] p-6 sm:p-8 lg:p-9 transition-all duration-200 overflow-hidden"
           >
-            {/* Top accent light bar */}
+            {/* Subtle Brand Navy-to-Teal Top Accent Bar */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0B2545] via-[#0E9E83] to-[#0B2545]"
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
             />
 
             <div>
-              <div className="flex items-center justify-between gap-2 mb-6">
+              <div className="flex items-start sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-100">
                 <div>
                   <h2
-                    className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight"
-                    style={{ color: '#0f172a' }}
+                    className="text-xl sm:text-2xl font-extrabold text-[#172B45] tracking-tight"
+                    style={{ color: '#172B45' }}
                   >
                     Send Project Requirements
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Fill in your details below for a structured scope & timeline estimate.
+                  <p className="text-xs sm:text-[13px] text-[#64748B] mt-1">
+                    Fill in your details below for a structured scope &amp; timeline estimate.
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-slate-400 bg-slate-50 border border-slate-200/70 px-2.5 py-1 rounded-lg hidden sm:inline-block">
+                <span className="text-[11px] font-semibold font-mono text-[#286A9B] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full shrink-0 hidden sm:inline-block">
                   Step 1 of 1
                 </span>
               </div>
 
               {/* Status Alerts */}
               {status === 'success' && (
-                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-3">
-                  <span className="text-emerald-600 text-base font-bold flex-shrink-0">✓</span>
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-3">
+                  <span className="text-[#159B83] text-base font-bold flex-shrink-0">✓</span>
                   <div>
                     <span className="font-bold block">Inquiry Submitted Successfully!</span>
-                    <p className="mt-0.5 text-emerald-700 leading-relaxed">{msg}</p>
+                    <p className="mt-0.5 text-emerald-800 leading-relaxed">{msg}</p>
                   </div>
                 </div>
               )}
               {status === 'error' && (
-                <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3">
+                <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm flex items-start gap-3">
                   <span className="text-rose-600 text-base font-bold flex-shrink-0">✕</span>
                   <div>
                     <span className="font-bold block">Submission Problem</span>
@@ -259,10 +328,10 @@ function ContactForm() {
                 </div>
               )}
 
-              {/* Category Quick Pills */}
+              {/* Service Domain Selection Pills */}
               <div className="mb-6">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
-                  Select Service Domain *
+                <label className="block text-[11px] font-bold text-[#172B45] uppercase tracking-wider mb-3">
+                  Select Service Domain <span className="text-[#159B83]">*</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {SERVICE_CATEGORIES.map((cat) => {
@@ -272,10 +341,10 @@ function ContactForm() {
                         type="button"
                         key={cat.id}
                         onClick={() => setForm({ ...form, service: cat.name })}
-                        className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer border ${
+                        className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-150 inline-flex items-center gap-1.5 cursor-pointer border ${
                           isSelected
-                            ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-sm shadow-[#0B2545]/25 scale-[1.02]'
-                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80 hover:border-slate-300'
+                            ? 'bg-[#159B83] text-white border-[#159B83] shadow-sm shadow-[#159B83]/25'
+                            : 'bg-[#F8FAFC] hover:bg-teal-50/60 text-[#172B45] border-[#E2E8F0] hover:border-[#159B83]/40'
                         }`}
                       >
                         <span>{cat.icon}</span>
@@ -291,8 +360,8 @@ function ContactForm() {
                 {/* Name + Email Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Your Full Name <span className="text-[#0E9E83] font-bold">*</span>
+                    <label className="block text-xs font-semibold text-[#172B45] mb-1.5">
+                      Your Full Name <span className="text-[#159B83] font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -300,13 +369,13 @@ function ContactForm() {
                       placeholder="e.g. Jordan Lee"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Email Address <span className="text-[#0E9E83] font-bold">*</span>
+                    <label className="block text-xs font-semibold text-[#172B45] mb-1.5">
+                      Email Address <span className="text-[#159B83] font-bold">*</span>
                     </label>
                     <input
                       type="email"
@@ -314,7 +383,7 @@ function ContactForm() {
                       placeholder="jordan@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -334,13 +403,13 @@ function ContactForm() {
                 {/* Country + Phone Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-semibold text-[#172B45] mb-1.5">
                       Target Country / Region
                     </label>
                     <select
                       value={form.country}
                       onChange={(e) => setForm({ ...form, country: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs cursor-pointer"
+                      className="w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all cursor-pointer"
                     >
                       <option value="United States">🇺🇸 United States (US)</option>
                       <option value="United Kingdom">🇬🇧 United Kingdom (UK)</option>
@@ -355,14 +424,14 @@ function ContactForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Phone / WhatsApp <span className="text-slate-400 font-normal">(Optional)</span>
+                    <label className="block text-xs font-semibold text-[#172B45] mb-1.5">
+                      Phone / WhatsApp <span className="text-[#64748B] font-normal">(Optional)</span>
                     </label>
                     <div className="flex gap-2">
                       <select
                         value={form.dialCode}
                         onChange={(e) => setForm({ ...form, dialCode: e.target.value })}
-                        className="px-2.5 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] cursor-pointer shrink-0"
+                        className="h-11 px-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] cursor-pointer shrink-0 transition-all"
                         aria-label="Country calling code"
                       >
                         {DIAL_CODES.map((d) => (
@@ -376,7 +445,7 @@ function ContactForm() {
                         placeholder="(555) 000-0000"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="flex-1 px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs"
+                        className="flex-1 min-w-0 h-11 px-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all"
                       />
                     </div>
                   </div>
@@ -384,27 +453,27 @@ function ContactForm() {
 
                 {/* Requirements Textarea */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Project Scope, Requirements &amp; Target Deadlines <span className="text-[#0E9E83] font-bold">*</span>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <label className="block text-xs font-semibold text-[#172B45]">
+                      Project Scope, Requirements &amp; Target Deadlines <span className="text-[#159B83] font-bold">*</span>
                     </label>
-                    <span className="text-[10px] text-slate-400">Be as specific as possible</span>
+                    <span className="text-[11px] text-[#64748B]">Be as specific as possible</span>
                   </div>
                   <textarea
                     required
-                    rows={5}
+                    rows={6}
                     placeholder="Describe your technical requirements, methodology guidelines, target completion date, tech stack preferences, or specific deliverables..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]/20 focus:border-[#0E9E83] focus:bg-white transition-all shadow-2xs resize-y"
+                    className="w-full px-3.5 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] placeholder:text-slate-400 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all resize-y"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Submit Row */}
-            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-[11px] text-slate-500 flex items-center gap-1.5">
+            {/* Balanced Submit Footer (Zero Excessive Whitespace) */}
+            <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span className="text-[11.5px] text-[#64748B] flex items-center gap-1.5">
                 <span>🔒</span>
                 <span>Encrypted transmission. No marketing spam.</span>
               </span>
@@ -412,38 +481,43 @@ function ContactForm() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] active:bg-[#081B33] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#0B2545]/20 hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto h-11 px-7 rounded-xl bg-[#159B83] hover:bg-[#117F6B] active:bg-[#0D6B5A] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#159B83]/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2 group"
               >
                 <span>{status === 'loading' ? 'Transmitting Requirements...' : 'Submit Project Inquiry'}</span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">→</span>
               </button>
             </div>
           </form>
         </div>
 
-        {/* ── Right Column: Verified Info & WhatsApp Fast-Track (42%) ── */}
+        {/* ── Right Column: Light Theme Support, Directory & Standards (42%) ── */}
         <div className="w-full lg:w-[42%] flex flex-col gap-6">
-          {/* Card 1: Instant WhatsApp Scoping (High Conversion) */}
-          <div className="group relative rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-950 text-white p-7 sm:p-8 border border-emerald-800/60 shadow-xl overflow-hidden">
-            {/* Ambient emerald blur */}
+          {/* Card 1: Premium Light Theme WhatsApp Support Card */}
+          <div className="relative rounded-3xl bg-white border border-[#159B83]/35 shadow-md shadow-[#172B45]/[0.05] p-6 sm:p-7 overflow-hidden">
+            {/* Subtle Brand Top Accent */}
             <div
               aria-hidden="true"
-              className="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#159B83] via-[#286A9B] to-[#172B45]"
             />
 
             <div className="relative z-10">
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Fast Track Available
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-bold tracking-wider uppercase bg-teal-50 text-[#159B83] border border-[#159B83]/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#159B83]" />
+                  <span>Fast Track Available</span>
                 </span>
-                <span className="text-xl">💬</span>
+                <span className="w-9 h-9 rounded-xl bg-teal-50 border border-[#159B83]/20 text-[#159B83] flex items-center justify-center shrink-0">
+                  <WhatsAppOutlineIcon className="w-4 h-4" />
+                </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-2">
+              <h3
+                className="text-lg sm:text-xl font-extrabold text-[#172B45] tracking-tight mb-2 leading-snug"
+                style={{ color: '#172B45' }}
+              >
                 Need an Immediate Answer or Urgent Scope?
               </h3>
-              <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed font-normal mb-6">
+              <p className="text-xs sm:text-[13.5px] text-[#64748B] leading-relaxed font-normal mb-5">
                 Connect directly with our senior project coordinator on WhatsApp for rapid feasibility checks, milestone queries, or urgent Saarthi Xpress delivery.
               </p>
 
@@ -451,107 +525,111 @@ function ContactForm() {
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project%20requirement."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all duration-200 hover:scale-[1.02]"
+                className="inline-flex items-center justify-center gap-2 w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#117F6B] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#159B83]/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
               >
+                <WhatsAppOutlineIcon className="w-4 h-4 shrink-0" />
                 <span>Chat on WhatsApp Directly</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          {/* Card 2: Verified Direct Contact Channels */}
-          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/40 p-7 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
-                <h3
-                  className="text-base font-bold text-slate-900 tracking-tight"
-                  style={{ color: '#0f172a' }}
+          {/* Card 2: Verified Contact Directory */}
+          <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-md shadow-[#172B45]/[0.04] p-6 sm:p-7">
+            <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
+              <h3
+                className="text-base font-extrabold text-[#172B45] tracking-tight"
+                style={{ color: '#172B45' }}
+              >
+                Verified Contact Directory
+              </h3>
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#159B83] bg-teal-50 px-2.5 py-1 rounded-full border border-[#159B83]/25">
+                Official
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              {CONTACT_CHANNELS.map((ch) => (
+                <div
+                  key={ch.label}
+                  className="group/ch p-3.5 rounded-2xl bg-[#F8FAFC] hover:bg-teal-50/40 border border-[#E2E8F0] hover:border-[#159B83]/40 transition-all duration-200"
                 >
-                  Verified Contact Directory
-                </h3>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
-                  Official
-                </span>
-              </div>
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-[#159B83]/25 flex items-center justify-center flex-shrink-0 shadow-2xs text-[#159B83] group-hover/ch:border-[#159B83] transition-colors">
+                      <ChannelOutlineIcon type={ch.id} />
+                    </div>
 
-              <div className="space-y-5">
-                {CONTACT_CHANNELS.map((ch) => (
-                  <div
-                    key={ch.label}
-                    className="group/ch p-3.5 rounded-2xl bg-slate-50/70 hover:bg-teal-50/40 border border-slate-200/70 hover:border-teal-200 transition-all duration-200"
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-teal-50/80 border border-teal-200/90 flex items-center justify-center text-lg flex-shrink-0 shadow-2xs text-[#0E9E83] group-hover/ch:scale-105 transition-transform">
-                        {ch.icon}
-                      </div>
+                    <div className="flex-1 min-w-0">
+                      <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider block">
+                        {ch.label}
+                      </span>
 
-                      <div className="flex-1 min-w-0">
-                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                          {ch.label}
-                        </span>
-
-                        {ch.link ? (
-                          <div className="flex items-center justify-between gap-2 mt-0.5">
-                            <a
-                              href={ch.link}
-                              className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#0E9E83] truncate transition-colors"
-                              style={{ color: '#0f172a' }}
-                            >
-                              {ch.value}
-                            </a>
-                            {ch.actionText && (
-                              <a
-                                href={ch.link}
-                                className="text-[10px] font-bold text-[#0E9E83] bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md hover:bg-[#0E9E83] hover:text-white transition-all whitespace-nowrap flex-shrink-0"
-                              >
-                                {ch.actionText} →
-                              </a>
-                            )}
-                          </div>
-                        ) : (
-                          <p
-                            className="text-xs font-semibold text-slate-800 mt-0.5 leading-snug"
-                            style={{ color: '#0f172a' }}
+                      {ch.link ? (
+                        <div className="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                          <a
+                            href={ch.link}
+                            className="text-xs sm:text-sm font-bold text-[#172B45] hover:text-[#159B83] truncate transition-colors"
+                            style={{ color: '#172B45' }}
                           >
                             {ch.value}
-                          </p>
-                        )}
-
-                        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                          {ch.desc}
+                          </a>
+                          {ch.actionText && (
+                            <a
+                              href={ch.link}
+                              className="text-[10.5px] font-bold text-[#159B83] bg-white border border-[#159B83]/30 px-2.5 py-1 rounded-lg hover:bg-[#159B83] hover:text-white transition-all whitespace-nowrap flex-shrink-0 shadow-2xs"
+                            >
+                              {ch.actionText} →
+                            </a>
+                          )}
+                        </div>
+                      ) : (
+                        <p
+                          className="text-xs font-semibold text-[#172B45] mt-0.5 leading-snug"
+                          style={{ color: '#172B45' }}
+                        >
+                          {ch.value}
                         </p>
-                      </div>
+                      )}
+
+                      <p className="text-[11px] text-[#64748B] mt-1 leading-relaxed">
+                        {ch.desc}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
 
             {/* Enterprise Support Link */}
-            <div className="pt-5 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-[#64748B]">
               <span>Looking for Institutional Retainers?</span>
               <Link
                 href="/services#technical"
-                className="font-semibold text-[#0E9E83] hover:text-[#0B826B]"
+                className="font-bold text-[#159B83] hover:text-[#172B45] transition-colors whitespace-nowrap"
               >
                 Learn More →
               </Link>
             </div>
           </div>
 
-          {/* Card 3: Four Core Assurances */}
-          <div className="bg-slate-50/80 rounded-2xl border border-slate-200/80 p-5">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block mb-3">
+          {/* Card 3: Our Engagement Standards */}
+          <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-6">
+            <span className="text-[11px] uppercase font-bold tracking-wider text-[#172B45] block mb-4">
               Our Engagement Standards
             </span>
-            <div className="grid grid-cols-2 gap-3 text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
               {TRUST_POINTS.map((tp) => (
-                <div key={tp.title} className="text-xs">
-                  <div className="flex items-center gap-1.5 font-bold text-slate-900 mb-0.5">
-                    <span className="w-5 h-5 rounded-md bg-teal-50 border border-teal-200/80 text-[#0E9E83] flex items-center justify-center shrink-0 text-xs shadow-2xs">{tp.icon}</span>
+                <div
+                  key={tp.title}
+                  className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]/80 hover:border-[#159B83]/35 transition-colors"
+                >
+                  <div className="flex items-center gap-2 font-bold text-xs text-[#172B45] mb-1">
+                    <span className="w-6 h-6 rounded-lg bg-teal-50 border border-[#159B83]/25 text-[#159B83] flex items-center justify-center shrink-0">
+                      <StandardOutlineIcon type={tp.id} />
+                    </span>
                     <span className="truncate">{tp.title}</span>
                   </div>
-                  <p className="text-[11px] text-slate-500 leading-snug">
+                  <p className="text-[11px] text-[#64748B] leading-relaxed">
                     {tp.desc}
                   </p>
                 </div>
@@ -568,27 +646,33 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-hidden" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
+      <main
+        className="min-h-screen bg-[#F8FAFC] pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-20 sm:pb-24 relative overflow-hidden"
+        style={{
+          paddingTop: 'calc(var(--navbar-height, 195px) + 24px)',
+          fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
+        }}
+      >
         {/* Signature Home Dot-Dot Background Pattern */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
+            backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
             backgroundSize: '24px 24px',
-            opacity: 0.16,
+            opacity: 0.14,
           }}
         />
-        {/* Ambient Top Glow matching Home Hero */}
+        {/* Subtle Top Glow */}
         <div
           aria-hidden="true"
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-white via-teal-50/30 to-transparent blur-3xl pointer-events-none"
         />
 
         <div className="relative z-10 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
-              <div className="text-center py-24 text-slate-500 text-sm">
+              <div className="text-center py-24 text-[#64748B] text-sm">
                 Loading Contact Experience...
               </div>
             }
