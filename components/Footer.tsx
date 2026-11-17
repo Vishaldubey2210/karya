@@ -263,6 +263,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/influencer"
+                  className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
+                >
+                  Influencer Partner Program
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/referral"
                   className="text-slate-700 hover:text-[#0E9E83] font-medium transition-all duration-150 hover:underline hover:translate-x-0.5 inline-block"
                 >
