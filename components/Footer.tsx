@@ -316,29 +316,40 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Trust, Security & Compliance */}
-          <div className="rounded-2xl border border-[#d2d2d7]/60 bg-white/60 p-4 sm:p-5">
-            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs">
-              Trust &amp; Policy
+          <div className="rounded-2xl border border-[#d2d2d7]/70 bg-white/80 p-4 sm:p-5 shadow-2xs hover:border-teal-400/80 transition-all duration-300">
+            <h4 className="font-semibold text-[#1d1d1f] tracking-tight mb-3 text-xs flex items-center gap-1.5">
+              <span>🛡️</span>
+              <span>Trust &amp; Governance</span>
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/privacy" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Privacy Policy
+                <Link href="/privacy" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Privacy Policy</span>
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Terms of Service
+                <Link href="/terms" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Terms of Service</span>
                 </Link>
               </li>
               <li>
-                <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Academics and Fair Use Disclaimer
+                <Link href="/refund" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Refund &amp; Scope Policy</span>
                 </Link>
               </li>
               <li>
-                <Link href="/refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline transition-colors block">
-                  Refund &amp; Scope Policy
+                <Link href="/disclaimer" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Academic Integrity &amp; Disclaimer</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/cookies" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Cookie Policy</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/grievance" className="text-slate-700 hover:text-teal-700 font-medium hover:underline hover:translate-x-0.5 transition-all inline-flex items-center gap-1">
+                  <span>Grievance Redressal</span>
                 </Link>
               </li>
             </ul>
@@ -429,15 +440,17 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-            <Link href="/privacy" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Privacy Policy</Link>
+            <Link href="/privacy" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Privacy Policy</Link>
             <span className="text-slate-300">•</span>
-            <Link href="/terms" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Terms of Service</Link>
+            <Link href="/terms" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Terms of Service</Link>
             <span className="text-slate-300">•</span>
-            <Link href="/disclaimer" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Academics &amp; Fair Use</Link>
+            <Link href="/refund" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Refund &amp; Scope</Link>
             <span className="text-slate-300">•</span>
-            <Link href="/refund" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Refund &amp; Scope</Link>
+            <Link href="/disclaimer" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Academic Integrity</Link>
             <span className="text-slate-300">•</span>
-            <Link href="/policies" className="text-slate-700 hover:text-[#0E9E83] font-medium hover:underline">Governance Center</Link>
+            <Link href="/cookies" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Cookie Policy</Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/grievance" className="text-slate-700 hover:text-teal-700 font-medium hover:underline transition-colors">Grievance Redressal</Link>
           </div>
 
           <button
