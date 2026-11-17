@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -12,7 +12,6 @@ import {
   GraduationCap,
   Cookie,
   AlertCircle,
-  HelpCircle,
   ArrowLeft,
   Printer,
   Copy,
@@ -25,12 +24,11 @@ import {
   MapPin,
   Calendar,
   CheckCircle2,
-  ChevronRight,
-  Download,
   Clock,
   Scale,
   Sparkles,
   UserCheck,
+  ChevronRight,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -66,7 +64,6 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
   const [copiedLink, setCopiedLink] = useState(false)
   const contentTopRef = useRef<HTMLDivElement>(null)
 
-  // Sync state if URL search param changes
   useEffect(() => {
     if (tabParam && TABS.some((t) => t.id === tabParam)) {
       setActiveTab(tabParam)
@@ -75,7 +72,6 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
   const handleTabChange = (tabId: PolicyTabId) => {
     setActiveTab(tabId)
-    // Smooth scroll to content top if clicked
     if (contentTopRef.current) {
       contentTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -107,18 +103,18 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
-      {/* ── Top Apple-style Sticky Bar (Sub-navigation) ──────────────── */}
-      <div className="sticky top-[108px] sm:top-[128px] md:top-[136px] lg:top-[144px] z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 transition-all shadow-xs">
+      {/* ── Top Apple-style Sticky Bar (Light Glassmorphic Sub-nav) ── */}
+      <div className="sticky top-[108px] sm:top-[128px] md:top-[136px] lg:top-[144px] z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/90 shadow-2xs transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 gap-3">
-            {/* Left: Brand Identity & Animated Back Button */}
+            {/* Left: Animated Back Button & Brand Title */}
             <div className="flex items-center gap-3">
               <button
                 onClick={handleGoBack}
-                className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200/90 text-slate-800 border border-slate-200 transition-all duration-200 active:scale-95"
+                className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300/80 shadow-2xs transition-all duration-200 active:scale-95 cursor-pointer"
                 title="Go back to previous page"
               >
-                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1 text-slate-600 group-hover:text-slate-900" />
+                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1.5 text-teal-600" />
                 <span>Back</span>
               </button>
 
@@ -139,11 +135,11 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
               </div>
             </div>
 
-            {/* Right: Actions (Print, Share, PDF) */}
+            {/* Right: Actions */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-all active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-all active:scale-95 cursor-pointer"
                 title="Copy link to this policy"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
@@ -152,7 +148,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-xs transition-all active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-xs transition-all active:scale-95 cursor-pointer"
                 title="Print or Save official policy PDF"
               >
                 <Printer className="w-3.5 h-3.5" />
@@ -164,75 +160,102 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
         </div>
       </div>
 
-      {/* ── Apple-Style Immersive Dark Hero Section ────────────────── */}
-      <section className="relative overflow-hidden bg-linear-to-b from-[#0B1528] via-[#08101E] to-[#040811] text-white pt-16 sm:pt-20 pb-20 sm:pb-24 border-b border-slate-800">
-        {/* Ambient Glows */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-teal-500/10 blur-[130px] pointer-events-none rounded-full" />
-        <div className="absolute bottom-0 right-10 w-[400px] h-[300px] bg-blue-500/10 blur-[120px] pointer-events-none rounded-full" />
+      {/* ── 100% LIGHT THEME HERO: Apple Clean White + Animated Accents ── */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] pt-12 sm:pt-16 pb-16 sm:pb-20 border-b border-slate-200/80">
+        {/* Soft Animated Pastel Ambient Glows */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-gradient-to-tr from-teal-200/40 via-sky-200/35 to-amber-200/30 blur-[110px] pointer-events-none rounded-full" />
+        <div className="absolute top-24 right-10 w-[380px] h-[280px] bg-gradient-to-bl from-teal-100/50 via-emerald-100/40 to-sky-100/30 blur-[90px] pointer-events-none rounded-full" />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Top Breadcrumb & Corporate Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md text-slate-200 mb-8 transition-colors">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>KARYANEX PRIVATE LIMITED • OFFICIAL GOVERNANCE &amp; COMPLIANCE</span>
+          {/* Corporate Header Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-teal-200/90 text-teal-900 shadow-xs mb-8 transition-all hover:border-teal-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="tracking-wide">KARYANEX PRIVATE LIMITED • OFFICIAL GOVERNANCE &amp; COMPLIANCE</span>
           </div>
 
-          {/* Official Emblem Avatar */}
-          <div className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 p-1.5 rounded-3xl bg-linear-to-b from-white/20 to-white/5 border border-white/20 shadow-2xl backdrop-blur-xl group">
-            <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center p-2 overflow-hidden shadow-inner">
+          {/* Official Emblem Logo with Clean Ring & Verified Tag */}
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 p-1 rounded-3xl bg-white border border-slate-200/90 shadow-xl group transition-all duration-300 hover:shadow-2xl hover:scale-105">
+            <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center p-2 overflow-hidden shadow-inner border border-slate-100">
               <Image
                 src="/images/karya-saarthi-official-logo.png"
                 alt="Karya Saarthi Official Logo"
                 width={100}
                 height={100}
-                className="object-contain transform transition-transform duration-500 group-hover:scale-105"
+                className="object-contain"
                 priority
               />
             </div>
-            <div className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md border border-white/40">
-              Verified
+            <div className="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-md border-2 border-white">
+              Official
             </div>
           </div>
 
-          {/* Apple Privacy Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08]">
-            Privacy. <br className="sm:hidden" />
-            <span className="bg-linear-to-r from-teal-300 via-sky-200 to-amber-300 bg-clip-text text-transparent">
+          {/* Animated Gradient Headline */}
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.08]">
+            Privacy &amp; Trust. <br className="sm:hidden" />
+            <span className="bg-gradient-to-r from-teal-600 via-sky-600 to-amber-500 bg-clip-text text-transparent">
               That’s Karya Saarthi.
             </span>
           </h1>
 
-          <p className="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed font-normal mb-10">
-            We believe that privacy, rigorous academic integrity, and radical operational transparency are fundamental rights. This unified document governs every service offered on <strong className="text-white font-semibold">www.karyasaarthi.com</strong> and our official Google Chrome extensions.
+          <p className="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal mb-10">
+            Karya Saarthi (operated by Karyanex Private Limited) is dedicated to safeguarding user privacy, intellectual property, and academic integrity. This unified governance policy outlines our commitments across <strong className="text-slate-900 font-semibold">www.karyasaarthi.com</strong> and our official Google Chrome extensions.
           </p>
 
-          {/* Quick Credential Highlights Ribbon */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto text-left">
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-sm">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Legal Entity</p>
-              <p className="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">Karyanex Private Limited</p>
+          {/* 4 Clean Light-Theme Credential Ribbon Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-4xl mx-auto text-left">
+            {/* Card 1: Legal Entity */}
+            <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-1.5 text-slate-400 mb-1">
+                <Building2 className="w-3.5 h-3.5 text-teal-600" />
+                <p className="text-[11px] uppercase font-bold tracking-wider text-slate-500">Legal Entity</p>
+              </div>
+              <p className="text-sm font-bold text-slate-900 leading-snug">Karyanex Private Limited</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">CIN: U85500BR2026PTC085054</p>
             </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-sm">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Effective Date</p>
-              <p className="text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5">18 May 2026</p>
+
+            {/* Card 2: Effective Date */}
+            <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-1.5 text-slate-400 mb-1">
+                <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                <p className="text-[11px] uppercase font-bold tracking-wider text-slate-500">Effective Date</p>
+              </div>
+              <p className="text-sm font-bold text-emerald-700 leading-snug">18 May 2026</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">Verified Governance Document</p>
             </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-sm">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Grievance Officer</p>
-              <p className="text-xs sm:text-sm font-semibold text-white mt-0.5 truncate">Chiranjeevi, Head</p>
+
+            {/* Card 3: Grievance Officer - Chiranjeevi, Marketing Head */}
+            <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-1.5 text-slate-400 mb-1">
+                <Scale className="w-3.5 h-3.5 text-amber-600" />
+                <p className="text-[11px] uppercase font-bold tracking-wider text-slate-500">Grievance Officer</p>
+              </div>
+              <p className="text-sm font-bold text-slate-900 leading-snug">Chiranjeevi</p>
+              <p className="text-[11px] font-semibold text-amber-700 mt-0.5">Marketing Head</p>
             </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-sm">
-              <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Resolution SLA</p>
-              <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-0.5">48h Ack • 30d Res</p>
+
+            {/* Card 4: Official Contact (Email & Phone) */}
+            <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-1.5 text-slate-400 mb-1">
+                <Mail className="w-3.5 h-3.5 text-sky-600" />
+                <p className="text-[11px] uppercase font-bold tracking-wider text-slate-500">Official Contact</p>
+              </div>
+              <p className="text-xs font-bold text-[#0071E3] hover:underline truncate">
+                <a href="mailto:info@karyasaarthi.com">info@karyasaarthi.com</a>
+              </p>
+              <p className="text-[11px] font-semibold text-slate-800 mt-0.5">
+                <a href="tel:+918595025753" className="hover:text-teal-700">+91 85950 25753</a>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Anchor Ref for Scroll ──────────────────────────────────── */}
+      {/* Anchor Ref for Smooth Scroll */}
       <div ref={contentTopRef} className="-mt-14 pt-14" />
 
-      {/* ── Apple-Style Interactive Tab Pills ───────────────────────── */}
-      <section className="bg-white border-b border-slate-200 py-3 sticky top-[162px] sm:top-[182px] md:top-[190px] lg:top-[198px] z-20 shadow-xs">
+      {/* ── Apple-Style Interactive Tab Navigation ─────────────────── */}
+      <section className="bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 sticky top-[162px] sm:top-[182px] md:top-[190px] lg:top-[198px] z-20 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
             {TABS.map((tab) => {
@@ -242,10 +265,10 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                 <button
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-slate-900 text-white shadow-sm ring-1 ring-slate-900 scale-[1.02]'
-                      : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900'
+                      : 'bg-slate-100 hover:bg-slate-200/90 text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   <Icon className={`w-4 h-4 ${isActive ? 'text-teal-400' : 'text-slate-500'}`} />
@@ -253,7 +276,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                   {tab.sectionNum && (
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono ${
-                        isActive ? 'bg-white/20 text-teal-200' : 'bg-slate-200/70 text-slate-500'
+                        isActive ? 'bg-white/20 text-teal-200' : 'bg-slate-200/80 text-slate-600'
                       }`}
                     >
                       {tab.sectionNum}
@@ -268,7 +291,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
       {/* ── Main Policy Content Container ─────────────────────────── */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        {/* Search & Quick Filter Bar */}
+        {/* Search Bar */}
         <div className="mb-10">
           <div className="relative max-w-xl mx-auto">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -277,12 +300,12 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search policy parameters, clauses, refunds, or guidelines..."
-              className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0071E3] focus:border-transparent shadow-xs transition-all"
+              className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border border-slate-300/80 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0071E3] focus:border-transparent shadow-xs transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 bg-slate-100 rounded-full w-5 h-5 flex items-center justify-center"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 bg-slate-100 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer"
               >
                 ✕
               </button>
@@ -299,7 +322,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
         {(activeTab === 'overview' || searchQuery) && (
           <div className="space-y-10 mb-16 animate-in fade-in duration-300">
             {/* Header Compliance Card */}
-            <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs">
+            <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-2xl bg-teal-50 border border-teal-200 text-[#0E9E83] flex items-center justify-center text-lg font-bold">
                   ⚖️
@@ -352,7 +375,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     <tr className="hover:bg-white transition-colors">
                       <td className="p-3.5 sm:p-4 font-semibold text-slate-900">Grievance Officer</td>
                       <td className="p-3.5 sm:p-4">
-                        <span className="font-semibold text-slate-900">Chiranjeevi, Management Head</span> •{' '}
+                        <span className="font-semibold text-slate-900">Chiranjeevi, Marketing Head</span> •{' '}
                         <a href="mailto:info@karyasaarthi.com" className="text-[#0071E3] hover:underline font-medium">
                           info@karyasaarthi.com
                         </a>{' '}
@@ -371,7 +394,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
               </div>
 
               {/* Callout Notice from PDF */}
-              <div className="mt-6 rounded-2xl bg-amber-50/80 border border-amber-200/80 p-4 text-xs sm:text-sm text-amber-900 leading-relaxed flex items-start gap-3">
+              <div className="mt-6 rounded-2xl bg-amber-50/90 border border-amber-200/90 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed flex items-start gap-3">
                 <span className="text-lg">📌</span>
                 <div>
                   <strong className="font-bold">Footer Navigation Mapping:</strong> This unified policy document governs all services offered on <strong className="font-bold">www.karyasaarthi.com</strong> and its official browser extensions, covering <span className="font-semibold underline">Privacy Policy (Section 1 &amp; 7)</span>, <span className="font-semibold underline">Terms of Service (Section 2, 4, 6 &amp; 8)</span>, <span className="font-semibold underline">Refund &amp; Scope Policy (Section 3)</span>, <span className="font-semibold underline">Academics and Fair Use Disclaimer (Section 5)</span>, and <span className="font-semibold underline">Grievance Redressal (Section 9)</span>.
@@ -383,7 +406,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <button
                 onClick={() => handleTabChange('privacy')}
-                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-teal-500 transition-all group"
+                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-teal-500 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Lock className="w-5 h-5" />
@@ -398,7 +421,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
               <button
                 onClick={() => handleTabChange('refund')}
-                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-amber-500 transition-all group"
+                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-amber-500 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <RotateCcw className="w-5 h-5" />
@@ -413,7 +436,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
               <button
                 onClick={() => handleTabChange('academic')}
-                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-sky-500 transition-all group"
+                className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-sky-500 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <GraduationCap className="w-5 h-5" />
@@ -431,7 +454,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 1. PRIVACY POLICY (Section 1) ────────────────────────── */}
         {(activeTab === 'privacy' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full border border-teal-200/60">
@@ -448,7 +471,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
             <div className="prose prose-slate max-w-none text-sm sm:text-base leading-relaxed text-slate-700 space-y-6">
               <p className="text-base sm:text-lg text-slate-800 font-medium">
-                Karyanex Private Limited (&ldquo;Karya Saarthi&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy and is committed to protecting personal information collected through <strong className="text-slate-900">www.karyasaarthi.com</strong> and our official Google Chrome extensions.
+                Karya Saarthi (operated by Karyanex Private Limited) respects your privacy and is fully committed to protecting the personal information collected through our official website (<strong className="text-slate-900">www.karyasaarthi.com</strong>) and our official Google Chrome extensions.
               </p>
 
               {/* What we collect */}
@@ -551,7 +574,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 2. TERMS OF SERVICE (Section 2, 4, 6 & 8) ────────────── */}
         {(activeTab === 'terms' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/60">
@@ -728,7 +751,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 3. REFUND AND CANCELLATION POLICY (Section 3) ─────────── */}
         {(activeTab === 'refund' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60">
@@ -812,7 +835,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 4. ACADEMIC USE AND INTEGRITY POLICY (Section 5) ─────── */}
         {(activeTab === 'academic' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/60">
@@ -889,7 +912,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 5. COOKIE POLICY (Section 7) ─────────────────────────── */}
         {(activeTab === 'cookies' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/60">
@@ -940,7 +963,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
         {/* ── 6. GRIEVANCE REDRESSAL (Section 9) ────────────────────── */}
         {(activeTab === 'grievance' || searchQuery) && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
+          <article className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs mb-12 animate-in fade-in duration-300">
             <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60">
@@ -960,47 +983,47 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                 In accordance with the <strong className="text-slate-900">Information Technology Act, 2000</strong> and the <strong className="text-slate-900">Consumer Protection (E-Commerce) Rules, 2020</strong>, any complaints, privacy concerns, or policy grievances may be addressed to our designated Grievance Officer:
               </p>
 
-              {/* Grievance Officer Contact Card */}
-              <div className="rounded-3xl bg-linear-to-br from-slate-900 via-slate-850 to-slate-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+              {/* Clean Light-Themed Grievance Officer Contact Card */}
+              <div className="rounded-3xl bg-gradient-to-br from-white via-slate-50 to-teal-50/30 text-slate-900 p-6 sm:p-8 shadow-md border border-slate-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-white/10 text-white flex items-center justify-center text-2xl font-bold border border-white/15">
+                    <div className="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center text-2xl font-bold shadow-2xs">
                       🏛️
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white">Chiranjeevi</h3>
-                      <p className="text-xs sm:text-sm text-teal-400 font-semibold">Management Head &amp; Designated Grievance Officer</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">Chiranjeevi</h3>
+                      <p className="text-xs sm:text-sm text-teal-700 font-bold">Marketing Head &amp; Designated Grievance Officer</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 w-fit">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 w-fit">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     Active Statutory Desk
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 text-xs sm:text-sm">
                   <div className="space-y-1">
-                    <span className="text-slate-400 text-xs">Official Email</span>
+                    <span className="text-slate-500 text-xs font-medium">Official Email</span>
                     <p>
-                      <a href="mailto:info@karyasaarthi.com" className="text-sky-300 hover:text-white font-medium hover:underline inline-flex items-center gap-1.5">
+                      <a href="mailto:info@karyasaarthi.com" className="text-[#0071E3] hover:underline font-semibold inline-flex items-center gap-1.5">
                         <Mail className="w-3.5 h-3.5" />
                         info@karyasaarthi.com
                       </a>
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-slate-400 text-xs">Direct Contact Phone</span>
+                    <span className="text-slate-500 text-xs font-medium">Direct Contact Phone</span>
                     <p>
-                      <a href="tel:+918595025753" className="text-sky-300 hover:text-white font-medium hover:underline inline-flex items-center gap-1.5">
+                      <a href="tel:+918595025753" className="text-slate-900 hover:text-teal-700 font-semibold inline-flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5" />
                         +91 85950 25753
                       </a>
                     </p>
                   </div>
                   <div className="sm:col-span-2 space-y-1 pt-2">
-                    <span className="text-slate-400 text-xs">Registered Corporate Office Address</span>
-                    <p className="text-slate-200 flex items-start gap-1.5 leading-relaxed">
-                      <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                    <span className="text-slate-500 text-xs font-medium">Registered Corporate Office Address</span>
+                    <p className="text-slate-700 flex items-start gap-1.5 leading-relaxed font-normal">
+                      <MapPin className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       Gali No. 1, Uttarakhand Enclave, Burari, Delhi 110084, India
                     </p>
                   </div>
@@ -1011,7 +1034,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
               <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-5 space-y-3">
                 <h3 className="text-base font-bold text-emerald-950 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-emerald-700" />
-                  Redressal Process &amp; Statutory Timelines
+                  Redressal Process &amp; Statutory Timelines (From Official PDF)
                 </h3>
                 <ul className="space-y-2 text-sm text-emerald-900 list-disc pl-5">
                   <li>
@@ -1043,9 +1066,9 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
           <div className="flex items-center gap-3">
             <button
               onClick={handleGoBack}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300/80 shadow-2xs transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 text-teal-600" />
               <span>Back</span>
             </button>
             <button
@@ -1054,7 +1077,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300/80 shadow-2xs transition-colors cursor-pointer"
             >
               <span>Back to Top ↑</span>
             </button>
