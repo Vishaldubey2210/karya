@@ -20,7 +20,6 @@ interface AuthUser {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
   const [resourcesOpen, setResourcesOpen] = useState(false)
   const [estimateOpen, setEstimateOpen] = useState(false)
   const { country, language, setLanguage, t, availableLanguages, isCountryModalOpen, setIsCountryModalOpen } = useLanguage()
@@ -31,7 +30,6 @@ export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const headerRef = useRef<HTMLElement>(null)
-  const servicesMenuRef = useRef<HTMLDivElement>(null)
 
   /* -- Dynamic Header Height Measurement ---------------------- */
   useEffect(() => {
@@ -80,9 +78,6 @@ export default function Navbar() {
   /* ── Click outside to close dropdowns ─────────────────────── */
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (servicesMenuRef.current && !servicesMenuRef.current.contains(event.target as Node)) {
-        setServicesOpen(false)
-      }
       if (resourcesMenuRef.current && !resourcesMenuRef.current.contains(event.target as Node)) {
         setResourcesOpen(false)
       }
@@ -94,7 +89,6 @@ export default function Navbar() {
   /* ── Close menus on route change & Escape key ─────────────── */
   useEffect(() => {
     setMobileOpen(false)
-    setServicesOpen(false)
     setResourcesOpen(false)
   }, [pathname])
 
@@ -102,7 +96,6 @@ export default function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileOpen(false)
-        setServicesOpen(false)
         setResourcesOpen(false)
         setEstimateOpen(false)
       }
@@ -239,284 +232,15 @@ export default function Navbar() {
                 {t('nav.about', 'About Us')}
               </Link>
 
-              {/* 3. Services Mega-Menu Dropdown */}
-              <div
-                className="relative inline-flex items-center"
-                ref={servicesMenuRef}
-                onMouseEnter={() => setServicesOpen(true)}
-                onMouseLeave={() => setServicesOpen(false)}
+              {/* 3. Services */}
+              <Link
+                href="/services"
+                className={`desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors inline-flex items-center bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none ${
+                  pathname === '/services' ? 'text-[#0E9E83]' : ''
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setServicesOpen(!servicesOpen)
-                    setResourcesOpen(false)
-                  }}
-                  className={`desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors flex items-center gap-1 cursor-pointer bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none ${
-                    servicesOpen ? 'text-[#0E9E83] bg-slate-50' : ''
-                  }`}
-                  aria-expanded={servicesOpen}
-                  aria-haspopup="true"
-                >
-                  <span>{t('nav.services', 'Services')}</span>
-                  <svg
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? 'rotate-180 text-[#0E9E83]' : 'text-slate-400'}`}
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </button>
-
-                {servicesOpen && (
-                  <div
-                    className="absolute top-full left-1/2 -translate-x-[30%] xl:-translate-x-[35%] mt-2 w-[820px] max-w-[95vw] bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
-                    style={{
-                      backgroundColor: '#FFFFFF',
-                      boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05)',
-                    }}
-                  >
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                      {/* Column 1: Solutions & Services */}
-                      <div>
-                        <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-                          <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                            Solutions &amp; Services
-                          </span>
-                          <Link
-                            href="/services"
-                            onClick={() => setServicesOpen(false)}
-                            className="text-[11px] font-semibold text-teal-700 hover:underline"
-                          >
-                            All Services →
-                          </Link>
-                        </div>
-                        <div className="space-y-1">
-                          <Link
-                            href="/services#academic"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              🎓
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-teal-700 leading-snug">
-                                Academic &amp; Research Support
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Formatting, review &amp; research guidance
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/services#technical"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              💻
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 leading-snug">
-                                Web &amp; Software Development
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Full-stack apps, APIs &amp; cloud systems
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/services#marketing"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              📈
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-blue-600 leading-snug">
-                                Digital Growth &amp; Technical SEO
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Organic reach, conversion &amp; analytics
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/saarthi-xpress"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 transition-colors group border border-amber-200/50"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              ⚡
-                            </span>
-                            <div className="flex flex-col">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-bold text-amber-900 leading-snug">
-                                  Saarthi Xpress
-                                </span>
-                                <span className="text-[9px] bg-amber-200/90 text-amber-900 font-bold px-1.5 py-0.2 rounded-full uppercase tracking-tight">
-                                  Fast Track
-                                </span>
-                              </div>
-                              <span className="text-[10px] text-amber-800/80 font-normal">
-                                4-Hour to 24-Hour express turnarounds
-                              </span>
-                            </div>
-                          </Link>
-                        </div>
-                      </div>
-
-                      {/* Column 2: Learning & Resources */}
-                      <div>
-                        <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-                          <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                            Learning &amp; Resources
-                          </span>
-                          <Link
-                            href="/blogs"
-                            onClick={() => setServicesOpen(false)}
-                            className="text-[11px] font-semibold text-teal-700 hover:underline"
-                          >
-                            View All →
-                          </Link>
-                        </div>
-                        <div className="space-y-1">
-                          <Link
-                            href="/blogs"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              📝
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 leading-snug">
-                                Engineering &amp; Research Blog
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Technical articles, tutorials &amp; deep-dives
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/portfolio"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              💼
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-sky-700 leading-snug">
-                                Verified Case Studies
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Architecture patterns &amp; production results
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/podcasts"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              🎙️
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-purple-700 leading-snug">
-                                Karya Saarthi Podcasts
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Audio episodes on tech, career &amp; research
-                              </span>
-                            </div>
-                          </Link>
-
-                          <Link
-                            href="/events"
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors group"
-                          >
-                            <span className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                              📅
-                            </span>
-                            <div className="flex flex-col">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-rose-700 leading-snug">
-                                Workshops &amp; Events
-                              </span>
-                              <span className="text-[10px] text-slate-500 font-normal">
-                                Live bootcamps &amp; expert sessions
-                              </span>
-                            </div>
-                          </Link>
-                        </div>
-                      </div>
-
-                      {/* Column 3: Delivery Standards (Structured Info Card) */}
-                      <div className="rounded-xl bg-gradient-to-br from-slate-50 via-teal-50/20 to-slate-100/70 border border-slate-200/90 p-4 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-200/70">
-                            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                              <span>🛡️</span>
-                              <span>Delivery Standards</span>
-                            </span>
-                            <span className="text-[9px] bg-teal-100 text-teal-800 font-bold px-1.5 py-0.5 rounded-full uppercase tracking-tight">
-                              Global SLA
-                            </span>
-                          </div>
-
-                          <div className="space-y-3 text-[11px] text-slate-600 leading-snug">
-                            <div className="flex items-start gap-2">
-                              <span className="text-sm shrink-0">🌐</span>
-                              <div>
-                                <strong className="text-slate-900 block font-semibold">195 Countries Supported</strong>
-                                <span className="text-slate-500 font-normal">Worldwide remote execution with multi-region support</span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start gap-2">
-                              <span className="text-sm shrink-0">⏱️</span>
-                              <div>
-                                <strong className="text-slate-900 block font-semibold">24/7 Multi-Timezone Support</strong>
-                                <span className="text-slate-500 font-normal">Continuous sprint assistance &amp; check-ins</span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start gap-2">
-                              <span className="text-sm shrink-0">🚀</span>
-                              <div>
-                                <strong className="text-slate-900 block font-semibold">Structured Sprint Roadmaps</strong>
-                                <span className="text-slate-500 font-normal">Transparent milestones &amp; zero hidden charges</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="pt-4 mt-3 border-t border-slate-200/70">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setServicesOpen(false)
-                              setEstimateOpen(true)
-                            }}
-                            className="w-full py-2 px-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs text-center shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                          >
-                            <span>⚡ Get Quick Estimate</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+                {t('nav.services', 'Services')}
+              </Link>
 
               {/* 4. How It Works */}
               <Link
@@ -550,7 +274,6 @@ export default function Navbar() {
                   type="button"
                   onClick={() => {
                     setResourcesOpen(!resourcesOpen)
-                    setServicesOpen(false)
                   }}
                   className="desktop-nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-xl text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors flex items-center gap-1 cursor-pointer bg-transparent border-0 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none"
                   aria-expanded={resourcesOpen}
