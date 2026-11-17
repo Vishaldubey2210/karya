@@ -175,8 +175,8 @@ export default function Footer() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-14 sm:pb-14 relative z-10">
 
         {/* ── Official Footnote / Disclaimer Section (100% Preserved) ── */}
-        <div className="mb-12 px-5 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(23,43,69,0.03)] max-w-5xl">
-          <div className="text-[11.5px] text-[#64748B] space-y-2 leading-[1.65] font-normal">
+        <div className="w-full mb-12 px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(23,43,69,0.03)]">
+          <div className="text-[11.5px] text-[#64748B] space-y-2.5 leading-[1.65] font-normal">
             <p>
               <strong className="text-[#172B45] font-semibold">1. Scope of Guidance:</strong> Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
             </p>
