@@ -25,7 +25,6 @@ export default function Navbar() {
   const { country, language, setLanguage, t, availableLanguages, isCountryModalOpen, setIsCountryModalOpen } = useLanguage()
 
   const [user, setUser] = useState<AuthUser | null>(null)
-  const [authChecked, setAuthChecked] = useState(false)
 
   const pathname = usePathname()
   const router = useRouter()
@@ -124,7 +123,6 @@ export default function Navbar() {
           setUser({ id: data.id, fullname: data.fullname, role: data.role })
         }
       } catch { /* silent */ }
-      setAuthChecked(true)
     }
     checkAuth()
   }, [pathname])
@@ -454,7 +452,7 @@ export default function Navbar() {
                 </svg>
               </a>
 
-              {authChecked && user ? (
+              {user ? (
                 <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
                   <Link
                     href={getDashboardLink()}
@@ -469,7 +467,7 @@ export default function Navbar() {
                     Logout
                   </button>
                 </div>
-              ) : authChecked ? (
+              ) : (
                 <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
                   <Link
                     href="/login"
@@ -481,7 +479,6 @@ export default function Navbar() {
                     onClick={() => setEstimateOpen(true)}
                     className="h-9 px-3.5 xl:px-4 text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1"
                   >
-
                     {/* Adaptive label: concise on screens < 1800px to guarantee zero cutoff across all 195 countries */}
                     <span className="min-[1800px]:hidden">
                       {language === 'en' ? 'Get Estimate' : t('topbar.estimate', 'Estimate')}
@@ -492,8 +489,6 @@ export default function Navbar() {
                     </span>
                   </button>
                 </div>
-              ) : (
-                <div className="w-24 h-9 bg-slate-100 rounded-xl animate-pulse shrink-0" />
               )}
             </div>
 
