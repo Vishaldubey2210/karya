@@ -70,8 +70,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </header>
 
       {/* Main */}
-      <main className="dash-main" style={{ marginLeft: 232, minHeight: '100vh', padding: '36px 36px' }}>
-        {children}
+      <main className="dash-main" style={{ marginLeft: 236, minHeight: '100vh', padding: '32px 32px 60px', position: 'relative' }}>
+        {/* Subtle signature dot background */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            backgroundImage: 'radial-gradient(#159B83 1.2px, transparent 1.2px)',
+            backgroundSize: '24px 24px',
+            opacity: 0.08,
+            zIndex: 0,
+          }}
+        />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1360, margin: '0 auto' }}>
+          {children}
+        </div>
       </main>
 
       {showDMPanel && <DirectChatPanel currentUserId={user.id} mode="user" onClose={() => setShowDMPanel(false)} />}
@@ -80,7 +95,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         @media (max-width: 768px) {
           .dash-sidebar-desk { display: none !important; }
           .dash-topbar { display: flex !important; }
-          .dash-main { margin-left: 0 !important; padding: 16px !important; padding-top: 70px !important; }
+          .dash-main { margin-left: 0 !important; padding: 16px 14px 72px !important; padding-top: 72px !important; }
         }
         @media (min-width: 769px) { .dash-drawer { display: none !important; } }
       `}</style>
