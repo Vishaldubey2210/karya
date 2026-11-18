@@ -31,7 +31,7 @@ const sora = localFont({
   weight: '100 800',
 })
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karyasaarthi.vercel.app'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karyasaarthi.com'
 
 export const viewport: Viewport = {
   width: 'device-width',
