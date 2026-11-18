@@ -769,28 +769,30 @@ function ServicesMarketplace() {
                         >
                         {/* 1:1 Aspect Ratio Square Image Container with Graceful Fallback */}
                         <div className="relative w-full aspect-square bg-slate-900 overflow-hidden border-b border-slate-100 group-hover:border-[#0E9E83]/40 transition-colors">
-                          {/* 1:1 Square Image (object-cover prevents stretching) */}
-                          {svc.featuredImage ? (
+                          {/* Graceful brand poster fallback (shown immediately while loading or if poster unavailable) */}
+                          <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                              {svc.icon || '⚡'}
+                            </div>
+                            <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-widest text-teal-300/90 font-semibold mb-1">
+                              KARYA SAARTHI • OFFICIAL
+                            </span>
+                            <h4 className="text-xs sm:text-sm font-black text-white leading-tight drop-shadow-sm line-clamp-2 px-2">
+                              {svc.coverTag || svc.title}
+                            </h4>
+                            <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
+                          </div>
+
+                          {/* 1:1 Square Image (object-cover prevents stretching; no-referrer ensures Google Drive CDN loads reliably) */}
+                          {svc.featuredImage && (
                             <img
                               src={svc.featuredImage}
                               alt={svc.title}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="relative z-[1] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                               onError={(e) => { e.currentTarget.style.display = 'none' }}
                             />
-                          ) : (
-                            /* Graceful brand poster fallback for services awaiting image upload */
-                            <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
-                              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
-                                {svc.icon || '⚡'}
-                              </div>
-                              <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-widest text-teal-300/90 font-semibold mb-1">
-                                KARYA SAARTHI • OFFICIAL
-                              </span>
-                              <h4 className="text-xs sm:text-sm font-black text-white leading-tight drop-shadow-sm line-clamp-2 px-2">
-                                {svc.coverTag || svc.title}
-                              </h4>
-                              <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
-                            </div>
                           )}
 
                           {/* Top row: Featured badge + Heart wishlist toggle */}
