@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server'
 import { getCurrentUser, requireAuth, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
+import { isLocalDevStoreEnabled, devGetProjects, devCreateProject } from '@/lib/dev-local-store'
 
 // GET - list projects for current user (customer sees theirs, admin/super_admin sees all)
 export async function GET() {
   try {
     const user = await requireAuth()
+    if (isLocalDevStoreEnabled()) {
+      return NextResponse.json({ projects: devGetProjects(user.userId, user.role) })
+    }
     const supabase = await createClient()
 
     let query = supabase
@@ -52,6 +56,16 @@ export async function POST(request: Request) {
 
     if (!body.service_type || !body.description) {
       return NextResponse.json({ error: 'Service type and description are required' }, { status: 400 })
+    }
+
+    if (isLocalDevStoreEnabled()) {
+      const project = devCreateProject({
+        user_id: user.userId,
+        service_type: body.service_type,
+        description: body.description,
+        budget: body.budget || null,
+      })
+      return NextResponse.json({ project }, { status: 201 })
     }
 
     const supabase = await createClient()

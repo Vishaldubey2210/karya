@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { cookies } from 'next/headers'
 import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
+import { isLocalDevStoreEnabled, devFindUserByEmail } from '@/lib/dev-local-store'
 import { safeJson, sanitizeEmail, validatePassword } from '@/lib/security/sanitize'
 import crypto from 'crypto'
 
@@ -26,6 +27,56 @@ export async function POST(request: Request) {
 
     const password = body.password as string
     const remember = Boolean(body.remember)
+
+    // Local development preview fallback when .env.local does not have real DB credentials
+    if (isLocalDevStoreEnabled()) {
+      const devUser = devFindUserByEmail(email)
+      const invalidMsg = 'Invalid email or password'
+      if (!devUser) {
+        return NextResponse.json({ error: invalidMsg }, { status: 401 })
+      }
+      const passwordMatch = await bcrypt.compare(password, devUser.password)
+      if (!passwordMatch) {
+        return NextResponse.json({ error: invalidMsg }, { status: 401 })
+      }
+      const tokenPayload = {
+        userId: devUser.id,
+        email: devUser.email,
+        role: devUser.role,
+        department: devUser.department,
+        pillarRole: devUser.pillar_role,
+        isApproved: devUser.is_approved,
+      }
+      const accessToken = await signAccessToken(tokenPayload)
+      const refreshToken = await signRefreshToken(tokenPayload)
+      const cookieStore = await cookies()
+      cookieStore.set('access_token', accessToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 60 * 60,
+        path: '/',
+      })
+      cookieStore.set('refresh_token', refreshToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: remember ? 30 * 24 * 60 * 60 : 24 * 60 * 60,
+        path: '/',
+      })
+      return NextResponse.json({
+        message: 'Login successful',
+        user: {
+          id: devUser.id,
+          fullname: devUser.fullname,
+          email: devUser.email,
+          role: devUser.role,
+          department: devUser.department,
+          pillar_role: devUser.pillar_role,
+          is_approved: devUser.is_approved,
+        },
+      })
+    }
 
     // ── Database lookup ─────────────────────────────────────────────────────
     const supabase = await createClient()

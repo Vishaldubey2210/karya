@@ -74,6 +74,7 @@ function SignupContent() {
   const [regType,    setRegType]    = useState<string>(pillar || 'customer')
   const [step,       setStep]       = useState<SignupStep>('form')
   const [otp,        setOtp]        = useState(['', '', '', '', '', ''])
+  const [devOtpHint, setDevOtpHint] = useState('')
   const [countdown,  setCountdown]  = useState(0)
   const [formData,   setFormData]   = useState<Record<string, string>>({})
 
@@ -107,6 +108,12 @@ function SignupContent() {
       const res    = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.email, fullname: data.fullname }) })
       const result = await res.json()
       if (!res.ok) { setError(result.error || 'Failed to send OTP'); setLoading(false); return }
+      if (result.devOtp) {
+        setDevOtpHint(String(result.devOtp))
+        setOtp(String(result.devOtp).split('').slice(0, 6))
+      } else {
+        setDevOtpHint('')
+      }
       setStep('otp'); setCountdown(60)
     } catch { setError('Something went wrong.') }
     setLoading(false)
@@ -159,7 +166,13 @@ function SignupContent() {
       const res  = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: formData.email, fullname: formData.fullname }) })
       const data = await res.json()
       if (!res.ok) { setError(data.error); setLoading(false); return }
-      setOtp(['', '', '', '', '', '']); setCountdown(60)
+      if (data.devOtp) {
+        setDevOtpHint(String(data.devOtp))
+        setOtp(String(data.devOtp).split('').slice(0, 6))
+      } else {
+        setOtp(['', '', '', '', '', ''])
+      }
+      setCountdown(60)
     } catch { setError('Something went wrong') }
     setLoading(false)
   }
@@ -552,6 +565,17 @@ function SignupContent() {
               <p className="text-sm text-[#64748B] mb-6 leading-relaxed">
                 Enter the 6-digit code sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong>
               </p>
+
+              {devOtpHint && (
+                <div className="mb-5 rounded-xl bg-teal-50 border border-[#159B83]/35 px-3.5 py-3 flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[#172B45]">
+                    Local Preview OTP: <strong className="font-mono text-sm text-[#159B83] tracking-widest">{devOtpHint}</strong>
+                  </p>
+                  <span className="text-[10px] font-bold uppercase text-[#159B83] bg-white px-2 py-0.5 rounded-full border border-[#159B83]/25">
+                    Auto-filled
+                  </span>
+                </div>
+              )}
 
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
