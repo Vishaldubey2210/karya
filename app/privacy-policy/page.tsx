@@ -1,3 +1,4 @@
+// Feature #4: Unified Privacy Policy Alias Route (/privacy-policy) - Damini Yadav
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Navbar from '@/components/Navbar'
