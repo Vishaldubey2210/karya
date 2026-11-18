@@ -18,7 +18,7 @@ export async function GET() {
     const { password: _pw, ...safeUser } = devUser
     return NextResponse.json({
       ...safeUser,
-      client_number: `KS-CLI-${String(devUser.id).padStart(5, '0')}`,
+      client_number: `KS-CLI-${84920 + devUser.id}`,
       wallet_balance: 500,
     })
   }
@@ -37,7 +37,7 @@ export async function GET() {
 
   return NextResponse.json({
     ...user,
-    client_number: `KS-CLI-${String(user.id).padStart(5, '0')}`,
+    client_number: `KS-CLI-${84920 + user.id}`,
     wallet_balance: 500,
   })
 }

@@ -319,7 +319,7 @@ function DashboardPage() {
   })
   const completedCount = projects.filter(p => p.status === 'completed').length
   const activeCount = projects.filter(p => !['completed', 'cancelled', 'pending'].includes(p.status)).length
-  const clientNumber = user?.client_number || (user ? `KS-CLI-${String(user.id).padStart(5, '0')}` : 'KS-CLI-00001')
+  const clientNumber = user?.client_number || (user ? `KS-CLI-${84920 + user.id}` : 'KS-CLI-84921')
   const walletBalance = typeof user?.wallet_balance === 'number' ? user.wallet_balance : 500
   const currentProject =
     (selectedTrackId ? projects.find(p => p.id === selectedTrackId) : null) ||
@@ -351,17 +351,17 @@ function DashboardPage() {
         </div>
       )}
 
-      {/* TOP NAVIGATION: BACK TO CREATE ACCOUNT WITH VIBRANT COLORS, ANIMATIONS & GLOW */}
+      {/* TOP NAVIGATION: BACK TO CREATE ACCOUNT */}
       <div className="ks-fade-up ks-top-action-bar" style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:18, flexWrap:'wrap', gap:12 }}>
         <Link
           href="/signup"
           className="ks-back-to-signup-btn"
-          title="Return to Create Account Page / नया खाता बनाएं"
+          title="Return to Create Account Page"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 12,
-            padding: '11px 20px',
+            padding: '11px 22px',
             borderRadius: 999,
             background: '#FFFFFF',
             border: '2px solid transparent',
@@ -381,14 +381,7 @@ function DashboardPage() {
           <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg, #172B45 0%, #159B83 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', boxShadow: '0 2px 8px rgba(21,155,131,0.35)' }}>
             <span className="ks-back-arrow" style={{ fontSize: 15, fontWeight: 900, transition: 'transform 200ms ease' }}>←</span>
           </div>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-            <span style={{ color: '#172B45', letterSpacing: '-0.2px' }}>Back to Create Account</span>
-            <span style={{ fontSize: 11, color: '#94A3B8' }}>•</span>
-            <span style={{ fontSize: 12, color: '#0F766E', fontWeight: 700 }}>नया खाता बनाएं</span>
-          </span>
-          <span className="ks-sparkle-pill" style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.06em', background: 'linear-gradient(135deg, #159B83 0%, #F2A900 100%)', color: '#FFFFFF', padding: '3px 10px', borderRadius: 999, textTransform: 'uppercase', boxShadow: '0 2px 8px rgba(242,169,0,0.35)' }}>
-            ✨ SIGNUP
-          </span>
+          <span style={{ color: '#172B45', letterSpacing: '-0.2px' }}>Back to Create Account</span>
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -429,7 +422,7 @@ function DashboardPage() {
                 }}
               >
                 <span>←</span>
-                <span>Create Account</span>
+                <span>Back to Create Account</span>
               </Link>
             </div>
             <h1 style={{ fontSize:'clamp(22px, 3vw, 29px)',fontWeight:800,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
