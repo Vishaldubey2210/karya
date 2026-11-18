@@ -105,6 +105,35 @@ function ServicesMarketplace() {
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [cardsPerPage, setCardsPerPage] = useState<number>(9)
   const servicesTopRef = useRef<HTMLDivElement>(null)
+  const categoryChipsRef = useRef<HTMLDivElement>(null)
+  const [canScrollCatsLeft, setCanScrollCatsLeft] = useState(false)
+  const [canScrollCatsRight, setCanScrollCatsRight] = useState(true)
+
+  const checkCategoryChipsScroll = () => {
+    const el = categoryChipsRef.current
+    if (!el) return
+    setCanScrollCatsLeft(el.scrollLeft > 4)
+    setCanScrollCatsRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4)
+  }
+
+  useEffect(() => {
+    checkCategoryChipsScroll()
+    const el = categoryChipsRef.current
+    if (!el) return
+    el.addEventListener('scroll', checkCategoryChipsScroll, { passive: true })
+    window.addEventListener('resize', checkCategoryChipsScroll)
+    return () => {
+      el.removeEventListener('scroll', checkCategoryChipsScroll)
+      window.removeEventListener('resize', checkCategoryChipsScroll)
+    }
+  }, [activeDivision])
+
+  const scrollCategoryChips = (direction: 'left' | 'right') => {
+    const el = categoryChipsRef.current
+    if (!el) return
+    el.scrollBy({ left: direction === 'left' ? -300 : 300, behavior: 'smooth' })
+    setTimeout(checkCategoryChipsScroll, 320)
+  }
 
   // Reset page when any filter or query changes
   useEffect(() => {
@@ -736,37 +765,68 @@ function ServicesMarketplace() {
                 </div>
               </div>
 
-              {/* Horizontal Category Chips Row */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none w-full min-w-0">
-                {SIDEBAR_CATEGORIES.map((cat) => {
-                  const isActive = activeCategory === cat.key
-                  const count = categoryCounts[cat.key] ?? 0
-                  return (
-                    <button
-                      key={cat.key}
-                      type="button"
-                      onClick={() => {
-                        setActiveCategory(cat.key)
-                        if (cat.key !== 'all') {
-                          window.location.hash = cat.key
-                        } else {
-                          history.replaceState(null, '', window.location.pathname)
-                        }
-                      }}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border flex items-center gap-1.5 ${
-                        isActive
-                          ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-2xs'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                      }`}
-                    >
-                      <span>{cat.icon}</span>
-                      <span>{cat.label}</span>
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
-                        {count}
-                      </span>
-                    </button>
-                  )
-                })}
+              {/* Horizontal Category Chips Row with Left / Right Scroll Arrows */}
+              <div className="flex items-center gap-2 w-full min-w-0">
+                <button
+                  type="button"
+                  onClick={() => scrollCategoryChips('left')}
+                  disabled={!canScrollCatsLeft}
+                  aria-label="Scroll categories left"
+                  title="Scroll Left"
+                  className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+
+                <div
+                  ref={categoryChipsRef}
+                  className="flex-1 flex items-center gap-1.5 overflow-x-auto py-0.5 scrollbar-none min-w-0 scroll-smooth"
+                >
+                  {SIDEBAR_CATEGORIES.map((cat) => {
+                    const isActive = activeCategory === cat.key
+                    const count = categoryCounts[cat.key] ?? 0
+                    return (
+                      <button
+                        key={cat.key}
+                        type="button"
+                        onClick={() => {
+                          setActiveCategory(cat.key)
+                          if (cat.key !== 'all') {
+                            window.location.hash = cat.key
+                          } else {
+                            history.replaceState(null, '', window.location.pathname)
+                          }
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border flex items-center gap-1.5 shrink-0 ${
+                          isActive
+                            ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-2xs'
+                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
+                      >
+                        <span>{cat.icon}</span>
+                        <span>{cat.label}</span>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                          {count}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollCategoryChips('right')}
+                  disabled={!canScrollCatsRight}
+                  aria-label="Scroll categories right"
+                  title="Scroll Right"
+                  className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
               </div>
 
               {/* Empty State */}
