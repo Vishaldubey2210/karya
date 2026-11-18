@@ -77,6 +77,26 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
             Chat Support
           </button>
         )}
+
+        {/* Create Account Link */}
+        <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px dashed #E2E8F0' }}>
+          <Link href="/signup" onClick={onClose} className="ks-side-signup-btn" style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+            padding: '9px 12px', borderRadius: 12, textDecoration: 'none',
+            fontSize: 12, fontWeight: 800, color: '#0F766E',
+            background: 'linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%)',
+            border: '1px solid #A7F3D0',
+            boxShadow: '0 2px 8px rgba(21,155,131,0.08)',
+          }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+              <span style={{ fontSize: 13 }}>←</span>
+              <span>Create Account</span>
+            </span>
+            <span style={{ fontSize: 9.5, fontWeight: 800, background: 'linear-gradient(135deg,#159B83,#F2A900)', color: '#FFFFFF', padding: '2px 7px', borderRadius: 999 }}>
+              + NEW
+            </span>
+          </Link>
+        </div>
       </nav>
 
       {/* Footer (extra bottom padding clears floating WhatsApp widget cleanly) */}
@@ -113,6 +133,16 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
           background: #EFF6FF !important;
           color: #1D4ED8 !important;
           transform: translateX(4px);
+        }
+        .ks-side-signup-btn {
+          transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-side-signup-btn:hover {
+          background: linear-gradient(135deg, #172B45 0%, #159B83 100%) !important;
+          color: #FFFFFF !important;
+          border-color: #159B83 !important;
+          transform: translateX(4px);
+          box-shadow: 0 4px 14px rgba(21,155,131,0.25) !important;
         }
         .ks-side-logout {
           transition: all 180ms ease;

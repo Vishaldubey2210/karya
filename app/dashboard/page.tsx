@@ -351,15 +351,86 @@ function DashboardPage() {
         </div>
       )}
 
+      {/* TOP NAVIGATION: BACK TO CREATE ACCOUNT WITH VIBRANT COLORS, ANIMATIONS & GLOW */}
+      <div className="ks-fade-up ks-top-action-bar" style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:18, flexWrap:'wrap', gap:12 }}>
+        <Link
+          href="/signup"
+          className="ks-back-to-signup-btn"
+          title="Return to Create Account Page / नया खाता बनाएं"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '11px 20px',
+            borderRadius: 999,
+            background: '#FFFFFF',
+            border: '2px solid transparent',
+            backgroundImage: 'linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(135deg, #159B83 0%, #F2A900 45%, #2563EB 80%, #EC4899 100%)',
+            backgroundOrigin: 'border-box',
+            backgroundClip: 'padding-box, border-box',
+            color: '#172B45',
+            fontSize: 13.5,
+            fontWeight: 800,
+            textDecoration: 'none',
+            boxShadow: '0 6px 20px rgba(21,155,131,0.16), 0 2px 8px rgba(242,169,0,0.12)',
+            cursor: 'pointer',
+            transition: 'all 240ms cubic-bezier(0.4, 0, 0.2, 1)',
+            position: 'relative',
+          }}
+        >
+          <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg, #172B45 0%, #159B83 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', boxShadow: '0 2px 8px rgba(21,155,131,0.35)' }}>
+            <span className="ks-back-arrow" style={{ fontSize: 15, fontWeight: 900, transition: 'transform 200ms ease' }}>←</span>
+          </div>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
+            <span style={{ color: '#172B45', letterSpacing: '-0.2px' }}>Back to Create Account</span>
+            <span style={{ fontSize: 11, color: '#94A3B8' }}>•</span>
+            <span style={{ fontSize: 12, color: '#0F766E', fontWeight: 700 }}>नया खाता बनाएं</span>
+          </span>
+          <span className="ks-sparkle-pill" style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.06em', background: 'linear-gradient(135deg, #159B83 0%, #F2A900 100%)', color: '#FFFFFF', padding: '3px 10px', borderRadius: 999, textTransform: 'uppercase', boxShadow: '0 2px 8px rgba(242,169,0,0.35)' }}>
+            ✨ SIGNUP
+          </span>
+        </Link>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '7px 15px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #E2E8F0', fontSize: 11.5, fontWeight: 700, color: '#475569', boxShadow: '0 2px 8px rgba(23,43,69,0.04)' }}>
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981', display: 'inline-block', boxShadow: '0 0 0 2px rgba(16,185,129,0.25)' }} />
+            Workspace Active • <strong style={{ color: '#172B45' }}>{user?.fullname || 'Client'}</strong>
+          </span>
+        </div>
+      </div>
+
       {/* HERO (Official Karya Saarthi Navy-to-Teal Brand Gradient) */}
       <div className="ks-fade-up ks-hero-banner" style={{ background:'linear-gradient(135deg,#172B45 0%,#1C3B61 52%,#159B83 100%)',borderRadius:22,padding:'28px 28px',marginBottom:20,position:'relative',overflow:'hidden',boxShadow:'0 14px 36px rgba(23,43,69,0.16)' }}>
         <div className="ks-orb-gold" style={{ position:'absolute',top:-60,right:-60,width:240,height:240,borderRadius:'50%',background:'radial-gradient(circle, rgba(242,169,0,0.22) 0%, rgba(242,169,0,0) 70%)',pointerEvents:'none' }} />
         <div className="ks-orb-teal" style={{ position:'absolute',bottom:-50,left:30,width:180,height:180,borderRadius:'50%',background:'radial-gradient(circle, rgba(94,234,212,0.14) 0%, rgba(94,234,212,0) 70%)',pointerEvents:'none' }} />
         <div style={{ position:'relative',display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
           <div>
-            <div style={{ display:'inline-flex',alignItems:'center',gap:6,padding:'3px 10px',borderRadius:999,background:'rgba(255,255,255,0.1)',border:'1px solid rgba(94,234,212,0.25)',marginBottom:8 }}>
-              <span className="ks-live-dot" style={{ width:7,height:7,borderRadius:'50%',background:'#34D399',display:'inline-block' }} />
-              <span style={{ fontSize:10.5,color:'#5EEAD4',fontWeight:800,letterSpacing:'0.1em',textTransform:'uppercase' }}>Karya Saarthi • Client Dashboard</span>
+            <div style={{ display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:8 }}>
+              <div style={{ display:'inline-flex',alignItems:'center',gap:6,padding:'3px 10px',borderRadius:999,background:'rgba(255,255,255,0.1)',border:'1px solid rgba(94,234,212,0.25)' }}>
+                <span className="ks-live-dot" style={{ width:7,height:7,borderRadius:'50%',background:'#34D399',display:'inline-block' }} />
+                <span style={{ fontSize:10.5,color:'#5EEAD4',fontWeight:800,letterSpacing:'0.1em',textTransform:'uppercase' }}>Karya Saarthi • Client Dashboard</span>
+              </div>
+              <Link
+                href="/signup"
+                className="ks-hero-signup-chip"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  padding: '3px 10px',
+                  borderRadius: 999,
+                  background: 'rgba(242,169,0,0.18)',
+                  border: '1px solid rgba(242,169,0,0.45)',
+                  color: '#FDE68A',
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  textDecoration: 'none',
+                  transition: 'all 180ms ease',
+                }}
+              >
+                <span>←</span>
+                <span>Create Account</span>
+              </Link>
             </div>
             <h1 style={{ fontSize:'clamp(22px, 3vw, 29px)',fontWeight:800,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
             <p style={{ fontSize:13,color:'rgba(255,255,255,0.78)',maxWidth:540 }}>Manage your projects, track milestones live, and access your wallet &amp; official MOUs.</p>
@@ -998,6 +1069,24 @@ function DashboardPage() {
           color: #FFFFFF !important;
           transform: scale(1.1);
           box-shadow: 0 4px 14px rgba(21,155,131,0.35);
+        }
+
+        /* Back to Create Account Glowing Button & Shimmer */
+        .ks-back-to-signup-btn {
+          transition: all 260ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-back-to-signup-btn:hover {
+          transform: translateY(-3px) scale(1.015);
+          box-shadow: 0 14px 32px rgba(21, 155, 131, 0.32), 0 4px 16px rgba(242, 169, 0, 0.28) !important;
+        }
+        .ks-back-to-signup-btn:hover .ks-back-arrow {
+          transform: translateX(-5px);
+        }
+        .ks-hero-signup-chip:hover {
+          background: #F2A900 !important;
+          color: #172B45 !important;
+          transform: translateY(-1px) scale(1.04);
+          box-shadow: 0 4px 14px rgba(242, 169, 0, 0.4);
         }
 
         /* Layout Grid Responsive Breakpoints */
