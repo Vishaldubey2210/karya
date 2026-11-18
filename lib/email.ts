@@ -1,14 +1,17 @@
 import nodemailer from 'nodemailer'
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || 'smtp.gmail.com',
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-})
+function getTransporter() {
+  const port = parseInt(process.env.SMTP_PORT || '587')
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port,
+    secure: port === 465,
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+  })
+}
 
 interface EmailOptions {
   to: string
@@ -17,9 +20,14 @@ interface EmailOptions {
 }
 
 export async function sendEmail({ to, subject, html }: EmailOptions) {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return { success: false, error: 'SMTP credentials missing' }
+  }
+
   try {
+    const transporter = getTransporter()
     await transporter.sendMail({
-      from: `"Karya Saarthi" <${process.env.SMTP_USER || 'noreply@karyasaarthi.com'}>`,
+      from: `"Karya Saarthi" <${process.env.SMTP_USER}>`,
       to,
       subject,
       html,
