@@ -1,13 +1,16 @@
 'use client'
 
 import { useState, useMemo, useEffect, useRef, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import EstimateModal from '@/components/EstimateModal'
+import SaarthiCraftCatalog from '@/components/SaarthiCraftCatalog'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ALL_MARKETPLACE_SERVICES, MarketplaceService } from '@/lib/servicesData'
+import { ALL_SAARTHI_CRAFT_ITEMS } from '@/lib/saarthiCraftData'
 
 export type { MarketplaceService }
 
@@ -76,7 +79,11 @@ function mapCategoryToKey(cat?: string | null): MarketplaceService['category'] {
 function ServicesMarketplace() {
   const { t } = useLanguage()
   const { formatPrice, currencyCode, currencySymbol } = useCurrency()
+  const searchParams = useSearchParams()
 
+  const [activeDivision, setActiveDivision] = useState<'solution' | 'craft'>(() =>
+    searchParams.get('tab') === 'craft' ? 'craft' : 'solution'
+  )
   const [dbServices, setDbServices] = useState<MarketplaceService[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [activeAudience, setActiveAudience] = useState<string>('all')
@@ -522,8 +529,59 @@ function ServicesMarketplace() {
             <p className="text-sm sm:text-base md:text-lg text-slate-600 mt-3 max-w-3xl mx-auto leading-relaxed" style={{ color: '#475569' }}>
               Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
             </p>
+
+            {/* Two-Division Switcher: Saarthi Solution (1210 Services) | Saarthi Craft (500 Models & Files) */}
+            <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(23,43,69,0.07)]">
+              <button
+                type="button"
+                onClick={() => setActiveDivision('solution')}
+                className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
+                  activeDivision === 'solution'
+                    ? 'bg-[#172B45] text-white shadow-md shadow-[#172B45]/20 ring-1 ring-[#F2A900]/40'
+                    : 'bg-transparent text-[#172B45] hover:bg-slate-50 hover:text-[#159B83]'
+                }`}
+              >
+                <span>⚡</span>
+                <span>Saarthi Solution</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                    activeDivision === 'solution'
+                      ? 'bg-[#159B83] text-white'
+                      : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {currentServices.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveDivision('craft')}
+                className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
+                  activeDivision === 'craft'
+                    ? 'bg-[#159B83] text-white shadow-md shadow-[#159B83]/25 ring-1 ring-[#F2A900]/50'
+                    : 'bg-transparent text-[#172B45] hover:bg-teal-50/70 hover:text-[#159B83]'
+                }`}
+              >
+                <span>🎨</span>
+                <span>Saarthi Craft</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                    activeDivision === 'craft'
+                      ? 'bg-[#172B45] text-[#F2A900]'
+                      : 'bg-teal-50 text-[#159B83] border border-[#159B83]/25'
+                  }`}
+                >
+                  {ALL_SAARTHI_CRAFT_ITEMS.length}
+                </span>
+              </button>
+            </div>
           </div>
 
+          {activeDivision === 'craft' ? (
+            <SaarthiCraftCatalog onSelectCraftForQuote={openQuoteForService} />
+          ) : (
+          <>
           {/* Search and Audience Top Bar */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             {/* Search Input */}
@@ -939,6 +997,8 @@ function ServicesMarketplace() {
             )}
             </div>
           </div>
+          </>
+          )}
         </div>
       </main>
 
