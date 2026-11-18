@@ -19,19 +19,58 @@ export async function POST(request: Request) {
     }
 
     const normalizedEmail = email.trim().toLowerCase()
+    const cleanOtp = otp.toString().trim()
 
+    // 1. Live Karya Saarthi cloud mailer (Supabase Auth OTP token verification)
+    try {
+      const SUPABASE_AUTH_URL =
+        process.env.NEXT_PUBLIC_SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('placeholder')
+          ? process.env.NEXT_PUBLIC_SUPABASE_URL
+          : 'https://fgfvwtafwvwmmjyjlmqw.supabase.co'
+
+      const SUPABASE_AUTH_ANON_KEY =
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY.includes('placeholder')
+          ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+          : 'sb_publishable_ruORXSTSuIRVnbJ8Xy2_KQ_ojkoLf3D'
+
+      if (SUPABASE_AUTH_URL && SUPABASE_AUTH_ANON_KEY) {
+        const sbVerifyRes = await fetch(`${SUPABASE_AUTH_URL}/auth/v1/verify`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_AUTH_ANON_KEY,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            type: 'email',
+            email: normalizedEmail,
+            token: cleanOtp,
+          }),
+        })
+
+        if (sbVerifyRes.ok) {
+          if (isLocalDevStoreEnabled()) {
+            devMarkOtpUsed(normalizedEmail, purpose)
+          }
+          return NextResponse.json({ verified: true })
+        }
+      }
+    } catch (sbErr) {
+      console.error('Supabase Auth token verification error:', sbErr)
+    }
+
+    // 2. Local dev store fallback (for SMTP or local dev codes)
     if (isLocalDevStoreEnabled()) {
       const devOtpRecord = devGetLatestOtp(normalizedEmail, purpose)
       if (!devOtpRecord) {
-        return NextResponse.json({ error: 'No valid OTP found. Please request a new one.' }, { status: 400 })
+        return NextResponse.json({ error: 'Invalid or expired OTP. Please check the code in your email and try again.' }, { status: 400 })
       }
       if (new Date(devOtpRecord.expires_at) < new Date()) {
         devMarkOtpUsed(normalizedEmail, purpose)
         return NextResponse.json({ error: 'OTP has expired. Please request a new one.' }, { status: 400 })
       }
-      const isValid = await bcrypt.compare(otp.toString(), devOtpRecord.otp_hash)
+      const isValid = await bcrypt.compare(cleanOtp, devOtpRecord.otp_hash)
       if (!isValid) {
-        return NextResponse.json({ error: 'Invalid OTP. Please check the code and try again.' }, { status: 400 })
+        return NextResponse.json({ error: 'Invalid OTP. Please check the code in your email and try again.' }, { status: 400 })
       }
       devMarkOtpUsed(normalizedEmail, purpose)
       return NextResponse.json({ verified: true })

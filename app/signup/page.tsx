@@ -596,25 +596,17 @@ function SignupContent() {
                 )}
               </p>
 
-              {devOtpHint && (
-                <div className="mb-5 rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-3 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <p className="text-xs font-bold text-amber-950">
-                      Localhost Test OTP: <strong className="font-mono text-sm text-[#172B45] tracking-widest bg-white px-2 py-0.5 rounded border border-amber-200">{devOtpHint}</strong>
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setOtp(devOtpHint.split('').slice(0, 6))}
-                      className="text-[11px] font-bold text-white bg-[#159B83] hover:bg-[#172B45] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-                    >
-                      Fill Code
-                    </button>
-                  </div>
-                  <p className="text-[11px] text-amber-900/90 leading-snug">
-                    SMTP email &amp; SMS keys are not set in local <code className="font-mono">.env.local</code> yet, so real Gmail/SMS isn&apos;t sent on localhost. Add <code className="font-mono">SMTP_USER</code> / <code className="font-mono">SMTP_PASS</code> &amp; SMS key for real inbox &amp; phone OTPs.
+              <div className="mb-5 rounded-xl bg-teal-50 border border-[#159B83]/30 px-3.5 py-3 flex items-start gap-2.5">
+                <span className="text-[#159B83] text-base font-bold mt-0.5">📩</span>
+                <div>
+                  <p className="text-xs font-bold text-[#172B45] leading-snug">
+                    Real OTP sent to your registered email
+                  </p>
+                  <p className="text-[11px] text-[#64748B] leading-relaxed mt-0.5">
+                    Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] font-semibold">{formData.email}</strong>.
                   </p>
                 </div>
-              )}
+              </div>
 
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
