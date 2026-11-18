@@ -352,22 +352,25 @@ function DashboardPage() {
       )}
 
       {/* HERO (Official Karya Saarthi Navy-to-Teal Brand Gradient) */}
-      <div style={{ background:'linear-gradient(135deg,#172B45 0%,#1C3B61 58%,#159B83 100%)',borderRadius:22,padding:'28px 28px',marginBottom:20,position:'relative',overflow:'hidden',boxShadow:'0 12px 30px rgba(23,43,69,0.16)' }}>
-        <div style={{ position:'absolute',top:-60,right:-60,width:220,height:220,borderRadius:'50%',background:'rgba(242,169,0,0.14)' }} />
-        <div style={{ position:'absolute',bottom:-40,left:40,width:140,height:140,borderRadius:'50%',background:'rgba(255,255,255,0.05)' }} />
+      <div className="ks-fade-up ks-hero-banner" style={{ background:'linear-gradient(135deg,#172B45 0%,#1C3B61 52%,#159B83 100%)',borderRadius:22,padding:'28px 28px',marginBottom:20,position:'relative',overflow:'hidden',boxShadow:'0 14px 36px rgba(23,43,69,0.16)' }}>
+        <div className="ks-orb-gold" style={{ position:'absolute',top:-60,right:-60,width:240,height:240,borderRadius:'50%',background:'radial-gradient(circle, rgba(242,169,0,0.22) 0%, rgba(242,169,0,0) 70%)',pointerEvents:'none' }} />
+        <div className="ks-orb-teal" style={{ position:'absolute',bottom:-50,left:30,width:180,height:180,borderRadius:'50%',background:'radial-gradient(circle, rgba(94,234,212,0.14) 0%, rgba(94,234,212,0) 70%)',pointerEvents:'none' }} />
         <div style={{ position:'relative',display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
           <div>
-            <p style={{ fontSize:11,color:'#5EEAD4',fontWeight:700,marginBottom:6,letterSpacing:'0.1em',textTransform:'uppercase' }}>Karya Saarthi • Client Dashboard</p>
-            <h1 style={{ fontSize:28,fontWeight:800,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
-            <p style={{ fontSize:13,color:'rgba(255,255,255,0.75)' }}>Manage your projects, track milestones live, and access your wallet &amp; official MOUs.</p>
+            <div style={{ display:'inline-flex',alignItems:'center',gap:6,padding:'3px 10px',borderRadius:999,background:'rgba(255,255,255,0.1)',border:'1px solid rgba(94,234,212,0.25)',marginBottom:8 }}>
+              <span className="ks-live-dot" style={{ width:7,height:7,borderRadius:'50%',background:'#34D399',display:'inline-block' }} />
+              <span style={{ fontSize:10.5,color:'#5EEAD4',fontWeight:800,letterSpacing:'0.1em',textTransform:'uppercase' }}>Karya Saarthi • Client Dashboard</span>
+            </div>
+            <h1 style={{ fontSize:'clamp(22px, 3vw, 29px)',fontWeight:800,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
+            <p style={{ fontSize:13,color:'rgba(255,255,255,0.78)',maxWidth:540 }}>Manage your projects, track milestones live, and access your wallet &amp; official MOUs.</p>
           </div>
           <div style={{ display:'flex',alignItems:'center',gap:10 }}>
             <div style={{ position:'relative' }}>
-              <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} style={{ width:40,height:40,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.2)',background:'rgba(255,255,255,0.12)',cursor:'pointer',fontSize:16,position:'relative',color:'#fff' }}>
-                🔔{unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:16,height:16,borderRadius:'50%',background:'#F2A900',color:'#172B45',fontSize:10,fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center' }}>{unreadCount}</span>}
+              <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} className="ks-icon-btn" style={{ width:42,height:42,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.22)',background:'rgba(255,255,255,0.12)',cursor:'pointer',fontSize:16,position:'relative',color:'#fff',backdropFilter:'blur(6px)' }}>
+                🔔{unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:17,height:17,borderRadius:'50%',background:'#F2A900',color:'#172B45',fontSize:10,fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 2px 6px rgba(0,0,0,0.2)' }}>{unreadCount}</span>}
               </button>
               {showNotifs&&(
-                <div className="notif-dropdown" style={{ position:'absolute',top:46,width:300,background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,zIndex:60,overflow:'hidden',boxShadow:'0 14px 36px rgba(23,43,69,0.16)' }}>
+                <div className="notif-dropdown" style={{ position:'absolute',top:48,width:300,background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,zIndex:60,overflow:'hidden',boxShadow:'0 16px 40px rgba(23,43,69,0.18)' }}>
                   <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'12px 16px',borderBottom:'1px solid #F1F5F9' }}>
                     <span className="text-body-sm" style={{ fontWeight:700,color:'#172B45' }}>Notifications</span>
                     {unreadCount>0&&<button onClick={markAllRead} style={{ background:'none',border:'none',cursor:'pointer',fontSize:12,color:'#159B83',fontWeight:700 }}>Mark all read</button>}
@@ -384,56 +387,58 @@ function DashboardPage() {
                 </div>
               )}
             </div>
-            <button onClick={()=>setShowNewProject(!showNewProject)} style={{ background:'#F2A900',color:'#172B45',border:'none',borderRadius:100,padding:'10px 20px',fontSize:13,fontWeight:800,cursor:'pointer',letterSpacing:'-0.1px',whiteSpace:'nowrap',boxShadow:'0 4px 14px rgba(242,169,0,0.35)' }}>+ New Project</button>
+            <button onClick={()=>setShowNewProject(!showNewProject)} className="ks-btn-gold" style={{ background:'#F2A900',color:'#172B45',border:'none',borderRadius:100,padding:'10px 20px',fontSize:13,fontWeight:800,cursor:'pointer',letterSpacing:'-0.1px',whiteSpace:'nowrap',boxShadow:'0 6px 18px rgba(242,169,0,0.38)' }}>+ New Project</button>
           </div>
         </div>
-        <div style={{ display:'flex',gap:28,marginTop:24,flexWrap:'wrap' }}>
+        <div style={{ display:'flex',gap:12,marginTop:22,flexWrap:'wrap' }}>
           {[{l:'Total',v:projects.length},{l:'Active',v:activeCount},{l:'Completed',v:completedCount},{l:'Unread',v:unreadCount}].map(s=>(
-            <div key={s.l} style={{ display:'flex',alignItems:'baseline',gap:6 }}>
-              <span style={{ fontSize:24,fontWeight:800,color:'#fff',fontFamily:'var(--font-sora,var(--font-display))' }}>{s.v}</span>
-              <span style={{ fontSize:12,color:'rgba(255,255,255,0.72)',fontWeight:600 }}>{s.l}</span>
+            <div key={s.l} className="ks-hero-stat" style={{ display:'flex',alignItems:'baseline',gap:7,padding:'7px 14px',borderRadius:12,background:'rgba(255,255,255,0.09)',border:'1px solid rgba(255,255,255,0.14)',backdropFilter:'blur(6px)' }}>
+              <span style={{ fontSize:21,fontWeight:800,color:'#fff',fontFamily:'var(--font-sora,var(--font-display))' }}>{s.v}</span>
+              <span style={{ fontSize:11.5,color:'rgba(255,255,255,0.78)',fontWeight:600 }}>{s.l}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* CLIENT NUMBER, WALLET & OFFICIAL MOU STRIP */}
-      <div style={{ display:'grid', gap:14, marginBottom:20 }} className="dash-account-grid">
+      <div style={{ display:'grid', gap:14, marginBottom:20 }} className="dash-account-grid ks-fade-up ks-delay-1">
         {/* 1. Client Number & Phone */}
-        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #172B45', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div className="ks-dash-card ks-card-navy" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #172B45', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
             <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#159B83' }}>🪪 Client Number</span>
             <button
               type="button"
               onClick={copyClientNumber}
-              style={{ background:'#F0FDF9', border:'1px solid #99F6E4', color:'#0F766E', borderRadius:999, padding:'3px 10px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
+              className="ks-btn-pill-teal"
+              style={{ background: copiedClientId ? '#159B83' : '#F0FDF9', border:'1px solid #99F6E4', color: copiedClientId ? '#FFFFFF' : '#0F766E', borderRadius:999, padding:'4px 12px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
             >
               {copiedClientId ? '✓ Copied' : 'Copy ID'}
             </button>
           </div>
           <div>
-            <p style={{ fontSize:21, fontWeight:800, fontFamily:'monospace', color:'#172B45', letterSpacing:'0.04em', margin:0 }}>{clientNumber}</p>
-            <p style={{ fontSize:12, color:'#64748B', marginTop:4 }}>
+            <p style={{ fontSize:22, fontWeight:800, fontFamily:'monospace', color:'#172B45', letterSpacing:'0.04em', margin:0 }}>{clientNumber}</p>
+            <p style={{ fontSize:12, color:'#64748B', marginTop:5 }}>
               Registered Mobile: <strong style={{ color:'#172B45' }}>{user?.phone || 'On file'}</strong>
             </p>
           </div>
         </div>
 
         {/* 2. Karya Saarthi Wallet */}
-        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #F2A900', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div className="ks-dash-card ks-card-gold" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #F2A900', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
             <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#B45309' }}>💰 Karya Saarthi Wallet</span>
-            <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 8px' }}>ACTIVE CREDIT</span>
+            <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 9px' }}>ACTIVE CREDIT</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
             <div>
-              <p style={{ fontSize:26, fontWeight:800, color:'#172B45', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
+              <p style={{ fontSize:27, fontWeight:800, color:'#172B45', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
               <p style={{ fontSize:11, color:'#64748B', marginTop:3 }}>Welcome bonus • Usable for project bookings (non-withdrawable)</p>
             </div>
             <button
               type="button"
               onClick={() => setShowNewProject(true)}
-              style={{ background:'#159B83', color:'#FFFFFF', border:'none', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 3px 10px rgba(21,155,131,0.25)' }}
+              className="ks-btn-teal"
+              style={{ background:'#159B83', color:'#FFFFFF', border:'none', borderRadius:999, padding:'8px 15px', fontSize:11.5, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 4px 12px rgba(21,155,131,0.28)' }}
             >
               Book Project →
             </button>
@@ -441,18 +446,19 @@ function DashboardPage() {
         </div>
 
         {/* 3. Official MOU & NDA */}
-        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #159B83', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div className="ks-dash-card ks-card-teal" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #159B83', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
             <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#172B45' }}>📜 Official MOU &amp; NDA</span>
-            <span style={{ fontSize:10, fontWeight:800, background:'#EFF6FF', color:'#1D4ED8', border:'1px solid #BFDBFE', borderRadius:999, padding:'2px 8px' }}>VERIFIED</span>
+            <span style={{ fontSize:10, fontWeight:800, background:'#EFF6FF', color:'#1D4ED8', border:'1px solid #BFDBFE', borderRadius:999, padding:'2px 9px' }}>VERIFIED</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
             <p style={{ fontSize:12, color:'#64748B', margin:0, lineHeight:1.45, flex:1, minWidth:140 }}>
               Generate, preview, or request an official Karya Saarthi institutional / project MOU.
             </p>
             <Link
-              href="/mou"
-              style={{ background:'#172B45', color:'#FFFFFF', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap' }}
+              href="/mou?from=dashboard"
+              className="ks-btn-navy"
+              style={{ background:'#172B45', color:'#FFFFFF', borderRadius:999, padding:'8px 15px', fontSize:11.5, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap', boxShadow:'0 4px 12px rgba(23,43,69,0.2)' }}
             >
               Open MOU →
             </Link>
@@ -477,13 +483,16 @@ function DashboardPage() {
       )}
 
       {/* LIVE TRACKING DASHBOARD (ALWAYS VISIBLE) */}
-      <div id="tracking-dashboard" style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,padding:'22px 24px',marginBottom:20,boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+      <div id="tracking-dashboard" className="ks-dash-card ks-fade-up ks-delay-2" style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:20,padding:'24px 26px',marginBottom:20,boxShadow:'0 4px 18px rgba(23,43,69,0.05)' }}>
         <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:18,flexWrap:'wrap',gap:10 }}>
           <div>
-            <p style={{ fontSize:11,color:'#159B83',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.08em',fontWeight:800 }}>
-              📡 Live Tracking Dashboard {currentProject ? `• Tracking #KS-TRK-${String(currentProject.id).padStart(4, '0')}` : `• Client ${clientNumber}`}
-            </p>
-            <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>
+            <div style={{ display:'flex',alignItems:'center',gap:6,marginBottom:4 }}>
+              <span className="ks-live-pulse-dot" />
+              <p style={{ fontSize:11,color:'#159B83',margin:0,textTransform:'uppercase',letterSpacing:'0.09em',fontWeight:800 }}>
+                Live Tracking Dashboard {currentProject ? `• Tracking #KS-TRK-${String(currentProject.id).padStart(4, '0')}` : `• Client ${clientNumber}`}
+              </p>
+            </div>
+            <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800,fontSize:'clamp(17px, 2.2vw, 21px)' }}>
               {currentProject ? currentProject.service_type : 'Real-Time Project & Milestone Tracker'}
             </h3>
           </div>
@@ -492,7 +501,7 @@ function DashboardPage() {
               <select
                 value={currentProject?.id || ''}
                 onChange={e => setSelectedTrackId(Number(e.target.value))}
-                style={{ background:'#F8FAFC', color:'#172B45', border:'1px solid #CBD5E1', borderRadius:10, padding:'6px 10px', fontSize:12, fontWeight:700, cursor:'pointer' }}
+                style={{ background:'#F8FAFC', color:'#172B45', border:'1px solid #CBD5E1', borderRadius:10, padding:'7px 12px', fontSize:12, fontWeight:700, cursor:'pointer' }}
                 aria-label="Select project to track"
               >
                 {projects.map(p => (
@@ -502,9 +511,12 @@ function DashboardPage() {
                 ))}
               </select>
             )}
-            <span style={{ fontSize:22,fontWeight:800,color:'#159B83',fontFamily:'var(--font-sora,var(--font-display))' }}>
-              {currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%
-            </span>
+            <div style={{ display:'flex', alignItems:'center', gap:8, background:'#F0FDF9', padding:'4px 12px', borderRadius:999, border:'1px solid #99F6E4' }}>
+              <span style={{ fontSize:10.5, fontWeight:800, color:'#0F766E', textTransform:'uppercase', letterSpacing:'0.06em' }}>Progress</span>
+              <span style={{ fontSize:20,fontWeight:800,color:'#159B83',fontFamily:'var(--font-sora,var(--font-display))' }}>
+                {currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%
+              </span>
+            </div>
           </div>
         </div>
 
@@ -519,30 +531,31 @@ function DashboardPage() {
           </div>
         )}
 
-        <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:14 }}>
+        <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:14,overflowX:'auto',paddingBottom:4 }} className="scrollbar-none">
           <div style={{ position:'absolute',top:17,left:'4%',right:'4%',height:2,background:'#E2E8F0' }} />
           <div style={{ position:'absolute',top:17,left:'4%',height:2,background:'#159B83',width:`${currentStepIdx >= 0 ? Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92) : 0}%`,transition:'width 600ms ease' }} />
           {trackingSteps.map((step,i)=>(
-            <div key={step.key} style={{ flex:1,textAlign:'center',position:'relative' }}>
+            <div key={step.key} style={{ flex:1,minWidth:62,textAlign:'center',position:'relative' }}>
               <div style={{ width:34,height:34,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'#159B83':'#F8FAFC',border:`2px solid ${i<=currentStepIdx?'#159B83':'#CBD5E1'}`,transition:'all 300ms ease',boxShadow:i<=currentStepIdx?'0 3px 10px rgba(21,155,131,0.28)':'none' }}>{step.icon}</div>
               <p style={{ marginTop:6,fontSize:10.5,fontWeight:700,color:i<=currentStepIdx?'#172B45':'#94A3B8' }}>{step.label}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ height:6,background:'#F1F5F9',borderRadius:99,overflow:'hidden' }}>
-          <div style={{ height:'100%',width:`${currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%`,background:'linear-gradient(90deg,#172B45,#159B83,#F2A900)',borderRadius:99,transition:'width 600ms ease' }} />
+        <div style={{ height:7,background:'#F1F5F9',borderRadius:99,overflow:'hidden' }}>
+          <div style={{ height:'100%',width:`${currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%`,background:'linear-gradient(90deg,#172B45 0%,#159B83 70%,#F2A900 100%)',borderRadius:99,transition:'width 600ms ease' }} />
         </div>
 
         {!currentProject && (
-          <div style={{ marginTop:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', padding:'12px 16px', borderRadius:12, background:'#F8FAFC', border:'1px dashed #CBD5E1' }}>
+          <div style={{ marginTop:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', padding:'14px 18px', borderRadius:14, background:'#F8FAFC', border:'1px dashed #CBD5E1' }}>
             <p style={{ fontSize:12.5, color:'#475569', margin:0, fontWeight:500 }}>
               No active orders yet — submit your first project request to track every milestone live here.
             </p>
             <button
               type="button"
               onClick={() => setShowNewProject(true)}
-              style={{ background:'#159B83', color:'#fff', border:'none', borderRadius:999, padding:'8px 16px', fontSize:12, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 3px 10px rgba(21,155,131,0.22)' }}
+              className="ks-btn-teal"
+              style={{ background:'#159B83', color:'#fff', border:'none', borderRadius:999, padding:'8px 18px', fontSize:12, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 3px 12px rgba(21,155,131,0.25)' }}
             >
               + Start First Project
             </button>
@@ -551,16 +564,16 @@ function DashboardPage() {
       </div>
 
       {/* FILTER TABS */}
-      <div style={{ display:'flex',gap:8,marginBottom:16,overflowX:'auto' }} className="scrollbar-none">
+      <div style={{ display:'flex',gap:8,marginBottom:16,overflowX:'auto' }} className="scrollbar-none ks-fade-up ks-delay-2">
         {(['all','active','completed','pending'] as const).map(f=>(
-          <button key={f} onClick={()=>setFilter(f)} style={{ padding:'8px 16px',borderRadius:100,border:filter===f?'1px solid #172B45':'1px solid #E2E8F0',cursor:'pointer',fontSize:12,fontWeight:700,whiteSpace:'nowrap',background:filter===f?'#172B45':'#FFFFFF',color:filter===f?'#FFFFFF':'#475569',transition:'all 140ms ease',boxShadow:'0 1px 3px rgba(23,43,69,0.04)' }}>
+          <button key={f} onClick={()=>setFilter(f)} className="ks-filter-tab" style={{ padding:'8px 16px',borderRadius:100,border:filter===f?'1px solid #172B45':'1px solid #E2E8F0',cursor:'pointer',fontSize:12,fontWeight:700,whiteSpace:'nowrap',background:filter===f?'#172B45':'#FFFFFF',color:filter===f?'#FFFFFF':'#475569',transition:'all 160ms ease',boxShadow:'0 1px 3px rgba(23,43,69,0.04)' }}>
             {f==='all'?`All (${projects.length})`:f==='active'?`Active (${activeCount})`:f==='completed'?`Completed (${completedCount})`:`Pending (${projects.filter(p=>p.status==='pending').length})`}
           </button>
         ))}
       </div>
 
       {/* PROJECTS */}
-      <div style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+      <div className="ks-dash-card ks-fade-up ks-delay-3" style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:20,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 18px rgba(23,43,69,0.05)' }}>
         <div style={{ padding:'16px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
           <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>My Projects</h3>
           <span style={{ fontSize:12,color:'#64748B',fontWeight:600 }}>{filtered.length} project{filtered.length!==1?'s':''}</span>
@@ -573,7 +586,7 @@ function DashboardPage() {
         ):filtered.map(p=>{
           const sc=p.status==='completed'?{bg:'#ECFDF5',col:'#047857'}:p.status==='cancelled'?{bg:'#FEF2F2',col:'#DC2626'}:p.status==='pending'?{bg:'#FFFBEB',col:'#B45309'}:{bg:'#EFF6FF',col:'#1D4ED8'}
           return (
-            <div key={p.id} style={{ padding:'18px 22px',borderBottom:'1px solid #F1F5F9',transition:'background 140ms ease' }} onMouseEnter={e=>(e.currentTarget.style.background='#F8FAFC')} onMouseLeave={e=>(e.currentTarget.style.background='transparent')}>
+            <div key={p.id} className="ks-project-row" style={{ padding:'18px 22px',borderBottom:'1px solid #F1F5F9',transition:'all 160ms ease' }}>
               <div style={{ display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:8 }}>
                 <div>
                   <h4 className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{p.service_type}</h4>
@@ -634,7 +647,7 @@ function DashboardPage() {
 
       {/* INVOICES */}
       {invoicesLoaded&&invoices.length>0&&(
-        <div style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div className="ks-dash-card ks-fade-up ks-delay-3" style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:20,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 18px rgba(23,43,69,0.05)' }}>
           <div style={{ padding:'16px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
             <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>My Invoices</h3>
             <span style={{ fontSize:12,color:'#64748B',fontWeight:600 }}>{invoices.length} invoice{invoices.length!==1?'s':''}</span>
@@ -659,24 +672,159 @@ function DashboardPage() {
         </div>
       )}
 
-      {/* QUICK ACTIONS (Official Karya Saarthi Brand Palette) */}
-      <div style={{ display:'grid',gap:12,marginTop:8 }} className="dash-qa-grid">
-        {[
-          { label:'New Project', onClick:()=>setShowNewProject(true), href:undefined, gradient:'linear-gradient(135deg,#172B45 0%,#159B83 100%)' },
-          { label:'Chat Support', onClick:()=>setShowDMPanel(v=>!v), href:undefined, gradient:undefined },
-          { label:'WhatsApp', onClick:undefined, href:'https://wa.me/918595025753', gradient:undefined },
-          { label:'Services', onClick:undefined, href:'/services', gradient:undefined },
-        ].map(qa=>qa.href?(
-          <a key={qa.label} href={qa.href} target={qa.href.startsWith('http')?'_blank':undefined} rel={qa.href.startsWith('http')?'noopener noreferrer':undefined} style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,padding:'20px 16px',textAlign:'center',textDecoration:'none',display:'block',cursor:'pointer',transition:'all 140ms ease',boxShadow:'0 3px 12px rgba(23,43,69,0.04)' }} onMouseEnter={e=>(e.currentTarget.style.borderColor='#159B83')} onMouseLeave={e=>(e.currentTarget.style.borderColor='#E2E8F0')}>
-            <p style={{ fontSize:26,marginBottom:8 }}>{qa.label==='WhatsApp'?'💬':'🛠️'}</p>
-            <p className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{qa.label}</p>
-          </a>
-        ):(
-          <button key={qa.label} onClick={qa.onClick!} style={{ background:qa.gradient||'#FFFFFF',border:`1px solid ${qa.gradient?'transparent':'#E2E8F0'}`,borderRadius:16,padding:'20px 16px',textAlign:'center',cursor:'pointer',width:'100%',transition:'all 140ms ease',boxShadow:qa.gradient?'0 8px 20px rgba(21,155,131,0.25)':'0 3px 12px rgba(23,43,69,0.04)' }} onMouseEnter={e=>(e.currentTarget.style.opacity='0.92')} onMouseLeave={e=>(e.currentTarget.style.opacity='1')}>
-            <p style={{ fontSize:26,marginBottom:8 }}>{qa.label==='New Project'?'📝':'🎧'}</p>
-            <p className="text-body-sm" style={{ color:qa.gradient?'#FFFFFF':'#172B45',fontWeight:700 }}>{qa.label}</p>
-          </button>
-        ))}
+      {/* QUICK ACTIONS (ENHANCED RESPONSIVE BRAND CARDS WITH ANIMATIONS & COLORED ICONS) */}
+      <div style={{ display:'grid',gap:14,marginTop:12 }} className="dash-qa-grid ks-fade-up ks-delay-3">
+        {/* 1. New Project Card */}
+        <button
+          type="button"
+          onClick={() => setShowNewProject(true)}
+          className="ks-qa-card ks-qa-new"
+          style={{
+            background: 'linear-gradient(135deg, #172B45 0%, #1A3C64 50%, #159B83 100%)',
+            border: '1px solid rgba(242,169,0,0.35)',
+            borderRadius: 18,
+            padding: '20px 18px',
+            textAlign: 'left',
+            cursor: 'pointer',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: 14,
+            boxShadow: '0 8px 24px rgba(23,43,69,0.18)',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div className="ks-qa-icon-wrap" style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(242,169,0,0.2)', border: '1px solid rgba(242,169,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#F2A900' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', background: 'rgba(255,255,255,0.16)', color: '#F2A900', border: '1px solid rgba(242,169,0,0.4)', borderRadius: 999, padding: '3px 9px' }}>
+              + START NOW
+            </span>
+          </div>
+          <div>
+            <h4 style={{ fontSize: 15, fontWeight: 800, color: '#FFFFFF', margin: 0, letterSpacing: '-0.2px' }}>New Project</h4>
+            <p style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.78)', margin: '4px 0 0', lineHeight: 1.4 }}>Instant request &amp; milestone kickoff</p>
+          </div>
+        </button>
+
+        {/* 2. Chat Support Card (Vibrant Blue Icon) */}
+        <button
+          type="button"
+          onClick={() => setShowDMPanel(v => !v)}
+          className="ks-qa-card ks-qa-chat"
+          style={{
+            background: '#FFFFFF',
+            border: '1.5px solid #E2E8F0',
+            borderRadius: 18,
+            padding: '20px 18px',
+            textAlign: 'left',
+            cursor: 'pointer',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: 14,
+            boxShadow: '0 4px 16px rgba(23,43,69,0.04)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div className="ks-qa-icon-wrap ks-icon-blue" style={{ width: 44, height: 44, borderRadius: 12, background: '#EFF6FF', border: '1.5px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <circle cx="8" cy="10" r="1" fill="currentColor"/>
+                <circle cx="12" cy="10" r="1" fill="currentColor"/>
+                <circle cx="16" cy="10" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', background: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE', borderRadius: 999, padding: '3px 9px' }}>
+              ● LIVE DM
+            </span>
+          </div>
+          <div>
+            <h4 style={{ fontSize: 15, fontWeight: 800, color: '#172B45', margin: 0, letterSpacing: '-0.2px' }}>Chat Support</h4>
+            <p style={{ fontSize: 11.5, color: '#64748B', margin: '4px 0 0', lineHeight: 1.4 }}>Direct message with specialist desk</p>
+          </div>
+        </button>
+
+        {/* 3. WhatsApp Card (Official WhatsApp Green Icon) */}
+        <a
+          href="https://wa.me/918595025753"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ks-qa-card ks-qa-whatsapp"
+          style={{
+            background: '#FFFFFF',
+            border: '1.5px solid #E2E8F0',
+            borderRadius: 18,
+            padding: '20px 18px',
+            textAlign: 'left',
+            textDecoration: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: 14,
+            boxShadow: '0 4px 16px rgba(23,43,69,0.04)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div className="ks-qa-icon-wrap ks-icon-green" style={{ width: 44, height: 44, borderRadius: 12, background: '#ECFDF5', border: '1.5px solid #A7F3D0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#25D366' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.16C10.57 20.16 9.12 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.05 20.16ZM16.57 14.33C16.32 14.2 15.1 13.6 14.87 13.52C14.64 13.43 14.48 13.39 14.31 13.64C14.15 13.89 13.67 14.45 13.52 14.62C13.38 14.78 13.23 14.81 12.98 14.68C12.73 14.56 11.93 14.29 10.98 13.45C10.24 12.79 9.74 11.97 9.6 11.72C9.45 11.47 9.58 11.34 9.71 11.21C9.82 11.1 9.96 10.92 10.08 10.77C10.21 10.63 10.25 10.52 10.33 10.36C10.41 10.19 10.37 10.05 10.31 9.93C10.25 9.8 9.75 8.58 9.55 8.07C9.35 7.58 9.14 7.64 8.98 7.64C8.83 7.63 8.66 7.63 8.5 7.63C8.33 7.63 8.06 7.69 7.83 7.94C7.61 8.19 6.98 8.77 6.98 9.96C6.98 11.14 7.84 12.28 7.96 12.44C8.08 12.61 9.66 15.02 12.08 16.07C12.66 16.32 13.11 16.47 13.46 16.58C14.04 16.76 14.57 16.74 14.99 16.67C15.46 16.6 16.43 16.08 16.63 15.51C16.84 14.93 16.84 14.45 16.78 14.34C16.72 14.23 16.57 14.16 16.32 14.04L16.57 14.33Z"/>
+              </svg>
+            </div>
+            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', borderRadius: 999, padding: '3px 9px' }}>
+              ● 24/7 ONLINE
+            </span>
+          </div>
+          <div>
+            <h4 style={{ fontSize: 15, fontWeight: 800, color: '#172B45', margin: 0, letterSpacing: '-0.2px' }}>WhatsApp Official</h4>
+            <p style={{ fontSize: 11.5, color: '#64748B', margin: '4px 0 0', lineHeight: 1.4 }}>Instant updates &amp; fast human reply</p>
+          </div>
+        </a>
+
+        {/* 4. Services Card (Teal Icon + Navigates with from=dashboard) */}
+        <Link
+          href="/services?from=dashboard"
+          className="ks-qa-card ks-qa-services"
+          style={{
+            background: '#FFFFFF',
+            border: '1.5px solid #E2E8F0',
+            borderRadius: 18,
+            padding: '20px 18px',
+            textAlign: 'left',
+            textDecoration: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            gap: 14,
+            boxShadow: '0 4px 16px rgba(23,43,69,0.04)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div className="ks-qa-icon-wrap ks-icon-teal" style={{ width: 44, height: 44, borderRadius: 12, background: '#F0FDF9', border: '1.5px solid #99F6E4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#159B83' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <path d="M7 8h10"/>
+                <path d="M7 12h5"/>
+              </svg>
+            </div>
+            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', background: '#F0FDF9', color: '#0F766E', border: '1px solid #99F6E4', borderRadius: 999, padding: '3px 9px' }}>
+              1,210+ SERVICES
+            </span>
+          </div>
+          <div>
+            <h4 style={{ fontSize: 15, fontWeight: 800, color: '#172B45', margin: 0, letterSpacing: '-0.2px' }}>Explore Services</h4>
+            <p style={{ fontSize: 11.5, color: '#64748B', margin: '4px 0 0', lineHeight: 1.4 }}>Browse verified solutions &amp; crafts</p>
+          </div>
+        </Link>
       </div>
 
       {/* RATING MODAL */}
@@ -698,16 +846,173 @@ function DashboardPage() {
       {showDMPanel&&user&&<DirectChatPanel currentUserId={user.id} mode="user" onClose={()=>setShowDMPanel(false)} />}
 
       <style>{`
-        .dash-account-grid { grid-template-columns: repeat(3,1fr); }
-        .dash-stats-grid { grid-template-columns: repeat(4,1fr); }
-        .dash-qa-grid { grid-template-columns: repeat(4,1fr); }
+        /* Smooth Entry Animations */
+        @keyframes ksFadeUp {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes ksPulseLive {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(1.35); }
+        }
+        @keyframes ksOrbFloat {
+          0%, 100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-8px) scale(1.04); }
+        }
+
+        .ks-fade-up {
+          animation: ksFadeUp 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .ks-delay-1 { animation-delay: 60ms; }
+        .ks-delay-2 { animation-delay: 120ms; }
+        .ks-delay-3 { animation-delay: 180ms; }
+
+        .ks-live-pulse-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #10B981;
+          display: inline-block;
+          box-shadow: 0 0 0 2px rgba(16,185,129,0.3);
+          animation: ksPulseLive 1.8s infinite ease-in-out;
+        }
+
+        .ks-orb-gold { animation: ksOrbFloat 7s ease-in-out infinite; }
+        .ks-orb-teal { animation: ksOrbFloat 9s ease-in-out infinite reverse; }
+
+        /* Interactive Card Hover Polish */
+        .ks-dash-card {
+          transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-dash-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(23,43,69,0.08) !important;
+        }
+
+        .ks-btn-pill-teal {
+          transition: all 180ms ease;
+        }
+        .ks-btn-pill-teal:hover {
+          background: #159B83 !important;
+          color: #FFFFFF !important;
+          border-color: #159B83 !important;
+          transform: scale(1.03);
+        }
+
+        .ks-btn-teal {
+          transition: all 180ms ease;
+        }
+        .ks-btn-teal:hover {
+          background: #0F766E !important;
+          box-shadow: 0 6px 16px rgba(21,155,131,0.35) !important;
+          transform: scale(1.02);
+        }
+
+        .ks-btn-navy {
+          transition: all 180ms ease;
+        }
+        .ks-btn-navy:hover {
+          background: #159B83 !important;
+          box-shadow: 0 6px 16px rgba(21,155,131,0.3) !important;
+          transform: scale(1.02);
+        }
+
+        .ks-btn-gold {
+          transition: all 180ms ease;
+        }
+        .ks-btn-gold:hover {
+          background: #D97706 !important;
+          color: #FFFFFF !important;
+          box-shadow: 0 8px 22px rgba(217,119,6,0.4) !important;
+          transform: scale(1.03);
+        }
+
+        .ks-icon-btn {
+          transition: all 180ms ease;
+        }
+        .ks-icon-btn:hover {
+          background: rgba(255,255,255,0.24) !important;
+          transform: scale(1.06);
+        }
+
+        .ks-project-row:hover {
+          background: #F8FAFC !important;
+        }
+
+        /* Quick Action Cards & Color Changing Transitions */
+        .ks-qa-card {
+          transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-qa-icon-wrap {
+          transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 1. New Project Hover */
+        .ks-qa-new:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 14px 32px rgba(21,155,131,0.3) !important;
+          border-color: #F2A900 !important;
+        }
+        .ks-qa-new:hover .ks-qa-icon-wrap {
+          transform: scale(1.1) rotate(6deg);
+          background: rgba(242,169,0,0.35) !important;
+        }
+
+        /* 2. Chat Support Blue Hover */
+        .ks-qa-chat:hover {
+          transform: translateY(-4px);
+          border-color: #2563EB !important;
+          box-shadow: 0 12px 28px -4px rgba(37,99,235,0.22) !important;
+        }
+        .ks-qa-chat:hover .ks-icon-blue {
+          background: #2563EB !important;
+          border-color: #2563EB !important;
+          color: #FFFFFF !important;
+          transform: scale(1.1);
+          box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+        }
+
+        /* 3. WhatsApp Green Hover */
+        .ks-qa-whatsapp:hover {
+          transform: translateY(-4px);
+          border-color: #25D366 !important;
+          box-shadow: 0 12px 28px -4px rgba(37,211,102,0.25) !important;
+        }
+        .ks-qa-whatsapp:hover .ks-icon-green {
+          background: #25D366 !important;
+          border-color: #25D366 !important;
+          color: #FFFFFF !important;
+          transform: scale(1.1);
+          box-shadow: 0 4px 14px rgba(37,211,102,0.4);
+        }
+
+        /* 4. Services Teal Hover */
+        .ks-qa-services:hover {
+          transform: translateY(-4px);
+          border-color: #159B83 !important;
+          box-shadow: 0 12px 28px -4px rgba(21,155,131,0.24) !important;
+        }
+        .ks-qa-services:hover .ks-icon-teal {
+          background: #159B83 !important;
+          border-color: #159B83 !important;
+          color: #FFFFFF !important;
+          transform: scale(1.1);
+          box-shadow: 0 4px 14px rgba(21,155,131,0.35);
+        }
+
+        /* Layout Grid Responsive Breakpoints */
+        .dash-account-grid { grid-template-columns: repeat(3, 1fr); }
+        .dash-stats-grid { grid-template-columns: repeat(4, 1fr); }
+        .dash-qa-grid { grid-template-columns: repeat(4, 1fr); }
         .notif-dropdown { right: 0; }
-        @media (max-width: 960px) {
+
+        @media (max-width: 1040px) {
           .dash-account-grid { grid-template-columns: 1fr; }
+          .dash-qa-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
-          .dash-stats-grid { grid-template-columns: repeat(2,1fr); }
-          .dash-qa-grid { grid-template-columns: repeat(2,1fr); }
+          .dash-stats-grid { grid-template-columns: repeat(2, 1fr); }
+          .dash-qa-grid { grid-template-columns: 1fr; }
           .notif-dropdown { right: auto; left: -10px; max-width: calc(100vw - 32px); }
         }
       `}</style>

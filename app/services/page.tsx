@@ -557,6 +557,22 @@ function ServicesMarketplace() {
         />
 
         <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back to Dashboard Navigation Banner when clicked from Dashboard */}
+          {searchParams.get('from') === 'dashboard' && (
+            <div className="mb-4 sm:mb-6 flex items-center justify-between flex-wrap gap-3 pt-2">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#172B45] bg-white border border-[#CBD5E1] shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:bg-[#159B83] hover:text-white hover:border-[#159B83] hover:shadow-[0_4px_16px_rgba(21,155,131,0.28)] transition-all duration-200 group cursor-pointer"
+              >
+                <span className="text-base font-bold transition-transform duration-200 group-hover:-translate-x-1">←</span>
+                <span>Back to Dashboard</span>
+              </Link>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-teal-200/80 px-3.5 py-1.5 rounded-full">
+                📁 Client Workspace Active
+              </span>
+            </div>
+          )}
+
           {/* Header Banner (Centered like Home Hero) */}
           <div className="mb-8 md:mb-10 text-center max-w-4xl mx-auto pt-4 sm:pt-6">
             <div className="flex flex-wrap items-center justify-center gap-2 mb-4">

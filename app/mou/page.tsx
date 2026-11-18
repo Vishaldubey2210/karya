@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
@@ -87,6 +87,16 @@ export default function MouPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [fromDashboard, setFromDashboard] = useState(false)
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      if (params.get('from') === 'dashboard') {
+        setFromDashboard(true)
+      }
+    }
+  }, [])
 
   const activeTrack = MOU_TRACKS.find((t) => t.key === selectedTrack) || MOU_TRACKS[0]
   const todayLabel = new Date().toLocaleDateString('en-IN', {
@@ -147,6 +157,22 @@ export default function MouPage() {
         />
 
         <div className="relative z-10 max-w-6xl mx-auto">
+          {/* Back to Dashboard Navigation Banner when opened from Dashboard */}
+          {fromDashboard && (
+            <div className="mb-5 flex items-center justify-between flex-wrap gap-3">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#172B45] bg-white border border-[#CBD5E1] shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:bg-[#159B83] hover:text-white hover:border-[#159B83] hover:shadow-[0_4px_16px_rgba(21,155,131,0.28)] transition-all duration-200 group cursor-pointer"
+              >
+                <span className="text-base font-bold transition-transform duration-200 group-hover:-translate-x-1">←</span>
+                <span>Back to Dashboard</span>
+              </Link>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-teal-200/80 px-3.5 py-1.5 rounded-full">
+                📁 Client Workspace Active
+              </span>
+            </div>
+          )}
+
           {/* Hero */}
           <div className="text-center max-w-3xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-4">
