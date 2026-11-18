@@ -381,7 +381,7 @@ function DashboardPage() {
           <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg, #172B45 0%, #159B83 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', boxShadow: '0 2px 8px rgba(21,155,131,0.35)' }}>
             <span className="ks-back-arrow" style={{ fontSize: 15, fontWeight: 900, transition: 'transform 200ms ease' }}>←</span>
           </div>
-          <span style={{ color: '#172B45', letterSpacing: '-0.2px' }}>Back to Create Account</span>
+          <span className="ks-back-text" style={{ color: '#172B45', letterSpacing: '-0.2px', transition: 'color 220ms ease' }}>Back to Create Account</span>
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1071,6 +1071,9 @@ function DashboardPage() {
         .ks-back-to-signup-btn:hover {
           transform: translateY(-3px) scale(1.015);
           box-shadow: 0 14px 32px rgba(21, 155, 131, 0.32), 0 4px 16px rgba(242, 169, 0, 0.28) !important;
+        }
+        .ks-back-to-signup-btn:hover .ks-back-text {
+          color: #159B83 !important;
         }
         .ks-back-to-signup-btn:hover .ks-back-arrow {
           transform: translateX(-5px);
