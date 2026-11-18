@@ -303,13 +303,20 @@ function SignupContent() {
               {/* Form Header */}
               <div className="mb-5">
                 <h2
-                  className="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight mb-1.5"
+                  className="ks-account-title group/acctitle text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight mb-1.5 cursor-pointer inline-block select-none"
                   style={{ fontWeight: 800 }}
+                  title="Karya Saarthi • Create Account"
                 >
-                  <span className="text-[#172B45]" style={{ color: '#172B45' }}>Create </span>
-                  <span className="text-[#159B83]" style={{ color: '#159B83' }}>Account</span>
+                  <span className="ks-create-word text-[#172B45] group-hover/acctitle:text-[#159B83] transition-colors duration-300">
+                    Create{' '}
+                  </span>
+                  <span className="ks-account-word relative inline-block text-[#159B83] group-hover/acctitle:text-[#F2A900] hover:!text-[#F2A900] transition-all duration-300 group-hover/acctitle:scale-105 origin-left">
+                    Account
+                    {/* Multi-color gradient underline that expands on cursor hover and retracts on leave */}
+                    <span className="ks-account-underline absolute -bottom-0.5 left-0 w-0 group-hover/acctitle:w-full h-[2.5px] bg-gradient-to-r from-[#159B83] via-[#F2A900] to-[#FF6B35] rounded-full transition-all duration-300 pointer-events-none" />
+                  </span>
                 </h2>
-                <p className="text-xs sm:text-[13px] text-[#64748B]" style={{ color: '#64748B' }}>
+                <p className="text-xs sm:text-[13px] text-[#64748B]">
                   Fill in your details below to start your Karya Saarthi workspace.
                 </p>
               </div>
@@ -527,7 +534,11 @@ function SignupContent() {
               {/* Prominent Full-Width "Already have an account? Sign In" Big Button */}
               <div className="mt-5 pt-5 border-t border-slate-100 text-center">
                 <p className="text-xs font-semibold text-[#64748B] mb-2.5">
-                  Already have an account?
+                  Already have an{' '}
+                  <span className="ks-account-word-inline font-bold text-[#172B45] hover:text-[#159B83] transition-colors duration-200 cursor-pointer">
+                    account
+                  </span>
+                  ?
                 </p>
                 <Link
                   href="/login"
@@ -552,10 +563,17 @@ function SignupContent() {
                 <span>Step 2 of 2 • Email Verification</span>
               </div>
               <h2
-                className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#172B45] mb-2"
-                style={{ color: '#172B45', fontWeight: 800 }}
+                className="ks-otp-title group/otptitle text-2xl sm:text-[28px] font-extrabold tracking-tight mb-2 cursor-pointer inline-block select-none"
+                style={{ fontWeight: 800 }}
+                title="Karya Saarthi • Verify Email"
               >
-                Verify <span className="text-[#159B83]">Email</span>
+                <span className="ks-verify-word text-[#172B45] group-hover/otptitle:text-[#159B83] transition-colors duration-300">
+                  Verify{' '}
+                </span>
+                <span className="ks-email-word relative inline-block text-[#159B83] group-hover/otptitle:text-[#F2A900] hover:!text-[#F2A900] transition-all duration-300 group-hover/otptitle:scale-105 origin-left">
+                  Email
+                  <span className="ks-email-underline absolute -bottom-0.5 left-0 w-0 group-hover/otptitle:w-full h-[2.5px] bg-gradient-to-r from-[#159B83] via-[#F2A900] to-[#FF6B35] rounded-full transition-all duration-300 pointer-events-none" />
+                </span>
               </h2>
               <p className="text-sm text-[#64748B] mb-5 leading-relaxed">
                 {otpDelivery.emailSent && otpDelivery.smsSent ? (
@@ -652,7 +670,8 @@ function SignupContent() {
                     </>
                   ) : (
                     <>
-                      <span>Verify &amp; Create Account</span>
+                      <span>Verify &amp; Create </span>
+                      <span className="transition-colors duration-200 group-hover/verify:text-[#F2A900]">Account</span>
                       <span aria-hidden="true" className="transition-all duration-200 group-hover/verify:translate-x-1 group-hover/verify:text-[#F2A900]">→</span>
                     </>
                   )}
@@ -688,6 +707,50 @@ function SignupContent() {
         </div>
       </div>
       </div>
+      {/* ── Interactive Cursor Hover Color-Change Styles ─────────────────── */}
+      <style>{`
+        .ks-account-title {
+          cursor: pointer;
+          transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-create-word {
+          color: #172B45;
+          transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-account-word {
+          color: #159B83;
+          transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* When cursor moves over "Create Account" (कर्सर ले जाने पर) */
+        .ks-account-title:hover .ks-create-word {
+          color: #159B83 !important;
+        }
+        .ks-account-title:hover .ks-account-word,
+        .ks-account-word:hover {
+          color: #F2A900 !important;
+          text-shadow: 0 0 16px rgba(242, 169, 0, 0.35);
+          transform: translateY(-1px) scale(1.03);
+        }
+        .ks-account-title:hover .ks-account-underline,
+        .ks-account-word:hover .ks-account-underline {
+          width: 100% !important;
+        }
+
+        /* OTP Title Hover */
+        .ks-otp-title:hover .ks-verify-word {
+          color: #159B83 !important;
+        }
+        .ks-otp-title:hover .ks-email-word,
+        .ks-email-word:hover {
+          color: #F2A900 !important;
+          text-shadow: 0 0 16px rgba(242, 169, 0, 0.35);
+          transform: translateY(-1px) scale(1.03);
+        }
+        .ks-otp-title:hover .ks-email-underline,
+        .ks-email-word:hover .ks-email-underline {
+          width: 100% !important;
+        }
+      `}</style>
     </div>
   )
 }
