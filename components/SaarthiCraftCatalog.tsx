@@ -44,6 +44,35 @@ export default function SaarthiCraftCatalog({
   const [cardsPerPage, setCardsPerPage] = useState(9)
 
   const craftTopRef = useRef<HTMLDivElement>(null)
+  const craftPillsRef = useRef<HTMLDivElement>(null)
+  const [canScrollCraftLeft, setCanScrollCraftLeft] = useState(false)
+  const [canScrollCraftRight, setCanScrollCraftRight] = useState(true)
+
+  const checkCraftPillsScroll = () => {
+    const el = craftPillsRef.current
+    if (!el) return
+    setCanScrollCraftLeft(el.scrollLeft > 4)
+    setCanScrollCraftRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4)
+  }
+
+  useEffect(() => {
+    checkCraftPillsScroll()
+    const el = craftPillsRef.current
+    if (!el) return
+    el.addEventListener('scroll', checkCraftPillsScroll, { passive: true })
+    window.addEventListener('resize', checkCraftPillsScroll)
+    return () => {
+      el.removeEventListener('scroll', checkCraftPillsScroll)
+      window.removeEventListener('resize', checkCraftPillsScroll)
+    }
+  }, [])
+
+  const scrollCraftPills = (direction: 'left' | 'right') => {
+    const el = craftPillsRef.current
+    if (!el) return
+    el.scrollBy({ left: direction === 'left' ? -260 : 260, behavior: 'smooth' })
+    setTimeout(checkCraftPillsScroll, 320)
+  }
 
   useEffect(() => {
     setCurrentPage(1)
@@ -380,34 +409,65 @@ export default function SaarthiCraftCatalog({
             </div>
           </div>
 
-          {/* Horizontal Category Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none w-full min-w-0">
-            {CRAFT_CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat.key
-              const count = categoryCounts[cat.key] ?? 0
-              return (
-                <button
-                  key={cat.key}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.key)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
-                    isActive
-                      ? 'bg-[#172B45] border-[#172B45] text-white shadow-xs'
-                      : 'bg-white border-slate-200 text-slate-700 hover:border-[#159B83]/50 hover:text-[#159B83]'
-                  }`}
-                >
-                  <span>{cat.icon}</span>
-                  <span>{cat.shortLabel}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+          {/* Horizontal Category Pills with Left / Right Scroll Arrows */}
+          <div className="flex items-center gap-2 w-full min-w-0">
+            <button
+              type="button"
+              onClick={() => scrollCraftPills('left')}
+              disabled={!canScrollCraftLeft}
+              aria-label="Scroll craft categories left"
+              title="Scroll Left"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+
+            <div
+              ref={craftPillsRef}
+              className="flex-1 flex items-center gap-1.5 overflow-x-auto py-0.5 scrollbar-none min-w-0 scroll-smooth"
+            >
+              {CRAFT_CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.key
+                const count = categoryCounts[cat.key] ?? 0
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.key)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
+                      isActive
+                        ? 'bg-[#172B45] border-[#172B45] text-white shadow-xs'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#159B83]/50 hover:text-[#159B83]'
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              )
-            })}
+                    <span>{cat.icon}</span>
+                    <span>{cat.shortLabel}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollCraftPills('right')}
+              disabled={!canScrollCraftRight}
+              aria-label="Scroll craft categories right"
+              title="Scroll Right"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
           </div>
 
           {/* 3-Column Branded Saarthi Craft Cards */}
