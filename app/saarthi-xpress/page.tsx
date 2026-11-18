@@ -5,6 +5,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import DivisionGuidelinesCard from '@/components/DivisionGuidelinesCard'
+import KaryaSaarthiGuidelinesPanel from '@/components/KaryaSaarthiGuidelinesPanel'
 import {
   XService,
   DEFAULT_EXPRESS_SERVICES,
@@ -613,6 +615,7 @@ export default function SaarthiXpressPage() {
 
   // Filters & Search
   const [catFilter, setCatFilter] = useState('All')
+  const [showGuidelinesTab, setShowGuidelinesTab] = useState(false)
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
@@ -739,6 +742,7 @@ export default function SaarthiXpressPage() {
   }
 
   const handleCategorySelect = (cat: string) => {
+    setShowGuidelinesTab(false)
     if (cat === catFilter) return
     setCatFilter(cat)
     setCurrentPage(1)
@@ -972,10 +976,10 @@ export default function SaarthiXpressPage() {
           <div className="w-full">
             {/* ── Search Input & Category Filters Bar ── */}
             <div className="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-slate-50/90 p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
-              {/* Category Filter Pills (All, Web & App Dev, Design & Branding, Academic, Business & Legal) */}
+              {/* Category Filter Pills (All, Web & App Dev, Design & Branding, Academic, Business & Legal, Official Guidelines) */}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none shrink-0">
                 {CATEGORY_PILLS.map((cat) => {
-                  const isActive = catFilter === cat
+                  const isActive = !showGuidelinesTab && catFilter === cat
                   return (
                     <button
                       key={cat}
@@ -991,6 +995,18 @@ export default function SaarthiXpressPage() {
                     </button>
                   )
                 })}
+                <button
+                  type="button"
+                  onClick={() => setShowGuidelinesTab(true)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer border ${
+                    showGuidelinesTab
+                      ? 'bg-[#172B45] text-[#F2A900] border-[#172B45] shadow-xs'
+                      : 'bg-amber-50 text-[#172B45] hover:bg-amber-100 border-amber-200/90'
+                  }`}
+                >
+                  <span>📋</span>
+                  <span>Official Guidelines</span>
+                </button>
               </div>
 
               {/* Sleek Search Input Bar */}
@@ -1016,6 +1032,20 @@ export default function SaarthiXpressPage() {
                 )}
               </div>
             </div>
+
+            {showGuidelinesTab ? (
+              <div className="pb-6">
+                <KaryaSaarthiGuidelinesPanel compactHeader initialSection="express" />
+              </div>
+            ) : (
+            <>
+            {/* Saarthi Express Official Guidelines Strip */}
+            <DivisionGuidelinesCard
+              division="express"
+              variant="strip"
+              onOpenAllPolicies={() => setShowGuidelinesTab(true)}
+              className="mb-5"
+            />
 
             {/* Status Header: Count & View Full Catalog */}
             <div className="flex items-center justify-between gap-3 mb-5">
@@ -1221,6 +1251,19 @@ export default function SaarthiXpressPage() {
                   </button>
                 </div>
               </div>
+            )}
+
+            {/* Complete Saarthi Express Official Guidelines (Section 3) */}
+            <DivisionGuidelinesCard
+              division="express"
+              variant="full"
+              onOpenAllPolicies={() => {
+                setShowGuidelinesTab(true)
+                gridSectionRef.current?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="mt-10"
+            />
+            </>
             )}
 
             {/* ── Why Choose Saarthi Express? (Symmetrical 3x2 Grid) ── */}

@@ -8,6 +8,7 @@ import Footer from '@/components/Footer'
 import EstimateModal from '@/components/EstimateModal'
 import SaarthiCraftCatalog from '@/components/SaarthiCraftCatalog'
 import KaryaSaarthiGuidelinesPanel from '@/components/KaryaSaarthiGuidelinesPanel'
+import DivisionGuidelinesCard from '@/components/DivisionGuidelinesCard'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ALL_MARKETPLACE_SERVICES, MarketplaceService } from '@/lib/servicesData'
@@ -597,9 +598,20 @@ function ServicesMarketplace() {
               <KaryaSaarthiGuidelinesPanel compactHeader />
             </div>
           ) : activeDivision === 'craft' ? (
-            <SaarthiCraftCatalog onSelectCraftForQuote={openQuoteForService} />
+            <SaarthiCraftCatalog
+              onSelectCraftForQuote={openQuoteForService}
+              onOpenAllPolicies={() => setActiveDivision('guidelines')}
+            />
           ) : (
           <>
+          {/* Saarthi Solution Official Guidelines Banner (Expandable + Always Available) */}
+          <DivisionGuidelinesCard
+            division="solutions"
+            variant="strip"
+            onOpenAllPolicies={() => setActiveDivision('guidelines')}
+            className="mb-5"
+          />
+
           {/* Search and Audience Top Bar */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             {/* Search Input */}
@@ -1017,6 +1029,14 @@ function ServicesMarketplace() {
             )}
             </div>
           </div>
+
+          {/* Complete Saarthi Solutions Official Guidelines (Section 2) */}
+          <DivisionGuidelinesCard
+            division="solutions"
+            variant="full"
+            onOpenAllPolicies={() => setActiveDivision('guidelines')}
+            className="mt-10"
+          />
           </>
           )}
         </div>
