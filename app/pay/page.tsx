@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PaymentButton from '@/components/PaymentButton'
@@ -14,6 +15,7 @@ export default function PayPage() {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [invoiceId, setInvoiceId] = useState('')
+  const [agreedToPolicies, setAgreedToPolicies] = useState(false)
   const [paymentSuccess, setPaymentSuccess] = useState<string | null>(null)
 
   const presetAmounts = [100, 500, 1500, 5000, 10000]
@@ -230,8 +232,60 @@ export default function PayPage() {
               )}
             </div>
 
-            {/* Action Button */}
-            <div>
+            {/* Mandatory Policy Agreement Checkbox & Action Button */}
+            <div className="space-y-3">
+              <label
+                htmlFor="checkout-policy-agree"
+                className={`flex items-start gap-2.5 p-3 rounded-xl border text-xs leading-relaxed cursor-pointer transition-colors ${
+                  agreedToPolicies
+                    ? 'bg-emerald-50/70 border-emerald-300 text-slate-800'
+                    : 'bg-white border-slate-200 hover:border-[#0E9E83]/60 text-slate-700'
+                }`}
+              >
+                <input
+                  id="checkout-policy-agree"
+                  type="checkbox"
+                  checked={agreedToPolicies}
+                  onChange={(e) => setAgreedToPolicies(e.target.checked)}
+                  required
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0E9E83] focus:ring-[#0E9E83] cursor-pointer shrink-0 accent-[#0E9E83]"
+                />
+                <span>
+                  I have read and agree to the{' '}
+                  <Link
+                    href="/terms"
+                    target="_blank"
+                    className="font-bold text-[#0B2545] hover:text-[#0E9E83] underline underline-offset-2"
+                  >
+                    Terms of Service
+                  </Link>
+                  ,{' '}
+                  <Link
+                    href="/refund-policy"
+                    target="_blank"
+                    className="font-bold text-[#0B2545] hover:text-[#0E9E83] underline underline-offset-2"
+                  >
+                    Refund Policy
+                  </Link>
+                  , and{' '}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    className="font-bold text-[#0B2545] hover:text-[#0E9E83] underline underline-offset-2"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .{' '}
+                  <Link
+                    href="/guidelines"
+                    target="_blank"
+                    className="font-semibold text-[#0E9E83] hover:underline"
+                  >
+                    (View Official Guidelines)
+                  </Link>
+                </span>
+              </label>
+
               <PaymentButton
                 amount={amount}
                 label={`Pay Securely ₹${amount.toLocaleString('en-IN')}`}
@@ -240,6 +294,7 @@ export default function PayPage() {
                 customerName={name}
                 customerEmail={email}
                 customerPhone={phone}
+                disabled={!agreedToPolicies}
                 className="w-full !py-3.5 !text-base"
                 style={{
                   backgroundColor: '#0E9E83',
@@ -248,9 +303,11 @@ export default function PayPage() {
                   setPaymentSuccess(pId)
                 }}
               />
-              <p className="text-center text-[10px] text-slate-400 mt-2.5">
-                By proceeding, you agree to Karya Saarthi Terms & Refund Policy.
-              </p>
+              {!agreedToPolicies && (
+                <p className="text-center text-[11px] font-medium text-amber-700">
+                  Please tick the agreement checkbox above to enable secure payment.
+                </p>
+              )}
             </div>
           </div>
         </div>

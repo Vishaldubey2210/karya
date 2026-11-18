@@ -14,6 +14,7 @@ interface PaymentButtonProps {
   customerPhone?: string
   className?: string
   style?: React.CSSProperties
+  disabled?: boolean
   onSuccess?: (paymentId: string) => void
   onFailure?: (error: string) => void
 }
@@ -29,6 +30,7 @@ export default function PaymentButton({
   customerPhone,
   className,
   style,
+  disabled = false,
   onSuccess,
   onFailure,
 }: PaymentButtonProps) {
@@ -72,7 +74,7 @@ export default function PaymentButton({
       <button
         type="button"
         onClick={handlePay}
-        disabled={loading || amount <= 0}
+        disabled={loading || amount <= 0 || disabled}
         className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-white text-xs sm:text-sm cursor-pointer shadow-md hover:shadow-lg hover:brightness-105 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed ${className || ''}`}
         style={
           style || {

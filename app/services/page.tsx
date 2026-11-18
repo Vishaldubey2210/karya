@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import EstimateModal from '@/components/EstimateModal'
 import SaarthiCraftCatalog from '@/components/SaarthiCraftCatalog'
+import KaryaSaarthiGuidelinesPanel from '@/components/KaryaSaarthiGuidelinesPanel'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ALL_MARKETPLACE_SERVICES, MarketplaceService } from '@/lib/servicesData'
@@ -81,9 +82,12 @@ function ServicesMarketplace() {
   const { formatPrice, currencyCode, currencySymbol } = useCurrency()
   const searchParams = useSearchParams()
 
-  const [activeDivision, setActiveDivision] = useState<'solution' | 'craft'>(() =>
-    searchParams.get('tab') === 'craft' ? 'craft' : 'solution'
-  )
+  const [activeDivision, setActiveDivision] = useState<'solution' | 'craft' | 'guidelines'>(() => {
+    const t = searchParams.get('tab')
+    if (t === 'craft') return 'craft'
+    if (t === 'guidelines') return 'guidelines'
+    return 'solution'
+  })
   const [dbServices, setDbServices] = useState<MarketplaceService[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [activeAudience, setActiveAudience] = useState<string>('all')
@@ -575,10 +579,36 @@ function ServicesMarketplace() {
                   {ALL_SAARTHI_CRAFT_ITEMS.length}
                 </span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveDivision('guidelines')}
+                className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
+                  activeDivision === 'guidelines'
+                    ? 'bg-[#F2A900] text-[#172B45] shadow-md shadow-[#F2A900]/25 ring-1 ring-[#172B45]/20'
+                    : 'bg-transparent text-[#172B45] hover:bg-amber-50/80 hover:text-[#172B45]'
+                }`}
+              >
+                <span>📋</span>
+                <span>Official Guidelines</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                    activeDivision === 'guidelines'
+                      ? 'bg-[#172B45] text-white'
+                      : 'bg-amber-50 text-amber-800 border border-amber-200/80'
+                  }`}
+                >
+                  7
+                </span>
+              </button>
             </div>
           </div>
 
-          {activeDivision === 'craft' ? (
+          {activeDivision === 'guidelines' ? (
+            <div className="pb-6">
+              <KaryaSaarthiGuidelinesPanel compactHeader />
+            </div>
+          ) : activeDivision === 'craft' ? (
             <SaarthiCraftCatalog onSelectCraftForQuote={openQuoteForService} />
           ) : (
           <>
