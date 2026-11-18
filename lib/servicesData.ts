@@ -1808,8 +1808,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Production deployment script",
       "Post-delivery guided walkthrough"
     ],
-    "featuredImage": "/images/services/explainable-ai.svg",
-    "imageUrl": "/images/services/explainable-ai.svg"
+    "featuredImage": "/images/services/explainable-ai-xai-projects.jpg",
+    "imageUrl": "/images/services/explainable-ai-xai-projects.jpg"
   },
   {
     "id": "ks-responsible-ai-ethics-frameworks",
