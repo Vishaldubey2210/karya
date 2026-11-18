@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
+import { isLocalDevStoreEnabled, devFindUserByEmail, devCreateUser } from '@/lib/dev-local-store'
 import { safeJson, sanitizeEmail, sanitizeName, sanitizePhone, validatePassword, truncate } from '@/lib/security/sanitize'
 
 export async function POST(request: Request) {
@@ -43,6 +44,67 @@ export async function POST(request: Request) {
 
     const user_type = truncate(body.user_type, 50) || null
     const email_verified = body.email_verified === true
+
+    // Local development preview fallback when .env.local does not have real DB credentials
+    if (isLocalDevStoreEnabled()) {
+      if (devFindUserByEmail(email)) {
+        return NextResponse.json({ error: 'Email is already registered' }, { status: 409 })
+      }
+      const hashedPassword = await bcrypt.hash(password, 10)
+      const role = isSafeRole && requestedRole === 'vendor' ? 'vendor' : 'customer'
+      const isApproved = role !== 'vendor'
+      const devUser = devCreateUser({
+        fullname,
+        email,
+        phone,
+        password: hashedPassword,
+        role,
+        user_type,
+        is_approved: isApproved,
+      })
+
+      const clientNumber = `KS-CLI-${String(devUser.id).padStart(5, '0')}`
+      if (role === 'customer') {
+        const tokenPayload = {
+          userId: devUser.id,
+          email: devUser.email,
+          role: devUser.role,
+          department: null,
+          pillarRole: null,
+          isApproved: true,
+        }
+        const accessToken = await signAccessToken(tokenPayload)
+        const refreshToken = await signRefreshToken(tokenPayload)
+        const cookieStore = await cookies()
+        cookieStore.set('access_token', accessToken, {
+          httpOnly: true,
+          secure: false,
+          sameSite: 'lax',
+          maxAge: 60 * 60,
+          path: '/',
+        })
+        cookieStore.set('refresh_token', refreshToken, {
+          httpOnly: true,
+          secure: false,
+          sameSite: 'lax',
+          maxAge: 7 * 24 * 60 * 60,
+          path: '/',
+        })
+      }
+
+      return NextResponse.json({
+        message: 'Account created! Opening your dashboard with ₹500 Welcome Wallet Bonus.',
+        autoLoggedIn: role === 'customer',
+        user: {
+          id: devUser.id,
+          fullname: devUser.fullname,
+          email: devUser.email,
+          role: devUser.role,
+          client_number: clientNumber,
+          wallet_balance: 500,
+        },
+      }, { status: 201 })
+    }
 
     const supabase = await createClient()
 

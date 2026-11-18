@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { sendEmail, otpEmail } from '@/lib/email'
+import { isLocalDevStoreEnabled, devFindUserByEmail, devSaveOtp } from '@/lib/dev-local-store'
 import crypto from 'crypto'
 import bcrypt from 'bcryptjs'
 
@@ -17,6 +18,22 @@ export async function POST(request: Request) {
     }
 
     const normalizedEmail = email.trim().toLowerCase()
+
+    // Local development preview fallback when .env.local does not have real Supabase/SMTP configured
+    if (isLocalDevStoreEnabled()) {
+      const existingDev = devFindUserByEmail(normalizedEmail)
+      if (existingDev) {
+        return NextResponse.json({ error: 'This email is already registered. Please login instead.' }, { status: 409 })
+      }
+      const otp = generateOTP()
+      const otpHash = await bcrypt.hash(otp, 10)
+      devSaveOtp(normalizedEmail, otpHash, 'signup_verification')
+      return NextResponse.json({
+        message: 'Verification OTP generated (Local Preview Mode).',
+        devOtp: otp,
+      })
+    }
+
     const supabase = await createClient()
 
     // Check if email already registered
@@ -24,7 +41,7 @@ export async function POST(request: Request) {
       .from('users')
       .select('id')
       .eq('email', normalizedEmail)
-      .single()
+      .maybeSingle()
 
     if (existing) {
       return NextResponse.json({ error: 'This email is already registered. Please login instead.' }, { status: 409 })

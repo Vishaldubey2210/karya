@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { isLocalDevStoreEnabled, devGetLatestOtp, devMarkOtpUsed } from '@/lib/dev-local-store'
 import bcrypt from 'bcryptjs'
 import { SignJWT } from 'jose'
 
@@ -18,6 +19,24 @@ export async function POST(request: Request) {
     }
 
     const normalizedEmail = email.trim().toLowerCase()
+
+    if (isLocalDevStoreEnabled()) {
+      const devOtpRecord = devGetLatestOtp(normalizedEmail, purpose)
+      if (!devOtpRecord) {
+        return NextResponse.json({ error: 'No valid OTP found. Please request a new one.' }, { status: 400 })
+      }
+      if (new Date(devOtpRecord.expires_at) < new Date()) {
+        devMarkOtpUsed(normalizedEmail, purpose)
+        return NextResponse.json({ error: 'OTP has expired. Please request a new one.' }, { status: 400 })
+      }
+      const isValid = await bcrypt.compare(otp.toString(), devOtpRecord.otp_hash)
+      if (!isValid) {
+        return NextResponse.json({ error: 'Invalid OTP. Please check the code and try again.' }, { status: 400 })
+      }
+      devMarkOtpUsed(normalizedEmail, purpose)
+      return NextResponse.json({ verified: true })
+    }
+
     const supabase = await createClient()
 
     // Find the latest unused OTP for this email+purpose
