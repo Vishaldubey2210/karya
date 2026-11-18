@@ -5,12 +5,13 @@ import { useCurrency } from '@/context/CurrencyContext'
 import {
   ALL_SAARTHI_CRAFT_ITEMS,
   CRAFT_CATEGORIES,
-  SAARTHI_CRAFT_TERMS,
   type CraftCategoryKey,
 } from '@/lib/saarthiCraftData'
+import DivisionGuidelinesCard from '@/components/DivisionGuidelinesCard'
 
 interface SaarthiCraftCatalogProps {
   onSelectCraftForQuote: (serviceTitle: string) => void
+  onOpenAllPolicies?: () => void
 }
 
 const CRAFT_SORT_OPTIONS = [
@@ -30,6 +31,7 @@ const CRAFT_BUDGET_OPTIONS = [
 
 export default function SaarthiCraftCatalog({
   onSelectCraftForQuote,
+  onOpenAllPolicies,
 }: SaarthiCraftCatalogProps) {
   const { formatPrice, currencyCode } = useCurrency()
 
@@ -258,6 +260,14 @@ export default function SaarthiCraftCatalog({
 
   return (
     <div ref={craftTopRef} className="scroll-mt-32">
+      {/* Saarthi Craft Official Guidelines Banner */}
+      <DivisionGuidelinesCard
+        division="craft"
+        variant="strip"
+        onOpenAllPolicies={onOpenAllPolicies}
+        className="mb-5"
+      />
+
       {/* Search Bar & Mobile Filter Trigger */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-sm mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
@@ -577,31 +587,13 @@ export default function SaarthiCraftCatalog({
             </div>
           )}
 
-          {/* Transparent Pricing & Delivery Terms for Saarthi Craft */}
-          <div className="mt-8 rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
-            <div className="flex items-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[10.5px] font-bold uppercase tracking-wider">
-                Saarthi Craft Guidelines
-              </span>
-              <h4 className="text-sm font-extrabold text-[#172B45]">
-                Pricing, Materials &amp; Safe Delivery Terms
-              </h4>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {SAARTHI_CRAFT_TERMS.map((term, i) => (
-                <div
-                  key={term.title}
-                  className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/75"
-                >
-                  <p className="text-xs font-bold text-[#172B45] mb-1">
-                    {i + 1}. {term.title}
-                  </p>
-                  <p className="text-[11.5px] text-slate-600 leading-relaxed">{term.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Complete Saarthi Craft Official Guidelines (Section 4) */}
+          <DivisionGuidelinesCard
+            division="craft"
+            variant="full"
+            onOpenAllPolicies={onOpenAllPolicies}
+            className="mt-8"
+          />
         </div>
       </div>
     </div>
