@@ -34,65 +34,67 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
   const initials = user?.fullname?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'U'
 
   return (
-    <aside className="dash-sidebar" style={{ width: 232, height: '100vh', background: '#111111', display: 'flex', flexDirection: 'column', position: 'fixed', top: 0, left: 0, borderRight: '1px solid rgba(255,255,255,0.07)', zIndex: 30, overflow: 'hidden' }}>
-      {/* Gradient accent strip */}
-      <div style={{ position: 'absolute', top: 0, left: 0, width: 2, height: '100%', background: 'linear-gradient(180deg, #6a4cf5 0%, #d44df0 60%, transparent 100%)' }} />
+    <aside className="dash-sidebar" style={{ width: 232, height: '100vh', background: '#FFFFFF', display: 'flex', flexDirection: 'column', position: 'fixed', top: 0, left: 0, borderRight: '1px solid #E2E8F0', zIndex: 30, overflow: 'hidden', boxShadow: '2px 0 16px rgba(23,43,69,0.04)' }}>
+      {/* Official Karya Saarthi Brand Gradient Strip */}
+      <div style={{ position: 'absolute', top: 0, left: 0, width: 3, height: '100%', background: 'linear-gradient(180deg, #172B45 0%, #159B83 55%, #F2A900 100%)' }} />
 
       {/* Logo */}
-      <div style={{ padding: '22px 20px 18px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Image src="/images/karyasaarthi.png" alt="Logo" width={26} height={26} style={{ borderRadius: 8 }} />
+      <div style={{ padding: '22px 20px 18px 20px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ width: 34, height: 34, borderRadius: 10, border: '1px solid #E2E8F0', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 3, boxShadow: '0 1px 3px rgba(23,43,69,0.06)' }}>
+          <Image src="/images/karyasaarthi.png" alt="Logo" width={26} height={26} style={{ objectFit: 'contain' }} />
+        </div>
         <div>
-          <p style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: '-0.3px', lineHeight: 1.2 }}>Karya Saarthi</p>
-          <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Dashboard</p>
+          <p style={{ fontSize: 14, fontWeight: 800, color: '#172B45', letterSpacing: '-0.3px', lineHeight: 1.2 }}>Karya Saarthi</p>
+          <p style={{ fontSize: 10, color: '#159B83', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase' }}>Client Workspace</p>
         </div>
       </div>
 
       {/* Nav */}
-      <nav style={{ flex: 1, padding: '10px 10px' }}>
+      <nav style={{ flex: 1, padding: '14px 12px' }}>
         {NAV.map(item => {
           const active = pathname === item.href
           return (
             <Link key={item.href} href={item.href} onClick={onClose} style={{
-              display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px',
-              borderRadius: 9, marginBottom: 2, textDecoration: 'none', fontSize: 13,
-              fontWeight: active ? 600 : 400, letterSpacing: '-0.1px',
-              color: active ? '#fff' : 'rgba(255,255,255,0.4)',
-              background: active ? 'rgba(255,255,255,0.07)' : 'transparent',
-              borderLeft: `2px solid ${active ? '#0099ff' : 'transparent'}`,
-              paddingLeft: 10, transition: 'all 140ms ease',
+              display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
+              borderRadius: 12, marginBottom: 4, textDecoration: 'none', fontSize: 13,
+              fontWeight: active ? 700 : 600, letterSpacing: '-0.1px',
+              color: active ? '#FFFFFF' : '#475569',
+              background: active ? 'linear-gradient(135deg, #172B45 0%, #159B83 100%)' : 'transparent',
+              boxShadow: active ? '0 4px 12px rgba(21,155,131,0.22)' : 'none',
+              transition: 'all 160ms ease',
             }}>
-              <span style={{ color: active ? '#0099ff' : 'rgba(255,255,255,0.3)', flexShrink: 0, display: 'flex' }}>{item.icon}</span>
+              <span style={{ color: active ? '#F2A900' : '#159B83', flexShrink: 0, display: 'flex' }}>{item.icon}</span>
               {item.label}
             </Link>
           )
         })}
         {onChatSupportClick && (
           <button onClick={onChatSupportClick} style={{
-            width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px',
-            borderRadius: 9, marginBottom: 2, border: 'none', background: 'transparent', cursor: 'pointer',
-            fontSize: 13, color: 'rgba(255,255,255,0.4)', textAlign: 'left',
-            borderLeft: '2px solid transparent', paddingLeft: 10, transition: 'all 140ms ease',
+            width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
+            borderRadius: 12, marginBottom: 4, border: 'none', background: 'transparent', cursor: 'pointer',
+            fontSize: 13, fontWeight: 600, color: '#475569', textAlign: 'left',
+            transition: 'all 160ms ease',
           }}>
-            <span style={{ color: 'rgba(255,255,255,0.3)', flexShrink: 0, display: 'flex' }}><IconChat /></span>
+            <span style={{ color: '#159B83', flexShrink: 0, display: 'flex' }}><IconChat /></span>
             Chat Support
           </button>
         )}
       </nav>
 
       {/* Footer */}
-      <div style={{ padding: '10px 10px 18px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px', borderRadius: 9, textDecoration: 'none', fontSize: 13, color: 'rgba(255,255,255,0.35)', marginBottom: 2 }}>
-          <span style={{ display: 'flex', flexShrink: 0 }}><IconGlobe /></span>View Website
+      <div style={{ padding: '12px 12px 18px', borderTop: '1px solid #F1F5F9', background: '#F8FAFC' }}>
+        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 12px', borderRadius: 10, textDecoration: 'none', fontSize: 12.5, fontWeight: 600, color: '#475569', marginBottom: 2 }}>
+          <span style={{ display: 'flex', flexShrink: 0, color: '#159B83' }}><IconGlobe /></span>View Website
         </Link>
-        <button onClick={handleLogout} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px', borderRadius: 9, border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 13, color: '#f87171', textAlign: 'left' }}>
+        <button onClick={handleLogout} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '8px 12px', borderRadius: 10, border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 12.5, fontWeight: 700, color: '#DC2626', textAlign: 'left' }}>
           <span style={{ display: 'flex', flexShrink: 0 }}><IconLogout /></span>Sign Out
         </button>
         {user && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '10px 12px', borderRadius: 9, marginTop: 6, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-            <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg,#6a4cf5,#d44df0)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{initials}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '10px 12px', borderRadius: 12, marginTop: 8, background: '#FFFFFF', border: '1px solid #E2E8F0', boxShadow: '0 2px 8px rgba(23,43,69,0.04)' }}>
+            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg,#172B45,#159B83)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: '#fff', flexShrink: 0 }}>{initials}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontSize: 12, fontWeight: 600, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.fullname}</p>
-              <p style={{ fontSize: 10, fontFamily: 'monospace', color: '#2dd4bf', fontWeight: 700, letterSpacing: '0.04em' }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: '#172B45', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.fullname}</p>
+              <p style={{ fontSize: 10.5, fontFamily: 'monospace', color: '#159B83', fontWeight: 800, letterSpacing: '0.04em' }}>
                 {user.client_number || (user.id ? `KS-CLI-${String(user.id).padStart(5, '0')}` : user.email)}
               </p>
             </div>

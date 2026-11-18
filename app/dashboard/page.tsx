@@ -338,60 +338,60 @@ function DashboardPage() {
   return (
     <>
       {isWelcome && (
-        <div style={{ background:'linear-gradient(90deg, rgba(21,155,131,0.18), rgba(242,169,0,0.12))', border:'1px solid rgba(21,155,131,0.45)', borderRadius:14, padding:'14px 18px', marginBottom:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap' }}>
-          <p className="text-body-sm" style={{ color:'#ecfdf5', margin:0 }}>
-            🎉 <strong>Welcome to Karya Saarthi!</strong> Your account is live — Client Number <strong style={{ fontFamily:'monospace', color:'#5eead4' }}>{clientNumber}</strong> assigned &amp; <strong style={{ color:'#fcd34d' }}>₹{walletBalance.toLocaleString('en-IN')} Welcome Bonus</strong> added to your Wallet.
+        <div style={{ background:'#ECFDF5', border:'1px solid #6EE7B7', borderRadius:14, padding:'14px 18px', marginBottom:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', boxShadow:'0 2px 10px rgba(21,155,131,0.08)' }}>
+          <p className="text-body-sm" style={{ color:'#064E3B', margin:0 }}>
+            🎉 <strong>Welcome to Karya Saarthi!</strong> Your account is live — Client Number <strong style={{ fontFamily:'monospace', color:'#0E7490', background:'#FFFFFF', padding:'2px 7px', borderRadius:6, border:'1px solid #A7F3D0' }}>{clientNumber}</strong> assigned &amp; <strong style={{ color:'#B45309' }}>₹{walletBalance.toLocaleString('en-IN')} Welcome Bonus</strong> added to your Wallet.
           </p>
         </div>
       )}
 
       {isPending && user?.role === 'pending_admin' && (
-        <div style={{ background:'#1a1200',border:'1px solid #78350f',borderRadius:12,padding:'12px 18px',marginBottom:16 }}>
-          <p className="text-body-sm" style={{ color:'#fde68a' }}>⏳ Admin Access Pending - awaiting Super Admin approval.</p>
+        <div style={{ background:'#FFFBEB',border:'1px solid #FDE68A',borderRadius:12,padding:'12px 18px',marginBottom:16 }}>
+          <p className="text-body-sm" style={{ color:'#92400E', margin:0 }}>⏳ Admin Access Pending - awaiting Super Admin approval.</p>
         </div>
       )}
 
-      {/* HERO */}
-      <div style={{ background:'linear-gradient(135deg,#3d2a9e 0%,#6a4cf5 60%,#7c3aed 100%)',borderRadius:20,padding:'28px 28px',marginBottom:20,position:'relative',overflow:'hidden' }}>
-        <div style={{ position:'absolute',top:-60,right:-60,width:220,height:220,borderRadius:'50%',background:'rgba(255,255,255,0.04)' }} />
-        <div style={{ position:'absolute',bottom:-40,left:40,width:120,height:120,borderRadius:'50%',background:'rgba(255,255,255,0.03)' }} />
+      {/* HERO (Official Karya Saarthi Navy-to-Teal Brand Gradient) */}
+      <div style={{ background:'linear-gradient(135deg,#172B45 0%,#1C3B61 58%,#159B83 100%)',borderRadius:22,padding:'28px 28px',marginBottom:20,position:'relative',overflow:'hidden',boxShadow:'0 12px 30px rgba(23,43,69,0.16)' }}>
+        <div style={{ position:'absolute',top:-60,right:-60,width:220,height:220,borderRadius:'50%',background:'rgba(242,169,0,0.14)' }} />
+        <div style={{ position:'absolute',bottom:-40,left:40,width:140,height:140,borderRadius:'50%',background:'rgba(255,255,255,0.05)' }} />
         <div style={{ position:'relative',display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
           <div>
-            <p style={{ fontSize:11,color:'rgba(255,255,255,0.5)',marginBottom:6,letterSpacing:'0.08em',textTransform:'uppercase' }}>Dashboard</p>
-            <h1 style={{ fontSize:26,fontWeight:700,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
-            <p style={{ fontSize:13,color:'rgba(255,255,255,0.55)' }}>Here's your project overview</p>
+            <p style={{ fontSize:11,color:'#5EEAD4',fontWeight:700,marginBottom:6,letterSpacing:'0.1em',textTransform:'uppercase' }}>Karya Saarthi • Client Dashboard</p>
+            <h1 style={{ fontSize:28,fontWeight:800,color:'#fff',letterSpacing:'-0.5px',fontFamily:'var(--font-sora,var(--font-display))',marginBottom:4 }}>{user?.fullname||'User'}</h1>
+            <p style={{ fontSize:13,color:'rgba(255,255,255,0.75)' }}>Manage your projects, track milestones live, and access your wallet &amp; official MOUs.</p>
           </div>
-          <div style={{ display:'flex',alignItems:'center',gap:8 }}>
+          <div style={{ display:'flex',alignItems:'center',gap:10 }}>
             <div style={{ position:'relative' }}>
-              <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} style={{ width:38,height:38,borderRadius:'50%',border:'none',background:'rgba(255,255,255,0.12)',cursor:'pointer',fontSize:16,position:'relative' }}>
-                🔔{unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:14,height:14,borderRadius:'50%',background:'#ef4444',color:'#fff',fontSize:9,display:'flex',alignItems:'center',justifyContent:'center' }}>{unreadCount}</span>}
+              <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} style={{ width:40,height:40,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.2)',background:'rgba(255,255,255,0.12)',cursor:'pointer',fontSize:16,position:'relative',color:'#fff' }}>
+                🔔{unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:16,height:16,borderRadius:'50%',background:'#F2A900',color:'#172B45',fontSize:10,fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center' }}>{unreadCount}</span>}
               </button>
               {showNotifs&&(
-                <div className="notif-dropdown" style={{ position:'absolute',top:46,width:300,background:'#1c1c1c',border:'1px solid rgba(255,255,255,0.1)',borderRadius:16,zIndex:60,overflow:'hidden' }}>
-                  <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'12px 16px',borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
-                    <span className="text-body-sm" style={{ fontWeight:600,color:'#fff' }}>Notifications</span>
-                    {unreadCount>0&&<button onClick={markAllRead} style={{ background:'none',border:'none',cursor:'pointer',fontSize:12,color:'var(--color-accent-blue)' }}>Mark all read</button>}
+                <div className="notif-dropdown" style={{ position:'absolute',top:46,width:300,background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,zIndex:60,overflow:'hidden',boxShadow:'0 14px 36px rgba(23,43,69,0.16)' }}>
+                  <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'12px 16px',borderBottom:'1px solid #F1F5F9' }}>
+                    <span className="text-body-sm" style={{ fontWeight:700,color:'#172B45' }}>Notifications</span>
+                    {unreadCount>0&&<button onClick={markAllRead} style={{ background:'none',border:'none',cursor:'pointer',fontSize:12,color:'#159B83',fontWeight:700 }}>Mark all read</button>}
                   </div>
                   <div style={{ maxHeight:240,overflowY:'auto' }}>
-                    {notifications.length===0?<p className="text-caption" style={{ color:'var(--color-ink-muted)',textAlign:'center',padding:16 }}>No notifications</p>:
+                    {notifications.length===0?<p className="text-caption" style={{ color:'#64748B',textAlign:'center',padding:16 }}>No notifications</p>:
                       notifications.slice(0,10).map(n=>(
-                        <div key={n.id} style={{ padding:'10px 16px',borderBottom:'1px solid rgba(255,255,255,0.04)',background:!n.is_read?'rgba(255,255,255,0.02)':'transparent' }}>
-                          <p className="text-body-sm" style={{ fontWeight:600,color:'#fff',marginBottom:2 }}>{n.title}</p>
-                          <p className="text-micro" style={{ color:'var(--color-ink-muted)' }}>{n.message}</p>
+                        <div key={n.id} style={{ padding:'10px 16px',borderBottom:'1px solid #F1F5F9',background:!n.is_read?'#F0FDF9':'transparent' }}>
+                          <p className="text-body-sm" style={{ fontWeight:700,color:'#172B45',marginBottom:2 }}>{n.title}</p>
+                          <p className="text-micro" style={{ color:'#64748B' }}>{n.message}</p>
                         </div>
                       ))}
                   </div>
                 </div>
               )}
             </div>
-            <button onClick={()=>setShowNewProject(!showNewProject)} style={{ background:'#fff',color:'#000',border:'none',borderRadius:100,padding:'10px 18px',fontSize:13,fontWeight:600,cursor:'pointer',letterSpacing:'-0.1px',whiteSpace:'nowrap' }}>+ New Project</button>
+            <button onClick={()=>setShowNewProject(!showNewProject)} style={{ background:'#F2A900',color:'#172B45',border:'none',borderRadius:100,padding:'10px 20px',fontSize:13,fontWeight:800,cursor:'pointer',letterSpacing:'-0.1px',whiteSpace:'nowrap',boxShadow:'0 4px 14px rgba(242,169,0,0.35)' }}>+ New Project</button>
           </div>
         </div>
-        <div style={{ display:'flex',gap:24,marginTop:24,flexWrap:'wrap' }}>
+        <div style={{ display:'flex',gap:28,marginTop:24,flexWrap:'wrap' }}>
           {[{l:'Total',v:projects.length},{l:'Active',v:activeCount},{l:'Completed',v:completedCount},{l:'Unread',v:unreadCount}].map(s=>(
             <div key={s.l} style={{ display:'flex',alignItems:'baseline',gap:6 }}>
-              <span style={{ fontSize:22,fontWeight:700,color:'#fff',fontFamily:'var(--font-sora,var(--font-display))' }}>{s.v}</span>
-              <span style={{ fontSize:12,color:'rgba(255,255,255,0.45)' }}>{s.l}</span>
+              <span style={{ fontSize:24,fontWeight:800,color:'#fff',fontFamily:'var(--font-sora,var(--font-display))' }}>{s.v}</span>
+              <span style={{ fontSize:12,color:'rgba(255,255,255,0.72)',fontWeight:600 }}>{s.l}</span>
             </div>
           ))}
         </div>
@@ -400,40 +400,40 @@ function DashboardPage() {
       {/* CLIENT NUMBER, WALLET & OFFICIAL MOU STRIP */}
       <div style={{ display:'grid', gap:14, marginBottom:20 }} className="dash-account-grid">
         {/* 1. Client Number & Phone */}
-        <div style={{ background:'#141414', border:'1px solid rgba(45,212,191,0.28)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #172B45', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#5eead4' }}>🪪 Client Number</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#159B83' }}>🪪 Client Number</span>
             <button
               type="button"
               onClick={copyClientNumber}
-              style={{ background:'rgba(45,212,191,0.12)', border:'1px solid rgba(45,212,191,0.35)', color:'#5eead4', borderRadius:999, padding:'3px 10px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
+              style={{ background:'#F0FDF9', border:'1px solid #99F6E4', color:'#0F766E', borderRadius:999, padding:'3px 10px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
             >
               {copiedClientId ? '✓ Copied' : 'Copy ID'}
             </button>
           </div>
           <div>
-            <p style={{ fontSize:20, fontWeight:800, fontFamily:'monospace', color:'#fff', letterSpacing:'0.04em', margin:0 }}>{clientNumber}</p>
-            <p style={{ fontSize:11.5, color:'rgba(255,255,255,0.55)', marginTop:4 }}>
-              Registered Mobile: <strong style={{ color:'rgba(255,255,255,0.85)' }}>{user?.phone || 'On file'}</strong>
+            <p style={{ fontSize:21, fontWeight:800, fontFamily:'monospace', color:'#172B45', letterSpacing:'0.04em', margin:0 }}>{clientNumber}</p>
+            <p style={{ fontSize:12, color:'#64748B', marginTop:4 }}>
+              Registered Mobile: <strong style={{ color:'#172B45' }}>{user?.phone || 'On file'}</strong>
             </p>
           </div>
         </div>
 
         {/* 2. Karya Saarthi Wallet */}
-        <div style={{ background:'linear-gradient(135deg, #13221f 0%, #141414 100%)', border:'1px solid rgba(242,169,0,0.32)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #F2A900', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#fcd34d' }}>💰 Karya Saarthi Wallet</span>
-            <span style={{ fontSize:10, fontWeight:700, background:'rgba(16,185,129,0.16)', color:'#34d399', border:'1px solid rgba(16,185,129,0.35)', borderRadius:999, padding:'2px 8px' }}>ACTIVE CREDIT</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#B45309' }}>💰 Karya Saarthi Wallet</span>
+            <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 8px' }}>ACTIVE CREDIT</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
             <div>
-              <p style={{ fontSize:24, fontWeight:800, color:'#fff', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
-              <p style={{ fontSize:10.5, color:'rgba(255,255,255,0.48)', marginTop:3 }}>Welcome bonus • Usable for project bookings (non-withdrawable)</p>
+              <p style={{ fontSize:26, fontWeight:800, color:'#172B45', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
+              <p style={{ fontSize:11, color:'#64748B', marginTop:3 }}>Welcome bonus • Usable for project bookings (non-withdrawable)</p>
             </div>
             <button
               type="button"
               onClick={() => setShowNewProject(true)}
-              style={{ background:'#f2a900', color:'#0b2545', border:'none', borderRadius:999, padding:'6px 12px', fontSize:11, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap' }}
+              style={{ background:'#159B83', color:'#FFFFFF', border:'none', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 3px 10px rgba(21,155,131,0.25)' }}
             >
               Book Project →
             </button>
@@ -441,18 +441,18 @@ function DashboardPage() {
         </div>
 
         {/* 3. Official MOU & NDA */}
-        <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.1)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+        <div style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3px solid #159B83', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#93c5fd' }}>📜 Official MOU &amp; NDA</span>
-            <span style={{ fontSize:10, fontWeight:700, background:'rgba(59,130,246,0.15)', color:'#93c5fd', borderRadius:999, padding:'2px 8px' }}>VERIFIED</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#172B45' }}>📜 Official MOU &amp; NDA</span>
+            <span style={{ fontSize:10, fontWeight:800, background:'#EFF6FF', color:'#1D4ED8', border:'1px solid #BFDBFE', borderRadius:999, padding:'2px 8px' }}>VERIFIED</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
-            <p style={{ fontSize:11.5, color:'rgba(255,255,255,0.55)', margin:0, lineHeight:1.45, flex:1, minWidth:140 }}>
+            <p style={{ fontSize:12, color:'#64748B', margin:0, lineHeight:1.45, flex:1, minWidth:140 }}>
               Generate, preview, or request an official Karya Saarthi institutional / project MOU.
             </p>
             <Link
               href="/mou"
-              style={{ background:'rgba(255,255,255,0.09)', border:'1px solid rgba(255,255,255,0.18)', color:'#fff', borderRadius:999, padding:'6px 12px', fontSize:11, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap' }}
+              style={{ background:'#172B45', color:'#FFFFFF', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap' }}
             >
               Open MOU →
             </Link>
@@ -462,28 +462,28 @@ function DashboardPage() {
 
       {/* NEW PROJECT FORM */}
       {showNewProject&&(
-        <form onSubmit={createProject} style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.08)',borderRadius:16,padding:'22px 24px',marginBottom:20,display:'flex',flexDirection:'column',gap:12 }}>
-          <h3 className="text-headline" style={{ color:'#fff',marginBottom:4 }}>New Project Request</h3>
-          <select value={form.service_type} onChange={e=>setForm(f=>({...f,service_type:e.target.value}))} required className="ks-input" style={{ background:'#1c1c1c',color:'#fff' }}>
+        <form onSubmit={createProject} style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderTop:'3px solid #159B83',borderRadius:16,padding:'22px 24px',marginBottom:20,display:'flex',flexDirection:'column',gap:12,boxShadow:'0 8px 24px rgba(23,43,69,0.07)' }}>
+          <h3 className="text-headline" style={{ color:'#172B45',marginBottom:4,fontWeight:800 }}>New Project Request</h3>
+          <select value={form.service_type} onChange={e=>setForm(f=>({...f,service_type:e.target.value}))} required style={{ background:'#F8FAFC',color:'#172B45',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 12px',fontSize:13,fontWeight:600 }}>
             <option value="">Select Service Type</option>{SERVICE_TYPES.map(s=><option key={s} value={s}>{s}</option>)}
           </select>
-          <textarea value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} required rows={4} placeholder="Describe your requirements…" className="ks-input" style={{ resize:'vertical' }} />
-          <input type="number" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))} min="0" placeholder="Budget (₹) - optional" className="ks-input" />
+          <textarea value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} required rows={4} placeholder="Describe your requirements…" style={{ background:'#F8FAFC',color:'#172B45',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 12px',fontSize:13,resize:'vertical' }} />
+          <input type="number" value={form.budget} onChange={e=>setForm(f=>({...f,budget:e.target.value}))} min="0" placeholder="Budget (₹) - optional" style={{ background:'#F8FAFC',color:'#172B45',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 12px',fontSize:13 }} />
           <div style={{ display:'flex',gap:8 }}>
-            <button type="submit" disabled={saving} className="btn-primary" style={{ opacity:saving?0.6:1,cursor:'pointer' }}>{saving?'Submitting…':'Submit Request'}</button>
-            <button type="button" onClick={()=>setShowNewProject(false)} className="btn-secondary" style={{ cursor:'pointer' }}>Cancel</button>
+            <button type="submit" disabled={saving} style={{ background:'#159B83',color:'#FFFFFF',border:'none',borderRadius:10,padding:'10px 18px',fontSize:13,fontWeight:700,opacity:saving?0.6:1,cursor:'pointer' }}>{saving?'Submitting…':'Submit Request'}</button>
+            <button type="button" onClick={()=>setShowNewProject(false)} style={{ background:'#F1F5F9',color:'#475569',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 18px',fontSize:13,fontWeight:700,cursor:'pointer' }}>Cancel</button>
           </div>
         </form>
       )}
 
       {/* LIVE TRACKING DASHBOARD (ALWAYS VISIBLE) */}
-      <div id="tracking-dashboard" style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.08)',borderRadius:16,padding:'22px 24px',marginBottom:20 }}>
-        <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16,flexWrap:'wrap',gap:10 }}>
+      <div id="tracking-dashboard" style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,padding:'22px 24px',marginBottom:20,boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:18,flexWrap:'wrap',gap:10 }}>
           <div>
-            <p style={{ fontSize:11,color:'#5eead4',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.08em',fontWeight:700 }}>
+            <p style={{ fontSize:11,color:'#159B83',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.08em',fontWeight:800 }}>
               📡 Live Tracking Dashboard {currentProject ? `• Tracking #KS-TRK-${String(currentProject.id).padStart(4, '0')}` : `• Client ${clientNumber}`}
             </p>
-            <h3 className="text-headline" style={{ color:'#fff' }}>
+            <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>
               {currentProject ? currentProject.service_type : 'Real-Time Project & Milestone Tracker'}
             </h3>
           </div>
@@ -492,7 +492,7 @@ function DashboardPage() {
               <select
                 value={currentProject?.id || ''}
                 onChange={e => setSelectedTrackId(Number(e.target.value))}
-                style={{ background:'#1f1f1f', color:'#fff', border:'1px solid rgba(255,255,255,0.14)', borderRadius:10, padding:'6px 10px', fontSize:12, fontWeight:600, cursor:'pointer' }}
+                style={{ background:'#F8FAFC', color:'#172B45', border:'1px solid #CBD5E1', borderRadius:10, padding:'6px 10px', fontSize:12, fontWeight:700, cursor:'pointer' }}
                 aria-label="Select project to track"
               >
                 {projects.map(p => (
@@ -502,47 +502,47 @@ function DashboardPage() {
                 ))}
               </select>
             )}
-            <span style={{ fontSize:20,fontWeight:700,color:'var(--color-accent-blue)',fontFamily:'var(--font-sora,var(--font-display))' }}>
+            <span style={{ fontSize:22,fontWeight:800,color:'#159B83',fontFamily:'var(--font-sora,var(--font-display))' }}>
               {currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%
             </span>
           </div>
         </div>
 
         {currentProject?.vendor && (
-          <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:18,padding:'10px 14px',background:'rgba(255,255,255,0.04)',borderRadius:10 }}>
-            <div style={{ width:32,height:32,borderRadius:'50%',background:'rgba(0,153,255,0.15)',color:'var(--color-accent-blue)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,flexShrink:0 }}>{currentProject.vendor.fullname.charAt(0)}</div>
+          <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:18,padding:'10px 14px',background:'#F8FAFC',border:'1px solid #E2E8F0',borderRadius:12 }}>
+            <div style={{ width:34,height:34,borderRadius:'50%',background:'#172B45',color:'#FFFFFF',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,flexShrink:0 }}>{currentProject.vendor.fullname.charAt(0)}</div>
             <div style={{ flex:1 }}>
-              <p className="text-body-sm" style={{ color:'#fff',fontWeight:600 }}>{currentProject.vendor.fullname}</p>
-              {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'rgba(255,255,255,0.35)' }}>⭐ {vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
+              <p className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{currentProject.vendor.fullname}</p>
+              {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'#64748B' }}>⭐ {vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
             </div>
-            <button onClick={()=>openChat(currentProject.id)} style={{ background:'rgba(0,153,255,0.1)',border:'1px solid rgba(0,153,255,0.25)',color:'var(--color-accent-blue)',borderRadius:100,padding:'6px 14px',fontSize:12,fontWeight:600,cursor:'pointer' }}>Chat</button>
+            <button onClick={()=>openChat(currentProject.id)} style={{ background:'#F0FDF9',border:'1px solid #99F6E4',color:'#0F766E',borderRadius:100,padding:'6px 14px',fontSize:12,fontWeight:700,cursor:'pointer' }}>Chat</button>
           </div>
         )}
 
-        <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:12 }}>
-          <div style={{ position:'absolute',top:16,left:'4%',right:'4%',height:2,background:'rgba(255,255,255,0.07)' }} />
-          <div style={{ position:'absolute',top:16,left:'4%',height:2,background:'var(--color-accent-blue)',width:`${currentStepIdx >= 0 ? Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92) : 0}%`,transition:'width 600ms ease' }} />
+        <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:14 }}>
+          <div style={{ position:'absolute',top:17,left:'4%',right:'4%',height:2,background:'#E2E8F0' }} />
+          <div style={{ position:'absolute',top:17,left:'4%',height:2,background:'#159B83',width:`${currentStepIdx >= 0 ? Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92) : 0}%`,transition:'width 600ms ease' }} />
           {trackingSteps.map((step,i)=>(
             <div key={step.key} style={{ flex:1,textAlign:'center',position:'relative' }}>
-              <div style={{ width:32,height:32,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'var(--color-accent-blue)':'#1c1c1c',border:`1px solid ${i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.1)'}`,transition:'all 300ms ease' }}>{step.icon}</div>
-              <p style={{ marginTop:6,fontSize:10,fontWeight:600,color:i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.35)' }}>{step.label}</p>
+              <div style={{ width:34,height:34,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'#159B83':'#F8FAFC',border:`2px solid ${i<=currentStepIdx?'#159B83':'#CBD5E1'}`,transition:'all 300ms ease',boxShadow:i<=currentStepIdx?'0 3px 10px rgba(21,155,131,0.28)':'none' }}>{step.icon}</div>
+              <p style={{ marginTop:6,fontSize:10.5,fontWeight:700,color:i<=currentStepIdx?'#172B45':'#94A3B8' }}>{step.label}</p>
             </div>
           ))}
         </div>
 
-        <div style={{ height:4,background:'rgba(255,255,255,0.06)',borderRadius:2,overflow:'hidden' }}>
-          <div style={{ height:'100%',width:`${currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%`,background:'linear-gradient(90deg,#159b83,#0099ff)',borderRadius:2,transition:'width 600ms ease' }} />
+        <div style={{ height:6,background:'#F1F5F9',borderRadius:99,overflow:'hidden' }}>
+          <div style={{ height:'100%',width:`${currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%`,background:'linear-gradient(90deg,#172B45,#159B83,#F2A900)',borderRadius:99,transition:'width 600ms ease' }} />
         </div>
 
         {!currentProject && (
-          <div style={{ marginTop:14, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', padding:'10px 14px', borderRadius:10, background:'rgba(255,255,255,0.03)', border:'1px dashed rgba(255,255,255,0.12)' }}>
-            <p style={{ fontSize:12, color:'rgba(255,255,255,0.6)', margin:0 }}>
+          <div style={{ marginTop:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', padding:'12px 16px', borderRadius:12, background:'#F8FAFC', border:'1px dashed #CBD5E1' }}>
+            <p style={{ fontSize:12.5, color:'#475569', margin:0, fontWeight:500 }}>
               No active orders yet — submit your first project request to track every milestone live here.
             </p>
             <button
               type="button"
               onClick={() => setShowNewProject(true)}
-              style={{ background:'#159b83', color:'#fff', border:'none', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' }}
+              style={{ background:'#159B83', color:'#fff', border:'none', borderRadius:999, padding:'8px 16px', fontSize:12, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 3px 10px rgba(21,155,131,0.22)' }}
             >
               + Start First Project
             </button>
@@ -551,58 +551,58 @@ function DashboardPage() {
       </div>
 
       {/* FILTER TABS */}
-      <div style={{ display:'flex',gap:6,marginBottom:16,overflowX:'auto' }} className="scrollbar-none">
+      <div style={{ display:'flex',gap:8,marginBottom:16,overflowX:'auto' }} className="scrollbar-none">
         {(['all','active','completed','pending'] as const).map(f=>(
-          <button key={f} onClick={()=>setFilter(f)} style={{ padding:'7px 16px',borderRadius:100,border:'none',cursor:'pointer',fontSize:12,fontWeight:600,whiteSpace:'nowrap',background:filter===f?'#fff':'rgba(255,255,255,0.06)',color:filter===f?'#000':'rgba(255,255,255,0.4)',transition:'all 140ms ease' }}>
+          <button key={f} onClick={()=>setFilter(f)} style={{ padding:'8px 16px',borderRadius:100,border:filter===f?'1px solid #172B45':'1px solid #E2E8F0',cursor:'pointer',fontSize:12,fontWeight:700,whiteSpace:'nowrap',background:filter===f?'#172B45':'#FFFFFF',color:filter===f?'#FFFFFF':'#475569',transition:'all 140ms ease',boxShadow:'0 1px 3px rgba(23,43,69,0.04)' }}>
             {f==='all'?`All (${projects.length})`:f==='active'?`Active (${activeCount})`:f==='completed'?`Completed (${completedCount})`:`Pending (${projects.filter(p=>p.status==='pending').length})`}
           </button>
         ))}
       </div>
 
       {/* PROJECTS */}
-      <div style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.07)',borderRadius:16,marginBottom:20,overflow:'hidden' }}>
-        <div style={{ padding:'16px 22px',borderBottom:'1px solid rgba(255,255,255,0.06)',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
-          <h3 className="text-headline" style={{ color:'#fff' }}>My Projects</h3>
-          <span style={{ fontSize:12,color:'rgba(255,255,255,0.25)' }}>{filtered.length} project{filtered.length!==1?'s':''}</span>
+      <div style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+        <div style={{ padding:'16px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
+          <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>My Projects</h3>
+          <span style={{ fontSize:12,color:'#64748B',fontWeight:600 }}>{filtered.length} project{filtered.length!==1?'s':''}</span>
         </div>
         {filtered.length===0?(
-          <div style={{ padding:'48px 24px',textAlign:'center' }}>
+          <div style={{ padding:'44px 24px',textAlign:'center' }}>
             <p style={{ fontSize:32,marginBottom:10 }}>📫</p>
-            <p className="text-body" style={{ color:'var(--color-ink-muted)' }}>No projects found</p>
+            <p className="text-body" style={{ color:'#64748B',fontWeight:600 }}>No projects found</p>
           </div>
         ):filtered.map(p=>{
-          const sc=p.status==='completed'?{bg:'rgba(34,197,94,0.1)',col:'#22c55e'}:p.status==='cancelled'?{bg:'rgba(248,113,113,0.1)',col:'#f87171'}:p.status==='pending'?{bg:'rgba(251,191,36,0.1)',col:'#fbbf24'}:{bg:'rgba(99,102,241,0.1)',col:'#818cf8'}
+          const sc=p.status==='completed'?{bg:'#ECFDF5',col:'#047857'}:p.status==='cancelled'?{bg:'#FEF2F2',col:'#DC2626'}:p.status==='pending'?{bg:'#FFFBEB',col:'#B45309'}:{bg:'#EFF6FF',col:'#1D4ED8'}
           return (
-            <div key={p.id} style={{ padding:'18px 22px',borderBottom:'1px solid rgba(255,255,255,0.04)',transition:'background 140ms ease' }} onMouseEnter={e=>(e.currentTarget.style.background='rgba(255,255,255,0.015)')} onMouseLeave={e=>(e.currentTarget.style.background='transparent')}>
+            <div key={p.id} style={{ padding:'18px 22px',borderBottom:'1px solid #F1F5F9',transition:'background 140ms ease' }} onMouseEnter={e=>(e.currentTarget.style.background='#F8FAFC')} onMouseLeave={e=>(e.currentTarget.style.background='transparent')}>
               <div style={{ display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:8 }}>
                 <div>
-                  <h4 className="text-body-sm" style={{ color:'#fff',fontWeight:600 }}>{p.service_type}</h4>
-                  <p className="text-micro" style={{ color:'rgba(255,255,255,0.25)',marginTop:2 }}>{new Date(p.created_at).toLocaleDateString('en-IN')}</p>
+                  <h4 className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{p.service_type}</h4>
+                  <p className="text-micro" style={{ color:'#64748B',marginTop:2 }}>#KS-TRK-{String(p.id).padStart(4,'0')} • {new Date(p.created_at).toLocaleDateString('en-IN')}</p>
                 </div>
-                <span style={{ fontSize:10,fontWeight:700,padding:'3px 10px',borderRadius:100,background:sc.bg,color:sc.col,textTransform:'capitalize',whiteSpace:'nowrap' }}>{p.status.replace('_',' ')}</span>
+                <span style={{ fontSize:10.5,fontWeight:800,padding:'4px 10px',borderRadius:100,background:sc.bg,color:sc.col,textTransform:'capitalize',whiteSpace:'nowrap' }}>{p.status.replace('_',' ')}</span>
               </div>
-              <p className="text-body-sm" style={{ color:'rgba(255,255,255,0.35)',marginBottom:10,lineHeight:1.5 }}>{p.description}</p>
+              <p className="text-body-sm" style={{ color:'#475569',marginBottom:10,lineHeight:1.5 }}>{p.description}</p>
               {p.vendor&&(
                 <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:10 }}>
-                  <div style={{ width:20,height:20,borderRadius:'50%',background:'rgba(106,76,245,0.25)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:9,fontWeight:700,color:'#a78bfa',flexShrink:0 }}>{p.vendor.fullname.charAt(0)}</div>
-                  <span className="text-micro" style={{ color:'rgba(255,255,255,0.35)' }}>{p.vendor.fullname}</span>
-                  {vendorRatings[p.vendor.id]&&<span className="text-micro" style={{ color:'#fbbf24' }}>⭐ {vendorRatings[p.vendor.id].avg.toFixed(1)}</span>}
+                  <div style={{ width:22,height:22,borderRadius:'50%',background:'#172B45',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,color:'#FFFFFF',flexShrink:0 }}>{p.vendor.fullname.charAt(0)}</div>
+                  <span className="text-micro" style={{ color:'#475569',fontWeight:600 }}>{p.vendor.fullname}</span>
+                  {vendorRatings[p.vendor.id]&&<span className="text-micro" style={{ color:'#D97706',fontWeight:700 }}>⭐ {vendorRatings[p.vendor.id].avg.toFixed(1)}</span>}
                 </div>
               )}
-              <div style={{ height:3,background:'rgba(255,255,255,0.06)',borderRadius:2,overflow:'hidden',marginBottom:12 }}>
-                <div style={{ height:'100%',width:`${p.status === 'completed' ? 100 : (p.progress || 0)}%`,background:'linear-gradient(90deg,#6a4cf5,#0099ff)',borderRadius:2,transition:'width 600ms ease' }} />
+              <div style={{ height:5,background:'#F1F5F9',borderRadius:99,overflow:'hidden',marginBottom:12 }}>
+                <div style={{ height:'100%',width:`${p.status === 'completed' ? 100 : (p.progress || 0)}%`,background:'linear-gradient(90deg,#172B45,#159B83)',borderRadius:99,transition:'width 600ms ease' }} />
               </div>
               <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8 }}>
                 <div style={{ display:'flex',gap:12 }}>
-                  <span className="text-micro" style={{ color:'rgba(255,255,255,0.25)' }}>{p.status === 'completed' ? 100 : (p.progress || 0)}% complete</span>
-                  {p.budget?<span className="text-micro" style={{ color:'rgba(255,255,255,0.25)' }}>₹{p.budget.toLocaleString('en-IN')}</span>:(
-                    <span className="text-micro" style={{ color:'rgba(255,255,255,0.25)',display:'flex',alignItems:'center',gap:4 }}>₹<input type="number" defaultValue={p.budget??''} min="0" placeholder="Set" onBlur={async e=>{const val=e.target.value?Number(e.target.value):null;if(val!==p.budget){await fetch(`/api/projects/${p.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({budget:val})});fetchProjects()}}} onKeyDown={e=>{if(e.key==='Enter')(e.target as HTMLInputElement).blur()}} className="ks-input" style={{ width:70,padding:'2px 6px',display:'inline-block' }} /></span>
+                  <span className="text-micro" style={{ color:'#159B83',fontWeight:700 }}>{p.status === 'completed' ? 100 : (p.progress || 0)}% complete</span>
+                  {p.budget?<span className="text-micro" style={{ color:'#172B45',fontWeight:700 }}>₹{p.budget.toLocaleString('en-IN')}</span>:(
+                    <span className="text-micro" style={{ color:'#64748B',display:'flex',alignItems:'center',gap:4 }}>₹<input type="number" defaultValue={p.budget??''} min="0" placeholder="Set" onBlur={async e=>{const val=e.target.value?Number(e.target.value):null;if(val!==p.budget){await fetch(`/api/projects/${p.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({budget:val})});fetchProjects()}}} onKeyDown={e=>{if(e.key==='Enter')(e.target as HTMLInputElement).blur()}} style={{ width:76,padding:'2px 6px',display:'inline-block',background:'#F8FAFC',border:'1px solid #CBD5E1',borderRadius:6,color:'#172B45' }} /></span>
                   )}
                 </div>
                 <div style={{ display:'flex',gap:6 }}>
-                  {p.status==='completed'&&p.vendor&&!ratedProjects.has(p.id)&&<button onClick={()=>{setRatingProject(p);setRatingValue(0);setReviewText('')}} style={{ background:'rgba(251,191,36,0.1)',border:'1px solid rgba(251,191,36,0.2)',color:'#fbbf24',borderRadius:100,padding:'6px 12px',fontSize:11,fontWeight:600,cursor:'pointer' }}>⭐ Rate</button>}
-                  {p.status==='completed'&&ratedProjects.has(p.id)&&<span className="text-micro" style={{ color:'#22c55e',padding:'6px 10px' }}>✓ Rated</span>}
-                  <button onClick={()=>openChat(p.id)} style={{ background:chatProject===p.id?'rgba(0,153,255,0.12)':'rgba(255,255,255,0.06)',border:`1px solid ${chatProject===p.id?'rgba(0,153,255,0.3)':'rgba(255,255,255,0.08)'}`,color:chatProject===p.id?'var(--color-accent-blue)':'rgba(255,255,255,0.45)',borderRadius:100,padding:'6px 14px',fontSize:11,fontWeight:600,cursor:'pointer',transition:'all 140ms ease' }}>
+                  {p.status==='completed'&&p.vendor&&!ratedProjects.has(p.id)&&<button onClick={()=>{setRatingProject(p);setRatingValue(0);setReviewText('')}} style={{ background:'#FFFBEB',border:'1px solid #FDE68A',color:'#B45309',borderRadius:100,padding:'6px 12px',fontSize:11,fontWeight:700,cursor:'pointer' }}>⭐ Rate</button>}
+                  {p.status==='completed'&&ratedProjects.has(p.id)&&<span className="text-micro" style={{ color:'#047857',padding:'6px 10px',fontWeight:700 }}>✓ Rated</span>}
+                  <button onClick={()=>openChat(p.id)} style={{ background:chatProject===p.id?'#172B45':'#F0FDF9',border:`1px solid ${chatProject===p.id?'#172B45':'#99F6E4'}`,color:chatProject===p.id?'#FFFFFF':'#0F766E',borderRadius:100,padding:'6px 14px',fontSize:11,fontWeight:700,cursor:'pointer',transition:'all 140ms ease' }}>
                     {chatProject===p.id?'▲ Close':'💬 Team Chat'}
                   </button>
                 </div>
@@ -634,23 +634,23 @@ function DashboardPage() {
 
       {/* INVOICES */}
       {invoicesLoaded&&invoices.length>0&&(
-        <div style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.07)',borderRadius:16,marginBottom:20,overflow:'hidden' }}>
-          <div style={{ padding:'16px 22px',borderBottom:'1px solid rgba(255,255,255,0.06)',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
-            <h3 className="text-headline" style={{ color:'#fff' }}>My Invoices</h3>
-            <span style={{ fontSize:12,color:'rgba(255,255,255,0.25)' }}>{invoices.length} invoice{invoices.length!==1?'s':''}</span>
+        <div style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:18,marginBottom:20,overflow:'hidden',boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
+          <div style={{ padding:'16px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
+            <h3 className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>My Invoices</h3>
+            <span style={{ fontSize:12,color:'#64748B',fontWeight:600 }}>{invoices.length} invoice{invoices.length!==1?'s':''}</span>
           </div>
           {invoices.map(inv=>{
-            const is=inv.status==='paid'?{bg:'rgba(34,197,94,0.1)',col:'#22c55e',lbl:'✅ Paid'}:inv.status==='overdue'?{bg:'rgba(248,113,113,0.1)',col:'#f87171',lbl:'⚠️ Overdue'}:{bg:'rgba(251,191,36,0.1)',col:'#fbbf24',lbl:'⏳ Pending'}
+            const is=inv.status==='paid'?{bg:'#ECFDF5',col:'#047857',lbl:'✅ Paid'}:inv.status==='overdue'?{bg:'#FEF2F2',col:'#DC2626',lbl:'⚠️ Overdue'}:{bg:'#FFFBEB',col:'#B45309',lbl:'⏳ Pending'}
             return (
-              <div key={inv.id} style={{ padding:'14px 22px',borderBottom:'1px solid rgba(255,255,255,0.04)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
+              <div key={inv.id} style={{ padding:'14px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-                  <p className="text-body-sm" style={{ color:'#fff',fontWeight:600,fontFamily:'monospace',whiteSpace:'nowrap' }}>{inv.invoice_number}</p>
-                  <p className="text-micro" style={{ color:'rgba(255,255,255,0.3)',marginTop:2 }}>{inv.project?.service_type||'Service'} · {new Date(inv.created_at).toLocaleDateString('en-IN')}</p>
-                  {inv.due_date&&<p className="text-micro" style={{ color:'rgba(255,255,255,0.3)' }}>Due: {new Date(inv.due_date).toLocaleDateString('en-IN')}</p>}
+                  <p className="text-body-sm" style={{ color:'#172B45',fontWeight:700,fontFamily:'monospace',whiteSpace:'nowrap' }}>{inv.invoice_number}</p>
+                  <p className="text-micro" style={{ color:'#64748B',marginTop:2 }}>{inv.project?.service_type||'Service'} · {new Date(inv.created_at).toLocaleDateString('en-IN')}</p>
+                  {inv.due_date&&<p className="text-micro" style={{ color:'#64748B' }}>Due: {new Date(inv.due_date).toLocaleDateString('en-IN')}</p>}
                 </div>
                 <div style={{ display:'flex',alignItems:'center',gap:10 }}>
-                  <span style={{ fontSize:10,fontWeight:700,padding:'3px 8px',borderRadius:100,background:is.bg,color:is.col }}>{is.lbl}</span>
-                  <p className="text-headline" style={{ color:'#fff' }}>₹{inv.total.toLocaleString('en-IN')}</p>
+                  <span style={{ fontSize:10.5,fontWeight:800,padding:'3px 9px',borderRadius:100,background:is.bg,color:is.col }}>{is.lbl}</span>
+                  <p className="text-headline" style={{ color:'#172B45',fontWeight:800 }}>₹{inv.total.toLocaleString('en-IN')}</p>
                   {inv.status!=='paid'&&<PaymentButton amount={inv.total} invoiceId={inv.id} label={`Pay ₹${inv.total.toLocaleString('en-IN')}`} description={`Invoice ${inv.invoice_number}`} onSuccess={()=>fetchInvoices()} />}
                 </div>
               </div>
@@ -659,37 +659,37 @@ function DashboardPage() {
         </div>
       )}
 
-      {/* QUICK ACTIONS */}
+      {/* QUICK ACTIONS (Official Karya Saarthi Brand Palette) */}
       <div style={{ display:'grid',gap:12,marginTop:8 }} className="dash-qa-grid">
         {[
-          { label:'New Project', onClick:()=>setShowNewProject(true), href:undefined, gradient:'linear-gradient(135deg,#6a4cf5,#4a3ab5)' },
+          { label:'New Project', onClick:()=>setShowNewProject(true), href:undefined, gradient:'linear-gradient(135deg,#172B45 0%,#159B83 100%)' },
           { label:'Chat Support', onClick:()=>setShowDMPanel(v=>!v), href:undefined, gradient:undefined },
           { label:'WhatsApp', onClick:undefined, href:'https://wa.me/918595025753', gradient:undefined },
           { label:'Services', onClick:undefined, href:'/services', gradient:undefined },
         ].map(qa=>qa.href?(
-          <a key={qa.label} href={qa.href} target={qa.href.startsWith('http')?'_blank':undefined} rel={qa.href.startsWith('http')?'noopener noreferrer':undefined} style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.07)',borderRadius:16,padding:'20px 16px',textAlign:'center',textDecoration:'none',display:'block',cursor:'pointer',transition:'border-color 140ms ease' }} onMouseEnter={e=>(e.currentTarget.style.borderColor='rgba(255,255,255,0.14)')} onMouseLeave={e=>(e.currentTarget.style.borderColor='rgba(255,255,255,0.07)')}>
+          <a key={qa.label} href={qa.href} target={qa.href.startsWith('http')?'_blank':undefined} rel={qa.href.startsWith('http')?'noopener noreferrer':undefined} style={{ background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,padding:'20px 16px',textAlign:'center',textDecoration:'none',display:'block',cursor:'pointer',transition:'all 140ms ease',boxShadow:'0 3px 12px rgba(23,43,69,0.04)' }} onMouseEnter={e=>(e.currentTarget.style.borderColor='#159B83')} onMouseLeave={e=>(e.currentTarget.style.borderColor='#E2E8F0')}>
             <p style={{ fontSize:26,marginBottom:8 }}>{qa.label==='WhatsApp'?'💬':'🛠️'}</p>
-            <p className="text-body-sm" style={{ color:'rgba(255,255,255,0.5)',fontWeight:600 }}>{qa.label}</p>
+            <p className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{qa.label}</p>
           </a>
         ):(
-          <button key={qa.label} onClick={qa.onClick!} style={{ background:qa.gradient||'#141414',border:`1px solid ${qa.gradient?'transparent':'rgba(255,255,255,0.07)'}`,borderRadius:16,padding:'20px 16px',textAlign:'center',cursor:'pointer',width:'100%',transition:'opacity 140ms ease' }} onMouseEnter={e=>(e.currentTarget.style.opacity='0.85')} onMouseLeave={e=>(e.currentTarget.style.opacity='1')}>
+          <button key={qa.label} onClick={qa.onClick!} style={{ background:qa.gradient||'#FFFFFF',border:`1px solid ${qa.gradient?'transparent':'#E2E8F0'}`,borderRadius:16,padding:'20px 16px',textAlign:'center',cursor:'pointer',width:'100%',transition:'all 140ms ease',boxShadow:qa.gradient?'0 8px 20px rgba(21,155,131,0.25)':'0 3px 12px rgba(23,43,69,0.04)' }} onMouseEnter={e=>(e.currentTarget.style.opacity='0.92')} onMouseLeave={e=>(e.currentTarget.style.opacity='1')}>
             <p style={{ fontSize:26,marginBottom:8 }}>{qa.label==='New Project'?'📝':'🎧'}</p>
-            <p className="text-body-sm" style={{ color:qa.gradient?'#fff':'rgba(255,255,255,0.5)',fontWeight:600 }}>{qa.label}</p>
+            <p className="text-body-sm" style={{ color:qa.gradient?'#FFFFFF':'#172B45',fontWeight:700 }}>{qa.label}</p>
           </button>
         ))}
       </div>
 
       {/* RATING MODAL */}
       {ratingProject&&(
-        <div style={{ position:'fixed',inset:0,zIndex:50,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',padding:16 }} onClick={()=>setRatingProject(null)}>
-          <div onClick={e=>e.stopPropagation()} style={{ width:'100%',maxWidth:400,background:'#141414',border:'1px solid rgba(255,255,255,0.1)',borderRadius:20,padding:28 }}>
-            <h3 className="text-headline" style={{ color:'#fff',marginBottom:4 }}>Rate Your Vendor</h3>
-            <p className="text-body-sm" style={{ color:'rgba(255,255,255,0.4)',marginBottom:20 }}>{ratingProject.service_type} - {ratingProject.vendor?.fullname}</p>
+        <div style={{ position:'fixed',inset:0,zIndex:50,background:'rgba(23,43,69,0.65)',display:'flex',alignItems:'center',justifyContent:'center',padding:16 }} onClick={()=>setRatingProject(null)}>
+          <div onClick={e=>e.stopPropagation()} style={{ width:'100%',maxWidth:400,background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:20,padding:28,boxShadow:'0 20px 50px rgba(23,43,69,0.22)' }}>
+            <h3 className="text-headline" style={{ color:'#172B45',marginBottom:4,fontWeight:800 }}>Rate Your Specialist</h3>
+            <p className="text-body-sm" style={{ color:'#64748B',marginBottom:20 }}>{ratingProject.service_type} - {ratingProject.vendor?.fullname}</p>
             <div style={{ display:'flex',justifyContent:'center',marginBottom:16 }}><StarRating value={ratingValue} onChange={setRatingValue} /></div>
-            <textarea value={reviewText} onChange={e=>setReviewText(e.target.value)} rows={3} placeholder="Share your experience (optional)…" className="ks-input" style={{ resize:'vertical',marginBottom:16 }} />
+            <textarea value={reviewText} onChange={e=>setReviewText(e.target.value)} rows={3} placeholder="Share your experience (optional)…" style={{ width:'100%',background:'#F8FAFC',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 12px',color:'#172B45',resize:'vertical',marginBottom:16 }} />
             <div style={{ display:'flex',gap:8 }}>
-              <button onClick={submitRating} disabled={!ratingValue||ratingSubmitting} className="btn-primary" style={{ flex:1,justifyContent:'center',cursor:'pointer',opacity:(!ratingValue||ratingSubmitting)?0.5:1 }}>{ratingSubmitting?'Submitting…':'Submit Rating'}</button>
-              <button onClick={()=>setRatingProject(null)} className="btn-secondary" style={{ cursor:'pointer' }}>Cancel</button>
+              <button onClick={submitRating} disabled={!ratingValue||ratingSubmitting} style={{ flex:1,background:'#159B83',color:'#fff',border:'none',borderRadius:10,padding:'10px 14px',fontWeight:700,cursor:'pointer',opacity:(!ratingValue||ratingSubmitting)?0.5:1 }}>{ratingSubmitting?'Submitting…':'Submit Rating'}</button>
+              <button onClick={()=>setRatingProject(null)} style={{ background:'#F1F5F9',color:'#475569',border:'1px solid #CBD5E1',borderRadius:10,padding:'10px 14px',fontWeight:700,cursor:'pointer' }}>Cancel</button>
             </div>
           </div>
         </div>

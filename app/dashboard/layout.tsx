@@ -32,15 +32,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [router])
 
   if (loading || !user) return (
-    <div style={{ minHeight: '100vh', background: '#090909', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-      {[0,1,2].map(i => <div key={i} className="skeleton" style={{ width: 8, height: 8, borderRadius: '50%', animationDelay: `${i*200}ms` }} />)}
+    <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+      {[0,1,2].map(i => <div key={i} className="skeleton" style={{ width: 8, height: 8, borderRadius: '50%', background: '#159B83', animationDelay: `${i*200}ms` }} />)}
     </div>
   )
 
   const initials = user.fullname.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
 
   return (
-    <div style={{ minHeight: '100vh', background: '#090909' }}>
+    <div style={{ minHeight: '100vh', background: '#F8FAFC', color: '#172B45' }}>
       <SessionInactivityGuard redirectTo="/login?timeout=1" />
 
       {/* Desktop Sidebar */}
@@ -49,24 +49,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </div>
 
       {/* Mobile: backdrop */}
-      {mobileOpen && <div onClick={() => setMobileOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', zIndex: 40, backdropFilter: 'blur(3px)' }} />}
+      {mobileOpen && <div onClick={() => setMobileOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(23,43,69,0.45)', zIndex: 40, backdropFilter: 'blur(3px)' }} />}
 
       {/* Mobile sidebar drawer */}
       <div style={{ position: 'fixed', top: 0, left: 0, height: '100vh', width: 240, zIndex: 50, transform: mobileOpen ? 'translateX(0)' : 'translateX(-100%)', transition: 'transform 260ms cubic-bezier(.4,0,.2,1)' }} className="dash-drawer">
-        <button onClick={() => setMobileOpen(false)} style={{ position: 'absolute', top: 12, right: 10, width: 26, height: 26, borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)', cursor: 'pointer', fontSize: 12, zIndex: 1 }}>✕</button>
+        <button onClick={() => setMobileOpen(false)} style={{ position: 'absolute', top: 12, right: 10, width: 26, height: 26, borderRadius: '50%', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#172B45', cursor: 'pointer', fontSize: 12, zIndex: 1 }}>✕</button>
         <DashboardSidebar user={user} onClose={() => setMobileOpen(false)} onChatSupportClick={() => { setShowDMPanel(v => !v); setMobileOpen(false) }} />
       </div>
 
       {/* Mobile top bar */}
-      <header className="dash-topbar" style={{ display: 'none', position: 'fixed', top: 0, left: 0, right: 0, height: 54, background: '#111111', borderBottom: '1px solid rgba(255,255,255,0.07)', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px', zIndex: 35 }}>
+      <header className="dash-topbar" style={{ display: 'none', position: 'fixed', top: 0, left: 0, right: 0, height: 56, background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px', zIndex: 35, boxShadow: '0 1px 6px rgba(23,43,69,0.05)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button onClick={() => setMobileOpen(true)} style={{ width: 34, height: 34, borderRadius: 8, border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <button onClick={() => setMobileOpen(true)} style={{ width: 34, height: 34, borderRadius: 8, border: '1px solid #E2E8F0', background: '#F8FAFC', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#172B45" strokeWidth="2.2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
-          <Image src="/images/karyasaarthi.png" alt="Logo" width={22} height={22} style={{ borderRadius: 6 }} />
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: '-0.2px' }}>Karya Saarthi</span>
+          <Image src="/images/karyasaarthi.png" alt="Logo" width={24} height={24} style={{ borderRadius: 6 }} />
+          <span style={{ fontSize: 14, fontWeight: 800, color: '#172B45', letterSpacing: '-0.2px' }}>Karya Saarthi</span>
         </div>
-        <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg,#6a4cf5,#d44df0)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff' }}>{initials}</div>
+        <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg,#172B45,#159B83)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff' }}>{initials}</div>
       </header>
 
       {/* Main */}
