@@ -7,7 +7,6 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import EstimateModal from '@/components/EstimateModal'
 import SaarthiCraftCatalog from '@/components/SaarthiCraftCatalog'
-import KaryaSaarthiGuidelinesPanel from '@/components/KaryaSaarthiGuidelinesPanel'
 import DivisionGuidelinesCard from '@/components/DivisionGuidelinesCard'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
@@ -83,12 +82,9 @@ function ServicesMarketplace() {
   const { formatPrice, currencyCode, currencySymbol } = useCurrency()
   const searchParams = useSearchParams()
 
-  const [activeDivision, setActiveDivision] = useState<'solution' | 'craft' | 'guidelines'>(() => {
-    const t = searchParams.get('tab')
-    if (t === 'craft') return 'craft'
-    if (t === 'guidelines') return 'guidelines'
-    return 'solution'
-  })
+  const [activeDivision, setActiveDivision] = useState<'solution' | 'craft'>(() =>
+    searchParams.get('tab') === 'craft' ? 'craft' : 'solution'
+  )
   const [dbServices, setDbServices] = useState<MarketplaceService[] | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [activeAudience, setActiveAudience] = useState<string>('all')
@@ -579,7 +575,7 @@ function ServicesMarketplace() {
               Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
             </p>
 
-            {/* Three-Division Switcher: Saarthi Solution | Saarthi Craft | Official Guidelines */}
+            {/* Two-Division Switcher: Saarthi Solution | Saarthi Craft */}
             <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(23,43,69,0.07)]">
               <button
                 type="button"
@@ -606,38 +602,17 @@ function ServicesMarketplace() {
                 <span>🎨</span>
                 <span>Saarthi Craft</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveDivision('guidelines')}
-                className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
-                  activeDivision === 'guidelines'
-                    ? 'bg-[#F2A900] text-[#172B45] shadow-md shadow-[#F2A900]/25 ring-1 ring-[#172B45]/20'
-                    : 'bg-transparent text-[#172B45] hover:bg-amber-50/80 hover:text-[#172B45]'
-                }`}
-              >
-                <span>📋</span>
-                <span>Official Guidelines</span>
-              </button>
             </div>
           </div>
 
-          {activeDivision === 'guidelines' ? (
-            <div className="pb-6">
-              <KaryaSaarthiGuidelinesPanel compactHeader />
-            </div>
-          ) : activeDivision === 'craft' ? (
-            <SaarthiCraftCatalog
-              onSelectCraftForQuote={openQuoteForService}
-              onOpenAllPolicies={() => setActiveDivision('guidelines')}
-            />
+          {activeDivision === 'craft' ? (
+            <SaarthiCraftCatalog onSelectCraftForQuote={openQuoteForService} />
           ) : (
           <>
           {/* Saarthi Solution Official Guidelines Banner (Expandable + Always Available) */}
           <DivisionGuidelinesCard
             division="solutions"
             variant="strip"
-            onOpenAllPolicies={() => setActiveDivision('guidelines')}
             className="mb-5"
           />
 
@@ -1094,7 +1069,6 @@ function ServicesMarketplace() {
           <DivisionGuidelinesCard
             division="solutions"
             variant="full"
-            onOpenAllPolicies={() => setActiveDivision('guidelines')}
             className="mt-10"
           />
           </>
