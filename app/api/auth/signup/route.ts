@@ -1,6 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import bcrypt from 'bcryptjs'
+import crypto from 'crypto'
+import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
 import { safeJson, sanitizeEmail, sanitizeName, sanitizePhone, validatePassword, truncate } from '@/lib/security/sanitize'
 
 export async function POST(request: Request) {
@@ -94,13 +97,70 @@ export async function POST(request: Request) {
       await supabase.from('vendors').insert({ user_id: user.id, is_approved: false })
     }
 
+    const clientNumber = user ? `KS-CLI-${String(user.id).padStart(5, '0')}` : null
+    const walletBalance = 500
+
+    // Auto-authenticate newly created customer accounts so they land directly in /dashboard
+    if (role === 'customer' && user) {
+      try {
+        const tokenPayload = {
+          userId: user.id,
+          email: user.email,
+          role: user.role,
+          department: null,
+          pillarRole: null,
+          isApproved: true,
+        }
+        const accessToken = await signAccessToken(tokenPayload)
+        const refreshToken = await signRefreshToken(tokenPayload)
+
+        const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
+        const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+
+        await supabase.from('refresh_tokens').insert({
+          user_id: user.id,
+          token_hash: tokenHash,
+          expires_at: expiresAt.toISOString(),
+        })
+
+        const cookieStore = await cookies()
+        const isProduction = process.env.NODE_ENV === 'production'
+
+        cookieStore.set('access_token', accessToken, {
+          httpOnly: true,
+          secure: isProduction,
+          sameSite: 'lax',
+          maxAge: 60 * 60, // 1 hour
+          path: '/',
+        })
+
+        cookieStore.set('refresh_token', refreshToken, {
+          httpOnly: true,
+          secure: isProduction,
+          sameSite: 'lax',
+          maxAge: 7 * 24 * 60 * 60, // 7 days
+          path: '/',
+        })
+      } catch (sessionErr) {
+        console.warn('[signup] auto-login cookie notice:', sessionErr)
+      }
+    }
+
     const message = role === 'vendor'
       ? 'Vendor account created! You can now login.'
-      : 'Account created successfully! Please login.'
+      : 'Account created! Opening your dashboard with ₹500 Welcome Wallet Bonus.'
 
     return NextResponse.json({
       message,
-      user: { id: user?.id, fullname: user?.fullname, email: user?.email, role: user?.role },
+      autoLoggedIn: role === 'customer',
+      user: {
+        id: user?.id,
+        fullname: user?.fullname,
+        email: user?.email,
+        role: user?.role,
+        client_number: clientNumber,
+        wallet_balance: walletBalance,
+      },
     }, { status: 201 })
   } catch (err) {
     console.error('[signup] exception:', err)

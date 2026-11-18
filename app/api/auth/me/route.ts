@@ -21,5 +21,9 @@ export async function GET() {
     return NextResponse.json({ error: 'User not found' }, { status: 404 })
   }
 
-  return NextResponse.json(user)
+  return NextResponse.json({
+    ...user,
+    client_number: `KS-CLI-${String(user.id).padStart(5, '0')}`,
+    wallet_balance: 500,
+  })
 }

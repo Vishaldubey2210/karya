@@ -381,6 +381,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/mou"
+                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-block"
+                >
+                  Official MOU &amp; Partnerships
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/blogs"
                   className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
                 >

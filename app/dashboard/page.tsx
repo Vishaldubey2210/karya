@@ -9,7 +9,7 @@ import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
 import PaymentButton from '@/components/PaymentButton'
 import ProjectGroupChat from '@/components/ProjectGroupChat'
 
-interface UserData { id: number; fullname: string; email: string; role: string; department: string | null; is_approved: boolean; user_type: string }
+interface UserData { id: number; fullname: string; email: string; phone?: string | null; role: string; department: string | null; is_approved: boolean; user_type: string; client_number?: string; wallet_balance?: number }
 interface Project { id: number; service_type: string; description: string; status: string; progress: number; budget: number | null; created_at: string; vendor: { id: number; fullname: string; avatar_url?: string } | null }
 interface Message { id: number; content: string; attachment_url: string | null; file_type: string | null; created_at: string; sender: { id: number; fullname: string; role: string } | null }
 interface Notification { id: number; type: string; title: string; message: string; project_id: number | null; is_read: boolean; created_at: string }
@@ -124,6 +124,9 @@ function DashboardPage() {
   const [showNotifs, setShowNotifs] = useState(false)
   const [vendorRatings, setVendorRatings] = useState<Record<number, { avg: number; total: number }>>({})
   const isPending = searchParams.get('pending') === '1'
+  const isWelcome = searchParams.get('welcome') === '1'
+  const [copiedClientId, setCopiedClientId] = useState(false)
+  const [selectedTrackId, setSelectedTrackId] = useState<number | null>(null)
   const [form, setForm] = useState({ service_type: '', description: '', budget: '' })
   const [invoices, setInvoices] = useState<Invoice[]>([])
   const [invoicesLoaded, setInvoicesLoaded] = useState(false)
@@ -316,11 +319,32 @@ function DashboardPage() {
   })
   const completedCount = projects.filter(p => p.status === 'completed').length
   const activeCount = projects.filter(p => !['completed', 'cancelled', 'pending'].includes(p.status)).length
-  const currentProject = projects.find(p => !['completed', 'cancelled'].includes(p.status)) || projects[0]
+  const clientNumber = user?.client_number || (user ? `KS-CLI-${String(user.id).padStart(5, '0')}` : 'KS-CLI-00001')
+  const walletBalance = typeof user?.wallet_balance === 'number' ? user.wallet_balance : 500
+  const currentProject =
+    (selectedTrackId ? projects.find(p => p.id === selectedTrackId) : null) ||
+    projects.find(p => !['completed', 'cancelled'].includes(p.status)) ||
+    projects[0]
   const currentStepIdx = currentProject ? trackingSteps.findIndex(s => s.key === currentProject.status) : -1
+
+  const copyClientNumber = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(clientNumber)
+      setCopiedClientId(true)
+      setTimeout(() => setCopiedClientId(false), 1800)
+    }
+  }
 
   return (
     <>
+      {isWelcome && (
+        <div style={{ background:'linear-gradient(90deg, rgba(21,155,131,0.18), rgba(242,169,0,0.12))', border:'1px solid rgba(21,155,131,0.45)', borderRadius:14, padding:'14px 18px', marginBottom:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap' }}>
+          <p className="text-body-sm" style={{ color:'#ecfdf5', margin:0 }}>
+            🎉 <strong>Welcome to Karya Saarthi!</strong> Your account is live — Client Number <strong style={{ fontFamily:'monospace', color:'#5eead4' }}>{clientNumber}</strong> assigned &amp; <strong style={{ color:'#fcd34d' }}>₹{walletBalance.toLocaleString('en-IN')} Welcome Bonus</strong> added to your Wallet.
+          </p>
+        </div>
+      )}
+
       {isPending && user?.role === 'pending_admin' && (
         <div style={{ background:'#1a1200',border:'1px solid #78350f',borderRadius:12,padding:'12px 18px',marginBottom:16 }}>
           <p className="text-body-sm" style={{ color:'#fde68a' }}>⏳ Admin Access Pending - awaiting Super Admin approval.</p>
@@ -373,6 +397,69 @@ function DashboardPage() {
         </div>
       </div>
 
+      {/* CLIENT NUMBER, WALLET & OFFICIAL MOU STRIP */}
+      <div style={{ display:'grid', gap:14, marginBottom:20 }} className="dash-account-grid">
+        {/* 1. Client Number & Phone */}
+        <div style={{ background:'#141414', border:'1px solid rgba(45,212,191,0.28)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
+            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#5eead4' }}>🪪 Client Number</span>
+            <button
+              type="button"
+              onClick={copyClientNumber}
+              style={{ background:'rgba(45,212,191,0.12)', border:'1px solid rgba(45,212,191,0.35)', color:'#5eead4', borderRadius:999, padding:'3px 10px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
+            >
+              {copiedClientId ? '✓ Copied' : 'Copy ID'}
+            </button>
+          </div>
+          <div>
+            <p style={{ fontSize:20, fontWeight:800, fontFamily:'monospace', color:'#fff', letterSpacing:'0.04em', margin:0 }}>{clientNumber}</p>
+            <p style={{ fontSize:11.5, color:'rgba(255,255,255,0.55)', marginTop:4 }}>
+              Registered Mobile: <strong style={{ color:'rgba(255,255,255,0.85)' }}>{user?.phone || 'On file'}</strong>
+            </p>
+          </div>
+        </div>
+
+        {/* 2. Karya Saarthi Wallet */}
+        <div style={{ background:'linear-gradient(135deg, #13221f 0%, #141414 100%)', border:'1px solid rgba(242,169,0,0.32)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
+            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#fcd34d' }}>💰 Karya Saarthi Wallet</span>
+            <span style={{ fontSize:10, fontWeight:700, background:'rgba(16,185,129,0.16)', color:'#34d399', border:'1px solid rgba(16,185,129,0.35)', borderRadius:999, padding:'2px 8px' }}>ACTIVE CREDIT</span>
+          </div>
+          <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
+            <div>
+              <p style={{ fontSize:24, fontWeight:800, color:'#fff', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
+              <p style={{ fontSize:10.5, color:'rgba(255,255,255,0.48)', marginTop:3 }}>Welcome bonus • Usable for project bookings (non-withdrawable)</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowNewProject(true)}
+              style={{ background:'#f2a900', color:'#0b2545', border:'none', borderRadius:999, padding:'6px 12px', fontSize:11, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap' }}
+            >
+              Book Project →
+            </button>
+          </div>
+        </div>
+
+        {/* 3. Official MOU & NDA */}
+        <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.1)', borderRadius:16, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:10 }}>
+          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
+            <span style={{ fontSize:10.5, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.08em', color:'#93c5fd' }}>📜 Official MOU &amp; NDA</span>
+            <span style={{ fontSize:10, fontWeight:700, background:'rgba(59,130,246,0.15)', color:'#93c5fd', borderRadius:999, padding:'2px 8px' }}>VERIFIED</span>
+          </div>
+          <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
+            <p style={{ fontSize:11.5, color:'rgba(255,255,255,0.55)', margin:0, lineHeight:1.45, flex:1, minWidth:140 }}>
+              Generate, preview, or request an official Karya Saarthi institutional / project MOU.
+            </p>
+            <Link
+              href="/mou"
+              style={{ background:'rgba(255,255,255,0.09)', border:'1px solid rgba(255,255,255,0.18)', color:'#fff', borderRadius:999, padding:'6px 12px', fontSize:11, fontWeight:700, textDecoration:'none', whiteSpace:'nowrap' }}
+            >
+              Open MOU →
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* NEW PROJECT FORM */}
       {showNewProject&&(
         <form onSubmit={createProject} style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.08)',borderRadius:16,padding:'22px 24px',marginBottom:20,display:'flex',flexDirection:'column',gap:12 }}>
@@ -389,41 +476,79 @@ function DashboardPage() {
         </form>
       )}
 
-      {/* PROGRESS TRACKER */}
-      {currentProject&&(
-        <div style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.07)',borderRadius:16,padding:'22px 24px',marginBottom:20 }}>
-          <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16,flexWrap:'wrap',gap:8 }}>
-            <div>
-              <p style={{ fontSize:11,color:'rgba(255,255,255,0.35)',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.06em' }}>Current Project</p>
-              <h3 className="text-headline" style={{ color:'#fff' }}>{currentProject.service_type}</h3>
-            </div>
-            <span style={{ fontSize:20,fontWeight:700,color:'var(--color-accent-blue)',fontFamily:'var(--font-sora,var(--font-display))' }}>{currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)}%</span>
+      {/* LIVE TRACKING DASHBOARD (ALWAYS VISIBLE) */}
+      <div id="tracking-dashboard" style={{ background:'#141414',border:'1px solid rgba(255,255,255,0.08)',borderRadius:16,padding:'22px 24px',marginBottom:20 }}>
+        <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16,flexWrap:'wrap',gap:10 }}>
+          <div>
+            <p style={{ fontSize:11,color:'#5eead4',marginBottom:4,textTransform:'uppercase',letterSpacing:'0.08em',fontWeight:700 }}>
+              📡 Live Tracking Dashboard {currentProject ? `• Tracking #KS-TRK-${String(currentProject.id).padStart(4, '0')}` : `• Client ${clientNumber}`}
+            </p>
+            <h3 className="text-headline" style={{ color:'#fff' }}>
+              {currentProject ? currentProject.service_type : 'Real-Time Project & Milestone Tracker'}
+            </h3>
           </div>
-          {currentProject.vendor&&(
-            <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:18,padding:'10px 14px',background:'rgba(255,255,255,0.04)',borderRadius:10 }}>
-              <div style={{ width:32,height:32,borderRadius:'50%',background:'rgba(0,153,255,0.15)',color:'var(--color-accent-blue)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,flexShrink:0 }}>{currentProject.vendor.fullname.charAt(0)}</div>
-              <div style={{ flex:1 }}>
-                <p className="text-body-sm" style={{ color:'#fff',fontWeight:600 }}>{currentProject.vendor.fullname}</p>
-                {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'rgba(255,255,255,0.35)' }}>⭐ {vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
-              </div>
-              <button onClick={()=>openChat(currentProject.id)} style={{ background:'rgba(0,153,255,0.1)',border:'1px solid rgba(0,153,255,0.25)',color:'var(--color-accent-blue)',borderRadius:100,padding:'6px 14px',fontSize:12,fontWeight:600,cursor:'pointer' }}>Chat</button>
-            </div>
-          )}
-          <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:12 }}>
-            <div style={{ position:'absolute',top:16,left:'4%',right:'4%',height:1,background:'rgba(255,255,255,0.07)' }} />
-            <div style={{ position:'absolute',top:16,left:'4%',height:1,background:'var(--color-accent-blue)',width:`${Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92)}%`,transition:'width 600ms ease' }} />
-            {trackingSteps.map((step,i)=>(
-              <div key={step.key} style={{ flex:1,textAlign:'center',position:'relative' }}>
-                <div style={{ width:32,height:32,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'var(--color-accent-blue)':'#1c1c1c',border:`1px solid ${i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.08)'}`,transition:'all 300ms ease' }}>{step.icon}</div>
-                <p style={{ marginTop:6,fontSize:10,fontWeight:600,color:i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.2)' }}>{step.label}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ height:3,background:'rgba(255,255,255,0.06)',borderRadius:2,overflow:'hidden' }}>
-            <div style={{ height:'100%',width:`${currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)}%`,background:'linear-gradient(90deg,#6a4cf5,#0099ff)',borderRadius:2,transition:'width 600ms ease' }} />
+          <div style={{ display:'flex', alignItems:'center', gap:10, flexWrap:'wrap' }}>
+            {projects.length > 1 && (
+              <select
+                value={currentProject?.id || ''}
+                onChange={e => setSelectedTrackId(Number(e.target.value))}
+                style={{ background:'#1f1f1f', color:'#fff', border:'1px solid rgba(255,255,255,0.14)', borderRadius:10, padding:'6px 10px', fontSize:12, fontWeight:600, cursor:'pointer' }}
+                aria-label="Select project to track"
+              >
+                {projects.map(p => (
+                  <option key={p.id} value={p.id}>
+                    #KS-TRK-{String(p.id).padStart(4, '0')} — {p.service_type}
+                  </option>
+                ))}
+              </select>
+            )}
+            <span style={{ fontSize:20,fontWeight:700,color:'var(--color-accent-blue)',fontFamily:'var(--font-sora,var(--font-display))' }}>
+              {currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%
+            </span>
           </div>
         </div>
-      )}
+
+        {currentProject?.vendor && (
+          <div style={{ display:'flex',alignItems:'center',gap:10,marginBottom:18,padding:'10px 14px',background:'rgba(255,255,255,0.04)',borderRadius:10 }}>
+            <div style={{ width:32,height:32,borderRadius:'50%',background:'rgba(0,153,255,0.15)',color:'var(--color-accent-blue)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,flexShrink:0 }}>{currentProject.vendor.fullname.charAt(0)}</div>
+            <div style={{ flex:1 }}>
+              <p className="text-body-sm" style={{ color:'#fff',fontWeight:600 }}>{currentProject.vendor.fullname}</p>
+              {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'rgba(255,255,255,0.35)' }}>⭐ {vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
+            </div>
+            <button onClick={()=>openChat(currentProject.id)} style={{ background:'rgba(0,153,255,0.1)',border:'1px solid rgba(0,153,255,0.25)',color:'var(--color-accent-blue)',borderRadius:100,padding:'6px 14px',fontSize:12,fontWeight:600,cursor:'pointer' }}>Chat</button>
+          </div>
+        )}
+
+        <div style={{ display:'flex',alignItems:'center',position:'relative',marginBottom:12 }}>
+          <div style={{ position:'absolute',top:16,left:'4%',right:'4%',height:2,background:'rgba(255,255,255,0.07)' }} />
+          <div style={{ position:'absolute',top:16,left:'4%',height:2,background:'var(--color-accent-blue)',width:`${currentStepIdx >= 0 ? Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92) : 0}%`,transition:'width 600ms ease' }} />
+          {trackingSteps.map((step,i)=>(
+            <div key={step.key} style={{ flex:1,textAlign:'center',position:'relative' }}>
+              <div style={{ width:32,height:32,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'var(--color-accent-blue)':'#1c1c1c',border:`1px solid ${i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.1)'}`,transition:'all 300ms ease' }}>{step.icon}</div>
+              <p style={{ marginTop:6,fontSize:10,fontWeight:600,color:i<=currentStepIdx?'var(--color-accent-blue)':'rgba(255,255,255,0.35)' }}>{step.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ height:4,background:'rgba(255,255,255,0.06)',borderRadius:2,overflow:'hidden' }}>
+          <div style={{ height:'100%',width:`${currentProject ? (currentProject.status === 'completed' ? 100 : (currentProject.progress || 0)) : 0}%`,background:'linear-gradient(90deg,#159b83,#0099ff)',borderRadius:2,transition:'width 600ms ease' }} />
+        </div>
+
+        {!currentProject && (
+          <div style={{ marginTop:14, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', padding:'10px 14px', borderRadius:10, background:'rgba(255,255,255,0.03)', border:'1px dashed rgba(255,255,255,0.12)' }}>
+            <p style={{ fontSize:12, color:'rgba(255,255,255,0.6)', margin:0 }}>
+              No active orders yet — submit your first project request to track every milestone live here.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowNewProject(true)}
+              style={{ background:'#159b83', color:'#fff', border:'none', borderRadius:999, padding:'7px 14px', fontSize:11.5, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' }}
+            >
+              + Start First Project
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* FILTER TABS */}
       <div style={{ display:'flex',gap:6,marginBottom:16,overflowX:'auto' }} className="scrollbar-none">
@@ -573,9 +698,13 @@ function DashboardPage() {
       {showDMPanel&&user&&<DirectChatPanel currentUserId={user.id} mode="user" onClose={()=>setShowDMPanel(false)} />}
 
       <style>{`
+        .dash-account-grid { grid-template-columns: repeat(3,1fr); }
         .dash-stats-grid { grid-template-columns: repeat(4,1fr); }
         .dash-qa-grid { grid-template-columns: repeat(4,1fr); }
         .notif-dropdown { right: 0; }
+        @media (max-width: 960px) {
+          .dash-account-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 640px) {
           .dash-stats-grid { grid-template-columns: repeat(2,1fr); }
           .dash-qa-grid { grid-template-columns: repeat(2,1fr); }
