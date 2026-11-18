@@ -75,6 +75,7 @@ function SignupContent() {
   const [step,       setStep]       = useState<SignupStep>('form')
   const [otp,        setOtp]        = useState(['', '', '', '', '', ''])
   const [devOtpHint, setDevOtpHint] = useState('')
+  const [otpDelivery, setOtpDelivery] = useState<{ emailSent?: boolean; smsSent?: boolean }>({})
   const [countdown,  setCountdown]  = useState(0)
   const [formData,   setFormData]   = useState<Record<string, string>>({})
 
@@ -105,15 +106,12 @@ function SignupContent() {
     }
     setFormData(data)
     try {
-      const res    = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.email, fullname: data.fullname }) })
+      const res    = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.email, phone: data.phone, fullname: data.fullname }) })
       const result = await res.json()
       if (!res.ok) { setError(result.error || 'Failed to send OTP'); setLoading(false); return }
-      if (result.devOtp) {
-        setDevOtpHint(String(result.devOtp))
-        setOtp(String(result.devOtp).split('').slice(0, 6))
-      } else {
-        setDevOtpHint('')
-      }
+      setOtp(['', '', '', '', '', ''])
+      setOtpDelivery({ emailSent: result.emailSent, smsSent: result.smsSent })
+      setDevOtpHint(result.devOtp ? String(result.devOtp) : '')
       setStep('otp'); setCountdown(60)
     } catch { setError('Something went wrong.') }
     setLoading(false)
@@ -163,15 +161,12 @@ function SignupContent() {
     if (countdown > 0) return
     setLoading(true); setError('')
     try {
-      const res  = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: formData.email, fullname: formData.fullname }) })
+      const res  = await fetch('/api/auth/send-signup-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: formData.email, phone: formData.phone, fullname: formData.fullname }) })
       const data = await res.json()
       if (!res.ok) { setError(data.error); setLoading(false); return }
-      if (data.devOtp) {
-        setDevOtpHint(String(data.devOtp))
-        setOtp(String(data.devOtp).split('').slice(0, 6))
-      } else {
-        setOtp(['', '', '', '', '', ''])
-      }
+      setOtp(['', '', '', '', '', ''])
+      setOtpDelivery({ emailSent: data.emailSent, smsSent: data.smsSent })
+      setDevOtpHint(data.devOtp ? String(data.devOtp) : '')
       setCountdown(60)
     } catch { setError('Something went wrong') }
     setLoading(false)
@@ -562,18 +557,44 @@ function SignupContent() {
               >
                 Verify <span className="text-[#159B83]">Email</span>
               </h2>
-              <p className="text-sm text-[#64748B] mb-6 leading-relaxed">
-                Enter the 6-digit code sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong>
+              <p className="text-sm text-[#64748B] mb-5 leading-relaxed">
+                {otpDelivery.emailSent && otpDelivery.smsSent ? (
+                  <>
+                    Enter the 6-digit OTP sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong> &amp; <strong className="text-[#172B45] font-bold">{formData.phone}</strong>.
+                  </>
+                ) : otpDelivery.emailSent ? (
+                  <>
+                    Enter the 6-digit OTP sent to your email <strong className="text-[#172B45] font-bold">{formData.email}</strong>.
+                  </>
+                ) : otpDelivery.smsSent ? (
+                  <>
+                    Enter the 6-digit OTP sent to your mobile <strong className="text-[#172B45] font-bold">{formData.phone}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Enter the 6-digit verification code for <strong className="text-[#172B45] font-bold">{formData.email}</strong>
+                    {formData.phone ? <> / <strong className="text-[#172B45] font-bold">{formData.phone}</strong></> : null}.
+                  </>
+                )}
               </p>
 
               {devOtpHint && (
-                <div className="mb-5 rounded-xl bg-teal-50 border border-[#159B83]/35 px-3.5 py-3 flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#172B45]">
-                    Local Preview OTP: <strong className="font-mono text-sm text-[#159B83] tracking-widest">{devOtpHint}</strong>
+                <div className="mb-5 rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-3 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <p className="text-xs font-bold text-amber-950">
+                      Localhost Test OTP: <strong className="font-mono text-sm text-[#172B45] tracking-widest bg-white px-2 py-0.5 rounded border border-amber-200">{devOtpHint}</strong>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setOtp(devOtpHint.split('').slice(0, 6))}
+                      className="text-[11px] font-bold text-white bg-[#159B83] hover:bg-[#172B45] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                    >
+                      Fill Code
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-amber-900/90 leading-snug">
+                    SMTP email &amp; SMS keys are not set in local <code className="font-mono">.env.local</code> yet, so real Gmail/SMS isn&apos;t sent on localhost. Add <code className="font-mono">SMTP_USER</code> / <code className="font-mono">SMTP_PASS</code> &amp; SMS key for real inbox &amp; phone OTPs.
                   </p>
-                  <span className="text-[10px] font-bold uppercase text-[#159B83] bg-white px-2 py-0.5 rounded-full border border-[#159B83]/25">
-                    Auto-filled
-                  </span>
                 </div>
               )}
 
