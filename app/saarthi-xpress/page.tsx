@@ -290,10 +290,10 @@ const XServiceCard = memo(function XServiceCard({
           <button
             type="button"
             onClick={() => onEnquire(svc)}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#ff7a3d] hover:bg-[#f0611e] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
+            className="group/book w-full py-2.5 px-4 rounded-xl bg-[#ff7a3d] hover:bg-[#159B83] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow-[0_8px_20px_rgba(21,155,131,0.32)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-0"
           >
             <span>Book Now</span>
-            <span className="font-extrabold transition-transform group-hover:translate-x-1">→</span>
+            <span className="font-extrabold transition-transform duration-200 group-hover/book:translate-x-1">→</span>
           </button>
         </div>
       </div>
