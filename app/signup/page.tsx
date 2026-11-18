@@ -143,6 +143,8 @@ function SignupContent() {
       if (!signupRes.ok) { setError(signupData.error || 'Signup failed'); setLoading(false); return }
       if (regType === 'vendor') {
         router.push('/vendor-apply')
+      } else if (signupData.autoLoggedIn) {
+        router.push('/dashboard?welcome=1')
       } else {
         router.push('/login?registered=1')
       }

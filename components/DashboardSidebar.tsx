@@ -5,12 +5,14 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 
 interface SidebarProps {
-  user?: { fullname: string; email: string } | null
+  user?: { id?: number; fullname: string; email: string; client_number?: string } | null
   onChatSupportClick?: () => void
   onClose?: () => void
 }
 
 const IconGrid = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+const IconTrack = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+const IconDoc = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
 const IconReceipt = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/><polyline points="14 2 14 8 20 8"/></svg>
 const IconUser = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 const IconChat = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -19,7 +21,9 @@ const IconLogout = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="n
 
 const NAV = [
   { icon: <IconGrid />, label: 'Overview', href: '/dashboard' },
+  { icon: <IconTrack />, label: 'Tracking Dashboard', href: '/dashboard#tracking-dashboard' },
   { icon: <IconReceipt />, label: 'Invoices', href: '/dashboard/invoices' },
+  { icon: <IconDoc />, label: 'Official MOU', href: '/mou' },
   { icon: <IconUser />, label: 'Profile', href: '/dashboard/profile' },
 ]
 
@@ -88,7 +92,9 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
             <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg,#6a4cf5,#d44df0)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{initials}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ fontSize: 12, fontWeight: 600, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.fullname}</p>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</p>
+              <p style={{ fontSize: 10, fontFamily: 'monospace', color: '#2dd4bf', fontWeight: 700, letterSpacing: '0.04em' }}>
+                {user.client_number || (user.id ? `KS-CLI-${String(user.id).padStart(5, '0')}` : user.email)}
+              </p>
             </div>
           </div>
         )}
