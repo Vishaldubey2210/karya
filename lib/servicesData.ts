@@ -5203,8 +5203,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Executive summary and compliance documentation",
       "Post-implementation verification and re-testing"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-148.jpg",
+    "imageUrl": "/images/services/poster-148.jpg"
   },
   {
     "id": "ks-social-engineering-testing",
@@ -8948,8 +8948,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Automated test suite and deployment pipeline configurations",
       "API documentation and system architecture walkthrough"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-255.jpg",
+    "imageUrl": "/images/services/poster-255.jpg"
   },
   {
     "id": "ks-vue-js-web-development",
@@ -9438,8 +9438,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Automated test suite and deployment pipeline configurations",
       "API documentation and system architecture walkthrough"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-269.jpg",
+    "imageUrl": "/images/services/poster-269.jpg"
   },
   {
     "id": "ks-graphql-api-development",
@@ -20094,8 +20094,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Brand guideline alignment and typography specifications",
       "Full commercial usage rights and project source files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-580.jpg",
+    "imageUrl": "/images/services/poster-580.jpg"
   },
   {
     "id": "ks-company-registration-service",
@@ -20129,8 +20129,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-581.jpg",
+    "imageUrl": "/images/services/poster-581.jpg"
   },
   {
     "id": "ks-llp-registration-service",
@@ -20164,8 +20164,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-582.jpg",
+    "imageUrl": "/images/services/poster-582.jpg"
   },
   {
     "id": "ks-partnership-registration",
@@ -20199,8 +20199,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-583.jpg",
+    "imageUrl": "/images/services/poster-583.jpg"
   },
   {
     "id": "ks-sole-proprietorship-registration",
@@ -20234,8 +20234,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-584.jpg",
+    "imageUrl": "/images/services/poster-584.jpg"
   },
   {
     "id": "ks-opc-registration-service",
@@ -20269,8 +20269,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-585.jpg",
+    "imageUrl": "/images/services/poster-585.jpg"
   },
   {
     "id": "ks-section-8-company-registration",
@@ -20304,8 +20304,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-586.jpg",
+    "imageUrl": "/images/services/poster-586.jpg"
   },
   {
     "id": "ks-ngo-registration-service",
@@ -20339,8 +20339,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-587.jpg",
+    "imageUrl": "/images/services/poster-587.jpg"
   },
   {
     "id": "ks-trust-registration-service",
@@ -20374,8 +20374,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-588.jpg",
+    "imageUrl": "/images/services/poster-588.jpg"
   },
   {
     "id": "ks-society-registration-service",
@@ -20409,8 +20409,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-589.jpg",
+    "imageUrl": "/images/services/poster-589.jpg"
   },
   {
     "id": "ks-trademark-registration",
@@ -20444,8 +20444,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-590.jpg",
+    "imageUrl": "/images/services/poster-590.jpg"
   },
   {
     "id": "ks-patent-filing-service",
@@ -20479,8 +20479,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-591.jpg",
+    "imageUrl": "/images/services/poster-591.jpg"
   },
   {
     "id": "ks-copyright-registration",
@@ -20514,8 +20514,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-592.jpg",
+    "imageUrl": "/images/services/poster-592.jpg"
   },
   {
     "id": "ks-design-registration",
@@ -20549,8 +20549,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-593.jpg",
+    "imageUrl": "/images/services/poster-593.jpg"
   },
   {
     "id": "ks-geographical-indication-registration",
@@ -20584,8 +20584,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-594.jpg",
+    "imageUrl": "/images/services/poster-594.jpg"
   },
   {
     "id": "ks-contract-drafting-service",
@@ -20619,8 +20619,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-595.jpg",
+    "imageUrl": "/images/services/poster-595.jpg"
   },
   {
     "id": "ks-service-agreement-drafting",
@@ -20654,8 +20654,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-596.jpg",
+    "imageUrl": "/images/services/poster-596.jpg"
   },
   {
     "id": "ks-employment-contract-drafting",
@@ -20689,8 +20689,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-597.jpg",
+    "imageUrl": "/images/services/poster-597.jpg"
   },
   {
     "id": "ks-nda-drafting-service",
@@ -20724,8 +20724,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-598.jpg",
+    "imageUrl": "/images/services/poster-598.jpg"
   },
   {
     "id": "ks-partnership-deed-drafting",
@@ -20759,8 +20759,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-599.jpg",
+    "imageUrl": "/images/services/poster-599.jpg"
   },
   {
     "id": "ks-franchise-agreement-drafting",
@@ -20794,8 +20794,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Government filing guidance and documentation schedule",
       "Final signed-off clean PDF and editable format files"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-600.jpg",
+    "imageUrl": "/images/services/poster-600.jpg"
   },
   {
     "id": "ks-licensing-agreement-drafting",
@@ -30742,8 +30742,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Continuous improvement and faculty research documentation",
       "Laboratory equipment calibration and compliance logbook audit"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-885.jpg",
+    "imageUrl": "/images/services/poster-885.jpg"
   },
   {
     "id": "ks-nirf-ranking-support",
@@ -30777,8 +30777,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Graduate outcome, median salary, and placement verification audit",
       "Targeted strategy roadmap to improve national percentile ranking"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-886.jpg",
+    "imageUrl": "/images/services/poster-886.jpg"
   },
   {
     "id": "ks-scholarship-application-support",
@@ -30812,8 +30812,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Letter of Recommendation (LOR) guidance and drafting prompts",
       "Interview preparation coaching and mock panel questions"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-887.jpg",
+    "imageUrl": "/images/services/poster-887.jpg"
   },
   {
     "id": "ks-educational-grant-writing",
@@ -30847,8 +30847,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Itemized capital expenditure budget and justification narrative",
       "Milestone evaluation matrix and impact sustainability plan"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-888.jpg",
+    "imageUrl": "/images/services/poster-888.jpg"
   },
   {
     "id": "ks-research-grant-writing",
@@ -30882,8 +30882,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Equipment, consumables, and manpower itemized budget plan",
       "Expected research outcomes, patents, and publication milestones"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-889.jpg",
+    "imageUrl": "/images/services/poster-889.jpg"
   },
   {
     "id": "ks-academic-counseling-services",
@@ -30917,8 +30917,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Actionable study timeline and milestone roadmap",
       "One-on-one video advisory session with structured follow-up summary"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-890.jpg",
+    "imageUrl": "/images/services/poster-890.jpg"
   },
   {
     "id": "ks-career-guidance-programs",
@@ -30951,8 +30951,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Professional resume building and LinkedIn optimization masterclass deck",
       "Campus placement training schedule and interview simulation guide"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-891.jpg",
+    "imageUrl": "/images/services/poster-891.jpg"
   },
   {
     "id": "ks-skill-development-training",
@@ -30985,8 +30985,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Trainee skill assessment rubric and practical exam question papers",
       "Industry trainer onboarding guide and qualification checklist"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-892.jpg",
+    "imageUrl": "/images/services/poster-892.jpg"
   },
   {
     "id": "ks-vocational-training-programs",
@@ -31019,8 +31019,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Modular skill certification levels with industry alignment",
       "Apprenticeship placement and industry liaison guide"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-893.jpg",
+    "imageUrl": "/images/services/poster-893.jpg"
   },
   {
     "id": "ks-entrepreneurship-training",
@@ -31053,8 +31053,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Unit economics and financial projection spreadsheet models",
       "Investor pitch deck template and pitch rehearsal guidelines"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-894.jpg",
+    "imageUrl": "/images/services/poster-894.jpg"
   },
   {
     "id": "ks-digital-literacy-programs",
@@ -31088,8 +31088,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Cyber hygiene, password protection, and fraud awareness checklist",
       "Pre and post-training digital competency assessment tool"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-895.jpg",
+    "imageUrl": "/images/services/poster-895.jpg"
   },
   {
     "id": "ks-financial-literacy-programs",
@@ -31122,8 +31122,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Tax savings and insurance planning advisory worksheets",
       "Participant workbook and session recording access"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-896.jpg",
+    "imageUrl": "/images/services/poster-896.jpg"
   },
   {
     "id": "ks-leadership-development-programs",
@@ -31156,8 +31156,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Personal leadership philosophy and growth action plan",
       "Post-training executive coaching sessions roadmap"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-897.jpg",
+    "imageUrl": "/images/services/poster-897.jpg"
   },
   {
     "id": "ks-soft-skills-training",
@@ -31190,8 +31190,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Workplace emotional intelligence self-assessment toolkit",
       "Participant resource handbook with actionable daily habits"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-898.jpg",
+    "imageUrl": "/images/services/poster-898.jpg"
   },
   {
     "id": "ks-communication-skills-training",
@@ -31224,8 +31224,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Live speaking critique framework and video feedback session",
       "Personalized improvement scorecard for each participant"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-899.jpg",
+    "imageUrl": "/images/services/poster-899.jpg"
   },
   {
     "id": "ks-presentation-skills-training",
@@ -31258,8 +31258,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Video recorded speech delivery critique with timekeeping training",
       "Tough question handling strategies and impromptu speaking framework"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-900.jpg",
+    "imageUrl": "/images/services/poster-900.jpg"
   },
   {
     "id": "ks-interview-skills-training",
@@ -31292,8 +31292,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Salary negotiation scripts and total compensation review guide",
       "Personalized candidate strengths and weaknesses audit report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-901.jpg",
+    "imageUrl": "/images/services/poster-901.jpg"
   },
   {
     "id": "ks-corporate-training-programs",
@@ -31326,8 +31326,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Pre and post training competency evaluation with ROI metrics",
       "Enterprise training completion certificates and LMS integration"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-902.jpg",
+    "imageUrl": "/images/services/poster-902.jpg"
   },
   {
     "id": "ks-technical-training-programs",
@@ -31360,8 +31360,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Practical capstone mini-project specifications with grading schema",
       "Trainer guide with troubleshooting steps for lab environments"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-903.jpg",
+    "imageUrl": "/images/services/poster-903.jpg"
   },
   {
     "id": "ks-coding-bootcamp-design",
@@ -31394,8 +31394,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "3 production-ready full-stack capstone project briefs",
       "Code review guidelines and mentor grading rubrics"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-904.jpg",
+    "imageUrl": "/images/services/poster-904.jpg"
   },
   {
     "id": "ks-data-science-bootcamp-design",
@@ -31428,8 +31428,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Kaggle-style competitive challenge design and evaluation rubric",
       "Portfolio project deployment guide on AWS/GCP"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-905.jpg",
+    "imageUrl": "/images/services/poster-905.jpg"
   },
   {
     "id": "ks-ai-ml-training-programs",
@@ -31462,8 +31462,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Hands-on RAG application project with vector database setup",
       "Model evaluation and ethical AI deployment best practices guide"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-906.jpg",
+    "imageUrl": "/images/services/poster-906.jpg"
   },
   {
     "id": "ks-cybersecurity-training-programs",
@@ -31496,8 +31496,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Incident response playbooks and digital forensics exercise pack",
       "Certification prep primer (CEH / CompTIA Security+ mapping)"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-907.jpg",
+    "imageUrl": "/images/services/poster-907.jpg"
   },
   {
     "id": "ks-cloud-computing-training",
@@ -31530,8 +31530,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Cost optimization and security hardening best practice checklists",
       "Cloud certification study guide and mock test question bank"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-908.jpg",
+    "imageUrl": "/images/services/poster-908.jpg"
   },
   {
     "id": "ks-devops-training-programs",
@@ -31564,8 +31564,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Kubernetes cluster configuration manifests and Helm charts",
       "Site Reliability Engineering (SRE) monitoring and alert setup"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-909.jpg",
+    "imageUrl": "/images/services/poster-909.jpg"
   },
   {
     "id": "ks-blockchain-training-programs",
@@ -31598,8 +31598,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Full-stack dApp frontend integration with ethers.js/wagmi",
       "Smart contract vulnerability exploitation and security defense lab"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-910.jpg",
+    "imageUrl": "/images/services/poster-910.jpg"
   },
   {
     "id": "ks-quantum-computing-workshops",
@@ -31632,8 +31632,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Hands-on quantum optimization problem formulation guide",
       "IBM Quantum cloud hardware execution walkthrough"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-911.jpg",
+    "imageUrl": "/images/services/poster-911.jpg"
   },
   {
     "id": "ks-research-methodology-workshops",
@@ -31667,8 +31667,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Sample size calculation and statistical test selection guide",
       "Research ethics and participant consent framework templates"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-912.jpg",
+    "imageUrl": "/images/services/poster-912.jpg"
   },
   {
     "id": "ks-academic-writing-workshops",
@@ -31702,8 +31702,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Effective abstract and title crafting exercise worksheets",
       "Journal peer review response letter drafting guide"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-913.jpg",
+    "imageUrl": "/images/services/poster-913.jpg"
   },
   {
     "id": "ks-thesis-writing-workshops",
@@ -31737,8 +31737,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "LaTeX and Word thesis formatting template stylesheets",
       "Viva voce defense mock Q&A and presentation slides design"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-914.jpg",
+    "imageUrl": "/images/services/poster-914.jpg"
   },
   {
     "id": "ks-journal-publication-workshops",
@@ -31772,8 +31772,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Strategies for addressing major and minor revision referee remarks",
       "Ethical publication guidelines adhering to COPE standards"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-915.jpg",
+    "imageUrl": "/images/services/poster-915.jpg"
   },
   {
     "id": "ks-grant-writing-workshops",
@@ -31807,8 +31807,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Itemized research budget calculation spreadsheet with justification notes",
       "Funder review criteria scoring rubrics and mock panel exercise"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-916.jpg",
+    "imageUrl": "/images/services/poster-916.jpg"
   },
   {
     "id": "ks-business-plan-competitions",
@@ -31841,8 +31841,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Student venture mentoring session schedules and templates",
       "Final pitch event execution guide and presentation deck formats"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-917.jpg",
+    "imageUrl": "/images/services/poster-917.jpg"
   },
   {
     "id": "ks-hackathon-organization",
@@ -31875,8 +31875,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Technical evaluation criteria and automated code repo grading schema",
       "Sponsor branding guidelines and winner certification kit"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-918.jpg",
+    "imageUrl": "/images/services/poster-918.jpg"
   },
   {
     "id": "ks-innovation-challenge-design",
@@ -31909,8 +31909,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Scouting and outreach strategy for technical innovator networks",
       "Prototype proof-of-concept evaluation protocol"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-919.jpg",
+    "imageUrl": "/images/services/poster-919.jpg"
   },
   {
     "id": "ks-startup-bootcamp-design",
@@ -31943,8 +31943,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Mock pitch sessions with angel investor critique criteria",
       "Demo day presentation templates and graduation certificates"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-920.jpg",
+    "imageUrl": "/images/services/poster-920.jpg"
   },
   {
     "id": "ks-international-development-projects",
@@ -31978,8 +31978,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Cross-border stakeholder consultation and monitoring plan",
       "Impact assessment framework conforming to international metrics"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-921.jpg",
+    "imageUrl": "/images/services/poster-921.jpg"
   },
   {
     "id": "ks-world-bank-project-reports",
@@ -32013,8 +32013,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Economic and financial internal rate of return (EIRR/FIRR) model",
       "Results Framework and Monitoring indicators report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-922.jpg",
+    "imageUrl": "/images/services/poster-922.jpg"
   },
   {
     "id": "ks-undp-project-support",
@@ -32048,8 +32048,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Gender equality and social inclusion (GESI) action plan",
       "Quarterly progress reporting and mid-term evaluation review"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-923.jpg",
+    "imageUrl": "/images/services/poster-923.jpg"
   },
   {
     "id": "ks-who-project-reports",
@@ -32083,8 +32083,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Health systems building blocks strengthening roadmap",
       "Annual health program technical report with statistical annexures"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-924.jpg",
+    "imageUrl": "/images/services/poster-924.jpg"
   },
   {
     "id": "ks-unicef-project-support",
@@ -32118,8 +32118,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Child protection policy and safeguarding framework documentation",
       "Program monitoring indicator tracking and donor report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-925.jpg",
+    "imageUrl": "/images/services/poster-925.jpg"
   },
   {
     "id": "ks-fao-project-documentation",
@@ -32153,8 +32153,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Climate-smart agriculture adoption metrics and training guide",
       "Food security and dietary diversity survey report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-926.jpg",
+    "imageUrl": "/images/services/poster-926.jpg"
   },
   {
     "id": "ks-unesco-project-reports",
@@ -32188,8 +32188,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Intangible cultural heritage inventory and documentation archive",
       "Monitoring report on education for sustainable development"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-927.jpg",
+    "imageUrl": "/images/services/poster-927.jpg"
   },
   {
     "id": "ks-global-health-initiative-reports",
@@ -32223,8 +32223,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "High-risk population coverage metrics and epidemiological tracking",
       "Fiduciary compliance and independent verification report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-928.jpg",
+    "imageUrl": "/images/services/poster-928.jpg"
   },
   {
     "id": "ks-climate-change-mitigation-projects",
@@ -33423,8 +33423,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Time-series agricultural database and REST API endpoints",
       "Hardware field deployment and IP67 weatherproofing manual"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-963.jpg",
+    "imageUrl": "/images/services/poster-963.jpg"
   },
   {
     "id": "ks-crop-yield-prediction-models",
@@ -33457,8 +33457,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Historical rainfall and temperature anomaly correlation analysis",
       "Web dashboard with district level crop production forecasts"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-964.jpg",
+    "imageUrl": "/images/services/poster-964.jpg"
   },
   {
     "id": "ks-soil-health-analysis-projects",
@@ -33491,8 +33491,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Customized regenerative soil amendment recommendations",
       "Digital Soil Health Card generator conforming to statutory norms"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-965.jpg",
+    "imageUrl": "/images/services/poster-965.jpg"
   },
   {
     "id": "ks-water-management-projects",
@@ -33525,8 +33525,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Water balance budget for seasonal cropping patterns",
       "Water quality testing and salinity management guide"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-966.jpg",
+    "imageUrl": "/images/services/poster-966.jpg"
   },
   {
     "id": "ks-irrigation-system-design",
@@ -33559,8 +33559,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Filtration unit (Sand/Disc) and fertigation venturi design",
       "Bill of materials (BOM) and installation handbook"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-967.jpg",
+    "imageUrl": "/images/services/poster-967.jpg"
   },
   {
     "id": "ks-organic-farming-projects",
@@ -33593,8 +33593,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "On-farm composting and liquid organic manure production SOPs",
       "NPOP / Jaivik Bharat organic certification audit dossier"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-968.jpg",
+    "imageUrl": "/images/services/poster-968.jpg"
   },
   {
     "id": "ks-sustainable-agriculture-projects",
@@ -33627,8 +33627,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Agroforestry tree-crop spatial configuration layout",
       "Farm biodiversity audit and sustainability impact report"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-969.jpg",
+    "imageUrl": "/images/services/poster-969.jpg"
   },
   {
     "id": "ks-agri-tech-platform-development",
@@ -33661,8 +33661,8 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
       "Buyer procurement bidding and digital payment escrow module",
       "Agronomist tele-consultation and crop disease diagnosis tool"
     ],
-    "featuredImage": null,
-    "imageUrl": null
+    "featuredImage": "/images/services/poster-970.jpg",
+    "imageUrl": "/images/services/poster-970.jpg"
   },
   {
     "id": "ks-food-processing-projects",
