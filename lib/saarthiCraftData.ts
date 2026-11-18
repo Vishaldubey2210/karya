@@ -878,15 +878,15 @@ export const ALL_SAARTHI_CRAFT_ITEMS: SaarthiCraftItem[] = [
 
 export const SAARTHI_CRAFT_TERMS = [
   {
-    title: 'Pages & Diagram Complexity',
-    text: 'Assignment files, practical files, and legal documentation pricing scales with the number of pages and complexity of hand-drawn diagrams or charts.',
+    title: 'Production & Delivery Time (3–7 Working Days)',
+    text: 'Handmade models and physical files take 3–7 working days to craft depending on pages, hand-drawn diagrams, and electronic/IoT materials. Saarthi Express (1–24 hr) does not apply to physical models.',
   },
   {
-    title: 'Premium Craft & Electronic Materials',
-    text: 'Projects incorporating Wood, Acrylic, Resin, LEDs, Sensors, or Arduino/IoT components are quoted toward the upper price tier based on exact material specs.',
+    title: 'Shipping Charges & Bulk College Orders',
+    text: 'Shipping charges are NOT included in the project price and are calculated separately based on weight, size, fragility, and delivery pin code via trusted third-party couriers. Special bulk pricing & timelines apply for 100+ college files.',
   },
   {
-    title: 'Safe Packing & Pan-India Courier Delivery',
-    text: 'Courier and protective delivery charges are calculated separately. Oversized or fragile 3D/working models include reinforced shock-proof packaging.',
+    title: 'Fragile Packing, 24-Hr Unboxing Video & Returns',
+    text: 'Models ship in bubble wrap/thermocol. If damaged on arrival, share an unboxing video within 24 hours of delivery for repair or partial refund. Customized handwritten/physical files cannot be returned or refunded once delivered.',
   },
 ]

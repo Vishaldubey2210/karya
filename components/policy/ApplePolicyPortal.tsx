@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
+import KaryaSaarthiGuidelinesPanel from '@/components/KaryaSaarthiGuidelinesPanel'
 import {
   ShieldCheck,
   Lock,
@@ -36,6 +37,7 @@ import {
 
 export type PolicyTabId =
   | 'overview'
+  | 'guidelines'
   | 'privacy'
   | 'terms'
   | 'refund'
@@ -50,6 +52,7 @@ interface ApplePolicyPortalProps {
 // Clean tab definitions without stray symbols or section numbers
 const TABS: { id: PolicyTabId; label: string; icon: LucideIcon }[] = [
   { id: 'overview', label: 'Overview', icon: Building2 },
+  { id: 'guidelines', label: 'Official Guidelines', icon: ShieldCheck },
   { id: 'privacy', label: 'Privacy Policy', icon: Lock },
   { id: 'terms', label: 'Terms of Service', icon: FileText },
   { id: 'refund', label: 'Refund & Scope', icon: RotateCcw },
@@ -475,7 +478,22 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                 </div>
 
                 {/* Quick Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <button
+                    onClick={() => handleTabChange('guidelines')}
+                    className="text-left rounded-3xl bg-white border border-teal-200 p-6 shadow-2xs hover:shadow-lg hover:border-[#159B83] transition-all group cursor-pointer"
+                  >
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                      Official Guidelines →
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                      All 7 operational policies: Privacy, Saarthi Solutions, Express, Craft, Wallet &amp; Referrals, Prohibited Activities &amp; Liability.
+                    </p>
+                  </button>
+
                   <button
                     onClick={() => handleTabChange('privacy')}
                     className="text-left rounded-3xl bg-white border border-slate-200 p-6 shadow-2xs hover:shadow-lg hover:border-teal-500 transition-all group cursor-pointer"
@@ -521,6 +539,13 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </p>
                   </button>
                 </div>
+              </div>
+            )}
+
+            {/* ── 0.5 OFFICIAL POLICIES & GUIDELINES (ALL 7 SECTIONS) ──── */}
+            {(activeTab === 'guidelines' || searchQuery) && (
+              <div className="mb-12">
+                <KaryaSaarthiGuidelinesPanel compactHeader showPoliciesLink={false} />
               </div>
             )}
 

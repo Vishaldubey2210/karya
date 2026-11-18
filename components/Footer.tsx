@@ -396,6 +396,14 @@ export default function Footer() {
             <ul className="space-y-3 text-[13px]">
               <li>
                 <Link
+                  href="/guidelines"
+                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-block"
+                >
+                  Official Policies &amp; Guidelines
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/privacy"
                   className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
                 >
