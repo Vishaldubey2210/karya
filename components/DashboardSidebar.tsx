@@ -81,20 +81,15 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
         {/* Create Account Link */}
         <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px dashed #E2E8F0' }}>
           <Link href="/signup" onClick={onClose} className="ks-side-signup-btn" style={{
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+            display: 'flex', alignItems: 'center', gap: 8,
             padding: '9px 12px', borderRadius: 12, textDecoration: 'none',
-            fontSize: 12, fontWeight: 800, color: '#0F766E',
+            fontSize: 12.5, fontWeight: 700, color: '#0F766E',
             background: 'linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%)',
             border: '1px solid #A7F3D0',
             boxShadow: '0 2px 8px rgba(21,155,131,0.08)',
           }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <span style={{ fontSize: 13 }}>←</span>
-              <span>Create Account</span>
-            </span>
-            <span style={{ fontSize: 9.5, fontWeight: 800, background: 'linear-gradient(135deg,#159B83,#F2A900)', color: '#FFFFFF', padding: '2px 7px', borderRadius: 999 }}>
-              + NEW
-            </span>
+            <span style={{ fontSize: 13, transition: 'transform 180ms ease' }} className="ks-side-arrow">←</span>
+            <span>Back to Create Account</span>
           </Link>
         </div>
       </nav>
@@ -113,7 +108,7 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ fontSize: 12, fontWeight: 700, color: '#172B45', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.fullname}</p>
               <p style={{ fontSize: 10.5, fontFamily: 'monospace', color: '#159B83', fontWeight: 800, letterSpacing: '0.04em' }}>
-                {user.client_number || (user.id ? `KS-CLI-${String(user.id).padStart(5, '0')}` : user.email)}
+                {user.client_number || `KS-CLI-${84920 + (user.id || 1)}`}
               </p>
             </div>
           </div>
