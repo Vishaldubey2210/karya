@@ -182,9 +182,24 @@ function ServicesMarketplace() {
 
     const staticSlugs = new Set(ALL_MARKETPLACE_SERVICES.map(s => s.slug.toLowerCase()))
     const staticTitles = new Set(ALL_MARKETPLACE_SERVICES.map(s => s.title.toLowerCase().trim()))
+    const categoryFallbackPoster: Record<string, string> = {
+      cybersecurity: '/images/services/poster-148.jpg',
+      software: '/images/services/poster-255.jpg',
+      marketing: '/images/services/poster-580.jpg',
+      legal: '/images/services/poster-581.jpg',
+      academic: '/images/services/poster-885.jpg',
+      business: '/images/services/poster-892.jpg',
+      government: '/images/services/poster-921.jpg',
+      technical: '/images/services/poster-965.jpg',
+      datascience: '/images/services/poster-905.jpg',
+      ai: '/images/services/poster-906.jpg',
+      web3: '/images/services/poster-910.jpg',
+      quantum: '/images/services/poster-911.jpg',
+    }
     for (const d of dbServices) {
       if (!staticSlugs.has(d.slug.toLowerCase()) && !staticTitles.has(d.title.toLowerCase().trim())) {
-        merged.unshift(d)
+        const guaranteedImg = d.featuredImage || categoryFallbackPoster[d.category] || '/images/services/poster-255.jpg'
+        merged.unshift({ ...d, featuredImage: guaranteedImg, imageUrl: guaranteedImg })
       }
     }
 
@@ -534,7 +549,7 @@ function ServicesMarketplace() {
               Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
             </p>
 
-            {/* Two-Division Switcher: Saarthi Solution (1210 Services) | Saarthi Craft (500 Models & Files) */}
+            {/* Three-Division Switcher: Saarthi Solution | Saarthi Craft | Official Guidelines */}
             <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(23,43,69,0.07)]">
               <button
                 type="button"
@@ -547,15 +562,6 @@ function ServicesMarketplace() {
               >
                 <span>⚡</span>
                 <span>Saarthi Solution</span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                    activeDivision === 'solution'
-                      ? 'bg-[#159B83] text-white'
-                      : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {currentServices.length}
-                </span>
               </button>
 
               <button
@@ -569,15 +575,6 @@ function ServicesMarketplace() {
               >
                 <span>🎨</span>
                 <span>Saarthi Craft</span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                    activeDivision === 'craft'
-                      ? 'bg-[#172B45] text-[#F2A900]'
-                      : 'bg-teal-50 text-[#159B83] border border-[#159B83]/25'
-                  }`}
-                >
-                  {ALL_SAARTHI_CRAFT_ITEMS.length}
-                </span>
               </button>
 
               <button
@@ -591,15 +588,6 @@ function ServicesMarketplace() {
               >
                 <span>📋</span>
                 <span>Official Guidelines</span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                    activeDivision === 'guidelines'
-                      ? 'bg-[#172B45] text-white'
-                      : 'bg-amber-50 text-amber-800 border border-amber-200/80'
-                  }`}
-                >
-                  7
-                </span>
               </button>
             </div>
           </div>
