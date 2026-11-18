@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karyasaarthi.vercel.app'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karyasaarthi.com'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           '/about',
           '/services',
           '/services/',
+          '/portfolio',
           '/saarthi-xpress',
           '/saarthi-xpress/',
           '/blogs',
@@ -23,8 +24,18 @@ export default function robots(): MetadataRoute.Robots {
           '/hackathons/',
           '/podcasts',
           '/podcasts/',
+          '/referral',
+          '/influencer',
+          '/privacy',
           '/privacy-policy',
+          '/terms',
+          '/terms-of-service',
           '/terms-and-conditions',
+          '/refund-policy',
+          '/cookie-policy',
+          '/academic-integrity',
+          '/grievance',
+          '/grievance-redressal',
         ],
         disallow: [
           '/admin',
