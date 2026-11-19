@@ -66,6 +66,22 @@ export default function ServicesBentoGrid() {
       colSpan: 'lg:col-span-1',
     },
     {
+      id: 'craft',
+      title: t('service.craft.title', 'Saarthi Craft (500+ Items)'),
+      category: t('service.craft.category', 'Physical Exhibits & TLM Aids'),
+      description: t('service.craft.desc', 'Curated physical models, handcrafted teaching aids, working science kits, and academic exhibition files crafted by verified specialists.'),
+      features: [
+        'B.Ed TLM aids, chart sets & lesson plans',
+        'Medical & nursing 3D anatomical models',
+        'Robotics, IoT & Arduino working kits',
+        'Science exhibition models & legal files',
+      ],
+      href: '/services?tab=craft',
+      tag: '500+ Items',
+      icon: '🎨',
+      colSpan: 'lg:col-span-1',
+    },
+    {
       id: 'xpress',
       title: t('service.xpress.title', 'Saarthi Xpress (Fast Track)'),
       category: t('service.xpress.category', 'Accelerated Turnaround'),
@@ -79,7 +95,7 @@ export default function ServicesBentoGrid() {
       href: '/saarthi-xpress',
       tag: 'Quick Delivery',
       icon: '⚡',
-      colSpan: 'lg:col-span-2',
+      colSpan: 'lg:col-span-1',
     },
   ]
 
@@ -108,23 +124,31 @@ export default function ServicesBentoGrid() {
             {t('services.subheading', 'From in-depth academic frameworks to scalable web infrastructure, explore our specialized service divisions.')}
           </p>
 
-          <div className="mt-4 flex items-center justify-center">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Link
               href="/services"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2545] hover:text-[#0E9E83] bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/80 px-4 py-1.5 rounded-full transition-colors"
             >
-              <span>View All Service Categories</span>
+              <span>⚡ Saarthi Solutions (1,210+ Services)</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/services?tab=craft"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0E9E83] hover:text-white bg-white hover:bg-[#0E9E83] border border-[#0E9E83]/40 hover:border-[#0E9E83] px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-md"
+            >
+              <span>🎨 Saarthi Craft (500+ Items)</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
 
-        {/* Bento Grid: 1 col on mobile, 2 cols on tablet (balanced 2x2), 3 cols on desktop */}
+        {/* Bento Grid: 1 col on mobile, 2 cols on tablet, 3 cols on desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {servicesData.map((card) => {
             const isXpress = card.id === 'xpress'
             const isAcademic = card.id === 'academic'
             const isDigital = card.id === 'digital'
+            const isCraft = card.id === 'craft'
             return (
               <div
                 key={card.id}
@@ -135,6 +159,8 @@ export default function ServicesBentoGrid() {
                     ? 'hover:border-teal-300/90 bg-gradient-to-br from-white via-white to-teal-50/20'
                     : isDigital
                     ? 'hover:border-amber-300/80 bg-gradient-to-br from-white via-white to-amber-50/15'
+                    : isCraft
+                    ? 'hover:border-emerald-400 bg-gradient-to-br from-white via-white to-emerald-50/30'
                     : 'hover:border-[#0B2545]/40 bg-gradient-to-br from-white via-white to-slate-50/30'
                 } transition-all duration-300 group focus-within:ring-2 focus-within:ring-[#0E9E83]`}
               >
@@ -144,10 +170,18 @@ export default function ServicesBentoGrid() {
                       {card.icon}
                     </span>
                     {card.tag && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shadow-2xs">
+                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs ${
+                        isCraft
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'bg-amber-50 text-amber-700 border border-amber-200'
+                      }`}>
                         <span className="relative flex h-1.5 w-1.5">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500" />
+                          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                            isCraft ? 'bg-emerald-400' : 'bg-amber-400'
+                          }`} />
+                          <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                            isCraft ? 'bg-emerald-500' : 'bg-amber-500'
+                          }`} />
                         </span>
                         <span>{card.tag}</span>
                       </span>
@@ -174,7 +208,7 @@ export default function ServicesBentoGrid() {
                     {card.features.map((feat, idx) => (
                       <li key={idx} className="flex items-center gap-2.5 text-xs text-slate-700">
                         <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                          isXpress || isDigital ? 'bg-amber-500' : isAcademic ? 'bg-teal-600' : 'bg-[#0B2545]'
+                          isXpress || isDigital ? 'bg-amber-500' : isCraft ? 'bg-emerald-500' : isAcademic ? 'bg-teal-600' : 'bg-[#0B2545]'
                         }`} />
                         <span>{feat}</span>
                       </li>
@@ -186,14 +220,16 @@ export default function ServicesBentoGrid() {
                   <Link
                     href={card.href}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 shadow-2xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group/btn ${
-                      isXpress || isDigital
+                      isCraft
+                        ? 'bg-emerald-50/90 hover:bg-[#0E9E83] text-emerald-900 hover:text-white border border-emerald-200/90 hover:border-[#0E9E83]'
+                        : isXpress || isDigital
                         ? 'bg-amber-50/80 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-200/90 hover:border-amber-500'
                         : isAcademic
                         ? 'bg-teal-50/80 hover:bg-[#0E9E83] text-teal-900 hover:text-white border border-teal-200/90 hover:border-[#0E9E83]'
                         : 'bg-slate-50 hover:bg-[#0B2545] text-slate-800 hover:text-white border border-slate-200/90 hover:border-[#0B2545]'
                     }`}
                   >
-                    <span>Explore Services</span>
+                    <span>{isCraft ? 'Explore Craft Catalog' : 'Explore Services'}</span>
                     <span aria-hidden="true" className="font-bold group-hover/btn:translate-x-1 transition-transform duration-200">→</span>
                   </Link>
 

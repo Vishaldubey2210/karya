@@ -306,6 +306,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/services?tab=craft"
+                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                >
+                  <span>🎨 Saarthi Craft</span>
+                  <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                    500+ Items
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/enterprise"
                   className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
                 >
