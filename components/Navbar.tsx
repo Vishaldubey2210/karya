@@ -454,48 +454,50 @@ export default function Navbar() {
                 </svg>
               </a>
 
-              {user ? (
-                <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
-                  <Link
-                    href={getDashboardLink()}
-                    className="h-9 px-3.5 text-xs xl:text-sm font-semibold rounded-xl bg-[#172B45] text-white hover:bg-[#1E3A5F] transition-colors inline-flex items-center justify-center shrink-0"
-                  >
-                    Dashboard
-                  </Link>
-                  <button
-                    onClick={handleLogout}
-                    className="group/logout h-9 px-3.5 text-xs xl:text-sm font-bold rounded-xl border border-rose-200/80 bg-rose-50/60 text-rose-600 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#EF4444] hover:to-[#DC2626] hover:text-white hover:border-transparent hover:shadow-md hover:shadow-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
-                    title="Sign out of your account"
-                  >
-                    <span>Logout</span>
-                    <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/logout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                  </button>
-                </div>
-              ) : (
-                <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
+              {/* Desktop Auth & Actions: Dashboard + Color-Changing Logout + Estimate */}
+              <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
+                <Link
+                  href={user ? getDashboardLink() : '/dashboard'}
+                  className="h-9 px-3.5 text-xs xl:text-sm font-bold rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white border border-[#172B45] hover:border-[#159B83] shadow-xs hover:shadow-md transition-all duration-200 inline-flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap hover:-translate-y-0.5"
+                  title="Open Client Dashboard & Workspace"
+                >
+                  Dashboard
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="group/logout h-9 px-3.5 text-xs xl:text-sm font-bold rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                  title="Sign out of your account"
+                >
+                  <span>Logout</span>
+                  <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/logout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                </button>
+
+                {!user && (
                   <Link
                     href="/login"
-                    className="h-9 px-3 xl:px-3.5 text-xs 2xl:text-sm font-bold rounded-xl bg-[#172B45] hover:bg-[#286A9B] text-white border border-[#172B45] shadow-xs hover:shadow transition-all inline-flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
+                    className="hidden 2xl:inline-flex h-9 px-3 text-xs font-semibold text-slate-600 hover:text-[#172B45] transition-colors items-center justify-center"
                   >
                     {t('nav.signin', 'Sign In')}
                   </Link>
-                  <button
-                    onClick={() => setEstimateOpen(true)}
-                    className="h-9 px-3.5 xl:px-4 text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1"
-                  >
-                    {/* Adaptive label: concise on screens < 1800px to guarantee zero cutoff across all 195 countries */}
-                    <span className="min-[1800px]:hidden">
-                      {language === 'en' ? 'Get Estimate' : t('topbar.estimate', 'Estimate')}
-                    </span>
-                    {/* Full label on ultra-wide monitors (>= 1800px) */}
-                    <span className="hidden min-[1800px]:inline">
-                      {language === 'en' ? 'Get Project Estimate' : t('nav.getEstimate', 'Get Project Estimate').replace('⚡ ', '')}
-                    </span>
-                  </button>
-                </div>
-              )}
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setEstimateOpen(true)}
+                  className="h-9 px-3.5 xl:px-4 text-xs 2xl:text-sm font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white shadow-xs hover:shadow transition-all hover:scale-[1.02] cursor-pointer shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1"
+                >
+                  <span className="min-[1800px]:hidden">
+                    {language === 'en' ? 'Get Estimate' : t('topbar.estimate', 'Estimate')}
+                  </span>
+                  <span className="hidden min-[1800px]:inline">
+                    {language === 'en' ? 'Get Project Estimate' : t('nav.getEstimate', 'Get Project Estimate').replace('⚡ ', '')}
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Mobile & Tablet Actions: Quick Estimate + WhatsApp + Hamburger */}
@@ -807,33 +809,35 @@ export default function Navbar() {
                 {t('nav.getEstimate', 'Get Project Estimate')}
               </button>
 
-              {user ? (
-                <div className="flex gap-2">
-                  <Link
-                    href={getDashboardLink()}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex-1 min-h-[44px] flex items-center justify-center py-2 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold text-center"
-                  >
-                    Dashboard
-                  </Link>
-                  <button
-                    onClick={() => {
-                      handleLogout()
-                      setMobileOpen(false)
-                    }}
-                    className="group/moblogout min-h-[44px] px-4 py-2 rounded-xl border border-rose-200/80 bg-rose-50/60 text-rose-600 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#EF4444] hover:to-[#DC2626] hover:text-white hover:border-transparent text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                  >
-                    <span>Logout</span>
-                    <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/moblogout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                  </button>
-                </div>
-              ) : (
+              {/* Mobile Dashboard & Color-Changing Logout Button */}
+              <div className="flex gap-2">
+                <Link
+                  href={user ? getDashboardLink() : '/dashboard'}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 min-h-[44px] flex items-center justify-center py-2 rounded-xl bg-[#0B2545] hover:bg-[#159B83] text-white text-xs font-bold text-center transition-colors"
+                >
+                  Dashboard
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleLogout()
+                    setMobileOpen(false)
+                  }}
+                  className="group/moblogout min-h-[44px] px-4 py-2 rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                >
+                  <span>Logout</span>
+                  <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/moblogout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                </button>
+              </div>
+
+              {!user && (
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center text-center rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold shadow-xs transition-colors"
+                  className="w-full min-h-[42px] flex items-center justify-center text-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors"
                 >
                   Sign In
                 </Link>

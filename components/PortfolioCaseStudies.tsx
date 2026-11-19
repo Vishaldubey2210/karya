@@ -331,7 +331,7 @@ export default function PortfolioCaseStudies() {
                       href={study.link}
                       target={study.isExternal ? '_blank' : '_self'}
                       rel={study.isExternal ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm border border-slate-700 shadow-xs hover:shadow-md transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white font-bold text-xs sm:text-sm border border-[#172B45] hover:border-[#159B83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
@@ -339,7 +339,7 @@ export default function PortfolioCaseStudies() {
                     <button
                       type="button"
                       onClick={() => setActiveDemoStudy(study)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm border border-emerald-500 shadow-xs hover:shadow-md transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] hover:from-[#159B83] hover:to-[#172B45] text-white font-bold text-xs sm:text-sm border border-[#0E9E83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                       <span>Live Demo &rarr;</span>
