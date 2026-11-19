@@ -1,5 +1,6 @@
 'use client'
 
+// Feature Release: Bento Grid 2-Tier Architecture (Row 1: Academic, Software, Digital | Row 2: Saarthi Solution, Craft, Xpress)
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 
