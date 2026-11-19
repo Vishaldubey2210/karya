@@ -1,5 +1,7 @@
 'use client'
 
+// Vercel Live Deployment Release: Verified Sync for Damini - Updated Customer Inquiry, Color Changing Login & Interactive Logout
+
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect, useRef } from 'react'
