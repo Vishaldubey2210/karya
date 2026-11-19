@@ -209,7 +209,7 @@ export default function AboutPage() {
         year: 'Late 2025 - Early 2026',
         title: 'Crossed 500+ Projects & 2,000+ Clients',
         description:
-          'Expanded from just academic help to 1,209+ diverse services including software development, AI, and digital marketing. Built a core team and a network of 500+ expert vendors.',
+          'Expanded from just academic help to 1,209+ diverse services including software development, AI, and digital marketing. Built a core team and a network of 500+ verified specialists.',
         sort_order: 2,
       },
       {
