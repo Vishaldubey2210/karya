@@ -129,10 +129,32 @@ export default function Navbar() {
     checkAuth()
   }, [pathname])
 
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+  const [logoutNotice, setLogoutNotice] = useState<string | null>(null)
+
   const handleLogout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' })
+    if (isLoggingOut) return
+    setIsLoggingOut(true)
+    setLogoutNotice('लॉग आउट हो रहा है... (Logging out...)')
+
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' })
+    } catch (err) {
+      console.warn('Logout API error:', err)
+    }
+
+    try {
+      localStorage.clear()
+      sessionStorage.clear()
+    } catch {}
+
     setUser(null)
-    router.push('/')
+    setLogoutNotice('आप सफलतापूर्वक लॉग आउट हो गए हैं! (Logged out successfully)')
+
+    // Force hard redirect to /login with notification parameter to reset all caches
+    setTimeout(() => {
+      window.location.href = '/login?logged_out=1'
+    }, 500)
   }
 
   const getDashboardLink = () => {
@@ -487,13 +509,26 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="group/logout h-9 px-3 xl:px-3.5 text-xs xl:text-sm font-bold rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                  disabled={isLoggingOut}
+                  className="group/logout h-9 px-3 xl:px-3.5 text-xs xl:text-sm font-bold rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-not-allowed"
                   title="Sign out of your account"
                 >
-                  <span>Logout</span>
-                  <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/logout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
+                  {isLoggingOut ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                      </svg>
+                      <span>Logging out...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Logout</span>
+                      <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/logout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                      </svg>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -805,16 +840,23 @@ export default function Navbar() {
                 </Link>
                 <button
                   type="button"
+                  disabled={isLoggingOut}
                   onClick={() => {
-                    handleLogout()
                     setMobileOpen(false)
+                    handleLogout()
                   }}
-                  className="group/moblogout min-h-[42px] px-3 py-2 rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                  className="group/moblogout min-h-[42px] px-3 py-2 rounded-xl border border-rose-300 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-[#E11D48] hover:via-[#DC2626] hover:to-[#991B1B] hover:text-white hover:border-transparent text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95 disabled:opacity-75"
                 >
-                  <span>Logout</span>
-                  <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/moblogout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
+                  {isLoggingOut ? (
+                    <span>Logging out...</span>
+                  ) : (
+                    <>
+                      <span>Logout</span>
+                      <svg className="w-3.5 h-3.5 transition-transform duration-200 group-hover/moblogout:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                      </svg>
+                    </>
+                  )}
                 </button>
               </div>
 
@@ -849,6 +891,23 @@ export default function Navbar() {
         isOpen={estimateOpen}
         onClose={() => setEstimateOpen(false)}
       />
+
+      {/* ── Prominent Logout Toast Notification ───────────────── */}
+      {logoutNotice && (
+        <div className="fixed top-24 right-4 sm:right-8 z-[9999] bg-white border-2 border-rose-400 shadow-2xl shadow-rose-500/20 rounded-2xl p-4 flex items-center gap-3.5 max-w-sm animate-in fade-in slide-in-from-top-4 duration-300">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white font-black text-lg shrink-0 shadow-md shadow-rose-500/30">
+            ✓
+          </div>
+          <div>
+            <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
+              {logoutNotice}
+            </p>
+            <p className="text-[11px] font-semibold text-rose-600 mt-0.5">
+              Redirecting to Login Portal...
+            </p>
+          </div>
+        </div>
+      )}
     </>
   )
 }

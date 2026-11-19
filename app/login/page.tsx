@@ -360,6 +360,23 @@ function LoginContent() {
               </div>
             )}
 
+            {/* Logged Out Success Confirmation Banner */}
+            {searchParams.get('logged_out') === '1' && (
+              <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 mb-5 flex items-start gap-3 shadow-md shadow-emerald-500/10 animate-in fade-in duration-300">
+                <div className="w-8 h-8 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center shrink-0 text-sm shadow-sm">
+                  ✓
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-emerald-950">
+                    आप सफलतापूर्वक लॉग आउट हो गए हैं।
+                  </h4>
+                  <p className="text-[11px] sm:text-xs font-semibold text-emerald-800 mt-0.5">
+                    You have been logged out securely. You can sign in anytime below.
+                  </p>
+                </div>
+              </div>
+            )}
+
             {/* Pending Approval Banner */}
             {pending && (
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
