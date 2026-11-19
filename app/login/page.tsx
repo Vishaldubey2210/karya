@@ -368,10 +368,10 @@ function LoginContent() {
                 </div>
                 <div>
                   <h4 className="text-xs sm:text-sm font-bold text-emerald-950">
-                    आप सफलतापूर्वक लॉग आउट हो गए हैं।
+                    Logged Out Successfully
                   </h4>
                   <p className="text-[11px] sm:text-xs font-semibold text-emerald-800 mt-0.5">
-                    You have been logged out securely. You can sign in anytime below.
+                    You have been signed out securely. Please enter your credentials to log in again.
                   </p>
                 </div>
               </div>
