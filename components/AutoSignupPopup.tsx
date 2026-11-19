@@ -331,14 +331,14 @@ export default function AutoSignupPopup() {
   if (!isOpen) return null
 
   const inputClass =
-    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
+    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-base sm:text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="auto-signup-title"
-      className="fixed inset-0 z-[99999] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-y-auto animate-in fade-in duration-300"
+      className="fixed inset-0 z-[99999] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-y-auto animate-in fade-in duration-300"
       onClick={(e) => {
         // Close on clicking backdrop
         if (e.target === e.currentTarget) {
@@ -347,7 +347,7 @@ export default function AutoSignupPopup() {
       }}
     >
       <div
-        className="relative w-full max-w-5xl bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] border border-slate-200/90 overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-5xl bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] border border-slate-200/90 overflow-hidden flex flex-col my-auto max-h-[90dvh] sm:max-h-[92vh] animate-in zoom-in-95 duration-200"
         style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -356,16 +356,28 @@ export default function AutoSignupPopup() {
           type="button"
           onClick={handleClose}
           aria-label="Close Create Account popup"
-          className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#172B45] text-[#172B45] hover:text-white border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 ease-out flex items-center justify-center text-lg sm:text-xl font-bold hover:rotate-90 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-md group"
+          className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 lg:top-5 lg:right-5 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#172B45] text-[#172B45] hover:text-white border-2 border-slate-200/90 hover:border-[#172B45] shadow-md hover:shadow-xl transition-all duration-300 ease-out flex items-center justify-center cursor-pointer backdrop-blur-md group active:scale-95 shrink-0"
           title="Close (Esc)"
         >
-          <span className="transition-transform duration-300 group-hover:rotate-90 leading-none">✕</span>
+          <svg
+            className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:rotate-90"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
 
         {/* ── Modal Content: 2 Columns on Desktop / Tablet (Exact Match to Signup Page) ── */}
-        <div className="flex-1 flex flex-col lg:flex-row items-stretch overflow-y-auto">
+        <div className="flex-1 flex flex-col lg:flex-row items-stretch overflow-y-auto overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
           {/* ── Left Showcase Panel ─────────────────────────────────── */}
-          <div className="order-2 lg:order-1 lg:w-[50%] xl:w-[52%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 sm:p-8 lg:p-9 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+          <div className="order-2 lg:order-1 lg:w-[48%] xl:w-[50%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-5 sm:p-7 lg:p-8 xl:p-9 border-t lg:border-t-0 lg:border-r border-slate-200/90">
             {/* Signature Subtle Brand Dot-Dot Pattern */}
             <div
               aria-hidden="true"
@@ -389,12 +401,12 @@ export default function AutoSignupPopup() {
 
             <div className="relative z-10 max-w-lg mx-auto lg:mx-0 w-full">
               {/* Brand Logo & Name */}
-              <div className="mb-5 flex items-center gap-2">
+              <div className="mb-4 sm:mb-5 flex items-center gap-2">
                 <FestiveLogo size={36} showBadge={true} />
               </div>
 
               {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-4 shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-3 sm:mb-4 shadow-2xs">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-60" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
@@ -403,7 +415,7 @@ export default function AutoSignupPopup() {
               </div>
 
               <h2
-                className="text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight text-[#172B45] leading-[1.15] mb-3"
+                className="text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight text-[#172B45] leading-[1.15] mb-2 sm:mb-3"
                 style={{ color: '#172B45', fontWeight: 800 }}
               >
                 Join{' '}
@@ -413,18 +425,18 @@ export default function AutoSignupPopup() {
                 <span className="text-[#F2A900]" style={{ color: '#F2A900' }}>.</span>
               </h2>
 
-              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed mb-6 font-medium" style={{ color: '#64748B' }}>
+              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed mb-4 sm:mb-6 font-medium" style={{ color: '#64748B' }}>
                 Thousands of students and businesses trust us. Your journey starts here.
               </p>
 
               {/* 4 Value & Assurance Cards */}
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-[0_8px_24px_rgba(23,43,69,0.05)] relative overflow-hidden mb-5">
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:p-5 shadow-[0_8px_24px_rgba(23,43,69,0.05)] relative overflow-hidden mb-4 sm:mb-5">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                   {SIGNUP_BENEFITS.map((item) => (
                     <div
                       key={item.title}
-                      className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/75 flex items-start gap-2.5"
+                      className="p-2 sm:p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/75 flex items-start gap-2 sm:gap-2.5"
                     >
                       <span className="w-5 h-5 rounded-full bg-[#159B83]/12 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
                         ✓
@@ -439,39 +451,49 @@ export default function AutoSignupPopup() {
               </div>
 
               {/* 3 Metric Cards */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
-                  <p className="text-sm sm:text-base font-extrabold text-[#172B45] tracking-tight">500+</p>
-                  <p className="text-[10px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-3 text-center">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+                  <p className="text-xs sm:text-base font-extrabold text-[#172B45] tracking-tight">500+</p>
+                  <p className="text-[9.5px] sm:text-[10px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
-                  <p className="text-sm sm:text-base font-extrabold text-[#D99400] tracking-tight">98.6%</p>
-                  <p className="text-[10px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
+                <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+                  <p className="text-xs sm:text-base font-extrabold text-[#D99400] tracking-tight">98.6%</p>
+                  <p className="text-[9.5px] sm:text-[10px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
-                  <p className="text-sm sm:text-base font-extrabold text-[#159B83] tracking-tight">100%</p>
-                  <p className="text-[10px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
+                <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+                  <p className="text-xs sm:text-base font-extrabold text-[#159B83] tracking-tight">100%</p>
+                  <p className="text-[9.5px] sm:text-[10px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
                 </div>
               </div>
             </div>
 
             {/* Accreditation Footer */}
-            <div className="relative z-10 pt-4 mt-5 border-t border-slate-200/80 text-[10.5px] text-[#64748B] flex flex-wrap items-center justify-between gap-2">
+            <div className="relative z-10 pt-3 sm:pt-4 mt-4 sm:mt-5 border-t border-slate-200/80 text-[10px] sm:text-[10.5px] text-[#64748B] flex flex-wrap items-center justify-between gap-1 sm:gap-2">
               <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
               <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
             </div>
           </div>
 
           {/* ── Right Panel: Centered Signup Form ───────────────────── */}
-          <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-8 lg:px-10 py-7 sm:py-9 bg-white">
+          <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-4 sm:px-7 md:px-8 lg:px-9 py-5 sm:py-7 lg:py-8 bg-white">
             <div className="max-w-[440px] w-full mx-auto">
+              {/* Mobile-Only Top Brand Header (Clean spacing clear of top-right close button) */}
+              <div className="lg:hidden flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100 pr-12 sm:pr-14">
+                <div className="flex items-center gap-2">
+                  <FestiveLogo size={28} showBadge={false} />
+                  <span className="text-[10.5px] font-bold text-[#159B83] bg-teal-50 px-2.5 py-0.5 rounded-full border border-[#159B83]/20">
+                    Official Portal
+                  </span>
+                </div>
+              </div>
+
               {step === 'form' && (
                 <>
-                  {/* Form Header */}
-                  <div className="mb-4">
+                  {/* Form Header with safe right padding to never overlap close button */}
+                  <div className="mb-3.5 sm:mb-4 pr-12 sm:pr-14 lg:pr-10">
                     <h3
                       id="auto-signup-title"
-                      className="group/acctitle text-2xl sm:text-[26px] font-extrabold tracking-tight leading-tight mb-1 select-none cursor-pointer"
+                      className="group/acctitle text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-tight mb-1 select-none cursor-pointer"
                       style={{ fontWeight: 800 }}
                     >
                       <span className="text-[#172B45] group-hover/acctitle:text-[#159B83] transition-colors duration-300">
@@ -489,15 +511,15 @@ export default function AutoSignupPopup() {
 
                   {/* Error Alert */}
                   {error && (
-                    <div role="alert" className="mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2.5 flex items-start gap-2">
+                    <div role="alert" className="mb-3 sm:mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 sm:py-2.5 flex items-start gap-2">
                       <span className="text-rose-600 font-bold text-xs mt-0.5">⚠</span>
                       <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
                     </div>
                   )}
 
                   {/* Form Elements */}
-                  <form onSubmit={handleSendOTP} className="space-y-3">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <form onSubmit={handleSendOTP} className="space-y-2.5 sm:space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                       <div>
                         <label htmlFor="popup-fullname" className="block text-xs font-bold text-[#172B45] mb-1">
                           Full Name
@@ -560,7 +582,7 @@ export default function AutoSignupPopup() {
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                       <div>
                         <label htmlFor="popup-password" className="block text-xs font-bold text-[#172B45] mb-1">
                           Password
@@ -688,42 +710,43 @@ export default function AutoSignupPopup() {
               )}
 
               {step === 'otp' && (
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-3">
+                <div className="pr-12 sm:pr-14 lg:pr-0">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-2.5 sm:mb-3">
                     <span>Step 2 of 2 • Email Verification</span>
                   </div>
                   <h3
-                    className="text-2xl font-extrabold tracking-tight mb-1 text-[#172B45]"
+                    className="text-xl sm:text-2xl font-extrabold tracking-tight mb-1 text-[#172B45]"
                     style={{ fontWeight: 800 }}
                   >
                     Verify{' '}
                     <span className="text-[#159B83]">Email</span>
                   </h3>
-                  <p className="text-xs text-[#64748B] mb-4 leading-relaxed">
-                    Enter the 6-digit verification code sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong>.
+                  <p className="text-xs text-[#64748B] mb-3.5 sm:mb-4 leading-relaxed">
+                    Enter the 6-digit verification code sent to <strong className="text-[#172B45] font-bold break-all">{formData.email}</strong>.
                   </p>
 
                   {error && (
-                    <div role="alert" className="mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 flex items-start gap-2">
+                    <div role="alert" className="mb-3 sm:mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 flex items-start gap-2">
                       <span className="text-rose-600 font-bold text-xs mt-0.5">⚠</span>
                       <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
                     </div>
                   )}
 
-                  <form onSubmit={handleVerifyAndSignup} className="space-y-4">
-                    <div className="flex gap-2 sm:gap-2.5 justify-center" onPaste={handleOtpPaste}>
+                  <form onSubmit={handleVerifyAndSignup} className="space-y-3.5 sm:space-y-4">
+                    <div className="flex gap-1.5 sm:gap-2.5 justify-center max-w-xs mx-auto" onPaste={handleOtpPaste}>
                       {otp.map((digit, i) => (
                         <input
                           key={i}
                           id={`popup-signup-otp-${i}`}
                           type="text"
                           inputMode="numeric"
+                          pattern="[0-9]*"
                           maxLength={1}
                           value={digit}
                           onChange={e => handleOtpChange(i, e.target.value)}
                           onKeyDown={e => handleOtpKeyDown(i, e)}
                           autoFocus={i === 0}
-                          className={`w-10 h-12 sm:w-12 sm:h-13 text-center text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
+                          className={`w-9 sm:w-11 md:w-12 h-11 sm:h-13 text-center text-lg sm:text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
                             digit ? 'border-[#159B83]' : 'border-[#E2E8F0] focus:border-[#159B83]'
                           }`}
                         />

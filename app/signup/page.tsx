@@ -171,7 +171,7 @@ function SignupContent() {
   }
 
   const inputClass =
-    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
+    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-base sm:text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
 
   return (
     <div
@@ -581,20 +581,21 @@ function SignupContent() {
                 </div>
               )}
 
-              <form onSubmit={handleVerifyAndSignup} className="space-y-5">
-                <div className="flex gap-2 sm:gap-2.5 justify-center" onPaste={handleOtpPaste}>
+              <form onSubmit={handleVerifyAndSignup} className="space-y-4 sm:space-y-5">
+                <div className="flex gap-1.5 sm:gap-2.5 justify-center max-w-xs mx-auto" onPaste={handleOtpPaste}>
                   {otp.map((digit, i) => (
                     <input
                       key={i}
                       id={`signup-otp-${i}`}
                       type="text"
                       inputMode="numeric"
+                      pattern="[0-9]*"
                       maxLength={1}
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
                       autoFocus={i === 0}
-                      className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
+                      className={`w-9 sm:w-11 md:w-12 h-11 sm:h-13 text-center text-lg sm:text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
                         digit ? 'border-[#159B83]' : 'border-[#E2E8F0] focus:border-[#159B83]'
                       }`}
                     />
