@@ -212,6 +212,16 @@ export default function Navbar() {
     return pathname.startsWith(path)
   }
 
+  // Guaranteed direct navigation handler to avoid client-side router stalls or prefetch freeze
+  const handleDirectNav = (url: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    if (typeof window !== 'undefined' && window.location.pathname === url) {
+      return
+    }
+    window.location.href = url
+  }
+
   return (
     <>
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
@@ -508,6 +518,8 @@ export default function Navbar() {
               {/* Saarthi Xpress High-Priority CTA Pill */}
               <Link
                 href="/saarthi-xpress"
+                prefetch={false}
+                onClick={handleDirectNav('/saarthi-xpress')}
                 className="h-9 px-3.5 rounded-full text-xs xl:text-[13px] font-extrabold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 border border-amber-400/80 shadow-xs hover:shadow-lg hover:shadow-amber-500/35 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-300 ease-out inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
@@ -549,6 +561,8 @@ export default function Navbar() {
                     {/* User Profile Pill Indicator */}
                     <Link
                       href={getDashboardLink()}
+                      prefetch={false}
+                      onClick={handleDirectNav(getDashboardLink())}
                       className="h-9 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-out inline-flex items-center gap-2 cursor-pointer shrink-0"
                       title={`Logged in as ${user.fullname}`}
                     >
@@ -564,6 +578,8 @@ export default function Navbar() {
                     {/* Prominent Dashboard Workspace CTA */}
                     <Link
                       href={getDashboardLink()}
+                      prefetch={false}
+                      onClick={handleDirectNav(getDashboardLink())}
                       className="h-9 px-3.5 xl:px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0B2545] text-white border border-[#0B2545] shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:border-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                       title="Open Workspace Dashboard"
                     >
@@ -605,6 +621,8 @@ export default function Navbar() {
                     {/* Dashboard Button: Transitions from dark charcoal to vibrant emerald/teal gradient with floating lift */}
                     <Link
                       href="/dashboard"
+                      prefetch={false}
+                      onClick={handleDirectNav('/dashboard')}
                       className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-slate-900 text-white border border-slate-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:text-white hover:border-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Open Client Dashboard (sign-in required)"
                     >
@@ -614,6 +632,8 @@ export default function Navbar() {
                     {/* Login Button: Transitions from neutral to soft teal-tinted background with emerald text and border */}
                     <Link
                       href="/login"
+                      prefetch={false}
+                      onClick={handleDirectNav('/login')}
                       className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-white text-slate-700 border border-slate-300 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 shadow-2xs hover:shadow-md hover:shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Log In to your Account"
                     >
@@ -623,6 +643,8 @@ export default function Navbar() {
                     {/* Sign Up Button: Transitions from solid green to deeper glowing emerald-teal with scale-up and floating lift */}
                     <Link
                       href="/signup"
+                      prefetch={false}
+                      onClick={handleDirectNav('/signup')}
                       className="h-9 px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0E9E83] text-white border border-transparent shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/40 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Create a New Free Account"
                     >
@@ -639,6 +661,8 @@ export default function Navbar() {
               {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                 <Link
                   href={getDashboardLink()}
+                  prefetch={false}
+                  onClick={handleDirectNav(getDashboardLink())}
                   className="inline-flex h-8 sm:h-9 px-3 rounded-lg sm:rounded-xl bg-[#0B2545] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                   title="Dashboard Workspace"
                 >
@@ -647,6 +671,8 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/login"
+                  prefetch={false}
+                  onClick={handleDirectNav('/login')}
                   className="inline-flex h-8 sm:h-9 px-3 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                   title="Log In to your Account"
                 >
@@ -942,8 +968,12 @@ export default function Navbar() {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href={getDashboardLink()}
-                      onClick={() => setMobileOpen(false)}
-                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0B2545] hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:text-white text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = getDashboardLink()
+                      }}
+                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0B2545] hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:text-white text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                     >
                       Dashboard
                     </Link>
@@ -974,23 +1004,35 @@ export default function Navbar() {
                 <div className="space-y-2">
                   <Link
                     href="/dashboard"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-slate-900 text-white hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95"
+                    prefetch={false}
+                    onClick={() => {
+                      setMobileOpen(false)
+                      window.location.href = '/dashboard'
+                    }}
+                    className="w-full min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-slate-900 text-white hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                   >
                     Dashboard
                   </Link>
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href="/login"
-                      onClick={() => setMobileOpen(false)}
-                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 text-slate-800 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = '/login'
+                      }}
+                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 text-slate-800 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                     >
                       Login
                     </Link>
                     <Link
                       href="/signup"
-                      onClick={() => setMobileOpen(false)}
-                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0E9E83] hover:bg-teal-600 hover:scale-105 text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = '/signup'
+                      }}
+                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0E9E83] hover:bg-teal-600 hover:scale-105 text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                     >
                       Sign Up
                     </Link>
