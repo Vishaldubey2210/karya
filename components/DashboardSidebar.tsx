@@ -140,11 +140,13 @@ export default function DashboardSidebar({ user, onChatSupportClick, onClose }: 
           box-shadow: 0 4px 14px rgba(21,155,131,0.25) !important;
         }
         .ks-side-logout {
-          transition: all 180ms ease;
+          transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
         }
         .ks-side-logout:hover {
-          background: #FEF2F2 !important;
-          transform: translateX(3px);
+          background: #FEE2E2 !important;
+          color: #B91C1C !important;
+          transform: translateX(4px);
+          box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
         }
         .ks-side-profile {
           transition: all 200ms ease;
