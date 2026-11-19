@@ -98,13 +98,13 @@ export default function CTABanner() {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-              {/* Primary CTA: Matches Top Header Teal Green Get Estimate Button */}
+              {/* Primary CTA */}
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
                 className="w-full sm:w-auto h-12 px-8 rounded-xl bg-[#159B83] hover:bg-[#117F6B] text-white font-bold text-sm shadow-md shadow-[#159B83]/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
               >
-                <span>Get a Project Estimate</span>
+                <span>Start Your Project Now</span>
                 <span
                   aria-hidden="true"
                   className="group-hover:translate-x-1 transition-transform duration-200 font-bold"
