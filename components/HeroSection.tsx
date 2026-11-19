@@ -8,6 +8,7 @@ import { useLanguage } from '@/context/LanguageContext'
 
 export default function HeroSection() {
   const [estimateOpen, setEstimateOpen] = useState(false)
+  const [modalTab, setModalTab] = useState<'inquiry' | 'signin'>('inquiry')
   const { t } = useLanguage()
 
   return (
@@ -123,23 +124,38 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6"
+              className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 mb-6"
             >
               <button
                 type="button"
-                onClick={() => setEstimateOpen(true)}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#00163d] hover:bg-[#07214f] border border-amber-400/40 text-white font-semibold text-sm shadow-md hover:shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+                onClick={() => {
+                  setModalTab('inquiry')
+                  setEstimateOpen(true)
+                }}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#00163d] hover:bg-[#07214f] border border-amber-400/40 text-white font-bold text-sm shadow-md hover:shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
               >
-                <span>{t('hero.ctaPrimary', 'Start Your Project')}</span>
+                <span>⚡</span>
+                <span>{t('hero.ctaPrimary', 'Get Started (Process Inquiry)')}</span>
                 <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setModalTab('signin')
+                  setEstimateOpen(true)
+                }}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm border border-slate-200 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>🔐</span>
+                <span>Sign In to Portal</span>
               </button>
 
               <Link
                 href="/#services"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50/90 text-slate-900 font-semibold text-sm border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
-                style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-50/80 hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200/80 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-1.5"
               >
-                <span style={{ color: "#0f172a" }}>{t('hero.ctaSecondary', 'Explore Our Services')}</span>
+                <span>{t('hero.ctaSecondary', 'Explore Services')}</span>
               </Link>
             </motion.div>
 
@@ -297,6 +313,7 @@ export default function HeroSection() {
       <EstimateModal
         isOpen={estimateOpen}
         onClose={() => setEstimateOpen(false)}
+        initialTab={modalTab}
       />
     </>
   )

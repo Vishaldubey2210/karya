@@ -18,8 +18,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-// Default to India or US as appropriate. Let's make sure it detects or defaults cleanly.
-const DEFAULT_COUNTRY = getCountryByCode('US')
+// Default to India (INR, English/Hindi) or detected region
+const DEFAULT_COUNTRY = getCountryByCode('IN')
 const DEFAULT_LANGUAGE: LanguageCode = 'en'
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
