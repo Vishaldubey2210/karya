@@ -54,9 +54,12 @@ export default function PayPage() {
         <div className="mb-8 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3 shadow-xs">
           <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <p className="font-bold">Test Mode Active: <span className="font-mono bg-amber-100 px-1.5 py-0.5 rounded text-amber-800">rzp_test_U1EqODXn1dpYZg</span></p>
-            <p className="text-amber-800/80 text-xs mt-1">
-              You can test the checkout flow using test UPI (e.g. <span className="font-mono font-semibold">success@razorpay</span>) or Razorpay Test Card numbers without any real money deduction.
+            <p className="font-bold flex items-center gap-2">
+              <span>Razorpay Test Mode Active:</span>
+              <span className="font-mono bg-amber-100 px-2 py-0.5 rounded text-amber-800 text-xs">rzp_test_U1EqODXn1dpYZg</span>
+            </p>
+            <p className="text-amber-800/90 text-xs mt-1.5 leading-relaxed">
+              <strong>Notice on QR Scanning:</strong> In Test Mode, the QR code is a mock sandbox handle (<code className="font-mono font-bold bg-amber-100/80 px-1 py-0.5 rounded">random@razorpay</code>). Real banking apps (PhonePe, Google Pay, Paytm) reject scanning test QR codes because real money cannot be sent to sandbox. To test successfully, use <strong>Cards</strong> (Test Card: <code className="font-mono font-bold">4111 1111 1111 1111</code>) or <strong>Netbanking</strong> in the popup!
             </p>
           </div>
         </div>
@@ -318,16 +321,19 @@ export default function PayPage() {
             <Sparkles className="w-4 h-4 text-[#0E9E83]" />
             Quick Test Mode Guide for Developers & QA:
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 mt-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600 mt-3">
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="font-bold text-[#0B2545] mb-1">UPI Testing (Instant Success):</p>
-              <p>Enter UPI ID: <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-emerald-700 font-bold">success@razorpay</span></p>
-              <p className="mt-1 text-slate-500">Auto-approves without deducting money.</p>
+              <p className="font-bold text-[#0B2545] mb-1">1. Netbanking (Easiest & Fastest):</p>
+              <p>Popup mein <strong>Netbanking</strong> par click karein, SBI/HDFC choose karein aur mock screen par <strong>"Success"</strong> dabayein.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="font-bold text-[#0B2545] mb-1">Card Testing:</p>
+              <p className="font-bold text-[#0B2545] mb-1">2. Test Card:</p>
               <p>Card Number: <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-emerald-700 font-bold">4111 1111 1111 1111</span></p>
-              <p className="mt-1 text-slate-500">Any future Expiry (e.g. 12/28), CVV 123, OTP 123456.</p>
+              <p className="mt-1 text-slate-500">Expiry: Koi bhi aage ki date, CVV: 123, OTP: 123456.</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <p className="font-bold text-[#0B2545] mb-1">3. Live Mode QR Code:</p>
+              <p>Real PhonePe / GPay scanner <strong>Live Mode (`rzp_live_...`)</strong> me kaam karta hai. Test Mode me bank NPCI dummy handle ko block karta hai.</p>
             </div>
           </div>
         </div>

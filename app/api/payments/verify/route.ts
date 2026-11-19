@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { verifyRazorpaySignature } from '@/lib/razorpay'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { logWebsiteActivity } from '@/lib/crm-bridge'
 
 // POST /api/payments/verify - Server-side HMAC-SHA256 signature verification
@@ -53,14 +53,16 @@ export async function POST(request: Request) {
 
       // Mark payment failed in database
       try {
-        const supabase = await createClient()
-        await supabase
-          .from('payments')
-          .update({
-            status: 'failed',
-            failed_at: new Date().toISOString(),
-          })
-          .eq('razorpay_order_id', razorpay_order_id)
+        const supabase = getSupabaseAdmin()
+        if (supabase && typeof supabase.from === 'function') {
+          await supabase
+            .from('payments')
+            .update({
+              status: 'failed',
+              failed_at: new Date().toISOString(),
+            })
+            .eq('razorpay_order_id', razorpay_order_id)
+        }
       } catch (err: any) {
         console.warn('[Razorpay Verify] DB update error on failed payment:', err?.message)
       }
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
     }
 
     // Signature is 100% authentic! Mark payment as captured/paid
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     try {
       await supabase

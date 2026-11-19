@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getRazorpayClient } from '@/lib/razorpay'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
 // POST /api/payments/razorpay - create Razorpay order
@@ -51,7 +51,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Valid payment amount is required (min ₹1).' }, { status: 400 })
     }
 
-    const user = await getCurrentUser()
+    let user: any = null
+    try {
+      user = await getCurrentUser()
+    } catch {
+      // Guest or public checkout context without auth cookies
+      user = null
+    }
 
     // Amount must be in paise (smallest currency unit, 1 INR = 100 paise)
     const amountInPaise = Math.round(Number(amount) * 100)
@@ -72,17 +78,19 @@ export async function POST(request: Request) {
 
     // Store payment record in DB
     try {
-      const supabase = await createClient()
-      await supabase.from('payments').insert({
-        user_id: user?.userId || null,
-        razorpay_order_id: order.id,
-        amount: Number(amount),
-        currency: currency.toUpperCase(),
-        status: 'created',
-        invoice_id: invoice_id ? Number(invoice_id) : null,
-        service_id: service_id ? Number(service_id) : null,
-        description: description || 'Karya Saarthi Payment',
-      })
+      const supabase = getSupabaseAdmin()
+      if (supabase && typeof supabase.from === 'function') {
+        await supabase.from('payments').insert({
+          user_id: user?.userId || null,
+          razorpay_order_id: order.id,
+          amount: Number(amount),
+          currency: currency.toUpperCase(),
+          status: 'created',
+          invoice_id: invoice_id ? Number(invoice_id) : null,
+          service_id: service_id ? Number(service_id) : null,
+          description: description || 'Karya Saarthi Payment',
+        })
+      }
     } catch (dbErr: any) {
       console.warn('[Razorpay API] DB payment record logging error:', dbErr?.message || dbErr)
     }
