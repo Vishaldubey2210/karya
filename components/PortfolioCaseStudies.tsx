@@ -120,7 +120,10 @@ const CASE_STUDIES: CaseStudy[] = [
 
 export default function PortfolioCaseStudies() {
   const [activeTab, setActiveTab] = useState<string>('all')
-  const [activeDemoStudy, setActiveDemoStudy] = useState<CaseStudy | null>(null)
+  const [activeModal, setActiveModal] = useState<{
+    study: CaseStudy
+    initialTab: 'case-study' | 'demo'
+  } | null>(null)
 
   const filteredStudies =
     activeTab === 'all'
@@ -327,18 +330,17 @@ export default function PortfolioCaseStudies() {
                 {/* Card Footer Actions with Explicit Dual CTAs */}
                 <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 w-full sm:w-auto">
-                    <a
-                      href={study.link}
-                      target={study.isExternal ? '_blank' : '_self'}
-                      rel={study.isExternal ? 'noopener noreferrer' : undefined}
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal({ study, initialTab: 'case-study' })}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white font-bold text-xs sm:text-sm border border-[#172B45] hover:border-[#159B83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    </button>
                     <button
                       type="button"
-                      onClick={() => setActiveDemoStudy(study)}
+                      onClick={() => setActiveModal({ study, initialTab: 'demo' })}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] hover:from-[#159B83] hover:to-[#172B45] text-white font-bold text-xs sm:text-sm border border-[#0E9E83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -367,10 +369,11 @@ export default function PortfolioCaseStudies() {
         </div>
       </div>
 
-      {/* ── Interactive Live Demo Modal for Projects ── */}
+      {/* ── Interactive Case Study & Live Demo Modal for Projects ── */}
       <PortfolioLiveDemoModal
-        study={activeDemoStudy}
-        onClose={() => setActiveDemoStudy(null)}
+        study={activeModal?.study || null}
+        initialTab={activeModal?.initialTab || 'case-study'}
+        onClose={() => setActiveModal(null)}
       />
     </section>
   )
