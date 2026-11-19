@@ -80,7 +80,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
       role="dialog"
       aria-modal="true"
       aria-labelledby="country-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
