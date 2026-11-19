@@ -204,7 +204,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                 <select
                   value={timeline}
                   onChange={e => setTimeline(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                  className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 >
                   {TIMELINE_OPTIONS.map(t => (
                     <option key={t} value={t}>{t}</option>
@@ -222,7 +222,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                     setCurrency(e.target.value)
                     setGlobalCurrency(e.target.value)
                   }}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                  className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 >
                   {CURRENCIES.map(c => (
                     <option key={c.code} value={c.code}>{c.label}</option>
@@ -242,7 +242,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                   placeholder="e.g. Alex Morgan"
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                  className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 />
               </div>
 
@@ -256,7 +256,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                   placeholder="alex@example.com"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                  className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 />
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                 placeholder="+1 (555) 000-0000 or +91 98765 43210"
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
               />
             </div>
 
@@ -295,7 +295,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                     setReferralCode(val)
                     setCodeApplied(val.length > 0)
                   }}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                  className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs min-h-[44px] sm:min-h-[38px] rounded-xl border border-slate-300 bg-white text-slate-900 font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 />
               </div>
             </div>
@@ -310,26 +310,26 @@ export default function EstimateModal({ isOpen, onClose, preselectedService }: E
                 placeholder="Briefly describe your objectives, technical requirements, deliverables, or academic guidelines..."
                 value={details}
                 onChange={e => setDetails(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                className="w-full px-3.5 py-2.5 sm:py-2 text-[15px] sm:text-xs rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <p className="text-[11px] text-slate-500">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <p className="text-[11px] text-slate-500 order-2 sm:order-1 text-center sm:text-left">
                 🔒 Privacy guaranteed. Zero spam.
               </p>
-              <div className="flex gap-2">
+              <div className="flex w-full sm:w-auto gap-2 order-1 sm:order-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50 transition-colors"
+                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-lg bg-[#0B2545] text-white text-xs font-semibold hover:bg-[#13315C] transition-colors disabled:opacity-50"
+                  className="flex-1 sm:flex-none px-5 py-2.5 sm:py-2 rounded-xl bg-[#0B2545] text-white text-xs font-semibold hover:bg-[#13315C] transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Calculating...' : 'Submit Request'}
                 </button>

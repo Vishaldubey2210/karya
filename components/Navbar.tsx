@@ -492,14 +492,16 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Mobile & Tablet Actions: Quick Estimate (sm+) + WhatsApp + Hamburger */}
+            {/* Mobile & Tablet Actions: Quick Estimate + WhatsApp + Hamburger */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
-                className="hidden sm:inline-flex h-9 px-3 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white text-xs font-bold items-center justify-center shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                title="Get Free Project Estimate"
               >
-                Get Estimate
+                <span>⚡</span>
+                <span className="ml-1 font-extrabold">Estimate</span>
               </button>
               <a
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
@@ -509,7 +511,7 @@ export default function Navbar() {
                   backgroundColor: '#25D366',
                   color: '#ffffff',
                 }}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-2xs hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white shadow-xs hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
                 title="Chat on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
