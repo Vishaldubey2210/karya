@@ -1,6 +1,6 @@
 'use client'
 
-// Branch: main - Production Release & Pull Request Sync for Damini
+// Branch: features-4-updated-website-about-page-damini -> Pull Request to main
 // Verified Header Updates: Antigravity Floating Lift (-translate-y-0.5), Smooth 300ms Color Transitions, Preserved Full Navigation & Real Auth
 // KARYA SAARTHI — Enterprise Corporate Header (Apple / Stripe Inspired)
 // Preserves 100% of existing features, routes, contacts, promotions, and authentication state
