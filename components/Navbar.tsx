@@ -432,7 +432,7 @@ export default function Navbar() {
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
-                            <span>Saarthi Solution Catalog</span>
+                            <span>Saarthi Solution Services</span>
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">1,210+</span>
                           </span>
                           <span className="text-[10.5px] text-slate-500 font-normal">
@@ -452,8 +452,8 @@ export default function Navbar() {
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
-                            <span>Saarthi Craft Catalog</span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">500+ Items</span>
+                            <span>Saarthi Craft Item</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">500+</span>
                           </span>
                           <span className="text-[10.5px] text-slate-500 font-normal">
                             B.Ed TLM aids, medical models &amp; robotics
@@ -959,7 +959,7 @@ export default function Navbar() {
                 >
                   <span className="flex items-center gap-2">
                     <span>⚡</span>
-                    <span>Saarthi Solution Catalog</span>
+                    <span>Saarthi Solution Services</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">1,210+</span>
                 </Link>
@@ -974,7 +974,7 @@ export default function Navbar() {
                 >
                   <span className="flex items-center gap-2">
                     <span>🎨</span>
-                    <span>Saarthi Craft Catalog</span>
+                    <span>Saarthi Craft Item</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">500+ Items</span>
                 </Link>

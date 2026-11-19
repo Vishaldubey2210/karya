@@ -70,7 +70,7 @@ export default function ServicesBentoGrid() {
     },
     {
       id: 'solution',
-      title: t('service.solution.title', 'Saarthi Solution'),
+      title: t('service.solution.title', 'Saarthi Solution Services'),
       category: t('service.solution.category', 'Core Digital & Academic'),
       description: t('service.solution.desc', 'End-to-end execution across Software & AI Development, Academic Research, Dissertation, Technical Simulations, and Corporate Solutions.'),
       features: [
@@ -86,7 +86,7 @@ export default function ServicesBentoGrid() {
     },
     {
       id: 'craft',
-      title: t('service.craft.title', 'Saarthi Craft'),
+      title: t('service.craft.title', 'Saarthi Craft Item'),
       category: t('service.craft.category', 'Physical Exhibits & TLM Aids'),
       description: t('service.craft.desc', 'Curated physical models, handcrafted teaching aids, working science kits, and academic exhibition files crafted by verified specialists.'),
       features: [
@@ -102,7 +102,7 @@ export default function ServicesBentoGrid() {
     },
     {
       id: 'xpress',
-      title: t('service.xpress.title', 'Saarthi Xpress (Fast Track)'),
+      title: t('service.xpress.title', 'Saarthi Xpress Fast Track'),
       category: t('service.xpress.category', 'Accelerated Turnaround'),
       description: t('service.xpress.desc', 'Fast-track execution for time-critical needs, with feasibility verification before any work commences.'),
       features: [
@@ -148,21 +148,21 @@ export default function ServicesBentoGrid() {
               href="/services?tab=solution"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2545] hover:text-[#0E9E83] bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/80 px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-sm hover:-translate-y-0.5"
             >
-              <span>⚡ Saarthi Solution (1,210+ Services)</span>
+              <span>⚡ Saarthi Solution Services</span>
               <span aria-hidden="true">→</span>
             </Link>
             <Link
               href="/services?tab=craft"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0E9E83] hover:text-white bg-white hover:bg-[#0E9E83] border border-[#0E9E83]/40 hover:border-[#0E9E83] px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5"
             >
-              <span>🎨 Saarthi Craft (500+ Items)</span>
+              <span>🎨 Saarthi Craft Item</span>
               <span aria-hidden="true">→</span>
             </Link>
             <Link
               href="/saarthi-xpress"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-700 hover:text-white bg-amber-50/80 hover:bg-amber-600 border border-amber-200/80 hover:border-amber-600 px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5"
             >
-              <span>⚡ Saarthi Xpress (Fast Track)</span>
+              <span>⚡ Saarthi Xpress Fast Track</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -296,11 +296,11 @@ export default function ServicesBentoGrid() {
                       {isSoftware
                         ? 'Explore Engineering Services'
                         : isSolution
-                        ? 'Explore Saarthi Solutions'
+                        ? 'Explore Saarthi Solution Services'
                         : isCraft
-                        ? 'Explore Craft Catalog'
+                        ? 'Explore Saarthi Craft Item'
                         : isXpress
-                        ? 'Explore Saarthi Xpress'
+                        ? 'Explore Saarthi Xpress Fast Track'
                         : isDigital
                         ? 'Explore Growth Services'
                         : 'Explore Research Services'}

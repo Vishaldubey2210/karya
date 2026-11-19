@@ -274,9 +274,9 @@ export default function Footer() {
                   href="/services?tab=solution"
                   className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
-                  <span>⚡ Saarthi Solution</span>
+                  <span>⚡ Saarthi Solution Services</span>
                   <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                    1,210+ Services
+                    1,210+
                   </span>
                 </Link>
               </li>
@@ -309,7 +309,7 @@ export default function Footer() {
                   href="/saarthi-xpress"
                   className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
-                  <span>⚡ Saarthi Xpress</span>
+                  <span>⚡ Saarthi Xpress Fast Track</span>
                   <span className="text-[10px] bg-[#F2A900]/15 text-[#9A6700] border border-[#F2A900]/35 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     Fast Track
                   </span>
@@ -320,7 +320,7 @@ export default function Footer() {
                   href="/services?tab=craft"
                   className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
-                  <span>🎨 Saarthi Craft</span>
+                  <span>🎨 Saarthi Craft Item</span>
                   <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     500+ Items
                   </span>
