@@ -116,13 +116,13 @@ function LoginContent() {
         return
       }
       const role = data.user?.role
-      if (['super_admin', 'board_member', 'admin', 'pillar_member'].includes(role)) {
-        setError('Internal staff must use the Staff Portal.')
+      if (['super_admin', 'board_member', 'admin', 'pillar_member', 'vendor'].includes(role)) {
+        setError('This portal is strictly for customers. Internal staff and specialists must use the Staff Portal.')
         await fetch('/api/auth/logout', { method: 'POST' })
         setLoading(false)
         return
       }
-      if (['customer', 'vendor'].includes(role) && pillar) {
+      if (role === 'customer' && pillar) {
         setError('This portal is for Saarthi members. Use the main login.')
         await fetch('/api/auth/logout', { method: 'POST' })
         setLoading(false)
@@ -134,11 +134,7 @@ function LoginContent() {
         setLoading(false)
         return
       }
-      if (role === 'vendor') {
-        router.push(data.user?.is_approved ? '/vendor' : '/vendor-apply')
-      } else {
-        router.push('/dashboard')
-      }
+      router.push('/dashboard')
     } catch {
       setError('Something went wrong.')
       setLoading(false)
@@ -330,7 +326,7 @@ function LoginContent() {
               <p className="text-sm text-[#64748B] leading-relaxed font-normal mb-4">
                 Welcome back! Access your projects, track progress, and collaborate with our expert team.
               </p>
-              <div className="space-y-1.5 pt-3 border-t border-slate-100">
+              <div className="pt-3 border-t border-slate-100">
                 <p className="text-xs sm:text-[13px] text-[#64748B]">
                   Don&apos;t have an account?{' '}
                   <Link
@@ -338,15 +334,6 @@ function LoginContent() {
                     className="ks-link-hover font-bold text-[#159B83] underline-offset-2"
                   >
                     Create one for free (₹500 Bonus) →
-                  </Link>
-                </p>
-                <p className="text-xs text-[#64748B]">
-                  Applying as a Specialist?{' '}
-                  <Link
-                    href="/vendor-apply"
-                    className="ks-link-hover font-bold text-[#159B83] underline-offset-2"
-                  >
-                    Complete Expert Application →
                   </Link>
                 </p>
               </div>

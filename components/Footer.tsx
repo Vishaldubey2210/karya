@@ -357,14 +357,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/vendor-apply"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
-                >
-                  Become a Domain Specialist
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/influencer"
                   className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
                 >

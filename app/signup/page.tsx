@@ -71,7 +71,7 @@ function SignupContent() {
   const [pwStrength, setPwStrength] = useState(0)
   const [showPw,     setShowPw]     = useState(false)
   const [showCpw,    setShowCpw]    = useState(false)
-  const [regType,    setRegType]    = useState<string>(pillar || 'customer')
+  const regType                     = 'customer' // Official website is strictly for customers
   const [step,       setStep]       = useState<SignupStep>('form')
   const [otp,        setOtp]        = useState(['', '', '', '', '', ''])
   const [devOtpHint, setDevOtpHint] = useState('')
@@ -143,12 +143,10 @@ function SignupContent() {
       const verifyRes  = await fetch('/api/auth/verify-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: formData.email, otp: otpStr, purpose: 'signup_verification' }) })
       const verifyData = await verifyRes.json()
       if (!verifyRes.ok) { setError(verifyData.error || 'OTP verification failed'); setLoading(false); return }
-      const signupRes  = await fetch('/api/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullname: formData.fullname, phone: formData.phone, email: formData.email, user_type: formData.user_type || null, password: formData.password, role: regType, department: null, email_verified: true }) })
+      const signupRes  = await fetch('/api/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullname: formData.fullname, phone: formData.phone, email: formData.email, user_type: formData.user_type || null, password: formData.password, role: 'customer', department: null, email_verified: true }) })
       const signupData = await signupRes.json()
       if (!signupRes.ok) { setError(signupData.error || 'Signup failed'); setLoading(false); return }
-      if (regType === 'vendor') {
-        router.push('/vendor-apply')
-      } else if (signupData.autoLoggedIn) {
+      if (signupData.autoLoggedIn) {
         router.push('/dashboard?welcome=1')
       } else {
         router.push('/login?registered=1')
@@ -211,14 +209,14 @@ function SignupContent() {
 
           {/* Center Content: Two-Tone Heading, Benefits Card & 3 Brand Metric Cards */}
           <div className="relative z-10 my-auto py-4 lg:py-6 max-w-xl mx-auto lg:mx-0 w-full">
-            {/* Back to Admin Portal Button */}
+            {/* Back to Home Button */}
             <div className="mb-5">
               <Link
-                href="/staff-login"
-                className="group/adminback inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs font-bold shadow-[0_2px_8px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+                href="/"
+                className="group/homeback inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs font-bold shadow-[0_2px_8px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
               >
-                <span aria-hidden="true" className="transition-transform duration-200 group-hover/adminback:-translate-x-0.5">←</span>
-                <span>Back to Admin Portal</span>
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover/homeback:-translate-x-0.5">←</span>
+                <span>Back to Home</span>
               </Link>
             </div>
 
@@ -321,38 +319,6 @@ function SignupContent() {
                 </p>
               </div>
 
-              {/* Account Type Toggle (Customer / Vendor) */}
-              {!pillar && (
-                <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] mb-5">
-                  {[{ key: 'customer', label: 'Customer' }, { key: 'vendor', label: 'Vendor' }].map(tab => {
-                    const active = regType === tab.key
-                    return (
-                      <button
-                        key={tab.key}
-                        type="button"
-                        onClick={() => { setRegType(tab.key); setError('') }}
-                        className={`py-2 rounded-lg text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer ${
-                          active
-                            ? 'bg-[#172B45] text-white shadow-xs'
-                            : 'text-[#64748B] hover:text-[#172B45] hover:bg-white/70'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-
-              {/* Vendor Onboarding Notice */}
-              {!pillar && regType === 'vendor' && (
-                <div className="mb-5 rounded-xl bg-teal-50/75 border border-[#159B83]/25 border-l-4 border-l-[#159B83] px-3.5 py-3">
-                  <p className="text-xs text-[#172B45] leading-relaxed">
-                    ✨ <strong className="font-bold text-[#172B45]">Vendor Onboarding:</strong> After creating and verifying your account, you&apos;ll be directed to complete our quick 3-step application (Basic Info, Work Samples &amp; Written Questions).
-                  </p>
-                </div>
-              )}
-
               {/* Error Alert */}
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
@@ -407,7 +373,7 @@ function SignupContent() {
                   />
                 </div>
 
-                {!pillar && regType === 'customer' && (
+                {!pillar && (
                   <div>
                     <label htmlFor="signup-user-type" className="block text-xs font-bold text-[#172B45] mb-1.5">
                       I am a…

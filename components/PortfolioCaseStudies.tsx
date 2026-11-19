@@ -71,7 +71,7 @@ const CASE_STUDIES: CaseStudy[] = [
     solution:
       'Engineered a modern Next.js 16 application with Supabase PostgreSQL, row-level security, real-time status updates, and a responsive design system.',
     technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS'],
-    deliverables: ['Client dashboard', 'Admin portal', 'Vendor onboarding pipeline', 'RBAC security'],
+    deliverables: ['Client dashboard', 'Admin portal', 'Specialist delivery pipeline', 'RBAC security'],
     link: '/services#technical',
   },
   {
