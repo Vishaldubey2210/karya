@@ -1,5 +1,6 @@
 'use client'
 
+// Feature: 5-Second Automatic Create Account Popup Modal with Session-Only Storage Parity
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
