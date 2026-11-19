@@ -178,48 +178,6 @@ export default function Navbar() {
     }, 400)
   }
 
-  const [fontTheme, setFontTheme] = useState<'default' | 'flow' | 'teal' | 'blue' | 'gold'>('default')
-  const [themeNotice, setThemeNotice] = useState<string | null>(null)
-
-  const applyFontThemeClass = (theme: string) => {
-    if (typeof document === 'undefined') return
-    document.body.classList.remove('font-theme-flow', 'font-theme-teal', 'font-theme-blue', 'font-theme-gold')
-    if (theme !== 'default') {
-      document.body.classList.add(`font-theme-${theme}`)
-    }
-  }
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('ks_font_theme') as 'default' | 'flow' | 'teal' | 'blue' | 'gold' | null
-      if (saved && ['default', 'flow', 'teal', 'blue', 'gold'].includes(saved)) {
-        setFontTheme(saved)
-        applyFontThemeClass(saved)
-      }
-    } catch {}
-  }, [])
-
-  const cycleFontTheme = () => {
-    const sequence: ('default' | 'flow' | 'teal' | 'blue' | 'gold')[] = ['default', 'flow', 'teal', 'blue', 'gold']
-    const nextIdx = (sequence.indexOf(fontTheme) + 1) % sequence.length
-    const nextTheme = sequence[nextIdx]
-    setFontTheme(nextTheme)
-    applyFontThemeClass(nextTheme)
-    try {
-      localStorage.setItem('ks_font_theme', nextTheme)
-    } catch {}
-
-    const labels: Record<string, string> = {
-      default: 'Classic Corporate Font',
-      flow: '🌈 Multi-Color Flowing Font Mode',
-      teal: '🌊 Emerald & Mint Font Glow',
-      blue: '⚡ Electric Indigo Font Glow',
-      gold: '🌅 Sunset Gold Font Glow',
-    }
-    setThemeNotice(labels[nextTheme])
-    setTimeout(() => setThemeNotice(null), 2500)
-  }
-
   const getDashboardLink = () => {
     if (!user) return '/dashboard'
     if (user.role === 'super_admin' || user.role === 'admin') return '/admin'
@@ -541,21 +499,10 @@ export default function Navbar() {
 
               {/* Desktop Auth & Actions: Responsive to Authentication State */}
               <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
-                {/* 0. Color Changing Font Theme Button */}
-                <button
-                  type="button"
-                  onClick={cycleFontTheme}
-                  className="group/fontcolor h-9 px-3 xl:px-3.5 text-xs xl:text-sm font-extrabold rounded-xl border border-teal-300/80 bg-gradient-to-r from-teal-50 via-sky-50 to-amber-50 hover:from-teal-100 hover:via-sky-100 hover:to-amber-100 shadow-xs hover:shadow-md transition-all duration-300 hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
-                  title="Click to change font & website theme colors"
-                >
-                  <span className="text-sm transition-transform duration-300 group-hover/fontcolor:rotate-45">🎨</span>
-                  <span className="ks-text-color-shift font-black tracking-wide">Color Changing</span>
-                </button>
-
                 {/* Dashboard Button */}
                 <Link
                   href={user ? getDashboardLink() : '/dashboard'}
-                  className="h-9 px-3 xl:px-3.5 text-xs xl:text-sm font-bold rounded-xl bg-[#172B45] text-white border border-[#172B45] hover:bg-gradient-to-r hover:from-[#0E9E83] hover:to-[#159B83] hover:border-teal-400 hover:text-cyan-200 shadow-xs hover:shadow-md hover:shadow-teal-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 inline-flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
+                  className="h-9 px-3.5 xl:px-4 text-xs xl:text-sm font-bold rounded-xl bg-[#172B45] text-white border border-[#172B45] hover:bg-gradient-to-r hover:from-[#0E9E83] hover:to-[#159B83] hover:border-teal-400 hover:text-cyan-200 shadow-xs hover:shadow-md hover:shadow-teal-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 active:scale-95 inline-flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
                   title="Open Client Dashboard & Workspace"
                 >
                   Dashboard
@@ -610,19 +557,11 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Mobile & Tablet Actions: Color Changing + Login Button + WhatsApp + Hamburger */}
+            {/* Mobile & Tablet Actions: Login Button + WhatsApp + Hamburger */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={cycleFontTheme}
-                className="inline-flex h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-teal-300 bg-teal-50 items-center justify-center text-sm shadow-xs transition-transform active:scale-90"
-                title="Change font colors"
-              >
-                🎨
-              </button>
               <Link
                 href="/login"
-                className="inline-flex h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-gradient-to-r hover:from-[#F59E0B] hover:to-[#D97706] hover:text-slate-950 text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                className="inline-flex h-8 sm:h-9 px-3 sm:px-3.5 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-gradient-to-r hover:from-[#F59E0B] hover:to-[#D97706] hover:text-slate-950 text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                 title="Log In to your Account"
               >
                 Login
@@ -913,20 +852,8 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Bottom Actions: Color Changing Button, Dashboard, Logout, Login, Sign In */}
+            {/* Bottom Actions: Dashboard, Logout, Login, Sign In */}
             <div className="mt-auto pt-4 border-t border-slate-200 space-y-2">
-              {/* Mobile Color Changing Font Theme Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  cycleFontTheme()
-                }}
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-teal-300/80 bg-gradient-to-r from-teal-50 via-sky-50 to-amber-50 hover:from-teal-100 hover:to-amber-100 text-slate-800 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
-              >
-                <span className="text-sm">🎨</span>
-                <span className="ks-text-color-shift font-black">Color Changing (Font Theme)</span>
-              </button>
-
               {/* Mobile Drawer Auth: Switch between Logout (when user logged in) and Login/SignIn (when logged out) */}
               {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                 <div className="grid grid-cols-2 gap-2">
@@ -1013,23 +940,6 @@ export default function Navbar() {
             </p>
             <p className="text-[11px] font-semibold text-rose-600 mt-0.5">
               Redirecting to Login Portal...
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* ── Prominent Font Color Theme Change Toast ───────────── */}
-      {themeNotice && (
-        <div className="fixed top-24 right-4 sm:right-8 z-[9999] bg-white border-2 border-teal-400 shadow-2xl shadow-teal-500/20 rounded-2xl p-4 flex items-center gap-3.5 max-w-sm animate-in fade-in slide-in-from-top-4 duration-300">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 via-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg shrink-0 shadow-md shadow-teal-500/30 animate-pulse">
-            🎨
-          </div>
-          <div>
-            <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
-              Font Color Theme Changed!
-            </p>
-            <p className="text-[11px] font-semibold text-teal-600 mt-0.5">
-              {themeNotice}
             </p>
           </div>
         </div>
