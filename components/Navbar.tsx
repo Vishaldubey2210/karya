@@ -114,6 +114,17 @@ export default function Navbar() {
   /* ── Auth check ──────────────────────────────────────────── */
   useEffect(() => {
     const checkAuth = async () => {
+      // If user is currently on login or signup pages, or just logged out, force unauthenticated state
+      if (
+        pathname === '/login' ||
+        pathname === '/signup' ||
+        pathname === '/staff-login' ||
+        (typeof window !== 'undefined' && window.location.search.includes('logged_out=1'))
+      ) {
+        setUser(null)
+        return
+      }
+
       try {
         let res = await fetch('/api/auth/me')
         if (res.status === 401) {
@@ -122,9 +133,17 @@ export default function Navbar() {
         }
         if (res.ok) {
           const data = await res.json()
-          setUser({ id: data.id, fullname: data.fullname, role: data.role })
+          if (data && data.id) {
+            setUser({ id: data.id, fullname: data.fullname, role: data.role })
+          } else {
+            setUser(null)
+          }
+        } else {
+          setUser(null)
         }
-      } catch { /* silent */ }
+      } catch {
+        setUser(null)
+      }
     }
     checkAuth()
   }, [pathname])
@@ -146,6 +165,8 @@ export default function Navbar() {
     try {
       localStorage.clear()
       sessionStorage.clear()
+      document.cookie = 'access_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
+      document.cookie = 'refresh_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
     } catch {}
 
     setUser(null)
@@ -540,7 +561,7 @@ export default function Navbar() {
                   Dashboard
                 </Link>
 
-                {user ? (
+                {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                   /* ── When User IS Logged In: SHOW LOGOUT (Hide Login & Sign In) ── */
                   <button
                     type="button"
@@ -907,7 +928,7 @@ export default function Navbar() {
               </button>
 
               {/* Mobile Drawer Auth: Switch between Logout (when user logged in) and Login/SignIn (when logged out) */}
-              {user ? (
+              {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     href={getDashboardLink()}
