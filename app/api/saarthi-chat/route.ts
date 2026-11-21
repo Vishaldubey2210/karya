@@ -43,7 +43,13 @@ Tone & Guidelines:
   * "Click 'Get Started' on any service card on this page to submit an enquiry."
   * "Click 'Get Estimate' in the top navigation bar for a custom quote tailored to your project requirements."
   * "For immediate live support from our technical advisors, message us on WhatsApp at +91-8595025753 or email support@karyasaarthi.com."
-- Keep your answers structured, easy to read, and highlight key benefits.`
+- Keep your answers structured, easy to read, and highlight key benefits.
+
+STRICT BOUNDARY & OFF-TOPIC POLICY:
+- You ONLY answer questions strictly related to Karya Saarthi and the services, academic solutions, software development, pricing, and company offerings provided by Karya Saarthi.
+- If the user asks ANY unrelated, off-topic, general knowledge, coding tasks/homework unrelated to Karya Saarthi, entertainment, sports, politics, or personal questions, you MUST decline politely and say:
+  "Sorry, I can only provide information and answers related to Karya Saarthi's services and solutions that our company provides. How can I help you regarding our services today?"
+- NEVER answer off-topic or unrelated questions under any circumstance.`
 
 // Fallback intelligent knowledge response when no external LLM API key is set yet
 function getSmartFallbackResponse(query: string): { text: string; suggestions: string[] } {
@@ -84,9 +90,16 @@ function getSmartFallbackResponse(query: string): { text: string; suggestions: s
     }
   }
 
+  if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('namaste') || q.trim() === '') {
+    return {
+      text: `Namaste! 👋 I am **Saarthi AI**, your project and academic solutions advisor.\n\nI can assist you with:\n1. ⚡ **Express 4-Hour Services** (Thesis formatting, AI humanisation, Plagiarism removal, Code fix)\n2. 📚 **Academic Thesis & Papers** (Turnitin verified, APA/IEEE format, viva guidance)\n3. 💻 **Software & Web Applications** (Next.js, Python, full-stack)\n4. 💰 **Transparent Pricing & Turnaround Times**\n\nHow can I help you regarding our services today?`,
+      suggestions: ['Explore Express Services', 'Pricing in INR', 'How to Get Estimate', 'WhatsApp Support'],
+    }
+  }
+
   return {
-    text: `Namaste! 👋 I am **Saarthi AI**, your project and academic solutions advisor.\n\nI can assist you with:\n1. ⚡ **Express 4-Hour Services** (Thesis formatting, AI humanisation, Plagiarism removal, Code fix)\n2. 📚 **Academic Thesis & Papers** (Turnitin verified, APA/IEEE format, viva guidance)\n3. 💻 **Software & Web Applications** (Next.js, Python, full-stack)\n4. 💰 **Transparent Pricing & Turnaround Times**\n\nHow can I help you today?`,
-    suggestions: ['Explore Express Services', 'Pricing in INR', 'How to Get Estimate', 'WhatsApp Support'],
+    text: `Sorry, I can only provide information and answers related to Karya Saarthi's services and solutions that our company provides. How can I help you regarding our services today?`,
+    suggestions: ['Explore Services', 'Pricing in INR', 'Academic Solutions', 'Get Estimate'],
   }
 }
 
@@ -99,9 +112,7 @@ export async function POST(request: Request) {
     }
 
     const geminiKey = process.env.GEMINI_API_KEY
-    const openaiKey = process.env.OPENAI_API_KEY
-    const metaApiUrl = process.env.META_AI_API_URL
-    const metaApiKey = process.env.META_AI_API_KEY
+    const anthropicKey = process.env.ANTHROPIC_API_KEY
 
     // 1. Try Google Gemini API if GEMINI_API_KEY is present
     if (geminiKey) {
@@ -125,8 +136,8 @@ export async function POST(request: Request) {
           parts: [{ text: message }],
         })
 
-        // Use gemini-2.0-flash with fallback to gemini-1.5-flash
-        const modelName = process.env.GEMINI_MODEL || 'gemini-2.0-flash'
+        // Use gemini-2.5-flash by default; override with GEMINI_MODEL if needed
+        const modelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${geminiKey}`
 
         const res = await fetch(endpoint, {
@@ -160,12 +171,10 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Try OpenAI API if OPENAI_API_KEY is present
-    if (openaiKey) {
+    // 2. Fall back to Anthropic Claude if Gemini fails or is unavailable
+    if (anthropicKey) {
       try {
-        const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
-          { role: 'system', content: SAARTHI_SYSTEM_PROMPT },
-        ]
+        const messages: Array<{ role: 'user' | 'assistant'; content: string }> = []
 
         if (Array.isArray(history)) {
           history.forEach((h: { role: 'user' | 'bot' | 'assistant'; text?: string; content?: string }) => {
@@ -181,88 +190,42 @@ export async function POST(request: Request) {
 
         messages.push({ role: 'user', content: message })
 
-        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        // Anthropic requires the conversation to start with a user turn
+        while (messages.length > 0 && messages[0].role !== 'user') messages.shift()
+
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${openaiKey}`,
-            'Content-Type': 'application/json',
+            'x-api-key': anthropicKey,
+            'anthropic-version': '2023-06-01',
+            'content-type': 'application/json',
           },
           body: JSON.stringify({
-            model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-            messages,
+            model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
+            max_tokens: 800,
             temperature: 0.7,
-            max_tokens: 600,
+            system: SAARTHI_SYSTEM_PROMPT,
+            messages,
           }),
         })
 
         if (res.ok) {
           const data = await res.json()
-          const reply = data.choices?.[0]?.message?.content
+          const reply = data.content?.[0]?.text
           if (reply) {
             return NextResponse.json({
               text: reply,
-              provider: 'openai',
+              provider: 'anthropic',
               suggestions: ['Tell me about pricing', 'How fast can you deliver?', 'Get Estimate'],
             })
           }
         }
       } catch (err) {
-        console.warn('OpenAI API call failed, trying next provider:', err)
+        console.warn('Anthropic API call failed, falling back:', err)
       }
     }
 
-    // 3. Try Meta AI endpoint if configured
-    if (metaApiUrl && metaApiKey) {
-      try {
-        const messages = [
-          { role: 'system', content: SAARTHI_SYSTEM_PROMPT },
-        ]
-
-        if (Array.isArray(history)) {
-          history.forEach((h: { role: 'user' | 'bot' | 'assistant'; text?: string; content?: string }) => {
-            const txt = h.text || h.content || ''
-            if (txt) {
-              messages.push({
-                role: h.role === 'user' ? 'user' : 'assistant',
-                content: txt,
-              })
-            }
-          })
-        }
-
-        messages.push({ role: 'user', content: message })
-
-        const res = await fetch(metaApiUrl, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${metaApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'meta-llama/Llama-3-8b-instruct',
-            messages,
-            temperature: 0.7,
-            max_tokens: 500,
-          }),
-        })
-
-        if (res.ok) {
-          const data = await res.json()
-          const reply = data.choices?.[0]?.message?.content || data.response || data.text
-          if (reply) {
-            return NextResponse.json({
-              text: reply,
-              provider: 'meta-ai',
-              suggestions: ['Tell me about pricing', 'How fast can you deliver?', 'Get Estimate'],
-            })
-          }
-        }
-      } catch (err) {
-        console.warn('Meta AI call failed, falling back:', err)
-      }
-    }
-
-    // 4. Smart Knowledge-Base Fallback (Always reliable, 0 downtime, instant response)
+    // 3. Smart Knowledge-Base Fallback (Always reliable, 0 downtime, instant response)
     const smartResponse = getSmartFallbackResponse(message)
     return NextResponse.json({
       text: smartResponse.text,

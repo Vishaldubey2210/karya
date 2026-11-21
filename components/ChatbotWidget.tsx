@@ -41,11 +41,11 @@ const FAQ_RESPONSES: Record<string, string> = {
   'payment': '💳 We accept secure payments via **Razorpay** - UPI, cards, net banking, EMI. 100% secure.',
 
   // Contact
-  'contact': '📞 You can reach us via:\n• WhatsApp: +91-XXXXXXXXXX\n• Email: support@karyasaarthi.com\n• Free consultation: [Book Now →](/contact)',
-  'whatsapp': '💬 Chat with us on WhatsApp right now! Click the WhatsApp button at the bottom-right of your screen.',
-  'phone': '📞 Call us or book a callback. We\'re available Mon-Sat, 9am-7pm IST.',
+  'contact': '📞 You can reach us via:\n• WhatsApp / Phone: +91-8595025753\n• Email: support@karyasaarthi.com\n• Free consultation: [Book Now →](/contact)',
+  'whatsapp': '💬 Chat with us on WhatsApp right now! Click the WhatsApp button or reach us at +91-8595025753.',
+  'phone': '📞 Call us at +91-8595025753 or book a callback. We\'re available Mon-Sat, 9am-7pm IST.',
   'email': '📧 Email us at support@karyasaarthi.com. We reply within 2-4 hours.',
-  'support': '🛟 We\'re here to help! You can:\n• Chat with us here\n• WhatsApp us (button bottom-right)\n• Book a [free consultation](/contact)\n• Email support@karyasaarthi.com',
+  'support': '🛟 We\'re here to help! You can:\n• Phone / WhatsApp: +91-8595025753\n• Email: support@karyasaarthi.com\n• Chat with us here\n• Book a [free consultation](/contact)',
 
   // Account
   'login': '🔐 Login at [/login](/login). New user? Sign up at [/signup](/signup).',
@@ -58,7 +58,7 @@ function getResponse(input: string): string {
   for (const [key, response] of Object.entries(FAQ_RESPONSES)) {
     if (lower.includes(key)) return response
   }
-  return '🤔 I\'m not sure about that. Let me connect you with a human agent!\n\n👉 **Options:**\n• [WhatsApp Chat](https://wa.me/919999999999)\n• [Book Free Consultation](/contact)\n• Email: support@karyasaarthi.com'
+  return '🤔 I\'m not sure about that. Let me connect you with a human agent!\n\n👉 **Options:**\n• [WhatsApp Chat](https://wa.me/918595025753)\n• Call: +91-8595025753\n• [Book Free Consultation](/contact)\n• Email: support@karyasaarthi.com'
 }
 
 function now() {
