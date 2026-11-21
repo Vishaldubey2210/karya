@@ -319,7 +319,11 @@ function DashboardPage() {
   })
   const completedCount = projects.filter(p => p.status === 'completed').length
   const activeCount = projects.filter(p => !['completed', 'cancelled', 'pending'].includes(p.status)).length
-  const clientNumber = user?.client_number || (user ? `KS-CLI-${84920 + user.id}` : 'KS-CLI-84921')
+  const rawClientNum = user?.client_number
+  const isLegacyLowNumber = !rawClientNum || /0000[0-9]|CLI-0*1\b/i.test(rawClientNum)
+  const clientNumber = (!isLegacyLowNumber && rawClientNum)
+    ? rawClientNum
+    : (user ? `KS-CLI-${84920 + (typeof user.id === 'number' ? user.id : 1)}` : 'KS-CLI-84921')
   const walletBalance = typeof user?.wallet_balance === 'number' ? user.wallet_balance : 500
   const currentProject =
     (selectedTrackId ? projects.find(p => p.id === selectedTrackId) : null) ||

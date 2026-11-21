@@ -1,3 +1,4 @@
+// Karya Saarthi Production Release: Bento Grid 2-Tier Architecture, 5-Second Create Account Popup, and Verified In-App Case Studies
 import Navbar from '@/components/Navbar'
 import HeroSection from '@/components/HeroSection'
 import CompanyVideoSection from '@/components/CompanyVideoSection'

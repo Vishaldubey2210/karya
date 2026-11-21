@@ -1,6 +1,6 @@
 'use client'
 
-// Karya Saarthi Official Portal — Unified Corporate Light Theme, Brand Identity & Responsive Release
+// Karya Saarthi Official Portal — Enhanced Interactive & Color-Changing Responsive Login Release
 
 import Link from 'next/link'
 import { useState, Suspense } from 'react'
@@ -116,13 +116,13 @@ function LoginContent() {
         return
       }
       const role = data.user?.role
-      if (['super_admin', 'board_member', 'admin', 'pillar_member'].includes(role)) {
-        setError('Internal staff must use the Staff Portal.')
+      if (['super_admin', 'board_member', 'admin', 'pillar_member', 'vendor'].includes(role)) {
+        setError('This portal is strictly for customers. Internal staff and specialists must use the Staff Portal.')
         await fetch('/api/auth/logout', { method: 'POST' })
         setLoading(false)
         return
       }
-      if (['customer', 'vendor'].includes(role) && pillar) {
+      if (role === 'customer' && pillar) {
         setError('This portal is for Saarthi members. Use the main login.')
         await fetch('/api/auth/logout', { method: 'POST' })
         setLoading(false)
@@ -134,11 +134,7 @@ function LoginContent() {
         setLoading(false)
         return
       }
-      if (role === 'vendor') {
-        router.push(data.user?.is_approved ? '/vendor' : '/vendor-apply')
-      } else {
-        router.push('/dashboard')
-      }
+      router.push('/dashboard')
     } catch {
       setError('Something went wrong.')
       setLoading(false)
@@ -147,359 +143,565 @@ function LoginContent() {
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1E293B]"
+      className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1E293B] relative overflow-hidden"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
-      {/* ── Existing Global Karya Saarthi Website Header (100% Reused) ── */}
+      {/* ── Global Karya Saarthi Website Header ── */}
       <Navbar />
 
       <div
-        className="flex-1 flex flex-col lg:flex-row items-stretch"
+        className="flex-1 flex flex-col lg:flex-row items-stretch relative z-10"
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
-        {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
-        <div className="order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
-          {/* Signature Subtle Brand Dot-Dot Pattern */}
+        {/* ── Left Showcase Panel (Interactive Color-Changing Ambient Background) ── */}
+        <div className="order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-[#F1F6FB] to-[#EDFAF7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+          {/* Signature Dot-Dot Pattern */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
             style={{
               backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
               backgroundSize: '24px 24px',
-              opacity: 0.14,
+              opacity: 0.16,
             }}
           />
-          {/* Soft Atmospheric Brand Glows (Subtle Blue & Teal) */}
+
+          {/* Color-Shifting Ambient Glowing Orbs */}
           <div
             aria-hidden="true"
-            className="absolute -top-28 -left-28 w-[460px] h-[460px] bg-gradient-to-br from-[#286A9B]/10 via-[#159B83]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+            className="ks-color-orb ks-orb-top"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-28 -right-24 w-[420px] h-[420px] bg-gradient-to-tl from-[#159B83]/10 via-[#F2A900]/8 to-transparent rounded-full blur-3xl pointer-events-none"
+            className="ks-color-orb ks-orb-bottom"
+          />
+          <div
+            aria-hidden="true"
+            className="ks-color-orb ks-orb-center"
           />
 
-          {/* Center Content: Headline, White Workspace Preview Card & 3 Brand Stats */}
+          {/* Center Content: Headline, Color-Changing Workspace Card & 3 Brand Stats */}
           <div className="relative z-10 my-auto py-4 lg:py-6 max-w-xl mx-auto lg:mx-0 w-full">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
-            </span>
-            <span>{cfg ? `${cfg.icon} ${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
-          </div>
-
-          <h1
-            className="text-3xl sm:text-4xl xl:text-[42px] 2xl:text-5xl font-extrabold tracking-tight text-[#172B45] leading-[1.14] mb-4"
-            style={{ color: '#172B45', fontWeight: 800 }}
-          >
-            {cfg ? (
-              cfg.title
-            ) : (
-              <>
-                Manage Your Projects with{' '}
-                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
-                  Complete Clarity
-                </span>
-                <span className="text-[#F2A900]" style={{ color: '#F2A900' }}>.</span>
-              </>
-            )}
-          </h1>
-
-          <p className="text-sm xl:text-[15px] text-[#64748B] leading-relaxed mb-7 font-medium max-w-lg" style={{ color: '#64748B' }}>
-            {cfg ? (
-              `${cfg.subtitle} - sign in to access your Saarthi dashboard.`
-            ) : (
-              'Sign in to track real-time milestone progress, inspect verified deliverables, and collaborate directly with vetted domain specialists.'
-            )}
-          </p>
-
-          {/* Premium White Project Workspace Preview Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6">
-            {/* Subtle Top Brand Accent Hairline */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
-
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 mb-4 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#F2A900]/75" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#159B83]/80" />
-                <span className="ml-1.5 text-[11px] font-mono font-medium text-[#64748B]">workspace.karyasaarthi.com</span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#159B83] animate-pulse" />
-                LIVE WORKSPACE
+            {/* Eyebrow Pill with Pulsing Dual-Color Beacon */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#159B83]/30 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-xs backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
               </span>
+              <span>{cfg ? `${cfg.icon} ${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
             </div>
 
-            {/* Preserved Milestone Items */}
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-[#F8FAFC] border border-slate-200/75">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-5 h-5 rounded-full bg-[#159B83]/12 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0">✓</span>
-                  <span className="text-[#172B45] font-semibold truncate">1. Project Architecture &amp; Scope</span>
-                </div>
-                <span className="text-[11px] text-[#159B83] bg-teal-50 border border-[#159B83]/20 px-2 py-0.5 rounded-md font-bold shrink-0">Approved</span>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-teal-50/55 border border-[#159B83]/30 shadow-[0_2px_8px_rgba(21,155,131,0.06)]">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-5 h-5 rounded-full bg-[#F2A900]/18 text-[#C88800] font-bold flex items-center justify-center text-[11px] shrink-0">⚡</span>
-                  <span className="text-[#172B45] font-bold truncate">2. Implementation &amp; Code Quality Audit</span>
-                </div>
-                <span className="text-[11px] text-[#286A9B] bg-sky-50 border border-[#286A9B]/25 px-2 py-0.5 rounded-md font-bold shrink-0">In Sprint</span>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-[#F8FAFC]/70 border border-slate-200/60">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-5 h-5 rounded-full bg-slate-100 text-[#64748B] flex items-center justify-center shrink-0">
-                    <LockIcon className="w-3 h-3" />
-                  </span>
-                  <span className="text-[#64748B] font-medium truncate">3. 1-on-1 Guided Walkthrough &amp; Handoff</span>
-                </div>
-                <span className="text-[11px] text-[#64748B] bg-slate-100 px-2 py-0.5 rounded-md font-semibold shrink-0">Scheduled</span>
-              </div>
-            </div>
-
-            {/* Preserved Progress Meter */}
-            <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-[#64748B]">Overall Deliverable Completion</span>
-              <span className="font-extrabold text-[#159B83]">75% Complete</span>
-            </div>
-            <div className="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900] rounded-full w-[75%]" />
-            </div>
-          </div>
-
-          {/* 3 Elegant White Brand Statistics Cards (Navy / Gold / Teal) */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight" style={{ color: '#172B45' }}>500+</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Projects Delivered</p>
-            </div>
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight" style={{ color: '#D99400' }}>98.6%</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
-            </div>
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight" style={{ color: '#159B83' }}>100%</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Corporate Accreditation Ribbon (Clear of bottom-left floating WhatsApp icon) */}
-        <div className="relative z-10 pt-4 mt-4 lg:mt-0 lg:pl-14 border-t border-slate-200/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2">
-          <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span>GSTIN: <strong className="font-mono text-[#172B45] font-semibold">10AAMCK8870B1ZN</strong></span>
-        </div>
-      </div>
-
-      {/* ── Right Panel: Clean Centered White Login Form ─────────────────── */}
-      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white">
-        <div className="max-w-[450px] w-full mx-auto">
-          {/* Quick Back to Create Account Button */}
-          <div className="mb-5">
-            <Link
-              href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-              className="group/back inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#E2E8F0] hover:border-[#159B83] text-xs font-bold shadow-[0_1px_3px_rgba(23,43,69,0.05)] hover:shadow-[0_6px_16px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
-            >
-              <span aria-hidden="true" className="transition-transform duration-200 group-hover/back:-translate-x-0.5">←</span>
-              <span>Back to Create Account</span>
-            </Link>
-          </div>
-
-          {/* Form Header */}
-          <div className="mb-7">
-            <h2
-              className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#172B45] leading-tight mb-2"
+            {/* Headline with Color-Changing Word Shimmer */}
+            <h1
+              className="text-3xl sm:text-4xl xl:text-[42px] 2xl:text-5xl font-extrabold tracking-tight text-[#172B45] leading-[1.14] mb-4"
               style={{ color: '#172B45', fontWeight: 800 }}
             >
-              Sign in to Karya Saarthi
-            </h2>
-            <p className="text-sm text-[#64748B] leading-relaxed font-normal mb-4" style={{ color: '#64748B' }}>
-              Welcome back! Access your projects, track progress, and collaborate with our expert team.
-            </p>
-            <div className="space-y-1.5 pt-3 border-t border-slate-100">
-              <p className="text-xs sm:text-[13px] text-[#64748B]">
-                Don&apos;t have an account?{' '}
-                <Link
-                  href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
-                  className="text-[#159B83] hover:text-[#11826D] font-bold hover:underline underline-offset-2 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] focus-visible:ring-offset-2"
-                >
-                  Create one for free →
-                </Link>
-              </p>
-              <p className="text-xs text-[#64748B]">
-                Applying as a Specialist?{' '}
-                <Link
-                  href="/vendor-apply"
-                  className="text-[#159B83] hover:text-[#11826D] hover:underline underline-offset-2 font-bold"
-                >
-                  Complete Expert Application →
-                </Link>
-              </p>
-            </div>
-          </div>
-
-          {/* Error Banner */}
-          {error && (
-            <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
-              <span className="text-rose-600 font-bold text-sm">⚠</span>
-              <p className="text-xs font-medium text-rose-700">{error}</p>
-            </div>
-          )}
-
-          {/* Pending Approval Banner */}
-          {pending && (
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
-              <span className="text-amber-600 font-bold text-sm">⏳</span>
-              <p className="text-xs font-medium text-amber-800">
-                Your registration is pending administrator approval. You will receive an email once approved.
-              </p>
-            </div>
-          )}
-
-          {/* Login Form (100% Preserved Submission, Field Names & Controls) */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-xs font-bold text-[#172B45] mb-1.5"
-                style={{ color: '#172B45' }}
-              >
-                Email Address
-              </label>
-              <div className="relative group">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] group-focus-within:text-[#159B83] transition-colors pointer-events-none">
-                  <MailIcon className="w-4 h-4" />
-                </span>
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  required
-                  autoFocus
-                  placeholder="name@example.com"
-                  autoComplete="email"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] transition-all"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label
-                  htmlFor="password"
-                  className="block text-xs font-bold text-[#172B45]"
-                  style={{ color: '#172B45' }}
-                >
-                  Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-xs font-semibold text-[#159B83] hover:text-[#11826D] hover:underline underline-offset-2 transition-colors"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-              <div className="relative group">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] group-focus-within:text-[#159B83] transition-colors pointer-events-none">
-                  <LockIcon className="w-4 h-4" />
-                </span>
-                <input
-                  id="password"
-                  type={showPw ? 'text' : 'password'}
-                  name="password"
-                  required
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
-                  className="w-full pl-10 pr-11 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] focus:bg-white text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] transition-all"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#159B83] p-1.5 rounded-lg hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#159B83] cursor-pointer"
-                  aria-label={showPw ? 'Hide password' : 'Show password'}
-                >
-                  {showPw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2.5 cursor-pointer select-none group">
-                <input
-                  type="checkbox"
-                  name="remember"
-                  className="w-4 h-4 rounded border-slate-300 text-[#159B83] accent-[#159B83] focus:ring-[#159B83] cursor-pointer"
-                />
-                <span className="text-xs text-[#64748B] group-hover:text-[#172B45] font-medium transition-colors">
-                  Remember me on this device
-                </span>
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="group/submit w-full py-3.5 px-4 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60 disabled:pointer-events-none"
-            >
-              {loading ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Signing in…</span>
-                </>
+              {cfg ? (
+                cfg.title
               ) : (
                 <>
-                  <span>Sign in to Workspace</span>
-                  <span aria-hidden="true" className="transition-all duration-200 group-hover/submit:translate-x-1 group-hover/submit:text-[#F2A900]">→</span>
+                  Manage Your Projects with{' '}
+                  <span className="ks-text-color-shift">
+                    Complete Clarity
+                  </span>
+                  <span className="text-[#F2A900]">.</span>
                 </>
               )}
-            </button>
-          </form>
+            </h1>
 
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-6">
-            <div className="flex-1 h-px bg-slate-200" />
-            <span className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
-              Need Direct Assistance?
-            </span>
-            <div className="flex-1 h-px bg-slate-200" />
+            <p className="text-sm xl:text-[15px] text-[#64748B] leading-relaxed mb-7 font-medium max-w-lg">
+              {cfg ? (
+                `${cfg.subtitle} - sign in to access your Saarthi dashboard.`
+              ) : (
+                'Sign in to track real-time milestone progress, inspect verified deliverables, and collaborate directly with vetted domain specialists.'
+              )}
+            </p>
+
+            {/* Premium Interactive Workspace Preview Card with Color Shift on Hover */}
+            <div className="ks-workspace-card rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6 transition-all duration-300">
+              {/* Dynamic Color-Shifting Accent Hairline */}
+              <div className="ks-hairline-glow absolute top-0 left-0 right-0 h-[3.5px]" />
+
+              <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 mb-4 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#172B45] opacity-80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F2A900]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#159B83]" />
+                  <span className="ml-1.5 text-[11px] font-mono font-medium text-[#64748B]">workspace.karyasaarthi.com</span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#159B83] animate-pulse" />
+                  LIVE WORKSPACE
+                </span>
+              </div>
+
+              {/* Interactive Milestone Items with Hover Color Morphing */}
+              <div className="space-y-2.5 text-xs">
+                <div className="ks-milestone-item flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-[#F8FAFC] border border-slate-200/75 transition-all duration-200">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-5 h-5 rounded-full bg-[#159B83]/15 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span className="text-[#172B45] font-semibold truncate">1. Project Architecture &amp; Scope</span>
+                  </div>
+                  <span className="text-[11px] text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-2 py-0.5 rounded-md font-bold shrink-0">Approved</span>
+                </div>
+
+                <div className="ks-milestone-item flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-teal-50/60 border border-[#159B83]/35 shadow-[0_2px_8px_rgba(21,155,131,0.06)] transition-all duration-200">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-5 h-5 rounded-full bg-[#F2A900]/20 text-[#C88800] font-bold flex items-center justify-center text-[11px] shrink-0">⚡</span>
+                    <span className="text-[#172B45] font-bold truncate">2. Implementation &amp; Code Quality Audit</span>
+                  </div>
+                  <span className="text-[11px] text-[#286A9B] bg-sky-50 border border-[#286A9B]/25 px-2 py-0.5 rounded-md font-bold shrink-0">In Sprint</span>
+                </div>
+
+                <div className="ks-milestone-item flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-[#F8FAFC]/70 border border-slate-200/60 transition-all duration-200">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-5 h-5 rounded-full bg-slate-100 text-[#64748B] flex items-center justify-center shrink-0">
+                      <LockIcon className="w-3 h-3" />
+                    </span>
+                    <span className="text-[#64748B] font-medium truncate">3. 1-on-1 Guided Walkthrough &amp; Handoff</span>
+                  </div>
+                  <span className="text-[11px] text-[#64748B] bg-slate-100 px-2 py-0.5 rounded-md font-semibold shrink-0">Scheduled</span>
+                </div>
+              </div>
+
+              {/* Shimmering Animated Deliverable Progress Meter */}
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#64748B]">Overall Deliverable Completion</span>
+                <span className="font-extrabold text-[#159B83]">75% Complete</span>
+              </div>
+              <div className="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden relative">
+                <div className="ks-progress-bar h-full rounded-full w-[75%]" />
+              </div>
+            </div>
+
+            {/* 3 Interactive Brand Statistics Cards with Hover Color Changing */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+              <div className="ks-stat-card p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] cursor-pointer">
+                <p className="ks-stat-val text-base sm:text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight">500+</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Projects Delivered</p>
+              </div>
+              <div className="ks-stat-card p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] cursor-pointer">
+                <p className="ks-stat-val text-base sm:text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight">98.6%</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
+              </div>
+              <div className="ks-stat-card p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] cursor-pointer">
+                <p className="ks-stat-val text-base sm:text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight">100%</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
+              </div>
+            </div>
           </div>
 
-          {/* Direct Assistance Channels (Refined White + Teal Outline Buttons) */}
-          <div className="grid grid-cols-2 gap-3">
-            <a
-              href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20need%20help%20logging%20in."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2.5 px-3 rounded-xl bg-white hover:bg-[#159B83]/5 border border-[#E2E8F0] hover:border-[#159B83] text-[#172B45] text-xs font-bold flex items-center justify-center gap-2 shadow-[0_1px_2px_rgba(23,43,69,0.03)] transition-all"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-[#159B83] shrink-0" />
-              <span>WhatsApp Desk</span>
-            </a>
-            <a
-              href="tel:+918595025753"
-              className="py-2.5 px-3 rounded-xl bg-white hover:bg-[#159B83]/5 border border-[#E2E8F0] hover:border-[#159B83] text-[#172B45] text-xs font-bold flex items-center justify-center gap-2 shadow-[0_1px_2px_rgba(23,43,69,0.03)] transition-all"
-            >
-              <PhoneIcon className="w-4 h-4 text-[#159B83] shrink-0" />
-              <span>Call Solutions</span>
-            </a>
+          {/* Bottom Accreditation Ribbon */}
+          <div className="relative z-10 pt-4 mt-4 lg:mt-0 border-t border-slate-200/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2">
+            <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
+            <span className="text-slate-300 hidden sm:inline">•</span>
+            <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
+            <span className="text-slate-300 hidden sm:inline">•</span>
+            <span>GSTIN: <strong className="font-mono text-[#172B45] font-semibold">10AAMCK8870B1ZN</strong></span>
           </div>
+        </div>
 
-          {/* Security Footnote */}
-          <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
-            <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
-            <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
+        {/* ── Right Panel: Centered Enhanced Login Form Card with Color Changing Effects ── */}
+        <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white relative">
+          <div className="max-w-[460px] w-full mx-auto">
+            {/* Quick Back to Create Account Button (Smooth Color Changing on Hover) */}
+            <div className="mb-5">
+              <Link
+                href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
+                className="ks-back-button group/back inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-250 cursor-pointer"
+              >
+                <span aria-hidden="true" className="transition-transform duration-250 group-hover/back:-translate-x-1">←</span>
+                <span>Back to Create Account</span>
+              </Link>
+            </div>
+
+            {/* Form Header with Visual Hierarchy */}
+            <div className="mb-7">
+              <h2
+                className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#172B45] leading-tight mb-2"
+                style={{ color: '#172B45', fontWeight: 800 }}
+              >
+                Sign in to <span className="ks-text-color-shift">Karya Saarthi</span>
+              </h2>
+              <p className="text-sm text-[#64748B] leading-relaxed font-normal mb-4">
+                Welcome back! Access your projects, track progress, and collaborate with our expert team.
+              </p>
+              <div className="pt-3 border-t border-slate-100">
+                <p className="text-xs sm:text-[13px] text-[#64748B]">
+                  Don&apos;t have an account?{' '}
+                  <Link
+                    href={`/signup${pillar ? `?pillar=${pillar}` : ''}`}
+                    className="ks-link-hover font-bold text-[#159B83] underline-offset-2"
+                  >
+                    Create one for free (₹500 Bonus) →
+                  </Link>
+                </p>
+              </div>
+            </div>
+
+            {/* Error Banner */}
+            {error && (
+              <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5 animate-shake">
+                <span className="text-rose-600 font-bold text-sm">⚠</span>
+                <p className="text-xs font-medium text-rose-700">{error}</p>
+              </div>
+            )}
+
+            {/* Logged Out Success Confirmation Banner */}
+            {searchParams.get('logged_out') === '1' && (
+              <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 mb-5 flex items-start gap-3 shadow-md shadow-emerald-500/10 animate-in fade-in duration-300">
+                <div className="w-8 h-8 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center shrink-0 text-sm shadow-sm">
+                  ✓
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-emerald-950">
+                    Logged Out Successfully
+                  </h4>
+                  <p className="text-[11px] sm:text-xs font-semibold text-emerald-800 mt-0.5">
+                    You have been signed out securely. Please enter your credentials to log in again.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Pending Approval Banner */}
+            {pending && (
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
+                <span className="text-amber-600 font-bold text-sm">⏳</span>
+                <p className="text-xs font-medium text-amber-800">
+                  Your registration is pending administrator approval. You will receive an email once approved.
+                </p>
+              </div>
+            )}
+
+            {/* Login Form with Interactive Focus & Color Transitions */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-xs font-bold text-[#172B45] mb-1.5"
+                >
+                  Email Address
+                </label>
+                <div className="relative group">
+                  <span className="ks-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] transition-colors pointer-events-none">
+                    <MailIcon className="w-4 h-4" />
+                  </span>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    required
+                    autoFocus
+                    placeholder="name@example.com"
+                    autoComplete="email"
+                    className="ks-input-field w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label
+                    htmlFor="password"
+                    className="block text-xs font-bold text-[#172B45]"
+                  >
+                    Password
+                  </label>
+                  <Link
+                    href="/forgot-password"
+                    className="text-xs font-semibold text-[#159B83] hover:text-[#0B2545] hover:underline underline-offset-2 transition-colors"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+                <div className="relative group">
+                  <span className="ks-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] transition-colors pointer-events-none">
+                    <LockIcon className="w-4 h-4" />
+                  </span>
+                  <input
+                    id="password"
+                    type={showPw ? 'text' : 'password'}
+                    name="password"
+                    required
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    className="ks-input-field w-full pl-10 pr-11 py-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPw((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#159B83] p-1.5 rounded-lg hover:bg-slate-100 transition-colors focus:outline-none cursor-pointer"
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                  >
+                    {showPw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <label className="flex items-center gap-2.5 cursor-pointer select-none group">
+                  <input
+                    type="checkbox"
+                    name="remember"
+                    className="w-4 h-4 rounded border-slate-300 text-[#159B83] accent-[#159B83] focus:ring-[#159B83] cursor-pointer"
+                  />
+                  <span className="text-xs text-[#64748B] group-hover:text-[#172B45] font-medium transition-colors">
+                    Remember me on this device
+                  </span>
+                </label>
+              </div>
+
+              {/* Dynamic Color-Changing Primary Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="ks-btn-color-shift w-full py-3.5 px-4 rounded-xl text-white font-bold text-sm shadow-md transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-60 disabled:pointer-events-none group/submit"
+              >
+                {loading ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span>Signing in…</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Sign in to Workspace</span>
+                    <span aria-hidden="true" className="transition-all duration-200 group-hover/submit:translate-x-1 group-hover/submit:text-[#F2A900]">→</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 my-6">
+              <div className="flex-1 h-px bg-slate-200" />
+              <span className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+                Need Direct Assistance?
+              </span>
+              <div className="flex-1 h-px bg-slate-200" />
+            </div>
+
+            {/* Direct Assistance Channels with Smooth Color Changing Hover */}
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20need%20help%20logging%20in."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ks-btn-whatsapp py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
+              >
+                <WhatsAppIcon className="ks-icon-wa w-4 h-4 shrink-0 transition-colors" />
+                <span>WhatsApp Desk</span>
+              </a>
+              <a
+                href="tel:+918595025753"
+                className="ks-btn-call py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
+              >
+                <PhoneIcon className="ks-icon-call w-4 h-4 shrink-0 transition-colors" />
+                <span>Call Solutions</span>
+              </a>
+            </div>
+
+            {/* Security Footnote */}
+            <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
+              <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
+              <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
+            </div>
           </div>
         </div>
       </div>
-      </div>
+
+      {/* ── Enhanced Color Changing Animations & Scoped CSS ─────────────────────── */}
+      <style jsx global>{`
+        /* 1. Animated Color-Changing Text Gradient */
+        .ks-text-color-shift {
+          background: linear-gradient(135deg, #159B83 0%, #172B45 35%, #286A9B 70%, #F2A900 100%);
+          background-size: 300% 300%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: ksColorFlow 8s ease infinite;
+          display: inline-block;
+        }
+
+        /* 2. Color-Changing Primary Submit Button */
+        .ks-btn-color-shift {
+          background: linear-gradient(135deg, #172B45 0%, #159B83 45%, #286A9B 80%, #172B45 100%);
+          background-size: 250% 250%;
+          animation: ksColorFlow 6s ease infinite;
+          box-shadow: 0 4px 14px rgba(23, 43, 69, 0.22);
+          position: relative;
+          overflow: hidden;
+        }
+        .ks-btn-color-shift:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(21, 155, 131, 0.35);
+          filter: brightness(1.04);
+        }
+        .ks-btn-color-shift:active {
+          transform: translateY(0);
+        }
+
+        /* 3. Floating Color Glow Orbs */
+        .ks-color-orb {
+          position: absolute;
+          border-radius: 50%;
+          pointer-events: none;
+          filter: blur(65px);
+          animation: ksOrbFloat 10s ease-in-out infinite alternate;
+        }
+        .ks-orb-top {
+          top: -80px;
+          left: -80px;
+          width: 480px;
+          height: 480px;
+          background: radial-gradient(circle, rgba(21, 155, 131, 0.22) 0%, rgba(40, 106, 155, 0.12) 60%, transparent 80%);
+        }
+        .ks-orb-bottom {
+          bottom: -100px;
+          right: -80px;
+          width: 460px;
+          height: 460px;
+          background: radial-gradient(circle, rgba(242, 169, 0, 0.16) 0%, rgba(21, 155, 131, 0.12) 50%, transparent 80%);
+          animation-delay: -4s;
+        }
+        .ks-orb-center {
+          top: 35%;
+          left: 45%;
+          width: 320px;
+          height: 320px;
+          background: radial-gradient(circle, rgba(23, 43, 69, 0.10) 0%, transparent 70%);
+          animation-delay: -2s;
+        }
+
+        /* 4. Color Hairline Glow for Workspace Card */
+        .ks-hairline-glow {
+          background: linear-gradient(90deg, #172B45, #159B83, #F2A900, #286A9B, #172B45);
+          background-size: 300% 100%;
+          animation: ksHairlineScroll 5s linear infinite;
+        }
+
+        /* 5. Progress Bar Shimmer */
+        .ks-progress-bar {
+          background: linear-gradient(90deg, #172B45 0%, #159B83 50%, #F2A900 100%);
+          background-size: 200% 100%;
+          animation: ksHairlineScroll 3s linear infinite;
+        }
+
+        /* 6. Workspace Card Hover Effect */
+        .ks-workspace-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 16px 36px rgba(23, 43, 69, 0.09);
+          border-color: #A7F3D0;
+        }
+
+        /* 7. Milestone Items Hover Effect */
+        .ks-milestone-item:hover {
+          transform: translateX(3px);
+          border-color: #159B83;
+          background-color: #FFFFFF;
+        }
+
+        /* 8. Stat Cards Hover Color Shift */
+        .ks-stat-card {
+          transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ks-stat-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(23, 43, 69, 0.08);
+          border-color: #159B83;
+          background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF9 100%);
+        }
+        .ks-stat-card:hover .ks-stat-val {
+          transform: scale(1.05);
+          transition: transform 200ms ease;
+        }
+
+        /* 9. Back Button Color Shift */
+        .ks-back-button {
+          background-color: #F8FAFC;
+          color: #172B45;
+          border: 1px solid #E2E8F0;
+        }
+        .ks-back-button:hover {
+          background: linear-gradient(135deg, #172B45 0%, #159B83 100%);
+          color: #FFFFFF;
+          border-color: #159B83;
+          box-shadow: 0 6px 16px rgba(21, 155, 131, 0.28);
+        }
+
+        /* 10. Input Fields Focus Effect */
+        .ks-input-field:hover {
+          border-color: #94A3B8;
+        }
+        .ks-input-field:focus {
+          border-color: #159B83;
+          background-color: #FFFFFF;
+          box-shadow: 0 0 0 4px rgba(21, 155, 131, 0.12);
+        }
+        .group:focus-within .ks-input-icon {
+          color: #159B83;
+        }
+
+        /* 11. WhatsApp Desk Button Color Shift */
+        .ks-btn-whatsapp {
+          background-color: #FFFFFF;
+          color: #172B45;
+          border-color: #E2E8F0;
+        }
+        .ks-btn-whatsapp:hover {
+          background-color: #25D366;
+          color: #FFFFFF;
+          border-color: #25D366;
+          box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+          transform: translateY(-2px);
+        }
+        .ks-btn-whatsapp:hover .ks-icon-wa {
+          color: #FFFFFF;
+        }
+
+        /* 12. Call Solutions Button Color Shift */
+        .ks-btn-call {
+          background-color: #FFFFFF;
+          color: #172B45;
+          border-color: #E2E8F0;
+        }
+        .ks-btn-call:hover {
+          background-color: #172B45;
+          color: #FFFFFF;
+          border-color: #172B45;
+          box-shadow: 0 6px 16px rgba(23, 43, 69, 0.35);
+          transform: translateY(-2px);
+        }
+        .ks-btn-call:hover .ks-icon-call {
+          color: #F2A900;
+        }
+
+        /* 13. Smooth Link Hover */
+        .ks-link-hover {
+          transition: all 200ms ease;
+        }
+        .ks-link-hover:hover {
+          color: #172B45;
+          text-decoration: underline;
+        }
+
+        /* Keyframe Animations */
+        @keyframes ksColorFlow {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        @keyframes ksHairlineScroll {
+          0% { background-position: 0% 0%; }
+          100% { background-position: 300% 0%; }
+        }
+
+        @keyframes ksOrbFloat {
+          0% { transform: translateY(0px) scale(1); }
+          50% { transform: translateY(-20px) scale(1.08); }
+          100% { transform: translateY(15px) scale(0.96); }
+        }
+      `}</style>
     </div>
   )
 }

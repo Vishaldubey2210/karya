@@ -10,6 +10,7 @@ import ChatbotLoader from '@/components/ChatbotLoader'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { CurrencyProvider } from '@/context/CurrencyContext'
 import ReferralTracker from '@/components/ReferralTracker'
+import AutoSignupPopup from '@/components/AutoSignupPopup'
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -221,6 +222,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CurrencyProvider>
               <ReferralTracker />
               {children}
+              <AutoSignupPopup />
           </CurrencyProvider>
         </LanguageProvider>
         <ChatbotLoader />

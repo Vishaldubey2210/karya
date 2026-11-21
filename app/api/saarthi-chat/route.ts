@@ -41,7 +41,7 @@ Tone & Guidelines:
 - State prices clearly in ₹ (INR) and express delivery timeframes (1 to 24 hours).
 - Guide users with clear calls-to-action:
   * "Click 'Get Started' on any service card on this page to submit an enquiry."
-  * "Click 'Get Estimate' in the top navigation bar for a custom quote tailored to your project requirements."
+  * "Click 'Start Your Project' or 'Sign In to Portal' for tailored execution."
   * "For immediate live support from our technical advisors, message us on WhatsApp at +91-8595025753 or email support@karyasaarthi.com."
 - Keep your answers structured, easy to read, and highlight key benefits.
 
@@ -57,7 +57,7 @@ function getSmartFallbackResponse(query: string): { text: string; suggestions: s
 
   if (q.includes('price') || q.includes('cost') || q.includes('rate') || q.includes('how much') || q.includes('fee')) {
     return {
-      text: `Here is our transparent pricing for popular services:\n\n⚡ **Saarthi Express (1–4 Hr Delivery):**\n• Thesis Formatting (APA/IEEE): ₹500\n• AI Content Humanisation: ₹500\n• Plagiarism Removal & Rewriting: ₹800\n• Synopsis Formatting: ₹500\n• Code Bug Fixing: ₹600\n\n🎓 **Full Academic Projects:**\n• Master's Thesis: ₹15,000 - ₹25,000\n• Research Paper: ₹5,000 - ₹8,000\n\n💻 **Software & Web Development:**\n• Responsive Website: ₹10,000 - ₹30,000\n\nClick **"Get Started"** on any card or **"Get Estimate"** above for an exact quote!`,
+      text: `Here is our transparent pricing for popular services:\n\n⚡ **Saarthi Express (1–4 Hr Delivery):**\n• Thesis Formatting (APA/IEEE): ₹500\n• AI Content Humanisation: ₹500\n• Plagiarism Removal & Rewriting: ₹800\n• Synopsis Formatting: ₹500\n• Code Bug Fixing: ₹600\n\n🎓 **Full Academic Projects:**\n• Master's Thesis: ₹15,000 - ₹25,000\n• Research Paper: ₹5,000 - ₹8,000\n\n💻 **Software & Web Development:**\n• Responsive Website: ₹10,000 - ₹30,000\n\nClick **"Get Started"** on any card or **"Start Your Project"** above for an exact quote!`,
       suggestions: ['Thesis Formatting', 'Plagiarism Removal', 'How fast can you deliver?', 'WhatsApp Support'],
     }
   }
@@ -85,8 +85,8 @@ function getSmartFallbackResponse(query: string): { text: string; suggestions: s
 
   if (q.includes('web') || q.includes('app') || q.includes('code') || q.includes('software') || q.includes('python') || q.includes('bug')) {
     return {
-      text: `Our Engineering division builds production-ready software solutions: 💻\n\n• **Express Code Bug Fixing:** ₹600 (Under 4 hours)\n• **Responsive Web Development:** ₹10,000 – ₹30,000 (React, Next.js, Tailwind)\n• **Full-Stack Web Applications & Portals:** Custom milestone quote\n\nTell us your tech stack or requirements, or click **"Get Estimate"** to discuss your project architecture!`,
-      suggestions: ['Code Bug Fix ₹600', 'Web Development', 'Get Estimate'],
+      text: `Our Engineering division builds production-ready software solutions: 💻\n\n• **Express Code Bug Fixing:** ₹600 (Under 4 hours)\n• **Responsive Web Development:** ₹10,000 – ₹30,000 (React, Next.js, Tailwind)\n• **Full-Stack Web Applications & Portals:** Custom milestone quote\n\nTell us your tech stack or requirements, or click **"Start Your Project"** to discuss your project architecture!`,
+      suggestions: ['Code Bug Fix ₹600', 'Web Development', 'Start Project'],
     }
   }
 
@@ -99,7 +99,7 @@ function getSmartFallbackResponse(query: string): { text: string; suggestions: s
 
   return {
     text: `Sorry, I can only provide information and answers related to Karya Saarthi's services and solutions that our company provides. How can I help you regarding our services today?`,
-    suggestions: ['Explore Services', 'Pricing in INR', 'Academic Solutions', 'Get Estimate'],
+    suggestions: ['Explore Services', 'Pricing in INR', 'Academic Solutions', 'WhatsApp Support'],
   }
 }
 
@@ -162,7 +162,7 @@ export async function POST(request: Request) {
             return NextResponse.json({
               text: candidateText,
               provider: 'gemini',
-              suggestions: ['Tell me about pricing', 'How fast can you deliver?', 'Get Estimate'],
+              suggestions: ['Tell me about pricing', 'How fast can you deliver?', 'Start Project'],
             })
           }
         }
@@ -215,8 +215,8 @@ export async function POST(request: Request) {
           if (reply) {
             return NextResponse.json({
               text: reply,
-              provider: 'anthropic',
-              suggestions: ['Tell me about pricing', 'How fast can you deliver?', 'Get Estimate'],
+              provider: 'claude',
+              suggestions: ['Pricing details', 'Turnaround time', 'Start Project'],
             })
           }
         }

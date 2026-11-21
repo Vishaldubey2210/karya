@@ -1611,20 +1611,101 @@ body {
   color: #ffffff !important;
 }
 
-/* Navigation bar links clean state (ensures transparent background & no blue highlight rings) */
+/* Navigation bar links clean state with Antigravity lift & smooth color change */
 .desktop-nav-link {
   background-color: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 .desktop-nav-link:hover {
-  background-color: #f8fafc !important;
+  background-color: rgba(240, 253, 244, 0.75) !important;
+  color: #10b981 !important;
+  transform: translateY(-2px);
 }
 .desktop-nav-link:focus,
 .desktop-nav-link:focus-visible,
 .desktop-nav-link:active {
   outline: none !important;
   box-shadow: none !important;
+}
+
+/* ── Interactive Color-Changing Font Animations ────────────── */
+@keyframes ksGradientTextFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ksFontColorFlow {
+  0% {
+    color: #159B83;
+    text-shadow: 0 0 10px rgba(21, 155, 131, 0.5);
+  }
+  25% {
+    color: #2563EB;
+    text-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+  }
+  50% {
+    color: #E11D48;
+    text-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+  }
+  75% {
+    color: #D97706;
+    text-shadow: 0 0 10px rgba(217, 119, 6, 0.5);
+  }
+  100% {
+    color: #159B83;
+    text-shadow: 0 0 10px rgba(21, 155, 131, 0.5);
+  }
+}
+
+.ks-text-color-shift {
+  background: linear-gradient(135deg, #159B83 0%, #2563EB 25%, #E11D48 50%, #F59E0B 75%, #159B83 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ksGradientTextFlow 6s ease infinite;
+  display: inline-block;
+}
+
+/* Global Dynamic Font Theme Overrides (Toggled by the Color Changing Button) */
+body.font-theme-flow h1,
+body.font-theme-flow h2,
+body.font-theme-flow .hero-headline,
+body.font-theme-flow .headline-flow {
+  background: linear-gradient(135deg, #159B83 0%, #2563EB 30%, #E11D48 65%, #F59E0B 100%) !important;
+  background-size: 300% 300% !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: ksGradientTextFlow 8s ease infinite !important;
+}
+
+body.font-theme-teal h1,
+body.font-theme-teal h2,
+body.font-theme-teal .hero-headline {
+  color: #0E9E83 !important;
+  text-shadow: 0 2px 20px rgba(14, 158, 131, 0.25) !important;
+}
+
+body.font-theme-blue h1,
+body.font-theme-blue h2,
+body.font-theme-blue .hero-headline {
+  color: #1D4ED8 !important;
+  text-shadow: 0 2px 20px rgba(29, 78, 216, 0.25) !important;
+}
+
+body.font-theme-gold h1,
+body.font-theme-gold h2,
+body.font-theme-gold .hero-headline {
+  color: #D97706 !important;
+  text-shadow: 0 2px 20px rgba(217, 119, 6, 0.25) !important;
 }

@@ -1318,7 +1318,18 @@ export const COUNTRIES_DATA: CountryInfo[] = [
       "Gurugram",
       "Chandigarh",
       "Lucknow",
-      "Kochi"
+      "Kochi",
+      "Patna",
+      "Bihar",
+      "Muzaffarpur",
+      "Gaya",
+      "Bhagalpur",
+      "Varanasi",
+      "Kanpur",
+      "Prayagraj",
+      "Bhopal",
+      "Indore",
+      "Ranchi"
     ],
     "region": "Asia"
   },

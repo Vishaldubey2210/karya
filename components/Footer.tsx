@@ -1,5 +1,7 @@
 'use client'
 
+// Feature #4: Unified 4-Column Apple-Style Enterprise Footer, Governance Links & Compliance Bar - Damini Yadav
+
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
@@ -269,6 +271,17 @@ export default function Footer() {
             <ul className="space-y-3 text-[13px]">
               <li>
                 <Link
+                  href="/services?tab=solution"
+                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                >
+                  <span>⚡ Saarthi Solution Services</span>
+                  <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                    1,210+
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services#academic"
                   className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
                 >
@@ -296,9 +309,20 @@ export default function Footer() {
                   href="/saarthi-xpress"
                   className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
-                  <span>⚡ Saarthi Xpress</span>
+                  <span>⚡ Saarthi Xpress Fast Track</span>
                   <span className="text-[10px] bg-[#F2A900]/15 text-[#9A6700] border border-[#F2A900]/35 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     Fast Track
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services?tab=craft"
+                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                >
+                  <span>🎨 Saarthi Craft Item</span>
+                  <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                    500+ Items
                   </span>
                 </Link>
               </li>
@@ -352,14 +376,6 @@ export default function Footer() {
                 >
                   Career Opportunities
                 </a>
-              </li>
-              <li>
-                <Link
-                  href="/vendor-apply"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
-                >
-                  Become a Domain Specialist
-                </Link>
               </li>
               <li>
                 <Link

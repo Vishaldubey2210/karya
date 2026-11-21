@@ -21,14 +21,16 @@ export interface CaseStudyData {
 
 interface PortfolioLiveDemoModalProps {
   study: CaseStudyData | null
+  initialTab?: 'case-study' | 'demo'
   onClose: () => void
 }
 
 export default function PortfolioLiveDemoModal({
   study,
+  initialTab = 'case-study',
   onClose,
 }: PortfolioLiveDemoModalProps) {
-  const [activeTab, setActiveTab] = useState<string>('overview')
+  const [activeTab, setActiveTab] = useState<'case-study' | 'demo'>(initialTab)
   const [copied, setCopied] = useState(false)
   const [simulatedAction, setSimulatedAction] = useState<string | null>(null)
 
@@ -43,10 +45,10 @@ export default function PortfolioLiveDemoModal({
   const [expressHours, setExpressHours] = useState<4 | 24>(4)
 
   useEffect(() => {
-    // Reset tabs when study changes
-    setActiveTab('overview')
+    // Reset tabs when study or initialTab changes
+    setActiveTab(initialTab || 'case-study')
     setSimulatedAction(null)
-  }, [study])
+  }, [study, initialTab])
 
   useEffect(() => {
     // Handle Escape key
@@ -126,8 +128,183 @@ export default function PortfolioLiveDemoModal({
           </div>
         )}
 
+        {/* ── View Switcher: Case Study vs Interactive Live Demo ── */}
+        <div className="flex flex-wrap items-center justify-between px-5 sm:px-7 py-3 bg-white border-b border-slate-200 gap-2 shrink-0">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('case-study')}
+              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'case-study'
+                  ? 'bg-[#172B45] text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+              }`}
+            >
+              <span>📄</span>
+              <span>Verified Case Study</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('demo')}
+              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'demo'
+                  ? 'bg-[#0E9E83] text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Interactive Live Demo</span>
+            </button>
+          </div>
+
+          {study.isExternal && study.link && (
+            <a
+              href={study.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0E9E83] transition-colors"
+            >
+              <span>Visit External Live Deployment</span>
+              <span>↗</span>
+            </a>
+          )}
+        </div>
+
         {/* ── Modal Body (Scrollable) ─────────────────────────── */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-slate-50/60">
+          {/* =======================================================
+              VIEW TAB 1: DETAILED VERIFIED CASE STUDY OVERVIEW
+             ======================================================= */}
+          {activeTab === 'case-study' && (
+            <div className="space-y-6 animate-fadeIn">
+              {/* Executive Summary Card */}
+              <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                  <div>
+                    <span className="text-xs text-teal-700 font-bold uppercase tracking-wider block mb-1">
+                      {study.type}
+                    </span>
+                    <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
+                      {study.title}
+                    </h4>
+                  </div>
+                  <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
+                    {study.badge || 'Verified Client Deliverable'}
+                  </span>
+                </div>
+
+                {/* Objective & Problem Statement */}
+                <div>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                    <span>🎯</span>
+                    <span>Client Objective &amp; Challenge</span>
+                  </h5>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    {study.objective}
+                  </p>
+                </div>
+
+                {/* Solution & Implementation */}
+                <div>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>Engineered Solution &amp; Execution</span>
+                  </h5>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal bg-teal-50/40 p-4 rounded-xl border border-teal-200/70">
+                    {study.solution}
+                  </p>
+                </div>
+
+                {/* Technologies & Deliverables Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                  {/* Tech Stack */}
+                  <div className="p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-2.5">
+                    <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <span>🛠️</span>
+                      <span>Technologies &amp; Architecture</span>
+                    </span>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {study.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-800 border border-slate-200 shadow-2xs"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Deliverables Checklist */}
+                  <div className="p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-2.5">
+                    <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <span>📦</span>
+                      <span>Verified Deliverables</span>
+                    </span>
+                    <div className="space-y-2 pt-1">
+                      {study.deliverables.map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs text-slate-700">
+                          <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold shrink-0">
+                            ✓
+                          </span>
+                          <span className="font-semibold text-slate-800">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Key Quality Assurances */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5">🔒 NDA Protected</span>
+                    <span className="text-[11px] text-slate-500">100% Client Ownership &amp; IP Rights</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5">⚡ Direct Collaboration</span>
+                    <span className="text-[11px] text-slate-500">Paired with Verified Domain Specialist</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5">✓ Milestone Protection</span>
+                    <span className="text-[11px] text-slate-500">Transparent escrow &amp; review steps</span>
+                  </div>
+                </div>
+
+                {/* Quick Interactive Switch CTA */}
+                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs text-slate-600 font-medium">
+                    Want to test the live working simulator?
+                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('demo')}
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                      <span>Launch Interactive Simulation →</span>
+                    </button>
+                    {study.isExternal && study.link && (
+                      <a
+                        href={study.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors"
+                      >
+                        Visit External Live Deployment ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =======================================================
+              VIEW TAB 2: INTERACTIVE LIVE SIMULATION DEMOS
+             ======================================================= */}
+          {activeTab === 'demo' && (
+            <div className="space-y-6 animate-fadeIn">
           {/* =======================================================
               1. ENTERPRISE PROJECT MANAGEMENT & CLIENT PORTAL DEMO
              ======================================================= */}
@@ -646,6 +823,8 @@ export default function PortfolioLiveDemoModal({
               </div>
             </div>
           )}
+          </div>
+        )}
         </div>
 
         {/* ── Modal Footer ────────────────────────────────────── */}

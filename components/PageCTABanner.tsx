@@ -130,7 +130,7 @@ export default function PageCTABanner({
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 mb-9 sm:mb-10">
-            {/* Primary CTA: Matches Header's Teal-Green Get Estimate Button */}
+            {/* Primary CTA */}
             <Link
               href={primaryHref}
               id="page-cta-primary"

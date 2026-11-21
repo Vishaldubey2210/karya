@@ -648,25 +648,40 @@ function ServicesMarketplace() {
               </span>
             </div>
 
-            {/* Audience Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-              {AUDIENCE_FILTERS.map((aud) => {
-                const isSelected = activeAudience === aud.key
-                return (
-                  <button
-                    key={aud.key}
-                    type="button"
-                    onClick={() => setActiveAudience(aud.key)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
-                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    <span>{aud.label}</span>
-                  </button>
-                )
-              })}
+            {/* Audience Tabs & Mobile Filter Button */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none w-full md:w-auto justify-between md:justify-start">
+              {/* Mobile Filter Trigger Button (< lg only) */}
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(true)}
+                className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+              >
+                <span>⚙️</span>
+                <span>Filters &amp; Budget</span>
+                {hasActiveFilters && (
+                  <span className="w-2 h-2 rounded-full bg-[#F2A900] animate-pulse" />
+                )}
+              </button>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                {AUDIENCE_FILTERS.map((aud) => {
+                  const isSelected = activeAudience === aud.key
+                  return (
+                    <button
+                      key={aud.key}
+                      type="button"
+                      onClick={() => setActiveAudience(aud.key)}
+                      className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                        isSelected
+                          ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>{aud.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </div>
 
@@ -1091,6 +1106,57 @@ function ServicesMarketplace() {
           )}
         </div>
       </main>
+
+      {/* ── Mobile Filters Slide-Over Drawer (< lg) ────────────────────────── */}
+      {mobileFilterOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 lg:hidden bg-slate-900/60 backdrop-blur-sm flex justify-end"
+          onClick={() => setMobileFilterOpen(false)}
+        >
+          <div
+            className="w-full max-w-xs sm:max-w-sm bg-white h-full shadow-2xl flex flex-col p-5 overflow-y-auto"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+              <h2 className="text-base font-bold text-[#172B45] flex items-center gap-2">
+                <span>⚙️</span>
+                <span>Filters &amp; Budget</span>
+              </h2>
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm cursor-pointer"
+                aria-label="Close filters"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto pr-1">
+              {renderSidebarFilters()}
+            </div>
+
+            <div className="pt-4 border-t border-slate-200 mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 text-center cursor-pointer"
+              >
+                Reset All
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(false)}
+                className="flex-1 py-2.5 rounded-xl bg-[#159B83] hover:bg-[#172B45] text-xs font-bold text-white text-center shadow-xs cursor-pointer"
+              >
+                Apply Filters ({displayedServices.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
 
