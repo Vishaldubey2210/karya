@@ -35,12 +35,16 @@ html.dark body, [data-theme="dark"] body {
   color: #f8fafc !important;
 }
 
+/* Global Dark Mode Palette Mappings for High-Contrast SaaS Readability */
 html.dark .bg-white, [data-theme="dark"] .bg-white {
   background-color: #0A1120 !important;
   color: #f8fafc;
 }
 html.dark .bg-slate-50, [data-theme="dark"] .bg-slate-50 {
   background-color: #0E1626 !important;
+}
+html.dark .bg-\[\#F8FAFC\], [data-theme="dark"] .bg-\[\#F8FAFC\] {
+  background-color: #07101E !important;
 }
 html.dark .text-slate-900, [data-theme="dark"] .text-slate-900 {
   color: #f8fafc !important;
@@ -53,6 +57,30 @@ html.dark .text-slate-700, [data-theme="dark"] .text-slate-700 {
 }
 html.dark .text-slate-600, [data-theme="dark"] .text-slate-600 {
   color: #94a3b8 !important;
+}
+html.dark .text-gray-900, [data-theme="dark"] .text-gray-900 {
+  color: #f8fafc !important;
+}
+html.dark .text-gray-800, [data-theme="dark"] .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+html.dark .text-gray-700, [data-theme="dark"] .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+html.dark .text-\[\#172B45\], [data-theme="dark"] .text-\[\#172B45\] {
+  color: #f8fafc !important;
+}
+html.dark .text-\[\#1E293B\], [data-theme="dark"] .text-\[\#1E293B\] {
+  color: #f1f5f9 !important;
+}
+html.dark .text-\[\#475569\], [data-theme="dark"] .text-\[\#475569\] {
+  color: #cbd5e1 !important;
+}
+html.dark .text-\[\#64748B\], [data-theme="dark"] .text-\[\#64748B\] {
+  color: #94a3b8 !important;
+}
+html.dark .border-slate-300, [data-theme="dark"] .border-slate-300 {
+  border-color: #1e293b !important;
 }
 html.dark .border-slate-200, [data-theme="dark"] .border-slate-200 {
   border-color: #1e293b !important;

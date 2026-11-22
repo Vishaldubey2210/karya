@@ -169,22 +169,22 @@ export default function Footer() {
   return (
     <footer
       aria-label="Site footer"
-      className="bg-[#F8FAFC] text-[#64748B] border-t border-slate-200/90 text-xs leading-relaxed"
+      className="bg-[#F8FAFC] dark:bg-[#060F1E] text-[#64748B] dark:text-slate-400 border-t border-slate-200/90 dark:border-slate-800 text-xs leading-relaxed transition-colors duration-200"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-14 relative z-10">
 
         {/* ── Official Footnote / Disclaimer Section (100% Preserved) ── */}
-        <div className="w-full mb-12 px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(23,43,69,0.03)]">
-          <div className="text-[11.5px] text-[#64748B] space-y-2.5 leading-[1.65] font-normal">
+        <div className="w-full mb-12 px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white dark:bg-[#0B172B] border border-slate-200/80 dark:border-slate-800/90 shadow-[0_1px_2px_rgba(23,43,69,0.03)]">
+          <div className="text-[11.5px] text-[#64748B] dark:text-slate-300 space-y-2.5 leading-[1.65] font-normal">
             <p>
-              <strong className="text-[#172B45] font-semibold">1. Scope of Guidance:</strong> Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
+              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">1. Scope of Guidance:</strong> Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
             </p>
             <p>
-              <strong className="text-[#172B45] font-semibold">2. Service Feasibility:</strong> Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. Quotes are fixed with zero undisclosed charges.
+              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">2. Service Feasibility:</strong> Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. Quotes are fixed with zero undisclosed charges.
             </p>
             <p>
-              <strong className="text-[#172B45] font-semibold">3. Confidentiality &amp; IP:</strong> All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
+              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">3. Confidentiality &amp; IP:</strong> All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
             </p>
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function Footer() {
               className="inline-flex items-center gap-3.5 group"
               aria-label="Karya Saarthi homepage"
             >
-              <div className="relative w-11 h-11 rounded-2xl overflow-hidden border border-slate-200/90 bg-white flex items-center justify-center p-1 shadow-[0_1px_2px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 transition-colors">
+              <div className="relative w-11 h-11 rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center p-1 shadow-[0_1px_2px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 transition-colors">
                 <Image
                   src="/images/karyasaarthi.png"
                   alt="Karya Saarthi Logo"
@@ -209,35 +209,35 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-[17px] tracking-tight text-[#172B45] leading-tight">
+                <span className="font-bold text-[17px] tracking-tight text-[#172B45] dark:text-white leading-tight">
                   Karya Saarthi
                 </span>
-                <span className="text-[11.5px] text-[#64748B] font-medium tracking-wide mt-0.5">
+                <span className="text-[11.5px] text-[#64748B] dark:text-teal-400 font-medium tracking-wide mt-0.5">
                   Global Project Solutions
                 </span>
               </div>
             </Link>
 
-            <p className="text-[13px] text-[#64748B] leading-[1.65] font-normal max-w-xs">
+            <p className="text-[13px] text-[#64748B] dark:text-slate-300 leading-[1.65] font-normal max-w-xs">
               End-to-end academic research, custom software engineering, and digital growth solutions delivered globally.
             </p>
 
             {/* Direct Contact Details */}
             <div className="space-y-2 pt-0.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#172B45]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#172B45] dark:text-slate-200">
                 Direct Contact
               </p>
               <div className="flex flex-col gap-1.5 text-[13px]">
                 <a
                   href="tel:+918595025753"
-                  className="inline-flex items-center gap-2 text-[#1E293B] hover:text-[#159B83] transition-colors font-medium w-fit group"
+                  className="inline-flex items-center gap-2 text-[#1E293B] dark:text-slate-200 hover:text-[#159B83] dark:hover:text-teal-300 transition-colors font-medium w-fit group"
                 >
                   <PhoneOutlineIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
                   <span className="group-hover:underline underline-offset-4">+91 85950 25753</span>
                 </a>
                 <a
                   href="mailto:support@karyasaarthi.com"
-                  className="inline-flex items-center gap-2 text-[#159B83] hover:text-[#172B45] transition-colors font-medium w-fit group"
+                  className="inline-flex items-center gap-2 text-[#159B83] dark:text-teal-400 hover:text-[#172B45] dark:hover:text-teal-200 transition-colors font-medium w-fit group"
                 >
                   <MailOutlineIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
                   <span className="group-hover:underline underline-offset-4">support@karyasaarthi.com</span>
@@ -255,7 +255,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={item.ariaLabel}
                   title={item.name}
-                  className="w-9 h-9 rounded-full bg-white border border-[#172B45]/20 text-[#172B45] hover:border-[#159B83] hover:bg-[#159B83] hover:text-white shadow-[0_1px_2px_rgba(23,43,69,0.04)] hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-[#172B45]/20 dark:border-slate-700 text-[#172B45] dark:text-slate-200 hover:border-[#159B83] dark:hover:border-teal-400 hover:bg-[#159B83] hover:text-white shadow-[0_1px_2px_rgba(23,43,69,0.04)] hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center cursor-pointer"
                 >
                   {item.icon}
                 </a>
@@ -281,17 +281,17 @@ export default function Footer() {
 
           {/* COLUMN 2: Solutions */}
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-bold text-[#172B45] uppercase tracking-[0.1em] mb-4">
+            <h3 className="text-[11px] font-bold text-[#172B45] dark:text-slate-100 uppercase tracking-[0.1em] mb-4">
               Solutions
             </h3>
             <ul className="space-y-3 text-[13px]">
               <li>
                 <Link
                   href="/services?tab=solution"
-                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
                   <span>⚡ Saarthi Solution Services</span>
-                  <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     1,210+
                   </span>
                 </Link>
@@ -299,7 +299,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services#academic"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Academic &amp; Research Support
                 </Link>
@@ -307,7 +307,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services#technical"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Web &amp; Software Development
                 </Link>
@@ -315,7 +315,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services#marketing"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Digital Growth &amp; Technical SEO
                 </Link>
@@ -323,10 +323,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/saarthi-xpress"
-                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
                   <span>⚡ Saarthi Xpress Fast Track</span>
-                  <span className="text-[10px] bg-[#F2A900]/15 text-[#9A6700] border border-[#F2A900]/35 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="text-[10px] bg-[#F2A900]/15 dark:bg-amber-950/80 text-[#9A6700] dark:text-amber-300 border border-[#F2A900]/35 dark:border-amber-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     Fast Track
                   </span>
                 </Link>
@@ -334,10 +334,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services?tab=craft"
-                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
                 >
                   <span>🎨 Saarthi Craft (Models &amp; Files)</span>
-                  <span className="text-[10px] bg-teal-50 text-[#0E9E83] border border-teal-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     500+ Items
                   </span>
                 </Link>
@@ -345,7 +345,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/enterprise"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Enterprise Solutions
                 </Link>
@@ -355,14 +355,14 @@ export default function Footer() {
 
           {/* COLUMN 3: Company & Resources */}
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-bold text-[#172B45] uppercase tracking-[0.1em] mb-4">
+            <h3 className="text-[11px] font-bold text-[#172B45] dark:text-slate-100 uppercase tracking-[0.1em] mb-4">
               Company &amp; Resources
             </h3>
             <ul className="space-y-3 text-[13px]">
               <li>
                 <Link
                   href="/about"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   About Us &amp; Mission
                 </Link>
@@ -370,7 +370,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/how-it-works"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   How It Works
                 </Link>
@@ -378,7 +378,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/portfolio"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Portfolio &amp; Case Studies
                 </Link>
@@ -388,7 +388,7 @@ export default function Footer() {
                   href="https://career.karyasaarthi.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Career Opportunities
                 </a>
@@ -396,7 +396,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/influencer"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Influencer Partner Program
                 </Link>
@@ -404,7 +404,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/referral"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Refer &amp; Earn (Up to ₹500)
                 </Link>
@@ -412,7 +412,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/mou"
-                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-block"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-block"
                 >
                   Official MOU &amp; Partnerships
                 </Link>
@@ -420,7 +420,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/blogs"
-                  className="text-[#475569] hover:text-[#159B83] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Engineering &amp; Research Blog
                 </Link>
@@ -430,14 +430,14 @@ export default function Footer() {
 
           {/* COLUMN 4: Legal & Governance */}
           <div className="lg:col-span-2">
-            <h3 className="text-[11px] font-bold text-[#172B45] uppercase tracking-[0.1em] mb-4">
+            <h3 className="text-[11px] font-bold text-[#172B45] dark:text-slate-100 uppercase tracking-[0.1em] mb-4">
               Legal &amp; Governance
             </h3>
             <ul className="space-y-3 text-[13px]">
               <li>
                 <Link
                   href="/guidelines"
-                  className="text-[#172B45] hover:text-[#159B83] font-semibold transition-colors duration-150 inline-block"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-block"
                 >
                   Official Policies &amp; Guidelines
                 </Link>
@@ -445,7 +445,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/privacy"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Privacy Policy
                 </Link>
@@ -453,7 +453,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Terms of Service
                 </Link>
@@ -461,7 +461,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/refund-policy"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Refund &amp; Cancellation Policy
                 </Link>
@@ -469,7 +469,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/academic-integrity"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Academic Integrity Policy
                 </Link>
@@ -477,7 +477,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/cookie-policy"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Cookie Policy
                 </Link>
@@ -485,7 +485,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/grievance"
-                  className="text-[#475569] hover:text-[#286A9B] font-medium transition-colors duration-150 inline-block"
+                  className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Grievance Redressal
                 </Link>
@@ -495,42 +495,42 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom Corporate, Legal & Global Compliance Section ── */}
-        <div className="pt-7 border-t border-slate-200/90 space-y-3 text-[11.5px] text-[#64748B] sm:pr-16 lg:pr-20">
+        <div className="pt-7 border-t border-slate-200/90 dark:border-slate-800 space-y-3 text-[11.5px] text-[#64748B] dark:text-slate-400 sm:pr-16 lg:pr-20">
           {/* Line 1: Legal Entity, Brand, CIN & GSTIN */}
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 leading-relaxed">
-            <span className="font-semibold text-[#172B45]">Karyanex Private Limited</span>
-            <span aria-hidden="true" className="text-slate-300">|</span>
+            <span className="font-semibold text-[#172B45] dark:text-slate-200">Karyanex Private Limited</span>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
             <span>
-              Operating Brand: <strong className="text-[#1E293B] font-semibold">Karya Saarthi</strong>
+              Operating Brand: <strong className="text-[#1E293B] dark:text-slate-200 font-semibold">Karya Saarthi</strong>
             </span>
-            <span aria-hidden="true" className="text-slate-300">|</span>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
             <span>
-              CIN: <strong className="text-[#172B45] font-mono font-semibold">U85500BR2026PTC085054</strong>
+              CIN: <strong className="text-[#172B45] dark:text-teal-400 font-mono font-semibold">U85500BR2026PTC085054</strong>
             </span>
-            <span aria-hidden="true" className="text-slate-300">|</span>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">|</span>
             <span>
-              GSTIN: <strong className="text-[#172B45] font-mono font-semibold">10AAMCK8870B1ZN</strong>
+              GSTIN: <strong className="text-[#172B45] dark:text-teal-400 font-mono font-semibold">10AAMCK8870B1ZN</strong>
             </span>
           </div>
 
           {/* Line 2: Corporate Office Address */}
           <div className="leading-relaxed">
             <span>
-              <span className="font-medium text-[#1E293B]">Corporate Office:</span>{' '}
+              <span className="font-medium text-[#1E293B] dark:text-slate-300">Corporate Office:</span>{' '}
               Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, Delhi 110084, India
             </span>
           </div>
 
           {/* Line 3: Copyright & Globally Providing Services Selector */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 mt-2 border-t border-slate-200/70">
-            <span className="text-[#64748B]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 mt-2 border-t border-slate-200/70 dark:border-slate-800/80">
+            <span className="text-[#64748B] dark:text-slate-400">
               © {currentYear} Karyanex Private Limited. All rights reserved.
             </span>
 
             <button
               type="button"
               onClick={() => setIsCountryModalOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-[#159B83]/50 text-[12px] font-medium text-[#172B45] hover:text-[#159B83] shadow-[0_1px_2px_rgba(23,43,69,0.04)] transition-all duration-150 cursor-pointer group w-fit"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800 hover:border-[#159B83]/50 text-[12px] font-medium text-[#172B45] dark:text-slate-200 hover:text-[#159B83] dark:hover:text-teal-300 shadow-[0_1px_2px_rgba(23,43,69,0.04)] transition-all duration-150 cursor-pointer group w-fit"
               title="Choose from 195 countries"
             >
               <GlobeOutlineIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
