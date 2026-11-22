@@ -101,7 +101,7 @@ export default function LearningResourcesSection() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative bg-slate-50/70 dark:bg-[#0A1628] hover:bg-white dark:hover:bg-[#0E1E38] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-teal-300 dark:hover:border-teal-500/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl dark:shadow-teal-950/30 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
+              className="group relative bg-slate-50/70 dark:bg-[#0A1628] hover:bg-white dark:hover:bg-[#0E1E38] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl dark:shadow-teal-950/30 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
             >
               {/* Subtle top edge glow */}
               <div
@@ -109,7 +109,7 @@ export default function LearningResourcesSection() {
                 className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-amber-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               />
 
-              <div>
+              <div className="flex-1 flex flex-col">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shadow-2xs">
                     {item.badge}
@@ -123,20 +123,24 @@ export default function LearningResourcesSection() {
                   {item.category}
                 </span>
                 <h3
-                  className="text-base font-bold text-slate-900 dark:text-white mb-2.5 leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors"
+                  className="text-base font-bold text-slate-900 dark:text-white mb-2.5 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors"
                 >
                   {item.title}
                 </h3>
                 <p
-                  className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal"
+                  className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal mb-4"
                 >
                   {item.summary}
                 </p>
               </div>
 
-              <div className="pt-4 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-[#0E9E83] dark:group-hover:text-teal-300">
-                <span>Explore Resource</span>
-                <span className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
+              <div className="pt-3.5 mt-auto border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
+                <span className="flex items-center gap-1.5">
+                  <span>Explore Resource</span>
+                </span>
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/60 group-hover:translate-x-1.5 transition-all duration-200 font-bold">
+                  →
+                </span>
               </div>
             </Link>
           ))}
