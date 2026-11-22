@@ -11,7 +11,7 @@ export default function SaarthiXpressHighlight() {
     <>
       <section
         aria-label="Saarthi Xpress Urgent Support"
-        className="py-20 md:py-28 bg-white text-[#0F172A] relative overflow-hidden border-y border-slate-200/80"
+        className="py-20 md:py-28 bg-white dark:bg-[#050D1A] text-[#0F172A] dark:text-white relative overflow-hidden border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
         style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
       >
         {/* Subtle brand dot background pattern matching main Hero section */}
@@ -50,21 +50,19 @@ export default function SaarthiXpressHighlight() {
               </div>
 
               <h2
-                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-[1.14] text-slate-900"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-[1.14] text-slate-900 dark:text-white"
                 style={{
-                  color: '#0f172a',
                   fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
                 }}
               >
                 Working Against a Tight Deadline?{' '}
-                <span className="text-[#0E9E83] block sm:inline mt-1" style={{ color: '#0E9E83' }}>
+                <span className="text-[#0E9E83] block sm:inline mt-1">
                   Get Rapid Specialist Delivery.
                 </span>
               </h2>
 
               <p
-                className="text-base sm:text-lg leading-relaxed mb-8 font-normal text-slate-600"
-                style={{ color: '#475569' }}
+                className="text-base sm:text-lg leading-relaxed mb-8 font-normal text-slate-600 dark:text-slate-300"
               >
                 Explore our available quick-turnaround services and tell us what you need. We confirm feasibility, milestone scope, and delivery timing within hours before taking on your project with zero compromise on quality.
               </p>

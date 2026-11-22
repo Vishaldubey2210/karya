@@ -21,17 +21,18 @@ export default function BlogSection() {
             id: b.id || idx,
             title: b.title,
             slug: b.slug,
-            excerpt: b.excerpt || '',
-            content: b.content || '',
-            featured_image: b.featured_image || null,
-            is_featured: !!b.is_featured,
-            views: b.views || 0,
-            created_at: b.created_at || new Date().toISOString(),
-            published_at: b.published_at || b.created_at || new Date().toISOString(),
-            category: b.category || { id: 1, name: 'Technology', slug: 'tech' },
-            author: b.author || { id: 1, fullname: 'Karya Saarthi Editorial' },
-            tags: b.tags || ['Technology'],
-            readingTime: `${Math.max(1, Math.ceil((b.content?.split(/\s+/).length || 200) / 200))} min read`,
+            excerpt: b.excerpt || b.meta_description || 'Explore our comprehensive technical analysis and strategic roadmap.',
+            category: {
+              name: b.category || 'Engineering',
+              slug: (b.category || 'engineering').toLowerCase().replace(/\s+/g, '-'),
+            },
+            readingTime: b.reading_time ? `${b.reading_time} min read` : '6 min read',
+            publishedAt: b.created_at || new Date().toISOString(),
+            author: {
+              fullname: b.author_name || 'Karya Saarthi Research Team',
+              avatar: null,
+            },
+            is_featured: idx === 0,
           }))
           setBlogs(formatted)
         }
@@ -50,36 +51,44 @@ export default function BlogSection() {
 
   return (
     <section
-      aria-label="Latest Insights and Articles"
-      className="py-20 md:py-28 bg-white border-b border-slate-200"
+      aria-label="Latest Insights, Articles and Podcasts"
+      className="py-20 md:py-28 bg-white dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full">
-              Editorial & Engineering Insights
+            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+              <span>Editorial Insights &amp; Podcasts</span>
             </span>
             <h2
-              className="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 tracking-tight"
-              style={{ color: '#0f172a' }}
+              className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 tracking-tight"
             >
-              Latest from the Blog
+              Insights &amp; Podcasts
             </h2>
             <p
-              className="text-sm sm:text-base text-slate-700 mt-2 max-w-xl"
-              style={{ color: '#334155' }}
+              className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-xl leading-relaxed"
             >
-              In-depth articles, architectural deep dives, and academic research strategies authored by our team.
+              In-depth research papers, architectural deep dives, and expert podcast episodes authored by our leadership and specialists.
             </p>
           </div>
 
-          <Link
-            href="/blogs"
-            className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-800 font-semibold flex items-center gap-1"
-          >
-            <span>View All Articles</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/podcasts"
+              className="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors"
+            >
+              <span>🎙️</span>
+              <span>Podcasts</span>
+            </Link>
+            <Link
+              href="/blogs"
+              className="text-xs sm:text-sm font-semibold text-[#159B83] dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center gap-1 transition-colors"
+            >
+              <span>All Articles</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </div>
 
         <div className="w-full flex flex-col lg:flex-row gap-8 items-stretch">
@@ -88,11 +97,11 @@ export default function BlogSection() {
             <div className="w-full lg:w-[58%] flex">
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 rounded-2xl border border-slate-200/90 hover:border-[#0E9E83] p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83] dark:hover:border-teal-500/50 p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full shadow-2xs">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 px-3 py-1 rounded-full shadow-2xs">
                       {featured.category.name}
                     </span>
                     <span className="text-xs text-slate-400 font-medium">
@@ -101,36 +110,33 @@ export default function BlogSection() {
                   </div>
 
                   <h3
-                    className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 group-hover:text-[#0B2545] transition-colors duration-200 leading-snug"
-                    style={{ color: '#0f172a' }}
+                    className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors duration-200 leading-snug"
                   >
                     {featured.title}
                   </h3>
 
                   <p
-                    className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal mb-8"
-                    style={{ color: '#475569' }}
+                    className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-8"
                   >
                     {featured.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full bg-[#0B2545] text-white font-bold flex items-center justify-center text-xs shadow-xs group-hover:scale-105 transition-transform">
                       {featured.author.fullname.charAt(0)}
                     </div>
                     <span
-                      className="font-medium text-slate-900 text-xs sm:text-sm"
-                      style={{ color: '#0f172a' }}
+                      className="font-medium text-slate-900 dark:text-slate-200 text-xs sm:text-sm"
                     >
                       {featured.author.fullname}
                     </span>
                   </div>
 
-                  <span className="font-semibold text-[#0E9E83] group-hover:text-[#0B826B] flex items-center gap-1.5 transition-colors">
+                  <span className="font-semibold text-[#0E9E83] dark:text-teal-400 group-hover:text-[#0B826B] flex items-center gap-1.5 transition-colors">
                     <span>Read Full Article</span>
-                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                   </span>
                 </div>
               </Link>
@@ -143,11 +149,11 @@ export default function BlogSection() {
               <Link
                 key={post.id}
                 href={`/blogs/${post.slug}`}
-                className="group w-full bg-white hover:bg-slate-50/90 rounded-2xl border border-slate-200/90 hover:border-[#0E9E83] p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
+                className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83] dark:hover:border-teal-500/50 p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
               >
                 <div>
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
                       {post.category.name}
                     </span>
                     <span className="text-[11px] text-slate-400">
@@ -156,25 +162,23 @@ export default function BlogSection() {
                   </div>
 
                   <h4
-                    className="text-base font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors duration-200 line-clamp-2 leading-snug mb-2"
-                    style={{ color: '#0f172a' }}
+                    className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors duration-200 line-clamp-2 leading-snug mb-2"
                   >
                     {post.title}
                   </h4>
 
                   <p
-                    className="text-xs text-slate-600 line-clamp-2 leading-relaxed font-normal"
-                    style={{ color: '#475569' }}
+                    className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
                   >
                     {post.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-3.5 mt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                  <span style={{ color: '#64748b' }}>{post.author.fullname}</span>
-                  <span className="text-[#0E9E83] font-semibold flex items-center gap-1">
+                <div className="pt-3.5 mt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>{post.author.fullname}</span>
+                  <span className="text-[#0E9E83] dark:text-teal-400 font-semibold flex items-center gap-1">
                     <span>Read</span>
-                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
                   </span>
                 </div>
               </Link>

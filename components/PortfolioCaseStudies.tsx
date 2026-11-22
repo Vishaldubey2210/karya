@@ -134,42 +134,40 @@ export default function PortfolioCaseStudies() {
     <section
       id="portfolio"
       aria-label="Portfolio and Case Studies"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 border-b border-slate-200 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background decoration */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-slate-100/70 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-slate-100/70 dark:bg-teal-500/5 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── Centered Header ("Beech me") ───────────────────── */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] bg-[#0B2545]/5 border border-[#0B2545]/15 px-3.5 py-1.5 rounded-full shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/5 dark:bg-teal-950/60 border border-[#0B2545]/15 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
               Real Work &amp; Transparent Solutions
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-3.5 py-1.5 rounded-full shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-3.5 py-1.5 rounded-full shadow-2xs">
               💼 View Our Portfolio &amp; Live Demos
             </span>
           </div>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight"
           >
             Featured Work &amp; Case Studies
           </h2>
           <p
-            className="text-base sm:text-lg text-slate-700 mt-3 font-normal max-w-2xl mx-auto leading-relaxed"
-            style={{ color: '#334155' }}
+            className="text-base sm:text-lg text-slate-700 dark:text-slate-300 mt-3 font-normal max-w-2xl mx-auto leading-relaxed"
           >
             Inspect how we approach complex challenges across live production platforms, engineering, academic research, and international digital growth.
           </p>
 
           {/* Clean Subtle NDA Trust Badge */}
           <div className="mt-4 flex items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-600 bg-slate-100/90 border border-slate-200 px-3 py-1 rounded-full font-medium shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full font-medium shadow-2xs">
               <span className="text-xs">🔒</span>
               <span>Client anonymity protected under strict NDA</span>
             </span>
@@ -187,8 +185,8 @@ export default function PortfolioCaseStudies() {
                 onClick={() => setActiveTab(cat.id)}
                 className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B2545] text-white shadow-md shadow-[#0B2545]/20 scale-105'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0E9E83] hover:text-[#0B2545] shadow-2xs'
+                    ? 'bg-[#0B2545] dark:bg-teal-600 text-white shadow-md shadow-[#0B2545]/20 scale-105'
+                    : 'bg-white dark:bg-[#0A1120] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#0E9E83] hover:text-[#0B2545] dark:hover:text-white shadow-2xs'
                 }`}
               >
                 {cat.label}
