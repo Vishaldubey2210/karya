@@ -33,17 +33,21 @@ export default function ServicesBentoGrid() {
       href: '/services#academic',
       icon: '📚',
       visualMockup: (
-        <div className="w-full mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10px]">
-            <span className="font-mono text-slate-500 dark:text-slate-400">📄 thesis_methodology_v3.pdf</span>
-            <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold">
+        <div className="w-full h-32 mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left flex flex-col justify-between">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10.5px]">
+            <span className="font-mono text-slate-700 dark:text-slate-300 font-semibold truncate mr-2">📄 thesis_methodology_v3.pdf</span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold shrink-0 text-[10px]">
               Turnitin &lt; 5% Verified
             </span>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2 py-1">
             <div className="h-2 w-3/4 bg-slate-200 dark:bg-slate-700 rounded-full" />
             <div className="h-2 w-full bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
             <div className="h-2 w-4/5 bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
+          </div>
+          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/60">
+            <span>Quantitative Synthesis</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-medium">100% Original</span>
           </div>
         </div>
       ),
@@ -62,20 +66,30 @@ export default function ServicesBentoGrid() {
       href: '/services#technical',
       icon: '💻',
       visualMockup: (
-        <div className="w-full mb-4 p-3 rounded-xl bg-slate-950 text-left font-mono text-[11px] shadow-sm border border-slate-800">
-          <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-slate-800">
-            <span className="w-2 h-2 rounded-full bg-rose-500" />
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-[10px] text-slate-400 ml-1">app.tsx — Next.js 16</span>
+        <div className="w-full h-32 mb-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#090d16] text-left font-mono flex flex-col justify-between shadow-xs dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800/80 text-[10px]">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80 dark:bg-rose-500" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-amber-500" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 dark:bg-emerald-500" />
+              <span className="text-slate-700 dark:text-slate-300 font-semibold ml-1.5 text-[10px]">app.tsx</span>
+            </div>
+            <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-teal-100/80 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 font-bold border border-teal-200/60 dark:border-teal-800/60">
+              Next.js 16
+            </span>
           </div>
-          <p className="text-teal-300">
-            <span className="text-purple-400">export default</span> function <span className="text-yellow-300">WebApp</span>() &#123;
-          </p>
-          <p className="text-slate-400 pl-3">
-            return &lt;<span className="text-teal-400">ResponsiveCloudApp</span> /&gt;;
-          </p>
-          <p className="text-teal-300">&#125;</p>
+          <div className="px-3 py-2 text-xs font-mono leading-relaxed flex-1 flex flex-col justify-center">
+            <p className="text-slate-800 dark:text-slate-100 truncate">
+              <span className="text-indigo-600 dark:text-sky-400 font-semibold">export default</span>{' '}
+              <span className="text-purple-600 dark:text-sky-300">function</span>{' '}
+              <span className="text-blue-700 dark:text-amber-300 font-semibold">WebApp</span>() &#123;
+            </p>
+            <p className="text-slate-600 dark:text-slate-400 pl-3 truncate">
+              return &lt;<span className="text-emerald-600 dark:text-emerald-400 font-semibold">CloudArchitecture</span>{' '}
+              <span className="text-teal-600 dark:text-teal-300">scale</span>=<span className="text-amber-600 dark:text-amber-200">&quot;auto&quot;</span> /&gt;;
+            </p>
+            <p className="text-slate-800 dark:text-slate-100">&#125;</p>
+          </div>
         </div>
       ),
     },
@@ -93,18 +107,22 @@ export default function ServicesBentoGrid() {
       href: '/services#marketing',
       icon: '📈',
       visualMockup: (
-        <div className="w-full mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10.5px]">
+        <div className="w-full h-32 mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left flex flex-col justify-between">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10.5px]">
             <span className="font-bold text-slate-700 dark:text-slate-200">SEO &amp; Traffic Velocity</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">+184% YoY</span>
           </div>
-          <div className="flex items-end gap-1.5 h-8 pt-1">
+          <div className="flex items-end gap-1.5 h-10 pt-1">
             <div className="w-1/6 h-2/5 bg-teal-200 dark:bg-teal-900 rounded-t" />
             <div className="w-1/6 h-3/5 bg-teal-300 dark:bg-teal-800 rounded-t" />
             <div className="w-1/6 h-1/2 bg-teal-300 dark:bg-teal-800 rounded-t" />
             <div className="w-1/6 h-4/5 bg-teal-400 dark:bg-teal-700 rounded-t" />
             <div className="w-1/6 h-3/4 bg-teal-500 dark:bg-teal-600 rounded-t" />
             <div className="w-1/6 h-full bg-[#0D9488] rounded-t" />
+          </div>
+          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/60">
+            <span>International Indexing</span>
+            <span className="text-teal-600 dark:text-teal-400 font-medium">Tier-1 Markets</span>
           </div>
         </div>
       ),
