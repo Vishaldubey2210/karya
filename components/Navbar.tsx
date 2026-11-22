@@ -373,7 +373,7 @@ export default function Navbar() {
 
               {/* 6. Enterprise */}
               <Link
-                href="/contact?type=enterprise"
+                href="/saarthi-2"
                 className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 hover:text-[#10b981] hover:bg-emerald-50/70 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
               >
                 <span>{t('nav.enterprise', 'Enterprise')}</span>
@@ -457,6 +457,25 @@ export default function Navbar() {
                           </span>
                           <span className="text-[10.5px] text-slate-500 font-normal">
                             B.Ed TLM aids, medical models &amp; robotics
+                          </span>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/saarthi-2"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-teal-50/60 transition-colors group"
+                        onClick={() => setResourcesOpen(false)}
+                      >
+                        <span className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0 ring-1 ring-teal-500/40 group-hover:scale-105 transition-transform bg-[#090D16]">
+                          <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
+                            <span>Saarthi 2.0 Enterprise</span>
+                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300">AI Hub</span>
+                          </span>
+                          <span className="text-[10.5px] text-slate-500 font-normal">
+                            Conversational AI &amp; workflow engine
                           </span>
                         </div>
                       </Link>
@@ -936,7 +955,7 @@ export default function Navbar() {
               </Link>
 
               <Link
-                href="/contact?type=enterprise"
+                href="/saarthi-2"
                 onClick={() => setMobileOpen(false)}
                 className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg transition-colors"
               >
@@ -977,6 +996,19 @@ export default function Navbar() {
                     <span>Saarthi Craft Item</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">500+ Items</span>
+                </Link>
+                <Link
+                  href="/saarthi-2"
+                  onClick={() => setMobileOpen(false)}
+                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 bg-teal-50/70 hover:bg-teal-100/70 rounded-lg transition-colors mb-1"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-[#090D16]">
+                      <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
+                    </span>
+                    <span>Saarthi 2.0 Enterprise</span>
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300">AI Hub</span>
                 </Link>
                 <Link
                   href="/blogs"

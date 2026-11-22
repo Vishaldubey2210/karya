@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useRef, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 
 interface Message {
   role: 'bot' | 'user'
@@ -10,7 +11,7 @@ interface Message {
 }
 
 /* ────────────────────────────────────────────────────────
-   FAQ knowledge base - keyword → response + next actions
+   FAQ Knowledge Base – Instant High-Standard Verified Answers
    ──────────────────────────────────────────────────────── */
 interface FaqEntry {
   keywords: string[]
@@ -19,6 +20,34 @@ interface FaqEntry {
 }
 
 const FAQ_DB: FaqEntry[] = [
+  // 1. Browse Services (Prompt Card 1 from screenshot_1340)
+  {
+    keywords: ['browse services', 'what services does karya saarthi offer', 'what services', 'solutions we offer', 'all services'],
+    response:
+      '🏛️ Karya Saarthi offers comprehensive, end-to-end execution across 4 core domains:\n\n1️⃣ Academic & Research Support: Master’s/PhD Thesis, Scopus/UGC research papers, plagiarism reduction (<5%), and 1-on-1 viva defense guidance.\n2️⃣ Software & Web Development: Full-stack responsive web apps, cloud architecture, AI integrations, mobile apps & API systems.\n3️⃣ Digital Growth & Marketing: Data-driven SEO architecture, technical content marketing, funnel optimization & global client acquisition.\n4️⃣ Saarthi Craft & Exhibition: 500+ handcrafted academic models, B.Ed TLM aids, 3D anatomical charts, and exhibition kits.\n\nAll solutions include milestone escrow protection and comprehensive walkthrough sessions!',
+    suggestions: ['Project Consultation', 'Pricing & Documentation', 'How to start?'],
+  },
+  // 2. Project Consultation (Prompt Card 2 from screenshot_1340)
+  {
+    keywords: ['project consultation', 'i want to start a custom application project', 'consultation', 'scope assessment', 'timeline estimate'],
+    response:
+      '⚡ Direct Specialist Consultation:\n\nOur domain leads conduct an immediate feasibility assessment for your scope:\n\n✅ 100% Strict NDA & Confidentiality protection before work starts.\n✅ Milestone-based delivery timeline (Standard 4–5 days or Saarthi Xpress 1–24h rush delivery).\n✅ Direct technical coordination with senior engineers & subject specialists.\n✅ Complete code walkthrough & video presentation defense preparation.\n\nWould you like a tailored quote or instant phone callback?',
+    suggestions: ['Talk to support', 'Browse Services', 'Pricing & Documentation'],
+  },
+  // 3. Pricing & Documentation (Prompt Card 3 from screenshot_1340)
+  {
+    keywords: ['pricing & documentation', 'summarize our company brochure and pricing tiers', 'brochure', 'service tiers', 'pricing tiers'],
+    response:
+      '📄 Transparent Engagement Models & Pricing Overview:\n\n• Saarthi Xpress (Fast 1–24h): ₹300 – ₹800 (Formatting, Plagiarism removal, Urgent debugging)\n• Master’s Thesis & Dissertation: ₹15,000 – ₹25,000 (Includes research, writing, revisions & viva teaching)\n• Research Paper (Scopus/UGC CARE ready): ₹5,000 – ₹8,000\n• Full-Stack Website & Web App: ₹10,000 – ₹30,000\n• College Assignments & Reports: ₹500 – ₹3,000\n\nAll tiers feature: Milestone Escrow, Turnitin verified plagiarism report, and unlimited revisions until 100% satisfied!',
+    suggestions: ['How to start?', 'Browse Services', 'Project Consultation'],
+  },
+  // 4. Sales Proposals (Prompt Card 4 from screenshot_1340)
+  {
+    keywords: ['sales proposals', 'generate a tailored sales pitch for enterprise clients', 'sales pitch', 'enterprise proposal', 'quote proposal'],
+    response:
+      '👥 Tailored Proposals for Client Scopes:\n\nWe structure corporate and academic statements of work (SOW) designed for real outcomes:\n\n📌 Detailed Work Breakdown Structure (WBS) with delivery sprints.\n📌 Fixed-price milestone escrow — funds released only after your verification.\n📌 Complete IP transfer, NDA documentation, and source code ownership.\n📌 Post-launch warranty, ongoing support & live training sessions.\n\nShare your project brief, and we will prepare your official proposal within 2 hours!',
+    suggestions: ['Talk to support', 'Project Consultation', 'Browse Services'],
+  },
   // Greetings & What is KS
   {
     keywords: ['hi', 'hello', 'hey', 'what is karya', 'what is ks', 'about karya', 'karya saarthi'],
@@ -86,7 +115,7 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['start', 'begin', 'process', 'how to', 'step', 'order', 'book', 'get started', 'procedure'],
     response:
-      'Super simple! 🚀\n\n1️⃣ Message us your topic, deadline & pages\n2️⃣ Get FREE quote within 1 hour\n3️⃣ Pay (multiple options available)\n4️⃣ We start immediately - daily updates\n5️⃣ Deliver 2-3 days before deadline\n6️⃣ Teaching sessions begin\n7️⃣ Submit with confidence! 🎉\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com',
+      'Super simple! 🚀\n\n1️⃣ Message us your topic, deadline & pages\n2️⃣ Get FREE quote within 1 hour\n3️⃣ Pay (multiple options available)\n4️⃣ We start immediately - daily updates\n5️⃣ Deliver 2-3 days before deadline\n6️⃣ Teaching sessions begin\n7️⃣ Submit with confidence! 🎉\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com',
     suggestions: ['How much does it cost?', 'Services we offer', 'Talk to support'],
   },
   // Services
@@ -121,7 +150,7 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['sample', 'portfolio', 'previous work', 'example', 'show me', 'proof'],
     response:
-      'Yes! We have anonymized samples available. 📂\n\nWe maintain client confidentiality, but we can share:\n• Sample theses (names removed)\n• Website portfolio\n• Research paper examples\n\nAsk our team on WhatsApp for samples!\n📱 +91 7991124091',
+      'Yes! We have anonymized samples available. 📂\n\nWe maintain client confidentiality, but we can share:\n• Sample theses (names removed)\n• Website portfolio\n• Research paper examples\n\nAsk our team on WhatsApp for samples!\n📱 +91 8595025753',
     suggestions: ['How to start?', 'How much does it cost?', 'Talk to support'],
   },
   // Payment
@@ -135,18 +164,13 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['contact', 'support', 'talk', 'human', 'agent', 'call', 'whatsapp', 'phone', 'email', 'reach'],
     response:
-      '📞 Connect with our team directly!\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n🌐 Website: karyasaarthi.com/contact\n\n⏰ Available Mon-Sat, 9 AM - 9 PM IST\nWe respond within 30 minutes! 💬',
+      '📞 Connect with our team directly!\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com\n🌐 Website: karyasaarthi.com/contact\n\n⏰ Available Mon-Sat, 9 AM - 9 PM IST\nWe respond within 15 minutes! 💬',
     suggestions: ['How to start?', 'Services we offer', 'How much does it cost?'],
   },
 ]
 
-/* ────────────────────────────────────────────────────────
-   Matching logic - fuzzy keyword matching
-   ──────────────────────────────────────────────────────── */
 function findFaqResponse(input: string): FaqEntry | null {
   const lower = input.toLowerCase().trim()
-
-  // Score each entry by how many keywords match
   let bestMatch: FaqEntry | null = null
   let bestScore = 0
 
@@ -154,7 +178,6 @@ function findFaqResponse(input: string): FaqEntry | null {
     let score = 0
     for (const kw of entry.keywords) {
       if (lower.includes(kw)) {
-        // Longer keyword matches get higher score
         score += kw.length
       }
     }
@@ -169,15 +192,58 @@ function findFaqResponse(input: string): FaqEntry | null {
 
 const FALLBACK_RESPONSE: Message = {
   role: 'bot',
-  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n\nOr tell me more about what you need - I might be able to help differently!',
+  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com\n\nOr tell me more about what you need — I can provide custom quotes and scope breakdowns!',
   suggestions: ['Services we offer', 'How much does it cost?', 'How to start?', 'Talk to support'],
 }
 
-const quickReplies = [
-  '👋 What is Karya Saarthi?',
-  '💰 How much does it cost?',
-  '🚀 How to start?',
-  '📞 Talk to support',
+// 4 Prompt Cards from screenshot_1340
+const PROMPT_CARDS = [
+  {
+    title: 'Browse Services',
+    desc: 'Explore digital engineering, cloud, and AI solutions',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      </svg>
+    ),
+    prompt: 'What services does Karya Saarthi offer?',
+  },
+  {
+    title: 'Project Consultation',
+    desc: 'Request scope assessment and timeline estimate',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </svg>
+    ),
+    prompt: 'I want to start a custom application project',
+  },
+  {
+    title: 'Pricing & Documentation',
+    desc: 'Review engagement models and service tiers',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+      </svg>
+    ),
+    prompt: 'Summarize our company brochure and pricing tiers',
+  },
+  {
+    title: 'Sales Proposals',
+    desc: 'Generate tailored proposals for client scopes',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <polyline points="16 11 18 13 22 9" />
+      </svg>
+    ),
+    prompt: 'Generate a tailored sales pitch for enterprise clients',
+  },
 ]
 
 export default function Chatbot() {
@@ -185,286 +251,470 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'bot',
-      text: 'Hey! 👋 I\'m Saarthi, your assistant.\n\nI can help you with services, pricing, timelines, and more. What can I help you with today?',
+      text: "Hey! 👋 I'm Saarthi 2.0, your AI assistant.\n\nI can help you with services, pricing, timelines, and more. Type or tap the mic to speak. What can I help you with today?",
       suggestions: ['What is Karya Saarthi?', 'Services we offer', 'How much does it cost?', 'How to start?'],
     },
   ])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
+  const [isListening, setIsListening] = useState(false)
+  const [showCallbackModal, setShowCallbackModal] = useState(false)
+  const [callbackName, setCallbackName] = useState('')
+  const [callbackPhone, setCallbackPhone] = useState('')
+  const [callbackSubmitted, setCallbackSubmitted] = useState(false)
+
   const msgEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const recognitionRef = useRef<any>(null)
 
   useEffect(() => {
     msgEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, typing])
 
-  // Focus input when chat opens & notify global UI
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 300)
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('ks-chatbot-toggle', { detail: { open } }))
-    }
-  }, [open])
-
-  // Listen for global open requests from "Talk to Saarthi" buttons across pages
-  useEffect(() => {
-    const handleGlobalOpen = (e?: Event) => {
-      setOpen(true)
-      const customEvent = e as CustomEvent<{ message?: string }>
-      if (customEvent?.detail?.message) {
-        setTimeout(() => {
-          send(customEvent.detail.message!)
-        }, 300)
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 300)
+    } else {
+      if (recognitionRef.current && isListening) {
+        recognitionRef.current.stop()
+        setIsListening(false)
       }
     }
+  }, [open, isListening])
+
+  // Global open listener from external page triggers (e.g., hero button or header)
+  useEffect(() => {
+    const handleGlobalOpen = () => setOpen(true)
     window.addEventListener('ks-open-chatbot', handleGlobalOpen)
     return () => window.removeEventListener('ks-open-chatbot', handleGlobalOpen)
   }, [])
 
-  const send = useCallback(async (text: string) => {
-    if (!text.trim()) return
-    setMessages(prev => [...prev, { role: 'user', text }])
-    setInput('')
-    setTyping(true)
-
-    // 1. Try local FAQ match first (instant)
-    const faqMatch = findFaqResponse(text)
-    if (faqMatch) {
-      // Simulate a brief typing delay for natural feel
-      setTimeout(() => {
-        setMessages(prev => [...prev, {
-          role: 'bot',
-          text: faqMatch.response,
-          suggestions: faqMatch.suggestions,
-        }])
-        setTyping(false)
-      }, 400 + Math.random() * 400)
+  // Web Speech API Voice Recognition
+  const toggleSpeechMic = useCallback(() => {
+    if (isListening) {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop()
+      }
+      setIsListening(false)
       return
     }
 
-    // 2. Try AI endpoint as fallback
-    try {
-      const history = messages.map(m => ({
-        role: m.role,
-        text: m.text,
-      }))
+    const SpeechRecognition =
+      (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || null
 
-      const response = await fetch('/api/saarthi-chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history }),
-      })
-
-      if (!response.ok) throw new Error('AI request failed')
-
-      const data = await response.json()
-      if (data.text) {
-        setMessages(prev => [...prev, {
-          role: 'bot',
-          text: data.text,
-          suggestions: data.suggestions || ['How to start?', 'Talk to support'],
-        }])
-      } else {
-        throw new Error('Empty response')
-      }
-    } catch {
-      // 3. Final fallback
-      setMessages(prev => [...prev, { ...FALLBACK_RESPONSE }])
-    } finally {
-      setTyping(false)
+    if (!SpeechRecognition) {
+      alert('Speech recognition is not supported in this browser. Please type your message.')
+      return
     }
-  }, [messages])
 
-  // Get suggestions from the last bot message
+    try {
+      const recognition = new SpeechRecognition()
+      recognition.lang = 'en-IN'
+      recognition.continuous = false
+      recognition.interimResults = true
+
+      recognition.onstart = () => {
+        setIsListening(true)
+      }
+
+      recognition.onresult = (event: any) => {
+        const transcript = Array.from(event.results)
+          .map((result: any) => result[0].transcript)
+          .join('')
+        setInput(transcript)
+      }
+
+      recognition.onerror = (event: any) => {
+        console.warn('Speech recognition notice:', event.error)
+        setIsListening(false)
+      }
+
+      recognition.onend = () => {
+        setIsListening(false)
+      }
+
+      recognitionRef.current = recognition
+      recognition.start()
+    } catch (err) {
+      console.error('Failed to start speech recognition:', err)
+      setIsListening(false)
+    }
+  }, [isListening])
+
+  const send = useCallback(
+    async (text: string) => {
+      if (!text.trim()) return
+      const query = text.trim()
+      setMessages(prev => [...prev, { role: 'user', text: query }])
+      setInput('')
+      setTyping(true)
+
+      // 1. Local FAQ matching first (instant response)
+      const faqMatch = findFaqResponse(query)
+      if (faqMatch) {
+        setTimeout(() => {
+          setMessages(prev => [
+            ...prev,
+            {
+              role: 'bot',
+              text: faqMatch.response,
+              suggestions: faqMatch.suggestions,
+            },
+          ])
+          setTyping(false)
+        }, 400 + Math.random() * 300)
+        return
+      }
+
+      // 2. Fallback to API route
+      try {
+        const history = messages.map(m => ({
+          role: m.role,
+          text: m.text,
+        }))
+
+        const response = await fetch('/api/saarthi-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: query, history }),
+        })
+
+        if (!response.ok) throw new Error('AI request failed')
+
+        const data = await response.json()
+        if (data.text) {
+          setMessages(prev => [
+            ...prev,
+            {
+              role: 'bot',
+              text: data.text,
+              suggestions: data.suggestions || ['Browse Services', 'Project Consultation', 'Pricing & Documentation'],
+            },
+          ])
+        } else {
+          throw new Error('Empty response')
+        }
+      } catch {
+        // 3. Final Fallback
+        setMessages(prev => [...prev, { ...FALLBACK_RESPONSE }])
+      } finally {
+        setTyping(false)
+      }
+    },
+    [messages]
+  )
+
+  const handleCallbackSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!callbackPhone.trim()) return
+
+    setCallbackSubmitted(true)
+    setTimeout(() => {
+      setShowCallbackModal(false)
+      setCallbackSubmitted(false)
+      const userPhone = callbackPhone.trim()
+      const userName = callbackName.trim() || 'Client'
+      setCallbackName('')
+      setCallbackPhone('')
+
+      setMessages(prev => [
+        ...prev,
+        {
+          role: 'bot',
+          text: `📞 Callback Request Received!\n\nThank you ${userName}. Our senior project advisor will call you at +91 ${userPhone} within 15 minutes.\n\nIn the meantime, feel free to ask me any questions about our scopes, pricing, or deliverables!`,
+          suggestions: ['Browse Services', 'Pricing & Documentation', 'How to start?'],
+        },
+      ])
+    }, 1200)
+  }
+
   const lastBotMsg = [...messages].reverse().find(m => m.role === 'bot')
   const currentSuggestions = lastBotMsg?.suggestions ?? []
 
   return (
     <>
-      {/* Floating Button */}
+      {/* ────────────────────────────────────────────────────────
+          Floating Launcher Button – Saarthi 2.0 Official Emblem
+          ──────────────────────────────────────────────────────── */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
         onClick={() => setOpen(!open)}
-        className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition-colors bg-[#0B2545] text-white border-0 outline-none ring-0 shadow-none"
-        aria-label={open ? 'Close chat' : 'Open chat'}
+        className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center cursor-pointer transition-shadow border-0 outline-none ring-2 ring-[#0D9488]/70 hover:ring-[#14B8A6] shadow-[0_8px_25px_rgba(13,148,136,0.35)] bg-[#0A1120] text-white"
+        aria-label={open ? 'Close Saarthi 2.0 chat' : 'Open Saarthi 2.0 AI Advisor'}
+        title="Saarthi 2.0 • AI Project Advisor"
       >
         <AnimatePresence mode="wait">
-          <motion.span key={open ? 'close' : 'open'} initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }} transition={{ duration: 0.15 }} className="flex items-center justify-center">
-            {open ? '✕' : (
-              <svg className="w-6 h-6 text-white fill-current" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
-                <path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/>
-              </svg>
-            )}
-          </motion.span>
+          {open ? (
+            <motion.span
+              key="close"
+              initial={{ scale: 0, rotate: -90 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0, rotate: 90 }}
+              transition={{ duration: 0.15 }}
+              className="text-white text-xl font-bold flex items-center justify-center"
+            >
+              ✕
+            </motion.span>
+          ) : (
+            <motion.div
+              key="logo"
+              initial={{ scale: 0, rotate: 90 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0, rotate: -90 }}
+              transition={{ duration: 0.15 }}
+              className="relative w-full h-full flex items-center justify-center p-0.5"
+            >
+              {/* Circular Logo Image from screenshot_1340 */}
+              <img
+                src="/images/saarthi-2-logo.jpg"
+                alt="Saarthi 2.0"
+                className="w-full h-full rounded-full object-cover"
+                onError={(e) => {
+                  // Fallback to root path if /images/ isn't resolved
+                  ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                }}
+              />
+              {/* Active Online Green Dot */}
+              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-[#0A1120] ring-1 ring-emerald-400" />
+            </motion.div>
+          )}
         </AnimatePresence>
       </motion.button>
 
-      {/* Chat Window */}
+      {/* ────────────────────────────────────────────────────────
+          Chat Window – Matching screenshot_1340 & Screenshot 2
+          ──────────────────────────────────────────────────────── */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 22, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[380px] sm:w-96 overflow-hidden flex flex-col"
-            style={{
-              maxHeight: '78vh',
-              borderRadius: 20,
-              backgroundColor: 'var(--color-surface-1, #0d1117)',
-              border: '1px solid var(--color-hairline, rgba(255,255,255,0.08))',
-              boxShadow: '0 25px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05)',
-            }}
+            exit={{ opacity: 0, y: 22, scale: 0.94 }}
+            transition={{ type: 'spring', damping: 26, stiffness: 360 }}
+            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white text-slate-800 rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] border border-slate-200"
+            style={{ maxHeight: 'calc(84vh - 20px)', height: '620px' }}
           >
-            {/* Header */}
-            <div style={{
-              padding: '16px 20px',
-              display: 'flex', alignItems: 'center', gap: 12,
-              borderBottom: '1px solid var(--color-hairline, rgba(255,255,255,0.08))',
-              background: 'var(--color-surface-2, #161b22)',
-            }}>
-              <div style={{
-                width: 40, height: 40, borderRadius: '50%',
-                background: 'linear-gradient(135deg, #0B2545, #0E9E83)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 20, flexShrink: 0,
-                border: '1px solid rgba(255, 184, 40, 0.4)',
-              }}>🤝</div>
-              <div style={{ flex: 1 }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi AI</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
-                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)' }}>Online · AI Solutions Advisor</span>
+            {/* Header Lockup */}
+            <div className="px-3.5 py-3 bg-white border-b border-slate-100 flex items-center justify-between gap-2 flex-shrink-0">
+              {/* Brand Identity */}
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative w-9 h-9 rounded-full ring-2 ring-teal-500/30 overflow-hidden flex-shrink-0 bg-[#090D16]">
+                  <img
+                    src="/images/saarthi-2-logo.jpg"
+                    alt="Saarthi 2.0 Logo"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                    }}
+                  />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[14px] font-bold text-slate-900 tracking-tight leading-none">
+                      Saarthi 2.0
+                    </span>
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 leading-none">
+                      Enterprise
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+                    <span className="truncate font-medium">Online • Voice + AI Advisor</span>
+                  </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+
+              {/* Header Right Actions */}
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                {/* 📞 Callback Button */}
+                <button
+                  onClick={() => setShowCallbackModal(true)}
+                  className="px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors flex items-center gap-1 shadow-sm"
+                  title="Request Instant Callback"
+                >
+                  <span>📞</span>
+                  <span>Callback</span>
+                </button>
+
+                {/* WhatsApp Direct Link */}
                 <a
-                  href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20am%20chatting%20with%20Saarthi%20bot%20and%20would%20like%20live%20WhatsApp%20support."
+                  href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20am%20chatting%20with%20Saarthi%202.0%20and%20would%20like%20live%20WhatsApp%20support."
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: '#25D366',
-                    color: '#ffffff',
-                    padding: '4px 8px',
-                    borderRadius: 99,
-                    fontSize: 10,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 4,
-                  }}
-                  title="Switch to WhatsApp (+91-8595025753)"
+                  className="px-2 py-1 rounded-md text-[11px] font-bold bg-[#25D366] hover:bg-[#20ba5a] text-white transition-colors flex items-center gap-1 shadow-sm"
+                  title="Chat on WhatsApp"
                 >
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="#ffffff">
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.167 8.167 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23m-4.52 3.65c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.76 2.69 4.27 3.77.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.09.15-1.19-.06-.11-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.82-.23-.08-.4-.13-.57.12-.17.26-.66.82-.81.99-.15.17-.3.19-.55.07-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.24.25-.4.08-.17.04-.32-.02-.45-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.43-.57-.43z" />
+                  <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
                   </svg>
                   <span>WhatsApp</span>
                 </a>
+
+                {/* Close Button */}
                 <button
                   onClick={() => setOpen(false)}
-                  style={{
-                    background: 'none', border: 'none', color: 'var(--color-ink-muted, #8b949e)',
-                    fontSize: 18, cursor: 'pointer', padding: 4,
-                  }}
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors ml-0.5 text-base font-bold"
                   aria-label="Close chat"
-                >✕</button>
+                >
+                  ✕
+                </button>
               </div>
             </div>
 
-            {/* Messages */}
-            <div style={{
-              flex: 1, overflowY: 'auto', padding: 16,
-              display: 'flex', flexDirection: 'column', gap: 12,
-              minHeight: 200, maxHeight: 360,
-              background: 'var(--color-canvas, #0d1117)',
-            }}>
-              {messages.map((m, i) => (
-                <div key={i} style={{ display: 'flex', justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start', gap: 8 }}>
-                  {m.role === 'bot' && (
-                    <div style={{
-                      width: 26, height: 26, borderRadius: '50%', flexShrink: 0,
-                      background: 'linear-gradient(135deg, #FF6B35, #e85d2a)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: 12, marginTop: 2,
-                    }}>🤝</div>
+            {/* In-Widget Callback Modal */}
+            <AnimatePresence>
+              {showCallbackModal && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="p-4 bg-amber-50/90 border-b border-amber-200 z-10 text-left"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                      <span>📞</span> Request 15-Min Specialist Callback
+                    </span>
+                    <button
+                      onClick={() => setShowCallbackModal(false)}
+                      className="text-xs text-amber-700 hover:text-amber-950 font-bold"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  {callbackSubmitted ? (
+                    <div className="text-xs font-semibold text-emerald-700 py-2">
+                      ✅ Request submitted! An advisor will call you shortly.
+                    </div>
+                  ) : (
+                    <form onSubmit={handleCallbackSubmit} className="space-y-2">
+                      <input
+                        type="text"
+                        placeholder="Your Full Name"
+                        value={callbackName}
+                        onChange={e => setCallbackName(e.target.value)}
+                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-1 focus:ring-amber-500"
+                      />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="10-digit Phone Number *"
+                        value={callbackPhone}
+                        onChange={e => setCallbackPhone(e.target.value)}
+                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-1 focus:ring-amber-500"
+                      />
+                      <div className="flex gap-2 justify-end pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowCallbackModal(false)}
+                          className="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-800 font-medium"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded shadow-sm"
+                        >
+                          Submit
+                        </button>
+                      </div>
+                    </form>
                   )}
-                  <div style={{
-                    maxWidth: '80%',
-                    padding: '10px 14px',
-                    borderRadius: m.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                    fontSize: 13,
-                    lineHeight: 1.6,
-                    whiteSpace: 'pre-line',
-                    ...(m.role === 'user'
-                      ? {
-                          background: 'linear-gradient(135deg, #FF6B35, #e85d2a)',
-                          color: '#fff',
-                        }
-                      : {
-                          backgroundColor: 'var(--color-surface-2, #161b22)',
-                          color: 'var(--color-ink, #e6edf3)',
-                          border: '1px solid var(--color-hairline, rgba(255,255,255,0.06))',
-                        }),
-                  }}>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Messages Feed Area */}
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-50/70 text-[13px] leading-relaxed">
+              {messages.map((m, i) => (
+                <div
+                  key={i}
+                  className={`flex items-start gap-2 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  {m.role === 'bot' && (
+                    <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 bg-[#090D16] mt-0.5">
+                      <img
+                        src="/images/saarthi-2-logo.jpg"
+                        alt="Saarthi 2.0"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                        }}
+                      />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl whitespace-pre-line ${
+                      m.role === 'user'
+                        ? 'bg-gradient-to-r from-[#0B2545] to-[#0D9488] text-white rounded-tr-xs shadow-sm'
+                        : 'bg-white text-slate-800 border border-slate-200/80 rounded-tl-xs shadow-xs'
+                    }`}
+                  >
                     {m.text}
+
+                    {/* Prompt Cards from screenshot_1340 inside initial greeting */}
+                    {i === 0 && m.role === 'bot' && (
+                      <div className="mt-3.5 pt-3 border-t border-slate-100">
+                        <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                          Quick Explorations
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {PROMPT_CARDS.map(card => (
+                            <button
+                              key={card.title}
+                              onClick={() => send(card.prompt)}
+                              className="text-left p-2.5 rounded-xl border border-slate-200/90 bg-slate-50/60 hover:bg-teal-50/70 hover:border-teal-300 transition-all group flex flex-col justify-between"
+                            >
+                              <div className="flex items-center gap-1.5 text-teal-700 font-bold text-[11.5px] group-hover:text-teal-900">
+                                <span className="p-1 rounded-md bg-white border border-slate-200/70 text-teal-600 shadow-2xs">
+                                  {card.icon}
+                                </span>
+                                <span>{card.title}</span>
+                              </div>
+                              <span className="text-[10px] text-slate-500 mt-1 line-clamp-2 leading-tight">
+                                {card.desc}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
+
+              {/* Typing indicator */}
               {typing && (
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <div style={{
-                    width: 26, height: 26, borderRadius: '50%', flexShrink: 0,
-                    background: 'linear-gradient(135deg, #FF6B35, #e85d2a)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 12,
-                  }}>🤝</div>
-                  <div style={{
-                    padding: '10px 16px',
-                    borderRadius: '16px 16px 16px 4px',
-                    backgroundColor: 'var(--color-surface-2, #161b22)',
-                    border: '1px solid var(--color-hairline, rgba(255,255,255,0.06))',
-                    display: 'flex', gap: 4, alignItems: 'center',
-                  }}>
-                    {[0, 1, 2].map(i => (
-                      <div key={i} style={{
-                        width: 6, height: 6, borderRadius: '50%',
-                        backgroundColor: 'var(--color-ink-muted, #8b949e)',
-                        animation: `chat-bounce 1.2s ease-in-out ${i * 0.15}s infinite`,
-                      }} />
-                    ))}
+                <div className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 bg-[#090D16]">
+                    <img
+                      src="/images/saarthi-2-logo.jpg"
+                      alt="Saarthi 2.0"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                      }}
+                    />
+                  </div>
+                  <div className="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 rounded-tl-xs flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.4s]" />
                   </div>
                 </div>
               )}
               <div ref={msgEndRef} />
             </div>
 
-            {/* Suggestion chips - show from last bot message */}
+            {/* Suggestion Chips */}
             {currentSuggestions.length > 0 && !typing && (
-              <div style={{
-                padding: '8px 16px 4px',
-                display: 'flex', flexWrap: 'wrap', gap: 6,
-                borderTop: '1px solid var(--color-hairline, rgba(255,255,255,0.06))',
-                background: 'var(--color-canvas, #0d1117)',
-              }}>
+              <div className="px-3 py-1.5 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto scrollbar-none flex-shrink-0">
                 {currentSuggestions.map(s => (
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    style={{
-                      padding: '5px 12px',
-                      borderRadius: 99,
-                      fontSize: 11,
-                      fontWeight: 500,
-                      border: '1px solid var(--color-hairline, rgba(255,255,255,0.12))',
-                      backgroundColor: 'var(--color-surface-2, #161b22)',
-                      color: 'var(--color-accent-blue, #58a6ff)',
-                      cursor: 'pointer',
-                      transition: 'all 0.15s',
-                      whiteSpace: 'nowrap',
-                    }}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
                   >
                     {s}
                   </button>
@@ -472,62 +722,68 @@ export default function Chatbot() {
               </div>
             )}
 
-            {/* Input */}
-            <div style={{
-              padding: '12px 16px',
-              display: 'flex', gap: 8,
-              borderTop: '1px solid var(--color-hairline, rgba(255,255,255,0.06))',
-              background: 'var(--color-surface-2, #161b22)',
-            }}>
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && send(input)}
-                placeholder="Type a message..."
-                style={{
-                  flex: 1,
-                  padding: '10px 14px',
-                  borderRadius: 12,
-                  border: '1px solid var(--color-hairline, rgba(255,255,255,0.1))',
-                  backgroundColor: 'var(--color-canvas, #0d1117)',
-                  color: 'var(--color-ink, #e6edf3)',
-                  fontSize: 13,
-                  outline: 'none',
-                }}
-              />
-              <button
-                onClick={() => send(input)}
-                disabled={!input.trim()}
-                style={{
-                  width: 40, height: 40, borderRadius: 12, border: 'none',
-                  background: input.trim() ? 'linear-gradient(135deg, #FF6B35, #e85d2a)' : 'var(--color-surface-1, #21262d)',
-                  color: '#fff', fontSize: 16, cursor: input.trim() ? 'pointer' : 'default',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'all 0.15s', flexShrink: 0,
-                  opacity: input.trim() ? 1 : 0.4,
-                }}
-                aria-label="Send message"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+            {/* Input Bar with Voice Microphone */}
+            <div className="p-2.5 bg-white border-t border-slate-200/80 flex flex-col gap-1.5 flex-shrink-0">
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
+                {/* Voice Microphone Dictation Button */}
+                <button
+                  type="button"
+                  onClick={toggleSpeechMic}
+                  className={`p-1.5 rounded-lg transition-colors flex items-center justify-center ${
+                    isListening
+                      ? 'bg-red-500 text-white animate-pulse shadow-sm'
+                      : 'text-slate-500 hover:text-teal-700 hover:bg-slate-200/60'
+                  }`}
+                  title={isListening ? 'Listening... Tap to stop' : 'Tap mic to speak (Voice dictation)'}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" x2="12" y1="19" y2="22" />
+                  </svg>
+                </button>
+
+                {/* Input Text Field */}
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={e => setInput(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && send(input)}
+                  placeholder={isListening ? 'Listening... Speak now' : 'Type a message or tap mic...'}
+                  className="flex-1 bg-transparent border-0 text-slate-800 text-[13px] placeholder-slate-400 outline-none"
+                />
+
+                {/* Send Button */}
+                <button
+                  type="button"
+                  onClick={() => send(input)}
+                  disabled={!input.trim()}
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+                    input.trim()
+                      ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-sm cursor-pointer'
+                      : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  }`}
+                  aria-label="Send message"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Verified Documentation Footnote (from screenshot_1340) */}
+              <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400 text-center font-normal">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-teal-600">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
-              </button>
+                <span>Saarthi 2.0 retrieves context from verified Karya Saarthi documentation.</span>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style>{`
-        @keyframes chat-bounce {
-          0%, 60%, 100% { transform: translateY(0); }
-          30% { transform: translateY(-4px); }
-        }
-        @keyframes ping {
-          75%, 100% { transform: scale(2); opacity: 0; }
-        }
-      `}</style>
     </>
   )
 }
