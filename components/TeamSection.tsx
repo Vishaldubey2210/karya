@@ -15,11 +15,11 @@ const teamMembers = [
   },
   {
     name: 'Damini Yadav',
-    role: 'Software Engineer & Front-End Developer',
-    badge: 'Engineering & Tech',
+    role: 'Co-Founder & Software Engineer',
+    badge: 'Co-Founder & Tech',
     img: '/images/team/damini-yadav.jpg',
     email: 'info@karyasaarthi.com',
-    vision: 'Spearheading software architecture, robust frontend engineering, and high-performance cloud technical solutions with modern Next.js and React.',
+    vision: 'Co-Founder and Software Engineer with 2+ years of experience in robust software engineering, full-stack architecture, and building high-performance modern web platforms using Next.js, React, and scalable cloud systems.',
   },
   {
     name: 'Annu Priya',

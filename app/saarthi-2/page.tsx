@@ -2146,7 +2146,7 @@ export default function Saarthi2Page() {
               <div className="user-avatar-circle" style={{ width: 26, height: 26, fontSize: '0.7rem' }}>DY</div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>Damini Yadav</span>
-                <span style={{ fontSize: '0.65rem', color: 'var(--brand-teal)', fontWeight: 600 }}>Product Engineer</span>
+                <span style={{ fontSize: '0.65rem', color: 'var(--brand-teal)', fontWeight: 600 }}>Co-Founder &amp; Software Engineer</span>
               </div>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" style={{ marginLeft: 2, color: 'var(--text-muted)' }}><path d="m6 9 6 6 6-6"></path></svg>
             </div>
@@ -2156,7 +2156,7 @@ export default function Saarthi2Page() {
                 <div className="user-menu-header">
                   <strong>Damini Yadav</strong>
                   <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>tech.karyasaarthi@gmail.com</span>
-                  <span className="user-role-chip">Product Engineer • SSO Active</span>
+                  <span className="user-role-chip">Co-Founder &amp; Software Engineer • SSO Active</span>
                 </div>
                 <div className="user-menu-divider"></div>
                 <button className="user-menu-item" onClick={() => { setAuthModalOpen(true); setUserMenuOpen(false); }}>
