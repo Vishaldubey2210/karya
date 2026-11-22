@@ -10,6 +10,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
+import { MessageSquare, Sparkles, X } from 'lucide-react'
 
 interface Message {
   role: 'bot' | 'user'
@@ -296,6 +297,13 @@ export default function Chatbot() {
     return () => window.removeEventListener('ks-open-chatbot', handleGlobalOpen)
   }, [])
 
+  // Sync chatbot open state with BackToTop and external listeners
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('ks-chatbot-toggle', { detail: { open } }))
+    }
+  }, [open])
+
   // Web Speech API Voice Recognition
   const toggleSpeechMic = useCallback(() => {
     if (isListening) {
@@ -441,53 +449,100 @@ export default function Chatbot() {
   return (
     <>
       {/* ────────────────────────────────────────────────────────
-          Floating Launcher Button – Saarthi 2.0 Official Emblem
+          Floating Launcher Button – Saarthi 2.0 Official Emblem & Pill
           ──────────────────────────────────────────────────────── */}
-      <motion.button
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        onClick={() => setOpen(!open)}
-        className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center cursor-pointer transition-shadow border-0 outline-none ring-2 ring-[#0D9488]/70 hover:ring-[#14B8A6] shadow-[0_8px_25px_rgba(13,148,136,0.35)] bg-[#0A1120] text-white"
-        aria-label={open ? 'Close Saarthi 2.0 chat' : 'Open Saarthi 2.0 AI Advisor'}
-        title="Saarthi 2.0 • AI Project Advisor"
-      >
-        <AnimatePresence mode="wait">
-          {open ? (
-            <motion.span
-              key="close"
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 90 }}
-              transition={{ duration: 0.15 }}
-              className="text-white text-xl font-bold flex items-center justify-center"
-            >
-              ✕
-            </motion.span>
-          ) : (
-            <motion.div
-              key="logo"
-              initial={{ scale: 0, rotate: 90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: -90 }}
-              transition={{ duration: 0.15 }}
-              className="relative w-full h-full flex items-center justify-center p-0.5"
-            >
-              {/* Circular Logo Image from screenshot_1340 */}
-              <img
-                src="/images/saarthi-2-logo.jpg"
-                alt="Saarthi 2.0"
-                className="w-full h-full rounded-full object-cover"
-                onError={(e) => {
-                  // Fallback to root path if /images/ isn't resolved
-                  ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
-                }}
-              />
-              {/* Active Online Green Dot */}
-              <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-[#0A1120] ring-1 ring-emerald-400" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
+      <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 group">
+        {/* Tooltip Aligned Inside Container (Never Clips on Viewport Right Edge) */}
+        {!open && (
+          <div
+            role="tooltip"
+            className="hidden sm:block absolute right-0 bottom-full mb-3 px-3 py-1.5 rounded-xl bg-[#0A1120]/95 backdrop-blur-md text-white text-xs font-semibold tracking-wide whitespace-nowrap shadow-2xl border border-teal-500/40 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-50 transform group-hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-white font-bold">Saarthi 2.0</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-teal-300">AI Project Advisor</span>
+            </div>
+            {/* Tooltip Caret Pointer */}
+            <div className="absolute right-6 -bottom-1 w-2 h-2 bg-[#0A1120] border-r border-b border-teal-500/40 rotate-45" />
+          </div>
+        )}
+
+        <motion.button
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setOpen(!open)}
+          className={`flex items-center cursor-pointer transition-all duration-300 border-0 outline-none select-none ${
+            open
+              ? 'w-12 h-12 sm:w-13 sm:h-13 rounded-full justify-center bg-[#0A1120] text-white ring-2 ring-teal-500 shadow-[0_8px_25px_rgba(13,148,136,0.35)] hover:bg-slate-900'
+              : 'rounded-full bg-[#0A1120] text-white ring-2 ring-[#0D9488]/80 hover:ring-[#14B8A6] shadow-[0_8px_30px_rgba(13,148,136,0.4)] hover:shadow-[0_12px_35px_rgba(13,148,136,0.55)] p-1 sm:pl-1.5 sm:pr-4 sm:py-1.5'
+          }`}
+          aria-label={open ? 'Close Saarthi 2.0 chat' : 'Open Saarthi 2.0 AI Advisor'}
+        >
+          <AnimatePresence mode="wait">
+            {open ? (
+              <motion.span
+                key="close"
+                initial={{ scale: 0, rotate: -90 }}
+                animate={{ scale: 1, rotate: 0 }}
+                exit={{ scale: 0, rotate: 90 }}
+                transition={{ duration: 0.15 }}
+                className="text-white flex items-center justify-center"
+              >
+                <X className="w-5 h-5 text-white" />
+              </motion.span>
+            ) : (
+              <motion.div
+                key="launcher"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.15 }}
+                className="flex items-center gap-2.5"
+              >
+                {/* Circular Saarthi 2.0 Avatar Badge with Dual Indicators */}
+                <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0">
+                  <div className="w-full h-full rounded-full ring-2 ring-teal-400/90 overflow-hidden bg-slate-900 shadow-inner">
+                    <img
+                      src="/images/saarthi-2-logo.jpg"
+                      alt="Saarthi 2.0"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                      }}
+                    />
+                  </div>
+
+                  {/* Pulsing Green Online Status Dot (Top-Right) */}
+                  <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#0A1120]"></span>
+                  </span>
+
+                  {/* MessageSquare Chat Icon Badge (Bottom-Left) */}
+                  <span className="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-[#0E9E83] text-white flex items-center justify-center border-2 border-[#0A1120] shadow-sm group-hover:scale-110 transition-transform">
+                    <MessageSquare className="w-2.5 h-2.5 fill-current" />
+                  </span>
+                </div>
+
+                {/* Attached Pill Text Label (Desktop) */}
+                <div className="hidden sm:flex flex-col items-start text-left leading-tight pr-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition-colors">
+                      Ask Saarthi 2.0
+                    </span>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse shrink-0" />
+                  </div>
+                  <span className="text-[10px] text-teal-300/80 font-medium tracking-normal mt-0.5">
+                    AI Project Advisor
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
 
       {/* ────────────────────────────────────────────────────────
           Chat Window – Matching screenshot_1340 & Screenshot 2

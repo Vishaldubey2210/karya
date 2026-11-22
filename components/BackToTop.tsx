@@ -51,7 +51,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top of page"
       title="Back to top"
-      className={`fixed bottom-[90px] right-[30px] z-40 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 group shadow-lg ${
+      className={`fixed bottom-[96px] sm:bottom-[108px] right-5 sm:right-7 z-40 w-9 h-9 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 group shadow-lg ${
         shouldShow
           ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto hover:scale-110 hover:-translate-y-1'
           : 'opacity-0 scale-75 translate-y-4 pointer-events-none'
@@ -59,12 +59,12 @@ export default function BackToTop() {
       style={{
         background: 'linear-gradient(135deg, #0B2545 0%, #13315C 100%)',
         border: '1.5px solid rgba(255, 184, 40, 0.45)',
-        boxShadow: '0 8px 24px -2px rgba(11, 37, 69, 0.35)',
+        boxShadow: '0 8px 20px -2px rgba(11, 37, 69, 0.35)',
       }}
     >
       {/* Up Arrow SVG with micro upward glide on hover */}
       <svg
-        className="w-5 h-5 text-white group-hover:text-[#FFB828] transition-all duration-200 transform group-hover:-translate-y-0.5"
+        className="w-4 h-4 text-white group-hover:text-[#FFB828] transition-all duration-200 transform group-hover:-translate-y-0.5"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.5"
