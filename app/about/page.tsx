@@ -67,8 +67,8 @@ const FALLBACK_MEMBERS: Member[] = [
     image_url: '/images/team/damini-yadav.jpg',
     vision: 'To engineer resilient, high-performance digital ecosystems and empower users through accessible, cutting-edge software architecture.',
     mission: 'To drive visionary technical innovation, architecting scalable full-stack platforms and high-velocity digital solutions that scale seamlessly.',
-    statement: 'With 2+ years of hands-on software engineering experience, I architect scalable full-stack infrastructure, high-velocity digital systems, and intuitive user experiences with precision, modern React/Next.js frameworks, and purposeful design.',
-    expertise: ['Co-Founder', 'Software Engineering (2+ Yrs)', 'Technical Architecture', 'Next.js & React', 'Full-Stack Solutions'],
+    statement: 'With 1.5+ years of hands-on software engineering experience, I architect scalable full-stack infrastructure, high-velocity digital systems, and intuitive user experiences with precision, modern React/Next.js frameworks, and purposeful design.',
+    expertise: ['Co-Founder', 'Software Engineering (1.5+ Yrs)', 'Technical Architecture', 'Next.js & React', 'Full-Stack Solutions'],
   },
   {
     id: 3,

@@ -16,10 +16,10 @@ const teamMembers = [
   {
     name: 'Damini Yadav',
     role: 'Co-Founder & Software Engineer',
-    badge: 'Co-Founder & Tech',
+    badge: 'Co-Founder • 1.5+ Yrs Exp',
     img: '/images/team/damini-yadav.jpg',
     email: 'info@karyasaarthi.com',
-    vision: 'Co-Founder and Software Engineer with 2+ years of experience in robust software engineering, full-stack architecture, and building high-performance modern web platforms using Next.js, React, and scalable cloud systems.',
+    vision: 'Co-Founder and Software Engineer with 1.5+ years of experience in robust software engineering, full-stack architecture, and building high-performance modern web platforms using Next.js, React, and scalable cloud systems.',
   },
   {
     name: 'Annu Priya',
@@ -48,28 +48,44 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group cursor-pointer perspective-1000 h-[380px]"
+      className="group cursor-pointer select-none perspective-1000 h-[390px]"
       onClick={() => setFlipped(!flipped)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setFlipped(!flipped)
+        }
+      }}
+      aria-label={`Team card for ${member.name}. Click to flip.`}
     >
       <div
         className={`relative w-full h-full transition-transform duration-700 transform-3d ${
           flipped ? 'rotate-y-180' : ''
         }`}
-        style={{ transformStyle: 'preserve-3d' }}
+        style={{
+          transformStyle: 'preserve-3d',
+          WebkitTransformStyle: 'preserve-3d',
+        }}
       >
         {/* Front Face */}
         <div
           className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-800 transition-all flex flex-col items-center justify-between p-6 text-center"
-          style={{ backfaceVisibility: 'hidden' }}
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+            zIndex: flipped ? 0 : 2,
+          }}
         >
           <div className="w-full flex justify-end">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#159B83] border border-[#159B83]/20">
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#159B83] border border-[#159B83]/20 shadow-2xs">
               {member.badge}
             </span>
           </div>
 
           <div className="flex flex-col items-center my-auto">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-[#159B83]/20 dark:ring-teal-500/20 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-[#159B83]/25 dark:ring-teal-500/25 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
               {!imgError ? (
                 <Image
                   src={member.img}
@@ -89,28 +105,42 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             <h3 className="font-extrabold text-[#172B45] dark:text-white text-lg leading-tight">
               {member.name}
             </h3>
-            <p className="text-[#159B83] font-semibold text-xs mt-1.5 leading-snug">
+            <p className="text-[#159B83] dark:text-teal-400 font-bold text-xs mt-1.5 leading-snug">
               {member.role}
             </p>
           </div>
 
-          <div className="w-full pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
-            <span>Tap to flip</span>
-            <span className="text-[#159B83] font-bold flex items-center gap-1">
-              Vision &rarr;
+          {/* Colorful Tap to flip Interactive Action Bar */}
+          <div className="w-full pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/80 dark:to-emerald-950/80 text-[#0E9E83] dark:text-teal-300 border border-[#159B83]/30 shadow-2xs group-hover:border-[#159B83] group-hover:from-teal-500 group-hover:to-emerald-600 group-hover:text-white transition-all duration-300">
+              <span className="text-xs">🔄</span>
+              <span>Tap to flip</span>
+            </span>
+
+            <span className="text-xs font-bold text-[#159B83] dark:text-teal-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              <span>Vision</span>
+              <span className="text-sm font-black">&rarr;</span>
             </span>
           </div>
         </div>
 
         {/* Back Face */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2545] via-[#102A4C] to-[#13315C] text-white shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-teal-500/20"
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            WebkitTransform: 'rotateY(180deg)',
+            zIndex: flipped ? 2 : 0,
+          }}
         >
           <div>
-            <span className="inline-block text-[10px] font-bold tracking-wider uppercase text-teal-300 bg-white/10 px-2.5 py-0.5 rounded-full mb-3">
-              {member.role}
-            </span>
+            <div className="flex items-center justify-center gap-1.5 mb-3">
+              <span className="inline-block text-[10px] font-extrabold tracking-wider uppercase text-teal-300 bg-teal-500/20 border border-teal-400/40 px-3 py-0.5 rounded-full">
+                {member.role}
+              </span>
+            </div>
             <h3 className="font-bold text-lg text-white mb-3">
               {member.name}
             </h3>
@@ -119,16 +149,20 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-white/10">
+          <div className="pt-4 border-t border-white/15 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-teal-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full border border-teal-400/30 transition-colors">
+              <span>🔄</span>
+              <span>Tap to return</span>
+            </span>
+
             <a
               href={`mailto:${member.email}`}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-xs text-teal-300 hover:text-white font-medium hover:underline transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-white font-bold hover:underline transition-colors truncate"
+              title={`Email ${member.name}`}
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              {member.email}
+              <span>✉</span>
+              <span className="truncate">{member.email}</span>
             </a>
           </div>
         </div>
