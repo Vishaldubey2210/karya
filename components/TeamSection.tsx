@@ -16,10 +16,10 @@ const teamMembers = [
   {
     name: 'Damini Yadav',
     role: 'Co-Founder & Software Engineer',
-    badge: 'Co-Founder • 1.5+ Yrs Exp',
+    badge: 'Co-Founder & Tech',
     img: '/images/team/damini-yadav.jpg',
     email: 'info@karyasaarthi.com',
-    vision: 'Co-Founder and Software Engineer with 1.5+ years of experience in robust software engineering, full-stack architecture, and building high-performance modern web platforms using Next.js, React, and scalable cloud systems.',
+    vision: 'Co-Founder and Software Engineer specializing in robust software engineering, full-stack architecture, and building high-performance modern web platforms using Next.js, React, and scalable cloud systems.',
   },
   {
     name: 'Annu Priya',
