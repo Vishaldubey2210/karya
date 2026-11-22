@@ -48,7 +48,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group cursor-pointer select-none perspective-1000 h-[390px]"
+      className="group cursor-pointer select-none perspective-1000 h-[390px] transition-transform duration-300 hover:-translate-y-1.5"
       onClick={() => setFlipped(!flipped)}
       role="button"
       tabIndex={0}
@@ -58,10 +58,10 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           setFlipped(!flipped)
         }
       }}
-      aria-label={`Team card for ${member.name}. Click to flip.`}
+      aria-label={`Team profile card for ${member.name}. Click to view vision.`}
     >
       <div
-        className={`relative w-full h-full transition-transform duration-700 transform-3d ${
+        className={`relative w-full h-full transition-transform duration-600 ease-in-out transform-3d ${
           flipped ? 'rotate-y-180' : ''
         }`}
         style={{
@@ -69,23 +69,46 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           WebkitTransformStyle: 'preserve-3d',
         }}
       >
-        {/* Front Face */}
+        {/* ── Front Face ────────────────────────────────────────────── */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-800 transition-all flex flex-col items-center justify-between p-6 text-center"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm group-hover:shadow-xl border border-slate-200/90 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between p-6 text-center"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
             zIndex: flipped ? 0 : 2,
           }}
         >
-          <div className="w-full flex justify-end">
+          {/* Top Bar: Role Badge & Subtle Flip Cue Icon */}
+          <div className="w-full flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#159B83] border border-[#159B83]/20 shadow-2xs">
               {member.badge}
             </span>
+
+            {/* Top-Right Flip Icon Indicator */}
+            <span
+              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-400 group-hover:text-[#159B83] group-hover:bg-teal-50 dark:group-hover:bg-teal-950/50 flex items-center justify-center transition-colors shadow-2xs"
+              title="Click card to flip"
+              aria-hidden="true"
+            >
+              <svg
+                className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            </span>
           </div>
 
+          {/* Center Profile Content: Avatar, Name, Designation */}
           <div className="flex flex-col items-center my-auto">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-[#159B83]/25 dark:ring-teal-500/25 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-[#159B83]/20 dark:ring-teal-500/25 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
               {!imgError ? (
                 <Image
                   src={member.img}
@@ -110,23 +133,23 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             </p>
           </div>
 
-          {/* Colorful Tap to flip Interactive Action Bar */}
-          <div className="w-full pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/80 dark:to-emerald-950/80 text-[#0E9E83] dark:text-teal-300 border border-[#159B83]/30 shadow-2xs group-hover:border-[#159B83] group-hover:from-teal-500 group-hover:to-emerald-600 group-hover:text-white transition-all duration-300">
-              <span className="text-xs">🔄</span>
-              <span>Tap to flip</span>
+          {/* Consolidated Single Call-to-Action Bar */}
+          <div className="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+            <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+              <span className="hidden sm:inline">Click to flip</span>
+              <span className="sm:hidden">Tap to flip</span>
             </span>
 
-            <span className="text-xs font-bold text-[#159B83] dark:text-teal-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              <span>Vision</span>
-              <span className="text-sm font-black">&rarr;</span>
+            <span className="inline-flex items-center gap-1 font-extrabold text-[#159B83] dark:text-teal-400 group-hover:text-[#0B2545] dark:group-hover:text-white transition-colors">
+              <span>View Vision</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-1 font-bold">&rarr;</span>
             </span>
           </div>
         </div>
 
-        {/* Back Face */}
+        {/* ── Back Face (Matches Front Aesthetic) ───────────────────── */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2545] via-[#102A4C] to-[#13315C] text-white shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-teal-500/20"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/20 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] shadow-md group-hover:shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-slate-200/90 dark:border-slate-800 transition-all duration-300 relative"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -135,30 +158,65 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             zIndex: flipped ? 2 : 0,
           }}
         >
-          <div>
-            <div className="flex items-center justify-center gap-1.5 mb-3">
-              <span className="inline-block text-[10px] font-extrabold tracking-wider uppercase text-teal-300 bg-teal-500/20 border border-teal-400/40 px-3 py-0.5 rounded-full">
-                {member.role}
-              </span>
-            </div>
-            <h3 className="font-bold text-lg text-white mb-3">
+          {/* Subtle Decorative Quote Watermark */}
+          <div
+            aria-hidden="true"
+            className="absolute top-3 right-4 text-5xl font-serif font-black text-slate-100 dark:text-slate-800/40 pointer-events-none select-none leading-none -z-0"
+          >
+            &ldquo;
+          </div>
+
+          {/* Top Bar of Back Face */}
+          <div className="w-full flex items-center justify-between relative z-10">
+            <span className="inline-block text-[10px] font-extrabold tracking-wider uppercase text-[#159B83] bg-teal-50 dark:bg-teal-950/70 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full shadow-2xs">
+              {member.badge}
+            </span>
+
+            <span
+              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[#159B83] flex items-center justify-center shadow-2xs"
+              title="Click to return to profile"
+              aria-hidden="true"
+            >
+              <svg
+                className="w-3.5 h-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            </span>
+          </div>
+
+          {/* Center: Leader Name & Vision Statement */}
+          <div className="my-auto relative z-10 px-1">
+            <h3 className="font-extrabold text-lg text-[#172B45] dark:text-white mb-1">
               {member.name}
             </h3>
-            <p className="text-slate-200 text-xs sm:text-[13px] leading-relaxed">
+            <p className="text-xs font-bold text-[#159B83] dark:text-teal-400 mb-3">
+              {member.role}
+            </p>
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal">
               &ldquo;{member.vision}&rdquo;
             </p>
           </div>
 
-          <div className="pt-4 border-t border-white/15 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-teal-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full border border-teal-400/30 transition-colors">
-              <span>🔄</span>
-              <span>Tap to return</span>
+          {/* Bottom Bar: Back to Profile Button & Email Link */}
+          <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 relative z-10">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#159B83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 hover:bg-[#159B83] hover:text-white dark:hover:bg-teal-600 dark:hover:text-white px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-800/60 transition-colors shadow-2xs">
+              <span>&larr;</span>
+              <span>Back to Profile</span>
             </span>
 
             <a
               href={`mailto:${member.email}`}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-white font-bold hover:underline transition-colors truncate"
+              className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold hover:underline transition-colors truncate"
               title={`Email ${member.name}`}
             >
               <span>✉</span>
