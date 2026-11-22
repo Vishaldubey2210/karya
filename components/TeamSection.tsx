@@ -23,7 +23,7 @@ const teamMembers = [
   },
   {
     name: 'Annu Priya',
-    role: 'Digital Marketing Lead',
+    role: 'Digital Marketing Head',
     badge: 'Growth & Strategy',
     img: '/images/team/annu-priya.jpg',
     email: 'digitalmarketingkaryasaarthi@gmail.com',
