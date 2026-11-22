@@ -33,6 +33,7 @@ export default function CTABanner() {
   return (
     <>
       <section
+        id="final-cta"
         aria-label="Final Call to Action"
         className="relative py-20 sm:py-24 md:py-28 text-center bg-gradient-to-b from-white via-[#F4F9FD] to-[#F8FAFC] dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
         style={{
@@ -99,7 +100,7 @@ export default function CTABanner() {
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
-                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-[#159B83] hover:bg-[#117F6B] text-white font-bold text-sm shadow-md shadow-[#159B83]/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
+                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-sm shadow-lg shadow-emerald-700/20 dark:shadow-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
               >
                 <span>Start Your Project Now</span>
                 <span
@@ -110,10 +111,10 @@ export default function CTABanner() {
                 </span>
               </button>
 
-              {/* Secondary CTA: Crisp White + Thin Deep Navy Border + Subtle Light Blue Hover */}
+              {/* Secondary CTA */}
               <Link
                 href="/contact"
-                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] hover:bg-[#286A9B]/[0.06] dark:hover:bg-[#0E1E38] text-[#172B45] dark:text-slate-100 font-bold text-sm border border-[#172B45]/35 dark:border-slate-700 hover:border-[#286A9B] dark:hover:border-teal-400 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-teal-400 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Contact Our Team</span>
               </Link>
