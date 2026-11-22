@@ -73,7 +73,7 @@ const FALLBACK_MEMBERS: Member[] = [
   {
     id: 3,
     name: 'Annu Priya',
-    role: 'Digital Marketing Lead',
+    role: 'Digital Marketing Head',
     image_url: '/images/team/annu-priya.jpg',
     vision: 'To drive data-driven brand traction, digital authority, and high-ROI acquisition strategies for Karya Saarthi.',
     mission: 'To manage high-performing digital marketing campaigns and amplify reach across global academic and tech platforms.',
