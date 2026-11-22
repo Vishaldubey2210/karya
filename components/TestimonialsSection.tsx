@@ -118,12 +118,12 @@ export default function TestimonialsSection() {
             return (
               <div
                 key={item.id}
-                className="bg-white dark:bg-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83]/60 dark:hover:border-teal-500/50 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+                className="bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0E9E83]/60 dark:hover:border-teal-400 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl dark:shadow-teal-950/20 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
               >
                 {/* Subtle elegant typographic double quote watermark */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-4 right-5 text-6xl font-serif font-black text-slate-100 dark:text-slate-800/40 group-hover:text-teal-500/10 transition-colors pointer-events-none select-none leading-none -z-0"
+                  className="absolute top-4 right-5 text-6xl font-serif font-black text-slate-100 dark:text-slate-800/60 group-hover:text-teal-500/10 transition-colors pointer-events-none select-none leading-none -z-0"
                 >
                   &ldquo;
                 </div>
@@ -145,7 +145,7 @@ export default function TestimonialsSection() {
 
                   {/* Testimonial Quote */}
                   <p
-                    className="text-sm sm:text-[14.5px] leading-relaxed font-normal mb-6 text-slate-700 dark:text-slate-300"
+                    className="text-sm sm:text-[14.5px] leading-relaxed font-medium mb-6 text-slate-700 dark:text-slate-100"
                   >
                     &ldquo;{item.review}&rdquo;
                   </p>
@@ -197,7 +197,7 @@ export default function TestimonialsSection() {
 
                     {/* Institution / Company Tag */}
                     <div className="mt-1.5 flex items-center">
-                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2.5 py-0.5 rounded-md shadow-2xs">
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-200 bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2.5 py-0.5 rounded-md shadow-2xs">
                         <span>{item.institutionType === 'university' ? '🏛️' : '💼'}</span>
                         <span className="truncate">{item.institutionTag}</span>
                       </span>

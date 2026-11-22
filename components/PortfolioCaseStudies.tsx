@@ -203,10 +203,10 @@ export default function PortfolioCaseStudies() {
             return (
               <div
                 key={study.id}
-                className={`group relative bg-white rounded-3xl border ${
+                className={`group relative bg-white dark:bg-[#0A1424] rounded-3xl border ${
                   isFeatured
-                    ? 'md:col-span-2 border-slate-300 bg-gradient-to-br from-white via-slate-50/50 to-white shadow-md hover:border-[#0E9E83] p-7 sm:p-9'
-                    : 'border-slate-200/90 hover:border-[#0B2545]/40 p-7 sm:p-8 shadow-xs'
+                    ? 'md:col-span-2 border-slate-300 dark:border-slate-700 bg-gradient-to-br from-white via-slate-50/50 to-white dark:from-[#0B172B] dark:via-[#0F1E36] dark:to-[#0B172B] shadow-md hover:border-[#0E9E83] dark:hover:border-teal-400 p-7 sm:p-9'
+                    : 'border-slate-200/90 dark:border-slate-800 hover:border-[#0B2545]/40 dark:hover:border-teal-500/50 p-7 sm:p-8 shadow-xs'
                 } flex flex-col justify-between hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden`}
               >
                 {/* Subtle top edge shimmer */}
@@ -223,27 +223,26 @@ export default function PortfolioCaseStudies() {
                   {/* Category Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] sm:text-xs font-bold text-[#0B2545] uppercase tracking-wider bg-teal-50 border border-teal-200 px-3 py-1 rounded-md shadow-2xs">
+                      <span className="text-[10px] sm:text-xs font-bold text-[#0B2545] dark:text-teal-300 uppercase tracking-wider bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 px-3 py-1 rounded-md shadow-2xs">
                         {study.category}
                       </span>
                       {study.badge && (
-                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-3 py-1 rounded-full shadow-2xs">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           {study.badge}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       {study.type}
                     </span>
                   </div>
 
                   {/* Title */}
                   <h3
-                    className={`font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors mb-5 ${
+                    className={`font-bold text-slate-900 dark:text-white group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors mb-5 ${
                       isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'
                     }`}
-                    style={{ color: '#0f172a' }}
                   >
                     {study.title}
                   </h3>
@@ -260,23 +259,23 @@ export default function PortfolioCaseStudies() {
                     <div
                       className={
                         isFeatured
-                          ? 'lg:col-span-7 space-y-3.5 text-xs sm:text-sm text-gray-800 leading-relaxed font-normal'
-                          : 'space-y-3.5 text-xs sm:text-sm text-gray-800 leading-relaxed font-normal'
+                          ? 'lg:col-span-7 space-y-3.5 text-xs sm:text-sm text-gray-800 dark:text-slate-200 leading-relaxed font-normal'
+                          : 'space-y-3.5 text-xs sm:text-sm text-gray-800 dark:text-slate-200 leading-relaxed font-normal'
                       }
                     >
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
-                        <span className="font-bold text-slate-900 block mb-1.5 text-xs sm:text-sm">
+                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0E1E34] border border-slate-300 dark:border-slate-700/80 shadow-2xs">
+                        <span className="font-bold text-slate-900 dark:text-white block mb-1.5 text-xs sm:text-sm">
                           Objective:
                         </span>
-                        <p className="text-gray-800 font-medium text-xs sm:text-sm leading-relaxed">
+                        <p className="text-gray-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.objective}
                         </p>
                       </div>
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
-                        <span className="font-bold text-slate-900 block mb-1.5 text-xs sm:text-sm">
+                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0E1E34] border border-slate-300 dark:border-slate-700/80 shadow-2xs">
+                        <span className="font-bold text-slate-900 dark:text-white block mb-1.5 text-xs sm:text-sm">
                           Solution:
                         </span>
-                        <p className="text-gray-800 font-medium text-xs sm:text-sm leading-relaxed">
+                        <p className="text-gray-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.solution}
                         </p>
                       </div>
@@ -292,14 +291,14 @@ export default function PortfolioCaseStudies() {
                     >
                       {/* Tech Pills */}
                       <div>
-                        <span className="text-xs font-semibold text-slate-800 block mb-2">
+                        <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 block mb-2">
                           Technologies &amp; Architecture:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {study.technologies.map((t, idx) => (
                             <span
                               key={idx}
-                              className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-300 shadow-2xs hover:border-slate-400 hover:bg-slate-200/80 transition-colors"
+                              className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-2xs hover:border-slate-400 dark:hover:border-teal-400 hover:bg-slate-200/80 dark:hover:bg-slate-700 transition-colors"
                             >
                               {t}
                             </span>
@@ -308,14 +307,14 @@ export default function PortfolioCaseStudies() {
                       </div>
 
                       {/* Deliverables Checklist */}
-                      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-300 shadow-2xs">
-                        <span className="text-xs font-semibold text-slate-800 block mb-2">
+                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0E1E34] border border-slate-300 dark:border-slate-700/80 shadow-2xs">
+                        <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 block mb-2">
                           Verified Deliverables:
                         </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300 font-medium">
                           {study.deliverables.map((d, idx) => (
                             <div key={idx} className="flex items-center gap-1.5">
-                              <span className="text-emerald-600 font-bold">✓</span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
                               <span className="truncate">{d}</span>
                             </div>
                           ))}
@@ -326,12 +325,12 @@ export default function PortfolioCaseStudies() {
                 </div>
 
                 {/* Card Footer Actions with Explicit Dual CTAs */}
-                <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => setActiveModal({ study, initialTab: 'case-study' })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white font-bold text-xs sm:text-sm border border-[#172B45] hover:border-[#159B83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white dark:bg-teal-600 dark:hover:bg-teal-500 font-bold text-xs sm:text-sm border border-[#172B45] dark:border-teal-600 hover:border-[#159B83] dark:hover:border-teal-500 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
@@ -339,14 +338,14 @@ export default function PortfolioCaseStudies() {
                     <button
                       type="button"
                       onClick={() => setActiveModal({ study, initialTab: 'demo' })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] hover:from-[#159B83] hover:to-[#172B45] text-white font-bold text-xs sm:text-sm border border-[#0E9E83] shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] hover:from-[#159B83] hover:to-[#172B45] text-white font-bold text-xs sm:text-sm border border-[#0E9E83] dark:border-teal-500 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                       <span>Live Demo &rarr;</span>
                     </button>
                   </div>
 
-                  <span className="text-[11px] sm:text-xs font-bold text-[#0B2545]">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#0B2545] dark:text-teal-400">
                     {study.isExternal ? 'Live Production Deployment' : 'Verified Blueprint'}
                   </span>
                 </div>
@@ -359,7 +358,7 @@ export default function PortfolioCaseStudies() {
         <div className="mt-14 text-center px-2">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 max-w-full px-4 sm:px-6 py-3 rounded-2xl bg-white border-2 border-[#0B2545] text-[#0B2545] font-bold text-xs sm:text-sm shadow-xs hover:shadow-md hover:bg-[#0B2545] hover:text-white transition-all cursor-pointer text-center leading-snug"
+            className="inline-flex items-center justify-center gap-2 max-w-full px-4 sm:px-6 py-3 rounded-2xl bg-white dark:bg-[#0A1628] border-2 border-[#0B2545] dark:border-teal-500 text-[#0B2545] dark:text-teal-300 font-bold text-xs sm:text-sm shadow-xs hover:shadow-md hover:bg-[#0B2545] dark:hover:bg-teal-500 hover:text-white dark:hover:text-[#060F1E] transition-all cursor-pointer text-center leading-snug"
           >
             <span>Have a specific project or thesis requirement? Request an Estimate</span>
             <span aria-hidden="true">→</span>

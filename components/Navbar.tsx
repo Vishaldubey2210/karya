@@ -296,8 +296,8 @@ export default function Navbar() {
         <nav
           className={`w-full transition-all duration-200 border-b ${
             scrolled
-              ? 'bg-white/95 backdrop-blur-md border-slate-200/90 shadow-sm'
-              : 'bg-white/95 backdrop-blur-md border-slate-200/80 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
+              ? 'bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-slate-200/90 dark:border-slate-800 shadow-sm'
+              : 'bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
           }`}
           aria-label="Main navigation"
         >
@@ -305,7 +305,7 @@ export default function Navbar() {
             {/* Brand Logo & Title */}
             <Link
               href="/"
-              className="flex items-center text-slate-900 group shrink-0 mr-1 lg:mr-2"
+              className="flex items-center text-slate-900 dark:text-white group shrink-0 mr-1 lg:mr-2"
               aria-label="Karya Saarthi homepage"
             >
               <FestiveLogo size={38} showBadge={true} />
@@ -316,15 +316,15 @@ export default function Navbar() {
               {/* 1. Home */}
               <Link
                 href="/"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] group ${
+                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/') && pathname === '/'
-                    ? 'text-[#0E9E83] font-bold bg-teal-50/80 shadow-2xs'
-                    : 'text-slate-700 hover:bg-emerald-50/70'
+                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
                 <span>{t('nav.home', 'Home')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/') && pathname === '/' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -333,15 +333,15 @@ export default function Navbar() {
               {/* 2. About Us */}
               <Link
                 href="/about"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] group ${
+                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/about')
-                    ? 'text-[#0E9E83] font-bold bg-teal-50/80 shadow-2xs'
-                    : 'text-slate-700 hover:bg-emerald-50/70'
+                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
                 <span>{t('nav.about', 'About Us')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/about') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -350,15 +350,15 @@ export default function Navbar() {
               {/* 3. Services */}
               <Link
                 href="/services"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] group ${
+                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/services')
-                    ? 'text-[#0E9E83] font-bold bg-teal-50/80 shadow-2xs'
-                    : 'text-slate-700 hover:bg-emerald-50/70'
+                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
                 <span>{t('nav.services', 'Services')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/services') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -367,24 +367,24 @@ export default function Navbar() {
               {/* 4. How It Works */}
               <Link
                 href="/#workflow"
-                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 hover:text-[#10b981] hover:bg-emerald-50/70 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
+                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
               >
                 <span>{t('nav.howItWorks', 'How It Works')}</span>
-                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
+                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
               </Link>
 
               {/* 5. Portfolio */}
               <Link
                 href="/portfolio"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] group ${
+                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/portfolio')
-                    ? 'text-[#0E9E83] font-bold bg-teal-50/80 shadow-2xs'
-                    : 'text-slate-700 hover:bg-emerald-50/70'
+                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
                 <span>{t('nav.portfolio', 'Portfolio')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/portfolio') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -393,10 +393,10 @@ export default function Navbar() {
               {/* 6. Enterprise */}
               <Link
                 href="/saarthi-2"
-                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 hover:text-[#10b981] hover:bg-emerald-50/70 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
+                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
               >
                 <span>{t('nav.enterprise', 'Enterprise')}</span>
-                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
+                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
               </Link>
 
               {/* 7. Resources Dropdown */}
@@ -409,16 +409,16 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setResourcesOpen(!resourcesOpen)}
-                  className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 hover:text-[#10b981] hover:bg-emerald-50/70 transition-all duration-300 ease-out hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer group ${
-                    resourcesOpen ? 'text-[#10b981] bg-emerald-50/80' : ''
+                  className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer group ${
+                    resourcesOpen ? 'text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800' : ''
                   }`}
                   aria-expanded={resourcesOpen}
                   aria-haspopup="true"
                 >
                   <span>{t('nav.resources', 'Resources')}</span>
                   <svg
-                    className={`w-3.5 h-3.5 transition-transform duration-300 text-slate-500 group-hover:text-[#10b981] ${
-                      resourcesOpen ? 'rotate-180 text-[#10b981]' : ''
+                    className={`w-3.5 h-3.5 transition-transform duration-300 text-slate-500 dark:text-slate-400 group-hover:text-[#10b981] dark:group-hover:text-teal-300 ${
+                      resourcesOpen ? 'rotate-180 text-[#10b981] dark:text-teal-400' : ''
                     }`}
                     viewBox="0 0 20 20"
                     fill="currentColor"
@@ -426,7 +426,7 @@ export default function Navbar() {
                     <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                   </svg>
                   <span
-                    className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] rounded-full transition-all duration-300 transform origin-left ${
+                    className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                       resourcesOpen ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                     }`}
                   />
@@ -434,7 +434,7 @@ export default function Navbar() {
 
                 {resourcesOpen && (
                   <div
-                    className="absolute top-full left-0 mt-2 w-72 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute top-full left-0 mt-2 w-72 bg-white/98 dark:bg-[#0A1628] backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     style={{
                       boxShadow: '0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
                     }}
@@ -444,17 +444,17 @@ export default function Navbar() {
                         href="/services?tab=solution"
                         prefetch={false}
                         onClick={handleDirectNav('/services?tab=solution')}
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-teal-50/60 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-100/80 text-teal-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           ⚡
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
                             <span>Saarthi Solution Services</span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">1,210+</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 font-bold">1,210+</span>
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             AI, software, thesis &amp; engineering solutions
                           </span>
                         </div>
@@ -464,17 +464,17 @@ export default function Navbar() {
                         href="/services?tab=craft"
                         prefetch={false}
                         onClick={handleDirectNav('/services?tab=craft')}
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-teal-50/60 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-100/80 text-teal-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           🎨
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
                             <span>Saarthi Craft (Models &amp; Files)</span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">500+</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 font-bold">500+</span>
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             B.Ed TLM aids, medical models &amp; robotics
                           </span>
                         </div>
@@ -482,18 +482,18 @@ export default function Navbar() {
 
                       <Link
                         href="/saarthi-2"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-teal-50/60 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
                         <span className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0 ring-1 ring-teal-500/40 group-hover:scale-105 transition-transform bg-[#090D16]">
                           <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
                             <span>Saarthi 2.0 Enterprise</span>
-                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300">AI Hub</span>
+                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700">AI Hub</span>
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             Conversational AI &amp; workflow engine
                           </span>
                         </div>
@@ -501,17 +501,17 @@ export default function Navbar() {
 
                       <Link
                         href="/blogs"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-100/80 text-teal-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           📝
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
                             Engineering &amp; Research Blog
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             Technical articles &amp; deep-dives
                           </span>
                         </div>
@@ -519,17 +519,17 @@ export default function Navbar() {
 
                       <Link
                         href="/podcasts"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-amber-50 border border-amber-100/80 text-amber-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-100/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           🎙️
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
                             Tech &amp; Career Podcasts
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             Audio discussions &amp; expert advice
                           </span>
                         </div>
@@ -537,17 +537,17 @@ export default function Navbar() {
 
                       <Link
                         href="/referral"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100/80 text-emerald-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-100/80 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           🎁
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
                             Refer &amp; Earn Rewards
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             Cash bonuses &amp; project credits
                           </span>
                         </div>
@@ -555,32 +555,32 @@ export default function Navbar() {
 
                       <Link
                         href="/influencer"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-100/80 text-indigo-600 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <span className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-100/80 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
                           🌟
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
                             Influencer Partner Program
                           </span>
-                          <span className="text-[10.5px] text-slate-500 font-normal">
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             Creator commissions &amp; perks
                           </span>
                         </div>
                       </Link>
 
-                      <div className="pt-1.5 mt-1 border-t border-slate-100">
+                      <div className="pt-1.5 mt-1 border-t border-slate-100 dark:border-slate-800">
                         <Link
                           href="/#faqs"
-                          className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-[#0E9E83] hover:bg-slate-50 transition-colors group"
+                          className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                           onClick={() => setResourcesOpen(false)}
                         >
-                          <span className="w-6 h-6 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-xs shrink-0">
+                          <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center text-xs shrink-0">
                             ❓
                           </span>
-                          <span className="font-semibold text-slate-800 group-hover:text-[#0E9E83]">
+                          <span className="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#0E9E83] dark:group-hover:text-teal-300">
                             Frequently Asked Questions
                           </span>
                         </Link>
@@ -783,7 +783,7 @@ export default function Navbar() {
               {/* Mobile Hamburger Toggle Button */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
+                className="p-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0E9E83]"
                 aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileOpen}
               >
@@ -807,15 +807,15 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] bg-white p-5 sm:p-6 shadow-2xl flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] bg-white dark:bg-[#071324] text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl flex flex-col overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
             {/* Drawer Header with Logo and Close Button */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <FestiveLogo size={32} showBadge={true} />
               <button
                 onClick={() => setMobileOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 aria-label="Close menu"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -857,9 +857,9 @@ export default function Navbar() {
             </div>
 
             {/* Quick Contact & WhatsApp Card in Drawer */}
-            <div className="my-2 p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium">
-                <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
+            <div className="my-2 p-3 bg-slate-50 dark:bg-slate-900/80 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-2">
+              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   Available 24/7 Support
                 </span>
@@ -869,9 +869,9 @@ export default function Navbar() {
               <div className="grid grid-cols-1 gap-1.5 pt-1">
                 <a
                   href="tel:+918595025753"
-                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white text-slate-700 hover:text-slate-900 transition-colors text-xs font-semibold"
+                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors text-xs font-semibold"
                 >
-                  <span className="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                     <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
@@ -881,9 +881,9 @@ export default function Navbar() {
 
                 <a
                   href="mailto:support@karyasaarthi.com"
-                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white text-slate-700 hover:text-slate-900 transition-colors text-xs font-medium"
+                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors text-xs font-medium"
                 >
-                  <span className="w-5 h-5 rounded-md bg-[#0B2545] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <span className="w-5 h-5 rounded-md bg-[#0B2545] dark:bg-teal-900/60 text-white flex items-center justify-center shrink-0 shadow-2xs">
                     <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                     </svg>
@@ -930,8 +930,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
                   pathname === '/'
-                    ? 'text-[#0E9E83] bg-teal-50 font-bold'
-                    : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
+                    ? 'text-[#0E9E83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300'
                 }`}
               >
                 {t('nav.home', 'Home')}
@@ -942,8 +942,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
                   pathname === '/about'
-                    ? 'text-[#0E9E83] bg-teal-50 font-bold'
-                    : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
+                    ? 'text-[#0E9E83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300'
                 }`}
               >
                 {t('nav.about', 'About Us')}
@@ -954,8 +954,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
                   pathname === '/services'
-                    ? 'text-[#0E9E83] bg-teal-50 font-bold'
-                    : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
+                    ? 'text-[#0E9E83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300'
                 }`}
               >
                 {t('nav.services', 'Services')}
@@ -964,7 +964,7 @@ export default function Navbar() {
               <Link
                 href="/#workflow"
                 onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg transition-colors"
+                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300 rounded-lg transition-colors"
               >
                 {t('nav.howItWorks', 'How It Works')}
               </Link>
@@ -974,8 +974,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
                   pathname === '/portfolio'
-                    ? 'text-[#0E9E83] bg-teal-50 font-bold'
-                    : 'text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83]'
+                    ? 'text-[#0E9E83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300'
                 }`}
               >
                 {t('nav.portfolio', 'Portfolio')}
@@ -984,14 +984,14 @@ export default function Navbar() {
               <Link
                 href="/saarthi-2"
                 onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#0E9E83] rounded-lg transition-colors"
+                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300 rounded-lg transition-colors"
               >
                 {t('nav.enterprise', 'Enterprise')}
               </Link>
 
               {/* Resources Accordion Group */}
-              <div className="pt-2.5 mt-2 border-t border-slate-100">
-                <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800">
+                <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                   {t('nav.resources', 'Resources')}
                 </span>
                 <Link
@@ -1001,13 +1001,13 @@ export default function Navbar() {
                     setMobileOpen(false)
                     window.location.href = '/services?tab=solution'
                   }}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 bg-teal-50/70 hover:bg-teal-100/70 rounded-lg transition-colors mb-1"
+                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
                 >
                   <span className="flex items-center gap-2">
                     <span>⚡</span>
                     <span>Saarthi Solution Services</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">1,210+</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">1,210+</span>
                 </Link>
                 <Link
                   href="/services?tab=craft"
@@ -1016,18 +1016,18 @@ export default function Navbar() {
                     setMobileOpen(false)
                     window.location.href = '/services?tab=craft'
                   }}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 bg-teal-50/70 hover:bg-teal-100/70 rounded-lg transition-colors mb-1"
+                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
                 >
                   <span className="flex items-center gap-2">
                     <span>🎨</span>
                     <span>Saarthi Craft (Models &amp; Files)</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">500+ Items</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">500+ Items</span>
                 </Link>
                 <Link
                   href="/saarthi-2"
                   onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 bg-teal-50/70 hover:bg-teal-100/70 rounded-lg transition-colors mb-1"
+                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
                 >
                   <span className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-[#090D16]">
@@ -1035,12 +1035,12 @@ export default function Navbar() {
                     </span>
                     <span>Saarthi 2.0 Enterprise</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300">AI Hub</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700">AI Hub</span>
                 </Link>
                 <Link
                   href="/blogs"
                   onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
+                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                 >
                   📝 Engineering &amp; Research Blog
                 </Link>

@@ -113,20 +113,20 @@ export default function CTABanner() {
               {/* Secondary CTA: Crisp White + Thin Deep Navy Border + Subtle Light Blue Hover */}
               <Link
                 href="/contact"
-                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-white hover:bg-[#286A9B]/[0.06] text-[#172B45] font-bold text-sm border border-[#172B45]/35 hover:border-[#286A9B] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] hover:bg-[#286A9B]/[0.06] dark:hover:bg-[#0E1E38] text-[#172B45] dark:text-slate-100 font-bold text-sm border border-[#172B45]/35 dark:border-slate-700 hover:border-[#286A9B] dark:hover:border-teal-400 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Contact Our Team</span>
               </Link>
             </div>
 
             {/* Trust Indicators - Clean Teal Icons, Subtle Gold Accent Divider & Crisp Slate Text */}
-            <div className="mt-11 pt-6 border-t border-[#286A9B]/15 flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-3 text-xs sm:text-[13px] font-medium text-[#64748B]">
+            <div className="mt-11 pt-6 border-t border-[#286A9B]/15 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-3 text-xs sm:text-[13px] font-medium text-[#64748B] dark:text-slate-400">
               {TRUST_ITEMS.map((item, idx) => (
                 <span key={item} className="inline-flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full bg-[#159B83]/12 border border-[#159B83]/25 text-[#159B83] flex items-center justify-center shrink-0">
+                  <span className="w-4 h-4 rounded-full bg-[#159B83]/12 dark:bg-teal-950/70 border border-[#159B83]/25 dark:border-teal-800 text-[#159B83] dark:text-teal-400 flex items-center justify-center shrink-0">
                     <CheckDotIcon className="w-2.5 h-2.5" />
                   </span>
-                  <span className="text-[#475569]">{item}</span>
+                  <span className="text-[#475569] dark:text-slate-300">{item}</span>
                   {idx < TRUST_ITEMS.length - 1 && (
                     <span
                       aria-hidden="true"
