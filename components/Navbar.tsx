@@ -16,6 +16,7 @@ import CountrySelectorModal from './CountrySelectorModal'
 import CountryDropdownMenu from './CountryDropdownMenu'
 import FestiveLogo from './FestiveLogo'
 import { useTheme } from '@/context/ThemeContext'
+import { Sun, Moon } from 'lucide-react'
 
 interface AuthUser {
   id: number
@@ -720,22 +721,18 @@ export default function Navbar() {
                   </>
                 )}
 
-                {/* Sun/Moon Dark Mode Toggle Switch */}
+                {/* Sun/Moon Dark Mode Toggle Button */}
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-amber-400 hover:text-amber-500 hover:border-amber-300 dark:hover:border-amber-500/50 transition-all duration-300 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ml-1"
+                  className="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-400 hover:text-[#0E9E83] dark:hover:text-amber-300 hover:border-teal-300 dark:hover:border-amber-500/50 transition-all duration-300 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ml-1.5 group relative"
                   title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                  aria-label="Toggle Theme"
+                  aria-label="Toggle theme"
                 >
                   {theme === 'dark' ? (
-                    <svg className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 24 24">
-                      <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0z" />
-                    </svg>
+                    <Sun className="w-4 h-4 text-amber-400 group-hover:rotate-45 transition-transform duration-300 fill-amber-400/20" />
                   ) : (
-                    <svg className="w-4 h-4 text-slate-700 fill-current" viewBox="0 0 24 24">
-                      <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.4-11.4A10 10 0 0 0 12.3 2zm-1.8 17.8a8 8 0 1 1 7.3-11.3 8.2 8.2 0 0 1-7.3 11.3z" />
-                    </svg>
+                    <Moon className="w-4 h-4 text-slate-700 group-hover:-rotate-12 transition-transform duration-300 fill-slate-700/10" />
                   )}
                 </button>
               </div>
@@ -1164,20 +1161,18 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-amber-400 font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-amber-400 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  aria-label="Toggle theme"
                 >
                   {theme === 'dark' ? (
                     <>
-                      <svg className="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z" />
-                      </svg>
+                      <Sun className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
                       <span>Dark</span>
                     </>
                   ) : (
                     <>
-                      <svg className="w-3.5 h-3.5 text-slate-700 fill-current" viewBox="0 0 24 24">
-                        <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.4-11.4A10 10 0 0 0 12.3 2zm-1.8 17.8a8 8 0 1 1 7.3-11.3 8.2 8.2 0 0 1-7.3 11.3z" />
-                      </svg>
+                      <Moon className="w-3.5 h-3.5 text-slate-700 fill-slate-700/10" />
                       <span>Light</span>
                     </>
                   )}
