@@ -1,12 +1,24 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, type FormEvent } from 'react'
 
 interface Message {
   role: 'bot' | 'user'
   text: string
   suggestions?: string[]
+}
+
+// Minimal Web Speech API surface we use (not in older TS DOM libs)
+interface SpeechRecognitionLike {
+  lang: string
+  interimResults: boolean
+  continuous: boolean
+  start: () => void
+  stop: () => void
+  onresult: ((event: { results: { [i: number]: { [j: number]: { transcript: string } } } }) => void) | null
+  onend: (() => void) | null
+  onerror: (() => void) | null
 }
 
 /* ────────────────────────────────────────────────────────
@@ -135,7 +147,7 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['contact', 'support', 'talk', 'human', 'agent', 'call', 'whatsapp', 'phone', 'email', 'reach'],
     response:
-      '📞 Connect with our team directly!\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n🌐 Website: karyasaarthi.com/contact\n\n⏰ Available Mon-Sat, 9 AM - 9 PM IST\nWe respond within 30 minutes! 💬',
+      '📞 Connect with our team directly!\n\n📱 WhatsApp / Phone: +91-8595025753\n📧 Email: support@karyasaarthi.com\n🌐 Website: karyasaarthi.com/contact\n\n⏰ Available Mon-Sat, 9 AM - 9 PM IST\nWe respond within 30 minutes! 💬',
     suggestions: ['How to start?', 'Services we offer', 'How much does it cost?'],
   },
 ]
@@ -169,7 +181,7 @@ function findFaqResponse(input: string): FaqEntry | null {
 
 const FALLBACK_RESPONSE: Message = {
   role: 'bot',
-  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 7991124091\n📧 Email: info@karyasaarthi.com\n\nOr tell me more about what you need - I might be able to help differently!',
+  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp / Phone: +91-8595025753\n📧 Email: support@karyasaarthi.com\n\nOr tell me more about what you need - I might be able to help differently!',
   suggestions: ['Services we offer', 'How much does it cost?', 'How to start?', 'Talk to support'],
 }
 
@@ -185,12 +197,18 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'bot',
-      text: 'Hey! 👋 I\'m Saarthi, your assistant.\n\nI can help you with services, pricing, timelines, and more. What can I help you with today?',
+      text: 'Hey! 👋 I\'m Saarthi 2.0, your AI assistant.\n\nI can help you with services, pricing, timelines, and more. Type or tap the mic to speak. What can I help you with today?',
       suggestions: ['What is Karya Saarthi?', 'Services we offer', 'How much does it cost?', 'How to start?'],
     },
   ])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [voiceError, setVoiceError] = useState('')
+  const [showLeadForm, setShowLeadForm] = useState(false)
+  const [lead, setLead] = useState({ name: '', phone: '', email: '', service: '' })
+  const [leadStatus, setLeadStatus] = useState<'idle' | 'sending' | 'error'>('idle')
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
   const msgEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -201,6 +219,10 @@ export default function Chatbot() {
   // Focus input when chat opens & notify global UI
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 300)
+    else {
+      recognitionRef.current?.stop()
+      setListening(false)
+    }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('ks-chatbot-toggle', { detail: { open } }))
     }
@@ -279,6 +301,90 @@ export default function Chatbot() {
   const lastBotMsg = [...messages].reverse().find(m => m.role === 'bot')
   const currentSuggestions = lastBotMsg?.suggestions ?? []
 
+  const toggleMic = () => {
+    if (listening) {
+      recognitionRef.current?.stop()
+      setListening(false)
+      return
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => SpeechRecognitionLike
+      webkitSpeechRecognition?: new () => SpeechRecognitionLike
+    }
+    const Ctor = win.SpeechRecognition || win.webkitSpeechRecognition
+    if (!Ctor) {
+      setVoiceError('Voice input is not supported in this browser.')
+      return
+    }
+
+    const recognition = new Ctor()
+    recognition.lang = 'en-IN'
+    recognition.interimResults = false
+    recognition.continuous = false
+    recognition.onresult = event => {
+      const transcript = event.results[0][0].transcript
+      setInput(prev => (prev ? `${prev} ` : '') + transcript)
+    }
+    recognition.onend = () => setListening(false)
+    recognition.onerror = () => {
+      setListening(false)
+      setVoiceError('Could not hear you. Please try again.')
+    }
+
+    recognitionRef.current = recognition
+    setVoiceError('')
+    setListening(true)
+    recognition.start()
+  }
+
+  const submitLead = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!lead.name.trim() || !lead.phone.trim() || !lead.email.trim() || !lead.service) {
+      setLeadStatus('error')
+      return
+    }
+
+    setLeadStatus('sending')
+    try {
+      const res = await fetch('/api/services/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: lead.name.trim(),
+          phone: lead.phone.trim(),
+          email: lead.email.trim(),
+          service_title: lead.service,
+          message: `Lead captured via Saarthi 2.0 chat widget. Service: ${lead.service}`,
+          source: 'saarthi_chat',
+        }),
+      })
+      if (!res.ok) throw new Error('Lead submission failed')
+
+      setMessages(prev => [...prev, {
+        role: 'bot',
+        text: `Thank you, ${lead.name.trim()}! ✅ Your details are with our team.\n\nWe'll reach out on ${lead.phone.trim()} within 30 minutes about **${lead.service}**.\n\nFor anything urgent, WhatsApp us at +91-8595025753.`,
+        suggestions: ['How much does it cost?', 'How fast can you deliver?', 'Talk to support'],
+      }])
+      setLead({ name: '', phone: '', email: '', service: '' })
+      setLeadStatus('idle')
+      setShowLeadForm(false)
+    } catch {
+      setLeadStatus('error')
+    }
+  }
+
+  const fieldStyle = {
+    width: '100%',
+    padding: '10px 12px',
+    borderRadius: 10,
+    border: '1px solid var(--color-hairline, rgba(255,255,255,0.1))',
+    backgroundColor: 'var(--color-surface-2, #161b22)',
+    color: 'var(--color-ink, #e6edf3)',
+    fontSize: 13,
+    outline: 'none',
+  } as const
+
   return (
     <>
       {/* Floating Button */}
@@ -333,13 +439,36 @@ export default function Chatbot() {
                 border: '1px solid rgba(255, 184, 40, 0.4)',
               }}>🤝</div>
               <div style={{ flex: 1 }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi AI</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>Saarthi 2.0</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
-                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)' }}>Online · AI Solutions Advisor</span>
+                  <span style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)' }}>Online · Voice + AI Advisor</span>
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <button
+                  onClick={() => {
+                    setShowLeadForm(v => !v)
+                    setLeadStatus('idle')
+                  }}
+                  style={{
+                    backgroundColor: 'rgba(255, 184, 40, 0.12)',
+                    color: '#FFB828',
+                    border: '1px solid rgba(255, 184, 40, 0.35)',
+                    padding: '4px 8px',
+                    borderRadius: 99,
+                    fontSize: 10,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                  title="Request a callback"
+                  aria-label="Request a callback"
+                >
+                  📋 Callback
+                </button>
                 <a
                   href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20am%20chatting%20with%20Saarthi%20bot%20and%20would%20like%20live%20WhatsApp%20support."
                   target="_blank"
@@ -374,6 +503,80 @@ export default function Chatbot() {
               </div>
             </div>
 
+            {showLeadForm ? (
+              <form onSubmit={submitLead} style={{
+                padding: 16, display: 'flex', flexDirection: 'column', gap: 10,
+                background: 'var(--color-canvas, #0d1117)', flex: 1, overflowY: 'auto',
+              }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink, #fff)' }}>📋 Request a callback</p>
+                <p style={{ fontSize: 11, color: 'var(--color-ink-muted, #8b949e)', lineHeight: 1.5 }}>
+                  Share your details and our team will call you back within 30 minutes.
+                </p>
+                <input
+                  required
+                  placeholder="Your name"
+                  value={lead.name}
+                  onChange={e => setLead({ ...lead, name: e.target.value })}
+                  style={fieldStyle}
+                />
+                <input
+                  required
+                  type="tel"
+                  placeholder="Phone number"
+                  value={lead.phone}
+                  onChange={e => setLead({ ...lead, phone: e.target.value })}
+                  style={fieldStyle}
+                />
+                <input
+                  required
+                  type="email"
+                  placeholder="Email address"
+                  value={lead.email}
+                  onChange={e => setLead({ ...lead, email: e.target.value })}
+                  style={fieldStyle}
+                />
+                <select
+                  required
+                  value={lead.service}
+                  onChange={e => setLead({ ...lead, service: e.target.value })}
+                  style={fieldStyle}
+                >
+                  <option value="">Select a service</option>
+                  <option>Academic (Thesis / Research Paper)</option>
+                  <option>Software &amp; Web Development</option>
+                  <option>Digital Marketing</option>
+                  <option>Business Consulting</option>
+                  <option>Express Service (1–24 hrs)</option>
+                  <option>Other</option>
+                </select>
+                {leadStatus === 'error' && (
+                  <p style={{ fontSize: 11, color: '#f87171' }}>Please fill all fields and try again.</p>
+                )}
+                <div style={{ display: 'flex', gap: 8, marginTop: 2 }}>
+                  <button
+                    type="button"
+                    onClick={() => { setShowLeadForm(false); setLeadStatus('idle') }}
+                    style={{
+                      flex: 1, padding: '10px 0', borderRadius: 10,
+                      border: '1px solid var(--color-hairline, rgba(255,255,255,0.12))',
+                      background: 'transparent', color: 'var(--color-ink-muted, #8b949e)',
+                      fontSize: 12, cursor: 'pointer',
+                    }}
+                  >Cancel</button>
+                  <button
+                    type="submit"
+                    disabled={leadStatus === 'sending'}
+                    style={{
+                      flex: 1, padding: '10px 0', borderRadius: 10, border: 'none',
+                      background: 'linear-gradient(135deg, #FF6B35, #e85d2a)', color: '#fff',
+                      fontSize: 12, fontWeight: 700, cursor: 'pointer',
+                      opacity: leadStatus === 'sending' ? 0.6 : 1,
+                    }}
+                  >{leadStatus === 'sending' ? 'Sending…' : 'Submit'}</button>
+                </div>
+              </form>
+            ) : (
+              <>
             {/* Messages */}
             <div style={{
               flex: 1, overflowY: 'auto', padding: 16,
@@ -472,6 +675,13 @@ export default function Chatbot() {
               </div>
             )}
 
+            {voiceError && (
+              <p style={{
+                padding: '6px 16px', fontSize: 11, color: '#f87171',
+                background: 'var(--color-surface-2, #161b22)',
+              }}>{voiceError}</p>
+            )}
+
             {/* Input */}
             <div style={{
               padding: '12px 16px',
@@ -485,7 +695,7 @@ export default function Chatbot() {
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && send(input)}
-                placeholder="Type a message..."
+                placeholder={listening ? 'Listening…' : 'Type a message...'}
                 style={{
                   flex: 1,
                   padding: '10px 14px',
@@ -497,6 +707,27 @@ export default function Chatbot() {
                   outline: 'none',
                 }}
               />
+              <button
+                type="button"
+                onClick={toggleMic}
+                title={listening ? 'Stop listening' : 'Speak your message'}
+                aria-label={listening ? 'Stop voice input' : 'Start voice input'}
+                style={{
+                  width: 40, height: 40, borderRadius: 12, flexShrink: 0, cursor: 'pointer',
+                  border: '1px solid var(--color-hairline, rgba(255,255,255,0.1))',
+                  background: listening ? 'linear-gradient(135deg, #ef4444, #dc2626)' : 'var(--color-canvas, #0d1117)',
+                  color: listening ? '#fff' : 'var(--color-ink-muted, #8b949e)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  transition: 'all 0.15s',
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
               <button
                 onClick={() => send(input)}
                 disabled={!input.trim()}
@@ -515,6 +746,8 @@ export default function Chatbot() {
                 </svg>
               </button>
             </div>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
