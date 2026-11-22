@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ReferralWalletSection from '@/components/ReferralWalletSection'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ArrowLeft, CheckCircle } from 'lucide-react'
 import { generateStudentCode } from '@/lib/referralCodeGenerator'
@@ -492,10 +493,17 @@ export default function ReferralPage() {
           </div>
         </section>
 
+        {/* ── 1-Year Validity Refer & Earn Wallet Breakdown (FIFO) ── */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
+          <ReferralWalletSection userId="1" />
+        </section>
+
         {/* ── Terms & Program Info (Clean Light Box) ───────────── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-14">
-          <div className="p-6 sm:p-8 bg-white rounded-3xl border border-slate-200/90 text-xs text-slate-600 space-y-2.5 shadow-xs">
-            <h4 className="font-bold text-slate-900 text-sm mb-2">Program Terms &amp; Transparency</h4>
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="p-6 sm:p-8 bg-white dark:bg-[#0A1628] rounded-3xl border border-slate-200/90 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-2.5 shadow-xs">
+            <h4 className="font-bold text-slate-900 dark:text-white text-sm mb-2">Program Terms &amp; Transparency</h4>
+            <p>• <strong>1-Year Reward Validity:</strong> Each ₹500 referral reward is valid for 1 year from the date of credit and can be redeemed on any Karya Saarthi service or course.</p>
+            <p>• <strong>FIFO Redemption:</strong> When you redeem your wallet credits at checkout, deductions are processed on a First-In, First-Out (FIFO) basis, automatically applying your earliest expiring credits first.</p>
             <p>• The {rewardAmount} cash reward is released once your referred friend successfully places an order and reaches the initial milestone.</p>
             <p>• There is no limit to the number of friends you can refer. If you refer 10 friends, you earn 10x rewards!</p>
             <p>• All payouts are processed directly into your registered UPI ID or Bank account with complete transaction receipts.</p>
@@ -546,22 +554,27 @@ export default function ReferralPage() {
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">2. Reward Milestone Disbursement</strong>
-                The {rewardAmount} cash reward is unlocked and disbursed once your referred contact successfully submits their project requirements and fulfills the first project milestone.
+                <strong className="block text-slate-900 font-bold mb-1">2. Reward Milestone Disbursement &amp; 1-Year Expiry</strong>
+                The {rewardAmount} cash reward is unlocked and disbursed once your referred contact successfully submits their project requirements and fulfills the first project milestone. <strong>Each ₹500 referral reward is valid for 1 year from the date of credit and can be redeemed on any Karya Saarthi service or course.</strong>
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">3. Friend Benefit ({friendDiscount} Discount)</strong>
+                <strong className="block text-slate-900 font-bold mb-1">3. FIFO Wallet Redemption</strong>
+                When applying wallet credits at checkout, deductions are processed on a First-In, First-Out (FIFO) basis—using your oldest active credits first so rewards nearing expiration never go unused.
+              </div>
+
+              <div>
+                <strong className="block text-slate-900 font-bold mb-1">4. Friend Benefit ({friendDiscount} Discount)</strong>
                 Your friend gets an instant {friendDiscount} discount on their final quotation when they quote your referral code during inquiry or checkout.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">4. Payout Collection &amp; Method</strong>
+                <strong className="block text-slate-900 font-bold mb-1">5. Payout Collection &amp; Method</strong>
                 You do not need to provide bank details upfront. Before releasing your reward, our support team will contact you on your registered WhatsApp number to securely confirm your UPI ID or Bank details.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">5. Fair Usage &amp; Anti-Fraud Policy</strong>
+                <strong className="block text-slate-900 font-bold mb-1">6. Fair Usage &amp; Anti-Fraud Policy</strong>
                 Self-referrals, duplicate inquiries, bot submissions, and fictitious contact information are strictly forbidden. Karya Saarthi reserves the right to withhold rewards in case of policy infringement.
               </div>
             </div>
