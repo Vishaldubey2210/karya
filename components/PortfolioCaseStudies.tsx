@@ -267,7 +267,7 @@ export default function PortfolioCaseStudies() {
                         <span className="font-bold text-slate-900 dark:text-white block mb-1.5 text-xs sm:text-sm">
                           Objective:
                         </span>
-                        <p className="text-gray-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
+                        <p className="text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.objective}
                         </p>
                       </div>
@@ -275,7 +275,7 @@ export default function PortfolioCaseStudies() {
                         <span className="font-bold text-slate-900 dark:text-white block mb-1.5 text-xs sm:text-sm">
                           Solution:
                         </span>
-                        <p className="text-gray-800 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
+                        <p className="text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm leading-relaxed">
                           {study.solution}
                         </p>
                       </div>
@@ -298,7 +298,7 @@ export default function PortfolioCaseStudies() {
                           {study.technologies.map((t, idx) => (
                             <span
                               key={idx}
-                              className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-2xs hover:border-slate-400 dark:hover:border-teal-400 hover:bg-slate-200/80 dark:hover:bg-slate-700 transition-colors"
+                              className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#132238] text-slate-800 dark:text-teal-300 border border-slate-300/80 dark:border-slate-700/80 shadow-2xs hover:border-slate-400 dark:hover:border-teal-400 hover:bg-slate-200/80 dark:hover:bg-[#1a2e4c] transition-colors"
                             >
                               {t}
                             </span>
@@ -330,7 +330,7 @@ export default function PortfolioCaseStudies() {
                     <button
                       type="button"
                       onClick={() => setActiveModal({ study, initialTab: 'case-study' })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white dark:bg-teal-600 dark:hover:bg-teal-500 font-bold text-xs sm:text-sm border border-[#172B45] dark:border-teal-600 hover:border-[#159B83] dark:hover:border-teal-500 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 dark:border-slate-700 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer border border-[#172B45] dark:border-slate-700"
                     >
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>

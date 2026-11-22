@@ -169,7 +169,7 @@ export default function Footer() {
   return (
     <footer
       aria-label="Site footer"
-      className="bg-[#F8FAFC] dark:bg-[#060F1E] text-[#64748B] dark:text-slate-400 border-t border-slate-200/90 dark:border-slate-800 text-xs leading-relaxed transition-colors duration-200"
+      className="bg-slate-50 dark:bg-[#060F1E] text-[#64748B] dark:text-slate-400 border-t border-slate-200/90 dark:border-slate-800 text-xs leading-relaxed transition-colors duration-200"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-14 relative z-10">

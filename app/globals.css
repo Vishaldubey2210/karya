@@ -12,6 +12,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* ── Modern Tailwind CSS v4 Class & Data-Attribute Dark Mode Strategy ── */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 /* â”€â”€ Critical: prevent white flash before CSS vars load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 /* These use hardcoded hex so they fire BEFORE @custom-variant  */
 /* and CSS variable resolution â€” this kills FOUC permanently.   */
@@ -36,12 +39,35 @@ html.dark body, [data-theme="dark"] body {
 }
 
 /* Global Dark Mode Palette Mappings for High-Contrast SaaS Readability */
+html.dark nav[aria-label="Main navigation"],
+[data-theme="dark"] nav[aria-label="Main navigation"],
+html.dark .bg-white\/95,
+[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(7, 19, 36, 0.95) !important;
+  border-color: #1e293b !important;
+}
+
+html.dark footer,
+[data-theme="dark"] footer,
+html.dark .bg-\[\#F8FAFC\],
+[data-theme="dark"] .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#f8fafc\],
+[data-theme="dark"] .bg-\[\#f8fafc\] {
+  background-color: #060F1E !important;
+  border-color: #1e293b !important;
+}
+
 html.dark .bg-white, [data-theme="dark"] .bg-white {
   background-color: #0A1120 !important;
   color: #f8fafc;
 }
 html.dark .bg-slate-50, [data-theme="dark"] .bg-slate-50 {
   background-color: #0E1626 !important;
+}
+html.dark .bg-slate-100, [data-theme="dark"] .bg-slate-100 {
+  background-color: #132238 !important;
+  border-color: #1e293b !important;
+  color: #e2e8f0 !important;
 }
 html.dark .bg-\[\#F8FAFC\], [data-theme="dark"] .bg-\[\#F8FAFC\] {
   background-color: #07101E !important;
@@ -88,10 +114,6 @@ html.dark .border-slate-200, [data-theme="dark"] .border-slate-200 {
 html.dark .border-slate-100, [data-theme="dark"] .border-slate-100 {
   border-color: #162032 !important;
 }
-
-
-
-@custom-variant dark (&:is(.dark *));
 
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {

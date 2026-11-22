@@ -41,7 +41,7 @@ export default function FestiveLogo({
       <div className="relative inline-flex items-center justify-center shrink-0">
         {/* Core Karya Saarthi Logo Box */}
         <div
-          className={`relative rounded-lg overflow-hidden border border-teal-500/30 ring-1 ring-amber-400/30 bg-white flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform ${
+          className={`relative rounded-lg overflow-hidden border border-teal-500/30 ring-1 ring-amber-400/30 bg-white dark:bg-slate-900 flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform ${
             activeFestival ? 'ring-2 ring-amber-400/60' : ''
           }`}
           style={{ width: size, height: size }}
@@ -153,8 +153,7 @@ export default function FestiveLogo({
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5">
           <span
-            className="font-bold text-sm sm:text-base tracking-tight text-slate-900 leading-tight"
-            style={{ color: '#0f172a' }}
+            className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-tight"
           >
             Karya Saarthi
           </span>
@@ -176,8 +175,7 @@ export default function FestiveLogo({
         </div>
 
         <span
-          className="text-[9px] sm:text-[10px] text-slate-500 font-medium tracking-wide hidden sm:inline-block leading-none"
-          style={{ color: '#64748b' }}
+          className="text-[9px] sm:text-[10px] text-slate-500 dark:text-teal-400 font-medium tracking-wide hidden sm:inline-block leading-none"
         >
           Global Project Solutions
         </span>
