@@ -121,13 +121,13 @@ export default function ServicesBentoGrid() {
         'Transparent milestone escrow & strict NDA',
       ],
       href: '/services?tab=solution',
-      tag: '1,210+ Services',
+      tag: 'Core Solutions',
       icon: '⚡',
       visualMockup: (
         <div className="w-full mb-4 p-3 rounded-xl bg-teal-50/80 dark:bg-teal-950/50 border border-teal-200/70 dark:border-teal-800 text-left">
           <div className="flex items-center justify-between text-[11px] font-bold text-teal-900 dark:text-teal-200 mb-1">
             <span>Enterprise Suite</span>
-            <span className="px-1.5 py-0.5 rounded bg-teal-200/80 dark:bg-teal-900 text-teal-950 dark:text-teal-100 text-[10px]">1,210+ Scopes</span>
+            <span className="px-1.5 py-0.5 rounded bg-teal-200/80 dark:bg-teal-900 text-teal-950 dark:text-teal-100 text-[10px]">Enterprise Scopes</span>
           </div>
           <p className="text-[10.5px] text-teal-700 dark:text-teal-300">
             Escrow-protected delivery from scoping to verified deployment.
@@ -218,7 +218,7 @@ export default function ServicesBentoGrid() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition-colors"
             >
               <span>⚡</span>
-              <span>Saarthi Solution (1,210+ Services) →</span>
+              <span>Saarthi Solution →</span>
             </Link>
             <Link
               href="/services?tab=craft"
