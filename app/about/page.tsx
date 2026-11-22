@@ -63,12 +63,12 @@ const FALLBACK_MEMBERS: Member[] = [
   {
     id: 2,
     name: 'Damini Yadav',
-    role: 'Co-founder & Software Engineer',
+    role: 'Co-Founder & Software Engineer',
     image_url: '/images/team/damini-yadav.jpg',
     vision: 'To engineer resilient, high-performance digital ecosystems and empower users through accessible, cutting-edge software architecture.',
     mission: 'To drive visionary technical innovation, architecting scalable full-stack platforms and high-velocity digital solutions that scale seamlessly.',
-    statement: 'Technology and visionary execution empower real growth. As Co-founder and Software Engineer, I architect scalable full-stack infrastructure, high-velocity digital systems, and intuitive user experiences with precision and purpose.',
-    expertise: ['Co-founder', 'Software Engineering', 'Technical Architecture', 'Next.js & React', 'Full-Stack Solutions'],
+    statement: 'With 2+ years of hands-on software engineering experience, I architect scalable full-stack infrastructure, high-velocity digital systems, and intuitive user experiences with precision, modern React/Next.js frameworks, and purposeful design.',
+    expertise: ['Co-Founder', 'Software Engineering (2+ Yrs)', 'Technical Architecture', 'Next.js & React', 'Full-Stack Solutions'],
   },
   {
     id: 3,
