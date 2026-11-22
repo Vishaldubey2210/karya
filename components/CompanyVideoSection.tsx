@@ -62,29 +62,27 @@ export default function CompanyVideoSection() {
     <section
       ref={sectionRef}
       aria-label="Company Overview Video"
-      className="py-20 md:py-28 bg-slate-50/60 border-y border-slate-200/80 relative overflow-hidden"
+      className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#050D1A] border-y border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-teal-50/40 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-teal-50/40 dark:bg-teal-500/10 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 animate-pulse" />
             Academic • Tech • Digital • Business
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight"
           >
             See the Karya Saarthi Workflow in Action
           </h2>
           <p
-            className="text-base sm:text-lg mt-3 font-normal max-w-xl mx-auto leading-relaxed"
-            style={{ color: '#334155' }}
+            className="text-base sm:text-lg mt-3 font-normal max-w-xl mx-auto leading-relaxed text-slate-600 dark:text-slate-300"
           >
             Discover how we guide your projects from concept to completion while providing structured learning sessions.
           </p>

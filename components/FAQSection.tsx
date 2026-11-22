@@ -11,38 +11,43 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
   {
     category: 'Confidentiality & IP',
-    q: 'Is my project and personal information 100% confidential?',
-    a: 'Yes, every project is protected under a strict Non-Disclosure Agreement (NDA). All intellectual property, source code, research findings, and custom assets are 100% transferred to you upon completion. We never publish, resell, or share your work with third parties.',
+    q: 'How do you guarantee the confidentiality of my project, data, and intellectual property?',
+    a: 'We take privacy extremely seriously. Every client is protected by a strict Non-Disclosure Agreement (NDA). Your files are stored on encrypted, secure servers, and only the assigned domain expert has access to them. Once the project is delivered and paid for, 100% of the Intellectual Property (IP) and copyrights are transferred directly to you.',
   },
   {
     category: 'Originality & Academic Standards',
-    q: 'Do you guarantee plagiarism-free and AI-free academic work?',
-    a: 'Absolutely. All academic submissions, research papers, and dissertations undergo strict verification via Turnitin (guaranteeing under 5% similarity score excluding bibliography). We provide official plagiarism and AI-detection reports with every delivery.',
+    q: 'Is the work 100% original? Do you provide Plagiarism and AI-detection reports?',
+    a: 'Absolutely. We have a strict zero-tolerance policy for plagiarism. Every academic and technical project is written from scratch and passed through Turnitin (with a similarity score of less than 5%). We also humanise content to bypass AI detectors, and we provide the official reports with your final deliverables.',
   },
   {
     category: 'Payments & Global Invoicing',
-    q: 'What payment methods do you accept for international clients?',
-    a: 'We accept payments globally in USD, EUR, GBP, AUD, CAD, and INR. Clients can pay securely via Stripe, Razorpay, credit/debit cards, PayPal, and international bank wire transfers with instant invoices.',
+    q: 'I am located outside India. How do international payments work, and which currencies do you accept?',
+    a: 'We are a global company and accept payments through secure international gateways (Razorpay/Stripe). We support multiple currencies, including USD, EUR, GBP, and INR. Our pricing is transparent with no hidden fees, and you will receive an official invoice for your records. (Note: For international bank transfers, standard gateway conversion rates apply).',
   },
   {
     category: 'Mentorship & Delivery Model',
-    q: 'What is the Learn + Build model and how does it help me?',
-    a: 'Our unique Learn + Build approach means we don\'t just hand over a completed project. We schedule 1-on-1 walkthrough video sessions, provide annotated code documentation, and explain every architectural decision so you can confidently present, defend, or expand your project.',
+    q: 'What is the "Learn + Build" model, and how does it help me?',
+    a: 'We don’t just hand over a finished project; we ensure you understand it. Through 1-on-1 walkthrough sessions, our experts explain the methodology, codebase, or research gaps to you. This ensures you can confidently defend your thesis in a viva, explain your architecture in a job interview, or present to stakeholders.',
   },
   {
     category: 'Fast-Track Delivery',
-    q: 'How fast can Saarthi Express deliver urgent requirements?',
-    a: 'Saarthi Express is our priority emergency sprint service capable of delivering urgent software bug fixes, research critiques, draft proofreading, and presentation decks within 1 to 24 hours without compromising quality.',
+    q: 'How does "Saarthi Express" deliver projects in just 1-24 hours?',
+    a: 'Saarthi Express is our premium fast-track service designed for urgent, selected tasks (like PPTs, resumes, formatting, or minor bug fixes). Once you provide the requirements, our team does a quick feasibility check. If accepted, a dedicated sprint team works exclusively on your project to deliver it within the promised 1-24 hour window.',
   },
   {
     category: 'Revisions & Warranty',
-    q: 'What is your revision and post-delivery support policy?',
-    a: 'We offer unlimited free revisions within 14 days of project milestone delivery. Additionally, all software development and digital products include a 6-month post-delivery warranty covering bug fixes, deployment support, and minor adjustments.',
+    q: 'What if I am not satisfied with the final deliverable? Do you offer revisions?',
+    a: 'Yes. We offer unlimited revisions for academic work and 3-5 rounds of revisions for technical/development projects until it perfectly aligns with the agreed scope. Furthermore, we work on a milestone-based system, so you only pay the final amount once you are satisfied with the work. We also offer 6 months of free post-delivery support for minor bugs.',
+  },
+  {
+    category: 'Global Communication',
+    q: 'How do you handle time zone differences for communication?',
+    a: 'We are a 24/7 global service provider. While our core team operates from India (IST), we schedule meetings, calls, and provide updates based on your local time zone. You will have a dedicated project manager (or CRM dashboard access) to track real-time progress, ensuring seamless communication regardless of where you are.',
   },
   {
     category: 'Shipping & Physical Delivery',
-    q: 'Can physical 3D models and exhibition craft kits be shipped internationally?',
-    a: 'Yes, Saarthi Craft items (including B.Ed TLM, architectural models, robotics exhibition kits, and medical 3D exhibits) are securely packed in shockproof industrial packaging and shipped domestically via BlueDart/DTDC and internationally via DHL/FedEx with live tracking.',
+    q: 'Do you ship physical models (Saarthi Craft) internationally?',
+    a: 'Currently, our handmade models and physical files (Saarthi Craft) are primarily shipped across India. However, for international clients, we can arrange global courier delivery. Please note that international shipping charges and any applicable customs duties will be calculated separately based on the weight and destination.',
   },
 ]
 
@@ -71,7 +76,7 @@ export default function FAQSection() {
     <section
       id="faqs"
       aria-label="Frequently Asked Questions"
-      className="relative overflow-hidden scroll-mt-44 md:scroll-mt-52 py-20 sm:py-24 md:py-28 bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-b border-slate-200/80 dark:border-slate-800"
+      className="relative overflow-hidden scroll-mt-44 md:scroll-mt-52 py-20 sm:py-24 md:py-28 bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div id="faq" className="scroll-mt-44 md:scroll-mt-52" />

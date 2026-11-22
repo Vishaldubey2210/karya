@@ -34,9 +34,8 @@ export default function CTABanner() {
     <>
       <section
         aria-label="Final Call to Action"
-        className="relative py-20 sm:py-24 md:py-28 text-center border-y border-slate-200/80 overflow-hidden"
+        className="relative py-20 sm:py-24 md:py-28 text-center bg-gradient-to-b from-white via-[#F4F9FD] to-[#F8FAFC] dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
         style={{
-          background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F9FD 55%, #F8FAFC 100%)',
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
         }}
       >
@@ -79,19 +78,17 @@ export default function CTABanner() {
 
             {/* Main Heading - Deep Navy (#172B45) with Professional Blue (#286A9B) highlight */}
             <h2
-              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mt-5 mb-4 leading-[1.15] text-[#172B45]"
-              style={{ color: '#172B45' }}
+              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mt-5 mb-4 leading-[1.15] text-[#172B45] dark:text-white"
             >
               Ready to Move Your{' '}
-              <span className="text-[#286A9B]" style={{ color: '#286A9B' }}>
+              <span className="text-[#159B83]">
                 Project Forward?
               </span>
             </h2>
 
-            {/* Description Text - Crisp Secondary Slate (#64748B) */}
+            {/* Description Text */}
             <p
-              className="text-base sm:text-lg leading-relaxed mb-9 sm:mb-10 font-normal max-w-xl mx-auto text-[#64748B]"
-              style={{ color: '#64748B' }}
+              className="text-base sm:text-lg leading-relaxed mb-9 sm:mb-10 font-normal max-w-xl mx-auto text-[#64748B] dark:text-slate-300"
             >
               Share your requirements and let our team help you explore the right next steps with structured execution.
             </p>

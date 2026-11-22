@@ -268,8 +268,25 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Right: 195 Sovereign Countries & Currency Selector */}
-            <div className="flex items-center gap-2 ml-auto shrink-0">
+            {/* Right: 195 Sovereign Countries & Currency Selector + Language Selector */}
+            <div className="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
+              {/* Multi-Language Selector Dropdown */}
+              <div className="hidden xs:flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-0.5 text-[11px] text-slate-300">
+                <span className="text-xs">🌐</span>
+                <select
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value as any)}
+                  className="bg-transparent text-slate-200 border-none outline-none font-semibold cursor-pointer text-[11px] pr-1"
+                  aria-label="Select Website Language"
+                >
+                  {availableLanguages.map((l) => (
+                    <option key={l.code} value={l.code} className="bg-slate-900 text-white">
+                      {l.nativeLabel || l.label} ({l.code.toUpperCase()})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <CountryDropdownMenu onOpenFullModal={() => setIsCountryModalOpen(true)} />
             </div>
           </div>
