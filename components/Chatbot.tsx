@@ -1,5 +1,12 @@
 'use client'
 
+// ============================================================================
+// SAARTHI 2.0 ENTERPRISE FRONTEND - PRODUCTION SYNC & PR VERIFICATION
+// Branch: features-4-updated-website-about-page-damini -> Target: main
+// Features: Official Cosmic Emblem Logo, Voice Dictation, 4 Prompt Cards,
+//           Instant Callback Modal, and Verified Documentation Engine.
+// ============================================================================
+
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
