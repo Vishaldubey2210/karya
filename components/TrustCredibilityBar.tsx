@@ -1,23 +1,24 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { GraduationCap, Building2, Award } from 'lucide-react'
 
 const PARTNER_LOGOS = [
-  { name: 'University of Delhi', type: 'University', badge: 'DU' },
-  { name: 'IIT Delhi Alumni', type: 'Technology Institute', badge: 'IITD' },
-  { name: 'Amity University', type: 'University', badge: 'AMITY' },
-  { name: 'Oxford University Network', type: 'Global Research', badge: 'OXFORD' },
-  { name: 'Stanford University Scholars', type: 'Scholars Network', badge: 'STANFORD' },
-  { name: 'Tata Consultancy Services', type: 'Enterprise Client', badge: 'TCS' },
-  { name: 'Infosys Tech Hub', type: 'Digital Enterprise', badge: 'INFOSYS' },
-  { name: 'Microsoft Student Ambassadors', type: 'Student Community', badge: 'MICROSOFT' },
+  { name: 'University of Delhi', type: 'Central University', icon: GraduationCap },
+  { name: 'IIT Delhi Alumni', type: 'Tech & Research', icon: Award },
+  { name: 'Amity University', type: 'University Network', icon: GraduationCap },
+  { name: 'Oxford University Network', type: 'Global Research', icon: GraduationCap },
+  { name: 'Stanford University Scholars', type: 'Scholars Community', icon: Award },
+  { name: 'Tata Consultancy Services', type: 'Enterprise Client', icon: Building2 },
+  { name: 'Infosys Tech Hub', type: 'Digital Enterprise', icon: Building2 },
+  { name: 'Microsoft Student Ambassadors', type: 'Global Community', icon: Award },
 ]
 
 export default function TrustCredibilityBar() {
   return (
     <section
       aria-label="Trust and Credibility"
-      className="py-16 md:py-20 bg-white dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
+      className="py-10 md:py-14 bg-white dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top 4 Credibility Pillars */}
@@ -79,26 +80,35 @@ export default function TrustCredibilityBar() {
           </div>
         </div>
 
-        {/* Grayscale Logo Strip - Trusted by 2,000+ */}
-        <div className="mt-14 pt-10 border-t border-slate-200/70 dark:border-slate-800 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6">
+        {/* Symmetric 4x2 Institutional Trust Grid */}
+        <div className="mt-10 pt-8 sm:mt-12 sm:pt-9 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
+          <p className="text-xs font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-6">
             Trusted by 2,000+ Students &amp; Professionals from Top Global Institutions &amp; Enterprises
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8 md:gap-12 opacity-75 grayscale hover:grayscale-0 transition-all duration-300">
-            {PARTNER_LOGOS.map((item, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800 transition-colors"
-              >
-                <span className="w-6 h-6 rounded-md bg-[#159B83]/15 text-[#159B83] text-[10px] font-black flex items-center justify-center tracking-tighter">
-                  {item.badge.slice(0, 3)}
-                </span>
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  {item.name}
-                </span>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
+            {PARTNER_LOGOS.map((item, i) => {
+              const IconComponent = item.icon
+              return (
+                <div
+                  key={i}
+                  className="group p-3 sm:px-4 sm:py-3 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-400/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 text-left cursor-default"
+                  title={`${item.name} • ${item.type}`}
+                >
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+                    <IconComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-100 group-hover:text-[#0E9E83] dark:group-hover:text-emerald-300 transition-colors leading-snug truncate">
+                      {item.name}
+                    </p>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-none mt-0.5 truncate font-normal">
+                      {item.type}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
