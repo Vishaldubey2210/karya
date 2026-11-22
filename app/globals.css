@@ -39,22 +39,60 @@ html.dark body, [data-theme="dark"] body {
 }
 
 /* Global Dark Mode Palette Mappings for High-Contrast SaaS Readability */
+html.dark nav,
+[data-theme="dark"] nav,
 html.dark nav[aria-label="Main navigation"],
 [data-theme="dark"] nav[aria-label="Main navigation"],
+html.dark header nav,
+[data-theme="dark"] header nav,
 html.dark .bg-white\/95,
 [data-theme="dark"] .bg-white\/95 {
-  background-color: rgba(7, 19, 36, 0.95) !important;
+  background-color: rgba(7, 19, 36, 0.96) !important;
   border-color: #1e293b !important;
+}
+
+html.dark nav a.desktop-nav-link,
+[data-theme="dark"] nav a.desktop-nav-link {
+  color: #e2e8f0;
+}
+
+html.dark nav a.desktop-nav-link:hover,
+[data-theme="dark"] nav a.desktop-nav-link:hover {
+  color: #5eead4 !important;
 }
 
 html.dark footer,
 [data-theme="dark"] footer,
+html.dark footer[aria-label="Site footer"],
+[data-theme="dark"] footer[aria-label="Site footer"],
 html.dark .bg-\[\#F8FAFC\],
 [data-theme="dark"] .bg-\[\#F8FAFC\],
 html.dark .bg-\[\#f8fafc\],
 [data-theme="dark"] .bg-\[\#f8fafc\] {
-  background-color: #060F1E !important;
+  background-color: #0B1120 !important;
   border-color: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+/* High-Contrast Case Study Cards & Tech Pills */
+html.dark #case-studies .bg-slate-100,
+[data-theme="dark"] #case-studies .bg-slate-100,
+html.dark .font-mono.px-2\.5,
+[data-theme="dark"] .font-mono.px-2\.5 {
+  background-color: #132238 !important;
+  color: #5eead4 !important;
+  border-color: #334155 !important;
+}
+
+html.dark #case-studies .p-4.rounded-2xl,
+[data-theme="dark"] #case-studies .p-4.rounded-2xl {
+  background-color: #0E1E34 !important;
+  border-color: #1e293b !important;
+}
+
+html.dark #case-studies p,
+[data-theme="dark"] #case-studies p {
+  color: #e2e8f0 !important;
 }
 
 html.dark .bg-white, [data-theme="dark"] .bg-white {
