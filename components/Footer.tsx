@@ -5,6 +5,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
+import { ShieldCheck, Scale, Lock } from 'lucide-react'
 
 /* ── Consistent Minimal Outline Icons ─────────────────────────── */
 function LinkedInOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -169,25 +170,10 @@ export default function Footer() {
   return (
     <footer
       aria-label="Site footer"
-      className="bg-slate-50 dark:bg-[#060F1E] text-[#64748B] dark:text-slate-400 border-t border-slate-200/90 dark:border-slate-800 text-xs leading-relaxed transition-colors duration-200"
+      className="bg-slate-50 dark:bg-[#0B1120] text-[#64748B] dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 text-xs leading-relaxed transition-colors duration-200"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-14 relative z-10">
-
-        {/* ── Official Footnote / Disclaimer Section (100% Preserved) ── */}
-        <div className="w-full mb-12 px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white dark:bg-[#0B172B] border border-slate-200/80 dark:border-slate-800/90 shadow-[0_1px_2px_rgba(23,43,69,0.03)]">
-          <div className="text-[11.5px] text-[#64748B] dark:text-slate-300 space-y-2.5 leading-[1.65] font-normal">
-            <p>
-              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">1. Scope of Guidance:</strong> Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering. All consulting materials, walkthroughs, and code repositories are provided strictly for legitimate educational, prototype, and enterprise implementation purposes.
-            </p>
-            <p>
-              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">2. Service Feasibility:</strong> Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. Quotes are fixed with zero undisclosed charges.
-            </p>
-            <p>
-              <strong className="text-[#172B45] dark:text-slate-100 font-semibold">3. Confidentiality &amp; IP:</strong> All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
-            </p>
-          </div>
-        </div>
 
         {/* ── Main 4-Column Apple-Inspired Enterprise Grid ────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-10 gap-x-8 lg:gap-x-10 pb-12">
@@ -288,10 +274,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services?tab=solution"
-                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span>⚡ Saarthi Solution Services</span>
-                  <span className="text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="truncate">⚡ Saarthi Solution Services</span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
                     1,210+
                   </span>
                 </Link>
@@ -323,10 +309,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/saarthi-xpress"
-                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span>⚡ Saarthi Xpress Fast Track</span>
-                  <span className="text-[10px] bg-[#F2A900]/15 dark:bg-amber-950/80 text-[#9A6700] dark:text-amber-300 border border-[#F2A900]/35 dark:border-amber-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="truncate">⚡ Saarthi Xpress Fast Track</span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-[#F2A900]/15 dark:bg-amber-950/80 text-[#9A6700] dark:text-amber-300 border border-[#F2A900]/35 dark:border-amber-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
                     Fast Track
                   </span>
                 </Link>
@@ -334,10 +320,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services?tab=craft"
-                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 inline-flex items-center gap-2 group"
+                  className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span>🎨 Saarthi Craft (Models &amp; Files)</span>
-                  <span className="text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                  <span className="truncate">🎨 Saarthi Craft (Models &amp; Files)</span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
                     500+ Items
                   </span>
                 </Link>
@@ -491,6 +477,50 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* ── Official Legal Governance & Advisory Framework (3-Column Grid) ── */}
+        <div className="pt-8 pb-10 border-t border-slate-200/90 dark:border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {/* Pillar 1: Scope of Guidance */}
+            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
+                  <ShieldCheck className="w-4 h-4 text-[#159B83] shrink-0" />
+                  <span>Scope of Guidance</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
+                  Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering strictly for legitimate educational, prototype, and enterprise implementation.
+                </p>
+              </div>
+            </div>
+
+            {/* Pillar 2: Service Feasibility */}
+            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
+                  <Scale className="w-4 h-4 text-[#159B83] shrink-0" />
+                  <span>Service Feasibility</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
+                  Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. All project quotes are fixed and transparent with zero undisclosed charges.
+                </p>
+              </div>
+            </div>
+
+            {/* Pillar 3: Confidentiality & IP */}
+            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
+                  <Lock className="w-4 h-4 text-[#159B83] shrink-0" />
+                  <span>Confidentiality &amp; IP</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
+                  All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

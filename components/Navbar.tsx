@@ -295,11 +295,12 @@ export default function Navbar() {
 
         {/* ── Tier 3: Main Navigation Bar ──────────────────────── */}
         <nav
-          className={`w-full transition-all duration-200 border-b ${
+          className={`w-full transition-all duration-200 border-b backdrop-blur-md ${
             scrolled
-              ? 'bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-slate-200/90 dark:border-slate-800 shadow-sm'
-              : 'bg-white/95 dark:bg-[#071324]/95 backdrop-blur-md border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
+              ? 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/90 dark:border-slate-800 shadow-sm'
+              : 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
           }`}
+          style={theme === 'dark' ? { backgroundColor: 'rgba(7, 19, 36, 0.96)', borderColor: '#1e293b' } : undefined}
           aria-label="Main navigation"
         >
           <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-4 lg:px-5 xl:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 lg:gap-3">
