@@ -56,8 +56,14 @@ export default function WhatsAppWidget() {
         </div>
       )}
 
-      {/* Solid Flat Green Circle WhatsApp Button (Zero glow, zero aura, zero shadow, zero pulse ring) */}
+      {/* Solid Flat Green Circle WhatsApp Button with Subtle Support Online Status Indicator */}
       <div className="relative group">
+        {/* Subtle Green "Support Online" status pill */}
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-600 dark:bg-emerald-700 text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1.5 pointer-events-none">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse" />
+          <span>Support Online</span>
+        </div>
+
         <a
           href={whatsappUrl}
           target="_blank"
@@ -65,7 +71,7 @@ export default function WhatsAppWidget() {
           onMouseEnter={() => setShowTooltip(true)}
           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors cursor-pointer border-0 outline-none ring-0 shadow-none"
           title="Chat on WhatsApp (+91-8595025753)"
-          aria-label="Chat with Karya Saarthi on WhatsApp"
+          aria-label="Chat with Karya Saarthi on WhatsApp - Support Online"
         >
           {/* WhatsApp SVG Icon */}
           <svg

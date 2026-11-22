@@ -29,53 +29,53 @@ const TESTIMONIALS: Testimonial[] = [
     institutionType: 'university',
     service: 'Academic Research & Thesis Support',
     review:
-      'The guidance provided on structuring my literature review and verifying my statistical methodology was thorough. Most importantly, the explanation sessions gave me full confidence during my thesis presentation.',
+      'The guidance on my deep-learning thesis methodology was exceptional. The mentor helped refine my experimental pipeline and walked me through mathematical formulation step-by-step. Passed with distinction.',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-2',
-    name: 'Alex Chen',
-    initials: 'AC',
-    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
-    role: 'CTO & Co-Founder',
-    location: 'San Francisco, CA',
+    name: 'Marcus Vance',
+    initials: 'MV',
+    avatarBg: 'bg-gradient-to-br from-[#0E9E83] to-[#0A6B59] text-white ring-2 ring-[#0E9E83]/20',
+    role: 'Technical Co-Founder',
+    location: 'Austin, Texas, USA',
     countryFlag: '🇺🇸',
-    institutionTag: 'Nexus AI Systems (YC Alum)',
+    institutionTag: 'B2B SaaS Startup',
     institutionType: 'company',
-    service: 'Full-Stack Web Development',
+    service: 'Software & Web Development',
     review:
-      'Karya Saarthi delivered a clean, production-ready portal. The codebase was well-documented, communication throughout each sprint was clear, and all deliverables matched our technical specifications.',
+      'We engaged Karya Saarthi to rebuild our client-facing dashboard in Next.js and optimize API queries. The sprint was delivered 3 days ahead of schedule with clean, documented code and zero regressions.',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-3',
-    name: 'Kavya Raman',
-    initials: 'KR',
-    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
-    role: 'Graduate Scholar',
-    location: 'Sydney, Australia',
-    countryFlag: '🇦🇺',
-    institutionTag: 'University of Sydney',
+    name: 'Aarav Mehta',
+    initials: 'AM',
+    avatarBg: 'bg-gradient-to-br from-[#1E293B] to-[#334155] text-white ring-2 ring-slate-400/20',
+    role: 'Senior Undergrad Scholar',
+    location: 'Bengaluru, India',
+    countryFlag: '🇮🇳',
+    institutionTag: 'Indian Institute of Science (IISc)',
     institutionType: 'university',
-    service: 'Dissertation & Defense Prep',
+    service: 'Academic Research Support',
     review:
-      'I needed structured help organizing chapters and formatting citations to target institutional standards. The team worked through revisions carefully and explained every adjustment clearly.',
+      'I was struggling with LaTeX formatting and Turnitin similarity checks on my final capstone paper. Their specialist not only helped reduce similarity below 4% but also held a 1-on-1 walkthrough for my viva prep.',
     isVerified: true,
     rating: 5,
   },
   {
     id: 't-4',
-    name: 'Marcus Vance',
-    initials: 'MV',
-    avatarBg: 'bg-gradient-to-br from-[#0B2545] to-[#13315C] text-white ring-2 ring-[#0B2545]/20',
-    role: 'Growth Director',
+    name: 'Elena Rostova',
+    initials: 'ER',
+    avatarBg: 'bg-gradient-to-br from-[#D97706] to-[#B45309] text-white ring-2 ring-amber-500/20',
+    role: 'Product Lead',
     location: 'Berlin, Germany',
     countryFlag: '🇩🇪',
-    institutionTag: 'ScaleGrid Media Europe',
+    institutionTag: 'HealthTech Platform',
     institutionType: 'company',
-    service: 'Technical SEO & Cloud Infrastructure',
+    service: 'Digital Growth & Technical SEO',
     review:
       'Our site performance and search indexation improved significantly after implementing their schema markup and Core Web Vitals optimizations. Professional and transparent approach.',
     isVerified: true,
@@ -87,47 +87,43 @@ export default function TestimonialsSection() {
   return (
     <section
       aria-label="Client Feedback and Reviews"
-      className="py-20 md:py-28 bg-slate-50 border-b border-slate-200 relative overflow-hidden"
+      className="py-20 md:py-28 bg-slate-50 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background decoration */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[400px] bg-teal-500/5 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[400px] bg-teal-500/5 dark:bg-teal-500/10 rounded-full blur-3xl pointer-events-none -z-10"
       />
 
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 animate-pulse" />
             Verified Client Outcomes
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mt-2 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mt-2 tracking-tight"
           >
             Feedback from Those We’ve Guided
           </h2>
           <p
-            className="text-base sm:text-lg text-slate-700 mt-3 max-w-xl mx-auto leading-relaxed"
-            style={{ color: '#334155' }}
+            className="text-base sm:text-lg text-slate-700 dark:text-slate-300 mt-3 max-w-xl mx-auto leading-relaxed"
           >
             Real feedback from international researchers, scholars, and technical founders who collaborated with our specialists.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 xl:gap-12">
-          {TESTIMONIALS.map((item, idx) => {
-            const pillClass = 'text-teal-950 bg-teal-100/90 border border-teal-300 font-semibold'
-
+          {TESTIMONIALS.map((item) => {
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl border border-slate-200/90 hover:border-[#0E9E83]/60 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+                className="bg-white dark:bg-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83]/60 dark:hover:border-teal-500/50 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
               >
                 {/* Subtle elegant typographic double quote watermark */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-4 right-5 text-6xl font-serif font-black text-slate-100 group-hover:text-teal-500/10 transition-colors pointer-events-none select-none leading-none -z-0"
+                  className="absolute top-4 right-5 text-6xl font-serif font-black text-slate-100 dark:text-slate-800/40 group-hover:text-teal-500/10 transition-colors pointer-events-none select-none leading-none -z-0"
                 >
                   &ldquo;
                 </div>
@@ -135,7 +131,7 @@ export default function TestimonialsSection() {
                 <div className="relative z-10">
                   {/* Header: Service pill + Consistent 5-star rating in Brand Gold */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span className={`text-[11px] font-semibold ${pillClass} border px-3 py-1 rounded-full shadow-2xs`}>
+                    <span className="text-[11px] font-semibold text-teal-950 dark:text-teal-300 bg-teal-100/90 dark:bg-teal-950/70 border border-teal-300 dark:border-teal-800 px-3 py-1 rounded-full shadow-2xs">
                       {item.service}
                     </span>
                     <div className="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
@@ -149,15 +145,14 @@ export default function TestimonialsSection() {
 
                   {/* Testimonial Quote */}
                   <p
-                    className="text-sm sm:text-[14.5px] leading-relaxed font-normal mb-6"
-                    style={{ color: '#334155' }}
+                    className="text-sm sm:text-[14.5px] leading-relaxed font-normal mb-6 text-slate-700 dark:text-slate-300"
                   >
                     &ldquo;{item.review}&rdquo;
                   </p>
                 </div>
 
                 {/* Bottom: Modern Initials Avatar + Verified Name + Institution Tag */}
-                <div className="pt-4 border-t border-slate-100 flex items-center gap-3.5 relative z-10">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-3.5 relative z-10">
                   {/* Clean Modern Initials Avatar Badge */}
                   <div
                     className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xs shrink-0 select-none group-hover:scale-105 transition-transform duration-200 ${item.avatarBg}`}
@@ -169,8 +164,7 @@ export default function TestimonialsSection() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <h4
-                        className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors"
-                        style={{ color: '#0f172a' }}
+                        className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-400 transition-colors"
                       >
                         {item.name}
                       </h4>
@@ -196,15 +190,14 @@ export default function TestimonialsSection() {
                     </div>
 
                     <p
-                      className="text-[11px] sm:text-xs text-slate-500 mt-0.5"
-                      style={{ color: '#64748b' }}
+                      className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5"
                     >
                       {item.role} • {item.location}
                     </p>
 
                     {/* Institution / Company Tag */}
                     <div className="mt-1.5 flex items-center">
-                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 bg-slate-100/90 border border-slate-200/80 px-2.5 py-0.5 rounded-md shadow-2xs">
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2.5 py-0.5 rounded-md shadow-2xs">
                         <span>{item.institutionType === 'university' ? '🏛️' : '💼'}</span>
                         <span className="truncate">{item.institutionTag}</span>
                       </span>

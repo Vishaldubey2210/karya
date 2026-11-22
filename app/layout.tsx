@@ -9,8 +9,10 @@ import { cn } from "@/lib/utils";
 import ChatbotLoader from '@/components/ChatbotLoader'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { CurrencyProvider } from '@/context/CurrencyContext'
+import { ThemeProvider } from '@/context/ThemeContext'
 import ReferralTracker from '@/components/ReferralTracker'
 import AutoSignupPopup from '@/components/AutoSignupPopup'
+import CookieConsentBanner from '@/components/CookieConsentBanner'
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -218,13 +220,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         <SilenceWarnings />
-        <LanguageProvider>
-          <CurrencyProvider>
-              <ReferralTracker />
-              {children}
-              <AutoSignupPopup />
-          </CurrencyProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <CurrencyProvider>
+                <ReferralTracker />
+                {children}
+                <AutoSignupPopup />
+                <CookieConsentBanner />
+            </CurrencyProvider>
+          </LanguageProvider>
+        </ThemeProvider>
         <ChatbotLoader />
         {/* Automated Background Translation Engine */}
         <div id="google_translate_element" style={{ display: 'none' }} aria-hidden="true" />

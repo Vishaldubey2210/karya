@@ -1,7 +1,5 @@
 'use client'
 
-// Feature Release: Bento Grid 2-Tier Architecture (Row 1: Academic, Software, Digital | Row 2: Saarthi Solution, Craft, Xpress)
-// Release Verification: Saarthi Solution Services, Saarthi Craft Item, Saarthi Xpress Fast Track sync
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -13,16 +11,13 @@ interface ServiceCard {
   features: string[]
   href: string
   tag?: string
-  accentColor?: string
-  colSpan?: string
   icon: string
+  visualMockup: React.ReactNode
 }
 
 export default function ServicesBentoGrid() {
   const { t } = useLanguage()
 
-  // Row 1: Academic and Research Support, Software and Web Development, Digital Growth and Marketing
-  // Row 2: Saarthi Solution, Saarthi Craft, Saarthi Xpress (Fast Track)
   const servicesData: ServiceCard[] = [
     {
       id: 'academic',
@@ -37,7 +32,21 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#academic',
       icon: '📚',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10px]">
+            <span className="font-mono text-slate-500 dark:text-slate-400">📄 thesis_methodology_v3.pdf</span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold">
+              Turnitin &lt; 5% Verified
+            </span>
+          </div>
+          <div className="space-y-1.5">
+            <div className="h-2 w-3/4 bg-slate-200 dark:bg-slate-700 rounded-full" />
+            <div className="h-2 w-full bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
+            <div className="h-2 w-4/5 bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
+          </div>
+        </div>
+      ),
     },
     {
       id: 'software',
@@ -52,7 +61,23 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#technical',
       icon: '💻',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-slate-950 text-left font-mono text-[11px] shadow-sm border border-slate-800">
+          <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-slate-800">
+            <span className="w-2 h-2 rounded-full bg-rose-500" />
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="text-[10px] text-slate-400 ml-1">app.tsx — Next.js 16</span>
+          </div>
+          <p className="text-teal-300">
+            <span className="text-purple-400">export default</span> function <span className="text-yellow-300">WebApp</span>() &#123;
+          </p>
+          <p className="text-slate-400 pl-3">
+            return &lt;<span className="text-teal-400">ResponsiveCloudApp</span> /&gt;;
+          </p>
+          <p className="text-teal-300">&#125;</p>
+        </div>
+      ),
     },
     {
       id: 'digital',
@@ -67,7 +92,22 @@ export default function ServicesBentoGrid() {
       ],
       href: '/services#marketing',
       icon: '📈',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10.5px]">
+            <span className="font-bold text-slate-700 dark:text-slate-200">SEO &amp; Traffic Velocity</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">+184% YoY</span>
+          </div>
+          <div className="flex items-end gap-1.5 h-8 pt-1">
+            <div className="w-1/6 h-2/5 bg-teal-200 dark:bg-teal-900 rounded-t" />
+            <div className="w-1/6 h-3/5 bg-teal-300 dark:bg-teal-800 rounded-t" />
+            <div className="w-1/6 h-1/2 bg-teal-300 dark:bg-teal-800 rounded-t" />
+            <div className="w-1/6 h-4/5 bg-teal-400 dark:bg-teal-700 rounded-t" />
+            <div className="w-1/6 h-3/4 bg-teal-500 dark:bg-teal-600 rounded-t" />
+            <div className="w-1/6 h-full bg-[#0D9488] rounded-t" />
+          </div>
+        </div>
+      ),
     },
     {
       id: 'solution',
@@ -83,11 +123,21 @@ export default function ServicesBentoGrid() {
       href: '/services?tab=solution',
       tag: '1,210+ Services',
       icon: '⚡',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-teal-50/80 dark:bg-teal-950/50 border border-teal-200/70 dark:border-teal-800 text-left">
+          <div className="flex items-center justify-between text-[11px] font-bold text-teal-900 dark:text-teal-200 mb-1">
+            <span>Enterprise Suite</span>
+            <span className="px-1.5 py-0.5 rounded bg-teal-200/80 dark:bg-teal-900 text-teal-950 dark:text-teal-100 text-[10px]">1,210+ Scopes</span>
+          </div>
+          <p className="text-[10.5px] text-teal-700 dark:text-teal-300">
+            Escrow-protected delivery from scoping to verified deployment.
+          </p>
+        </div>
+      ),
     },
     {
       id: 'craft',
-      title: t('service.craft.title', 'Saarthi Craft Item'),
+      title: 'Saarthi Craft (Models & Files)',
       category: t('service.craft.category', 'Physical Exhibits & TLM Aids'),
       description: t('service.craft.desc', 'Curated physical models, handcrafted teaching aids, working science kits, and academic exhibition files crafted by verified specialists.'),
       features: [
@@ -99,228 +149,151 @@ export default function ServicesBentoGrid() {
       href: '/services?tab=craft',
       tag: '500+ Items',
       icon: '🎨',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800 text-left">
+          <div className="flex items-center justify-between text-[11px] font-bold text-emerald-900 dark:text-emerald-200 mb-1">
+            <span>Handcrafted Physical Models</span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-200/80 dark:bg-emerald-900 text-emerald-950 dark:text-emerald-100 text-[10px]">500+ Kits</span>
+          </div>
+          <p className="text-[10.5px] text-emerald-700 dark:text-emerald-300">
+            Nationwide courier shipping &amp; custom exhibit fabrication.
+          </p>
+        </div>
+      ),
     },
     {
       id: 'xpress',
-      title: t('service.xpress.title', 'Saarthi Xpress Fast Track'),
+      title: t('service.xpress.title', 'Saarthi Xpress (Fast Track)'),
       category: t('service.xpress.category', 'Accelerated Turnaround'),
       description: t('service.xpress.desc', 'Fast-track execution for time-critical needs, with feasibility verification before any work commences.'),
       features: [
         'Eligible quick-turnaround technical tasks',
         'Urgent code debugging & bug fixes',
         'Rapid deck & presentation formatting',
-        'Time-sensitive requests subject to availability',
+        'Same-day critical issue resolution',
       ],
       href: '/saarthi-xpress',
       tag: 'Quick Delivery',
       icon: '⚡',
-      colSpan: 'lg:col-span-1',
+      visualMockup: (
+        <div className="w-full mb-4 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800 text-left">
+          <div className="flex items-center justify-between text-[11px] font-bold text-amber-900 dark:text-amber-200 mb-1">
+            <span>Fast-Track Sprint Division</span>
+            <span className="px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900 text-amber-950 dark:text-amber-100 text-[10px]">1–24h Window</span>
+          </div>
+          <p className="text-[10.5px] text-amber-700 dark:text-amber-300">
+            Dedicated sprint specialists for emergency deadlines.
+          </p>
+        </div>
+      ),
     },
   ]
 
   return (
     <section
       id="services"
-      aria-label="Core Services Bento Grid"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50 border-b border-slate-200"
+      aria-label="Services Built for Real Outcomes"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#07101E] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-2xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse" />
-            {t('services.badge', 'Structured Solutions')}
+        {/* Section Header */}
+        <div className="max-w-3xl mx-auto text-center mb-14 md:mb-20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 text-xs font-semibold mb-4 border border-teal-200/60 dark:border-teal-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+            STRUCTURED SOLUTIONS
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-            style={{ color: '#0f172a' }}
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight font-heading mb-4"
           >
-            {t('services.heading', 'Services Built for Real Outcomes')}
+            Services Built for Real Outcomes
           </h2>
-          <p
-            className="text-base sm:text-lg text-slate-700 mt-3 max-w-2xl mx-auto font-normal leading-relaxed"
-            style={{ color: '#334155' }}
-          >
-            {t('services.subheading', 'From in-depth academic frameworks to scalable web infrastructure, explore our specialized service divisions.')}
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+            End-to-end guidance and technical delivery backed by vetted domain experts.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          {/* Quick Filter Navigation Tabs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/services?tab=solution"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2545] hover:text-[#0E9E83] bg-teal-50/80 hover:bg-teal-100/80 border border-teal-200/80 px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-sm hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition-colors"
             >
-              <span>⚡ Saarthi Solution Services</span>
-              <span aria-hidden="true">→</span>
+              <span>⚡</span>
+              <span>Saarthi Solution (1,210+ Services) →</span>
             </Link>
             <Link
               href="/services?tab=craft"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0E9E83] hover:text-white bg-white hover:bg-[#0E9E83] border border-[#0E9E83]/40 hover:border-[#0E9E83] px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition-colors"
             >
-              <span>🎨 Saarthi Craft Item</span>
-              <span aria-hidden="true">→</span>
+              <span>🎨</span>
+              <span>Saarthi Craft (Models &amp; Files) →</span>
             </Link>
             <Link
               href="/saarthi-xpress"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-700 hover:text-white bg-amber-50/80 hover:bg-amber-600 border border-amber-200/80 hover:border-amber-600 px-4 py-1.5 rounded-full transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 transition-colors"
             >
-              <span>⚡ Saarthi Xpress Fast Track</span>
-              <span aria-hidden="true">→</span>
+              <span>⚡</span>
+              <span>Saarthi Xpress (Fast Track) →</span>
             </Link>
           </div>
         </div>
 
-        {/* Bento Grid: 1 col on mobile, 2 cols on tablet, 3 cols on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicesData.map((card) => {
-            const isAcademic = card.id === 'academic'
-            const isSoftware = card.id === 'software'
-            const isDigital = card.id === 'digital'
-            const isSolution = card.id === 'solution'
-            const isCraft = card.id === 'craft'
-            const isXpress = card.id === 'xpress'
+        {/* 6-Card Bento Grid with Visual Mockups */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {servicesData.map((card) => (
+            <div
+              key={card.id}
+              className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            >
+              <div>
+                {/* Visual Header / Mockup Preview (Requirement 4) */}
+                {card.visualMockup}
 
-            return (
-              <div
-                key={card.id}
-                className={`${card.colSpan} relative rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-2 ${
-                  isSolution
-                    ? 'hover:border-[#0E9E83] bg-gradient-to-br from-white via-white to-teal-50/40 ring-1 ring-teal-500/15'
-                    : isCraft
-                    ? 'hover:border-emerald-400 bg-gradient-to-br from-white via-white to-emerald-50/35 ring-1 ring-emerald-500/15'
-                    : isXpress
-                    ? 'hover:border-amber-400 bg-gradient-to-br from-white via-white to-amber-50/35 ring-1 ring-amber-500/15'
-                    : isSoftware
-                    ? 'hover:border-sky-400 bg-gradient-to-br from-white via-white to-sky-50/30'
-                    : isAcademic
-                    ? 'hover:border-teal-400 bg-gradient-to-br from-white via-white to-teal-50/30'
-                    : isDigital
-                    ? 'hover:border-amber-400 bg-gradient-to-br from-white via-white to-amber-50/25'
-                    : 'hover:border-slate-300 bg-gradient-to-br from-white via-white to-slate-50/30'
-                } transition-all duration-300 ease-out group focus-within:ring-2 focus-within:ring-[#0E9E83]`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span
-                      className={`text-3xl p-3 rounded-2xl border inline-block group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300 shadow-2xs ${
-                        isSoftware
-                          ? 'bg-sky-50/70 border-sky-100 group-hover:bg-sky-100 group-hover:border-sky-200'
-                          : isCraft
-                          ? 'bg-emerald-50/70 border-emerald-100 group-hover:bg-emerald-100 group-hover:border-emerald-200'
-                          : isXpress || isDigital
-                          ? 'bg-amber-50/70 border-amber-100 group-hover:bg-amber-100 group-hover:border-amber-200'
-                          : 'bg-teal-50/70 border-teal-100 group-hover:bg-teal-100 group-hover:border-teal-200'
-                      }`}
-                    >
-                      {card.icon}
-                    </span>
-                    {card.tag && (
-                      <span
-                        className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs ${
-                          isSolution
-                            ? 'bg-teal-50 text-teal-800 border border-teal-200'
-                            : isCraft
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-amber-50 text-amber-700 border border-amber-200'
-                        }`}
-                      >
-                        <span className="relative flex h-1.5 w-1.5">
-                          <span
-                            className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                              isSolution ? 'bg-teal-400' : isCraft ? 'bg-emerald-400' : 'bg-amber-400'
-                            }`}
-                          />
-                          <span
-                            className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
-                              isSolution ? 'bg-teal-600' : isCraft ? 'bg-emerald-500' : 'bg-amber-500'
-                            }`}
-                          />
-                        </span>
-                        <span>{card.tag}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                    {card.category}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-2xl p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 inline-block shadow-2xs">
+                    {card.icon}
                   </span>
-                  <h3
-                    className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 group-hover:text-[#0E9E83] transition-colors duration-200"
-                    style={{ color: '#0f172a' }}
-                  >
-                    {card.title}
-                  </h3>
-                  <p
-                    className="text-sm text-slate-700 leading-relaxed mb-6 font-normal"
-                    style={{ color: '#334155' }}
-                  >
-                    {card.description}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {card.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-center gap-2.5 text-xs text-slate-700">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                            isSoftware
-                              ? 'bg-sky-500'
-                              : isCraft
-                              ? 'bg-emerald-500'
-                              : isXpress || isDigital
-                              ? 'bg-amber-500'
-                              : 'bg-teal-600'
-                          }`}
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {card.tag && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-teal-50 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
+                      {card.tag}
+                    </span>
+                  )}
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
-                  <Link
-                    href={card.href}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 shadow-2xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group/btn ${
-                      isSoftware
-                        ? 'bg-sky-50/90 hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#0d9488] text-sky-950 hover:text-white border border-sky-200/90 hover:border-[#0284c7] hover:shadow-sky-500/25'
-                        : isSolution
-                        ? 'bg-teal-50/90 hover:bg-gradient-to-r hover:from-[#172B45] hover:to-[#0E9E83] text-teal-950 hover:text-white border border-teal-200/90 hover:border-[#0E9E83] hover:shadow-teal-500/30'
-                        : isCraft
-                        ? 'bg-emerald-50/90 hover:bg-gradient-to-r hover:from-emerald-600 hover:to-teal-500 text-emerald-950 hover:text-white border border-emerald-200/90 hover:border-emerald-500 hover:shadow-emerald-500/25'
-                        : isXpress
-                        ? 'bg-amber-50/90 hover:bg-gradient-to-r hover:from-[#F2A900] hover:to-amber-500 text-amber-950 hover:text-white border border-amber-200/90 hover:border-amber-400 hover:shadow-amber-500/30'
-                        : isDigital
-                        ? 'bg-amber-50/90 hover:bg-gradient-to-r hover:from-amber-500 hover:to-orange-500 text-amber-950 hover:text-white border border-amber-200/90 hover:border-amber-500 hover:shadow-amber-500/25'
-                        : 'bg-teal-50/90 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-600 text-teal-950 hover:text-white border border-teal-200/90 hover:border-teal-600 hover:shadow-teal-500/25'
-                    }`}
-                  >
-                    <span>
-                      {isSoftware
-                        ? 'Explore Engineering Services'
-                        : isSolution
-                        ? 'Explore Saarthi Solution Services'
-                        : isCraft
-                        ? 'Explore Saarthi Craft Item'
-                        : isXpress
-                        ? 'Explore Saarthi Xpress Fast Track'
-                        : isDigital
-                        ? 'Explore Growth Services'
-                        : 'Explore Research Services'}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="font-bold group-hover/btn:translate-x-1.5 transition-transform duration-200"
-                    >
-                      →
-                    </span>
-                  </Link>
+                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-1">
+                  {card.category}
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-[#0D9488] transition-colors duration-200 font-heading">
+                  {card.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 font-normal">
+                  {card.description}
+                </p>
 
-                  <span className="text-[11px] text-slate-400 font-medium">
-                    Transparent Scope
-                  </span>
-                </div>
+                <ul className="space-y-2 mb-6">
+                  {card.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 font-normal">
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400 shrink-0 mt-1.5" />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            )
-          })}
+
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <Link
+                  href={card.href}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] dark:text-[#14B8A6] hover:text-[#0F766E] transition-colors"
+                >
+                  <span>Explore Services</span>
+                  <span>→</span>
+                </Link>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+                  Transparent Scope
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

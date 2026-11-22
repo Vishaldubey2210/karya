@@ -356,7 +356,7 @@ export default function SaarthiCraftCatalog({
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-base sm:text-lg font-extrabold text-[#172B45]">
-                {filteredItems.length} Saarthi Craft Items
+                {filteredItems.length} Saarthi Craft (Models &amp; Files)
               </span>
               {filteredItems.length > 0 && (
                 <span className="text-xs text-slate-500 font-medium">

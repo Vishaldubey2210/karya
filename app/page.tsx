@@ -11,6 +11,7 @@ import SaarthiXpressHighlight from '@/components/SaarthiXpressHighlight'
 import WhyChooseKaryaSaarthi from '@/components/WhyChooseKaryaSaarthi'
 import LearningResourcesSection from '@/components/LearningResourcesSection'
 import BlogSection from '@/components/BlogSection'
+import TeamSection from '@/components/TeamSection'
 import TestimonialsSection from '@/components/TestimonialsSection'
 import FAQSection from '@/components/FAQSection'
 import CTABanner from '@/components/CTABanner'
@@ -40,7 +41,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-white">
+      <main id="main-content" className="min-h-screen bg-white dark:bg-[#050D1A] transition-colors duration-200">
         {/* Section 1: Hero */}
         <HeroSection />
 
@@ -71,16 +72,19 @@ export default function Home() {
         {/* Section 10: Blog Integration */}
         <BlogSection />
 
-        {/* Section 11: Testimonials */}
+        {/* Section 11: Meet the Core Team */}
+        <TeamSection />
+
+        {/* Section 12: Testimonials */}
         <TestimonialsSection />
 
-        {/* Section 12: FAQ Accordion with Schema.org JSON-LD */}
+        {/* Section 13: FAQ Accordion with Schema.org JSON-LD */}
         <FAQSection />
 
-        {/* Section 13: Final CTA */}
+        {/* Section 14: Final CTA */}
         <CTABanner />
       </main>
-      {/* Section 14: Dark Slate Footer */}
+      {/* Section 15: Dark Slate Footer */}
       <Footer />
     </>
   )

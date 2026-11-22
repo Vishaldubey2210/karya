@@ -1,190 +1,153 @@
 'use client'
 
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { useLanguage } from '@/context/LanguageContext'
 
 export default function HowItWorksWorkflow() {
   const { t } = useLanguage()
 
-  const howTitle = t('how.title', 'How It Works')
-  const titleParts = howTitle.trim().split(/\s+/)
-  const accentWord = titleParts.length > 1 ? titleParts.pop() : ''
-  const primaryTitle = titleParts.join(' ')
-
   const steps = [
     {
       step: '01',
-      title: t('step1.title', 'Share Your Requirements'),
-      description: t('step1.desc', 'Submit your project brief, specifications, academic guidelines, or technical requirements through our structured estimate form.'),
-      detail: t('step1.detail', 'Scope evaluation & timeline feasibility'),
-      badge: t('step1.badge', 'Step 1: Scoping'),
+      title: 'Share Your Requirements',
+      description: 'Submit your project brief, specifications, academic guidelines, or technical requirements through our structured estimate form.',
+      detail: 'Scope evaluation & timeline feasibility',
+      badge: 'Step 1: Scoping',
+      icon: (
+        <svg className="w-6 h-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
+        </svg>
+      ),
     },
     {
       step: '02',
-      title: t('step2.title', 'Get Matched with Experts'),
-      description: t('step2.desc', 'We assign a dedicated team specialized in your exact domain - whether academic research, full-stack web, or digital growth.'),
-      detail: t('step2.detail', 'Domain-specific technical alignment'),
-      badge: t('step2.badge', 'Step 2: Team Match'),
+      title: 'Get Matched with Experts',
+      description: 'We assign a dedicated team specialized in your exact domain — whether academic research, full-stack web, AI, or digital growth.',
+      detail: 'Domain-specific technical alignment',
+      badge: 'Step 2: Team Match',
+      icon: (
+        <svg className="w-6 h-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
     },
     {
       step: '03',
-      title: t('step3.title', 'Collaborate & Track Progress'),
-      description: t('step3.desc', 'Receive milestone updates, review intermediate deliverables, and participate in guided walkthroughs to understand every detail.'),
-      detail: t('step3.detail', 'Continuous feedback & mentorship'),
-      badge: t('step3.badge', 'Step 3: Execution'),
+      title: 'Collaborate & Track Sprints',
+      description: 'Receive milestone updates, inspect code commits, and participate in 1-on-1 guided walkthroughs to master every concept and methodology.',
+      detail: 'Continuous feedback & mentorship',
+      badge: 'Step 3: Execution',
+      icon: (
+        <svg className="w-6 h-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      ),
     },
     {
       step: '04',
-      title: t('step4.title', 'Review & Receive Deliverables'),
-      description: t('step4.desc', 'Inspect the complete, verified work package - complete with documentation, source files, and post-delivery revision support.'),
-      detail: t('step4.detail', 'Complete ownership & satisfaction'),
-      badge: t('step4.badge', 'Step 4: Delivery'),
+      title: 'Review & Full IP Delivery',
+      description: 'Inspect the complete, verified deliverables package — complete with documentation, Turnitin reports, full source code, and post-delivery revision warranty.',
+      detail: 'Complete ownership & 100% IP rights',
+      badge: 'Step 4: Delivery',
+      icon: (
+        <svg className="w-6 h-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <polyline points="9 12 11 14 15 10" />
+        </svg>
+      ),
     },
   ]
 
   return (
-    <section id="workflow"
+    <section
+      id="workflow"
       aria-label="How Karya Saarthi Works"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white border-b border-slate-200 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#07101E] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
     >
       <div id="how-it-works" className="scroll-mt-44 md:scroll-mt-52" />
-      {/* Signature Home Dot-Dot Background Pattern */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
-          backgroundSize: '24px 24px',
-          opacity: 0.14,
-        }}
-      />
-      {/* Background ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-teal-100/35 rounded-full blur-3xl pointer-events-none"
-      />
 
-      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] shadow-2xs mb-5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
-            </span>
-            <span>{t('how.badge', 'Clear, Predictable Workflow')}</span>
+      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-xs font-semibold mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+            <span>Clear, Predictable Workflow</span>
           </div>
-          <h2
-            className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#172B45] tracking-tight leading-[1.12]"
-            style={{ color: '#172B45', fontWeight: 800 }}
-          >
-            {primaryTitle}
-            {accentWord && (
-              <>
-                {' '}
-                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
-                  {accentWord}
-                </span>
-              </>
-            )}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight font-heading mb-4">
+            How Karya Saarthi Works
           </h2>
-          <p
-            className="text-base sm:text-lg md:text-xl text-slate-700 mt-4 font-medium max-w-2xl mx-auto leading-relaxed"
-            style={{ color: '#334155', fontWeight: 500 }}
-          >
-            {t('how.desc', 'A transparent four-step process designed to turn complex objectives into high-quality, verified results.')}
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+            A transparent four-step process designed to turn complex objectives into high-quality, verified results.
           </p>
         </div>
 
-        {/* Steps Grid: 1 col on mobile, 2 cols on tablet, 4 cols on desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
-          {/* Prominent connecting line on desktop */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-13 left-14 right-14 h-[3px] bg-gradient-to-r from-[#0E9E83]/40 via-[#0E9E83] to-[#0E9E83]/40 z-0 rounded-full"
-          />
-
-          {steps.map((s) => {
-            return (
-              <div
-                key={s.step}
-                className="group relative z-10 flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/50 p-6 sm:p-7 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out text-left"
-              >
-                <div>
-                  {/* Step Badge - Unified Teal Green Accent */}
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-emerald-600/30 ring-4 ring-emerald-50 mb-6 group-hover:scale-105 group-hover:bg-emerald-500 transition-all duration-300">{s.step}</div>
-
-                  <span className="text-[10px] font-bold tracking-wider uppercase text-[#0E9E83] bg-[#0E9E83]/10 border border-[#0E9E83]/20 px-2 py-0.5 rounded-md inline-block mb-2">
-                    {s.badge}
+        {/* Steps Grid with Modern Icons & Generous Whitespace */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 relative">
+          {steps.map((s, idx) => (
+            <motion.div
+              key={s.step}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              className="group relative flex flex-col justify-between rounded-3xl bg-slate-50/70 dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/50 p-6 sm:p-7 shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out text-left"
+            >
+              <div>
+                {/* Step Top Row with Icon & Number */}
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-700 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                    {s.icon}
+                  </div>
+                  <span className="text-2xl font-black text-slate-300 dark:text-slate-700 font-mono">
+                    {s.step}
                   </span>
-
-                  <h3
-                    className="text-lg font-bold text-slate-900 group-hover:text-[#0B2545] transition-colors mb-2.5"
-                    style={{ color: '#0f172a' }}
-                  >
-                    {s.title}
-                  </h3>
-
-                  <p
-                    className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal"
-                    style={{ color: '#334155' }}
-                  >
-                    {s.description}
-                  </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 font-medium flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
-                  <span className="truncate">{s.detail}</span>
-                </div>
+                <span className="text-[10.5px] font-bold tracking-wider uppercase text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/70 border border-teal-200/60 dark:border-teal-800/80 px-2 py-0.5 rounded-md inline-block mb-2">
+                  {s.badge}
+                </span>
+
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0D9488] transition-colors mb-2.5 font-heading">
+                  {s.title}
+                </h3>
+
+                <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                  {s.description}
+                </p>
               </div>
-            )
-          })}
+
+              <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
+                <span className="truncate">{s.detail}</span>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Action Callout Banner - Clean Modern Light Theme */}
-        <div
-          className="relative overflow-hidden mt-16 p-6 sm:p-10 rounded-3xl border border-[#E2E8F0] shadow-md flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left"
-          style={{
-            background: 'linear-gradient(135deg, #F8FAFC 0%, #ECFDF5 100%)',
-          }}
-        >
-          {/* Soft light ambient illumination glow effects */}
-          <div
-            aria-hidden="true"
-            className="absolute -top-24 -right-24 w-80 h-80 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-200/25 rounded-full blur-3xl pointer-events-none"
-          />
-
-          <div className="relative z-10 max-w-xl">
-            {/* Soft Warm Amber Eyebrow Badge */}
-            <span className="inline-flex items-center text-[11px] uppercase font-extrabold tracking-wider px-3.5 py-1.5 rounded-full mb-3.5 shadow-2xs bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">
-              {t('cta.tag', 'Custom Requirements Welcome')}
-            </span>
-
-            {/* Main Headline */}
-            <h4 className="text-[#0F172A] text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug">
-              {t('cta.title', 'Have an unconventional or multi-disciplinary project?')}
-            </h4>
-
-            {/* Description */}
-            <p className="text-sm sm:text-base mt-3 font-normal leading-relaxed text-[#475569]">
-              {t('cta.desc', 'Tell our technical specialists what you need and we will evaluate technical scope, milestones, and feasibility up front.')}
+        {/* Action Callout Banner */}
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-teal-50 via-white to-emerald-50 dark:from-[#0B1528] dark:via-[#0E1B33] dark:to-[#07101E] border border-teal-200/80 dark:border-teal-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-heading">
+              Ready to start your project with verified specialists?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Receive a detailed milestone breakdown and transparent estimate within 24 hours.
             </p>
           </div>
-
-          {/* Action Button - Vibrant Emerald Brand Accent with Crisp White Text */}
-          <div className="relative z-10 shrink-0 w-full md:w-auto flex justify-center md:justify-end">
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm text-[#FFFFFF] bg-[#059669] hover:bg-[#047857] shadow-md shadow-emerald-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap group cursor-pointer border border-[#059669]"
-            >
-              <span>{t('cta.btn', 'Speak with an Expert')}</span>
-              <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200 font-bold">→</span>
-            </Link>
-          </div>
+          <Link
+            href="/services"
+            className="px-6 py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5 shrink-0"
+          >
+            Start Scoping Now →
+          </Link>
         </div>
       </div>
     </section>

@@ -15,6 +15,7 @@ import ScrollingAnnouncementBar from './ScrollingAnnouncementBar'
 import CountrySelectorModal from './CountrySelectorModal'
 import CountryDropdownMenu from './CountryDropdownMenu'
 import FestiveLogo from './FestiveLogo'
+import { useTheme } from '@/context/ThemeContext'
 
 interface AuthUser {
   id: number
@@ -28,6 +29,7 @@ export default function Navbar() {
   const [resourcesOpen, setResourcesOpen] = useState(false)
   const [estimateOpen, setEstimateOpen] = useState(false)
   const { country, language, setLanguage, t, availableLanguages, isCountryModalOpen, setIsCountryModalOpen } = useLanguage()
+  const { theme, toggleTheme } = useTheme()
 
   const [user, setUser] = useState<AuthUser | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
@@ -452,7 +454,7 @@ export default function Navbar() {
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 group-hover:text-[#0E9E83] leading-snug flex items-center gap-1.5">
-                            <span>Saarthi Craft Item</span>
+                            <span>Saarthi Craft (Models &amp; Files)</span>
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">500+</span>
                           </span>
                           <span className="text-[10.5px] text-slate-500 font-normal">
@@ -675,42 +677,50 @@ export default function Navbar() {
                     </button>
                   </>
                 ) : (
-                  /* ── When User IS NOT LOGGED IN: Dashboard, Login, Sign Up (NO Logout) ── */
+                  /* ── When User IS NOT LOGGED IN: Clean, Decluttered Login & Get Started ── */
                   <>
-                    {/* Dashboard Button: Transitions from dark charcoal to vibrant emerald/teal gradient with floating lift */}
-                    <Link
-                      href="/dashboard"
-                      prefetch={false}
-                      onClick={handleDirectNav('/dashboard')}
-                      className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-slate-900 text-white border border-slate-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:text-white hover:border-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
-                      title="Open Client Dashboard (sign-in required)"
-                    >
-                      Dashboard
-                    </Link>
-
-                    {/* Login Button: Transitions from neutral to soft teal-tinted background with emerald text and border */}
+                    {/* Login Button */}
                     <Link
                       href="/login"
                       prefetch={false}
                       onClick={handleDirectNav('/login')}
-                      className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-white text-slate-700 border border-slate-300 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 shadow-2xs hover:shadow-md hover:shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
+                      className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 shadow-2xs hover:shadow-md hover:shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Log In to your Account"
                     >
                       Login
                     </Link>
 
-                    {/* Sign Up Button: Transitions from solid green to deeper glowing emerald-teal with scale-up and floating lift */}
+                    {/* Get Started (Sign Up) Button */}
                     <Link
                       href="/signup"
                       prefetch={false}
                       onClick={handleDirectNav('/signup')}
-                      className="h-9 px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0E9E83] text-white border border-transparent shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/40 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
-                      title="Create a New Free Account"
+                      className="h-9 px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white border border-transparent shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:shadow-lg hover:shadow-teal-500/30 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
+                      title="Get Started - Create a Free Account"
                     >
-                      Sign Up
+                      Get Started
                     </Link>
                   </>
                 )}
+
+                {/* Sun/Moon Dark Mode Toggle Switch */}
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-amber-400 hover:text-amber-500 hover:border-amber-300 dark:hover:border-amber-500/50 transition-all duration-300 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ml-1"
+                  title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  aria-label="Toggle Theme"
+                >
+                  {theme === 'dark' ? (
+                    <svg className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4 text-slate-700 fill-current" viewBox="0 0 24 24">
+                      <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.4-11.4A10 10 0 0 0 12.3 2zm-1.8 17.8a8 8 0 1 1 7.3-11.3 8.2 8.2 0 0 1-7.3 11.3z" />
+                    </svg>
+                  )}
+                </button>
               </div>
             </div>
 
@@ -993,7 +1003,7 @@ export default function Navbar() {
                 >
                   <span className="flex items-center gap-2">
                     <span>🎨</span>
-                    <span>Saarthi Craft Item</span>
+                    <span>Saarthi Craft (Models &amp; Files)</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">500+ Items</span>
                 </Link>
@@ -1102,19 +1112,8 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                /* Unauthenticated Guest in Mobile Drawer: Dashboard, Login, Sign Up */
+                /* Unauthenticated Guest in Mobile Drawer: Decluttered Login & Get Started */
                 <div className="space-y-2">
-                  <Link
-                    href="/dashboard"
-                    prefetch={false}
-                    onClick={() => {
-                      setMobileOpen(false)
-                      window.location.href = '/dashboard'
-                    }}
-                    className="w-full min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-slate-900 text-white hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
-                  >
-                    Dashboard
-                  </Link>
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href="/login"
@@ -1123,7 +1122,7 @@ export default function Navbar() {
                         setMobileOpen(false)
                         window.location.href = '/login'
                       }}
-                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 text-slate-800 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
+                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-800 dark:text-slate-200 text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                     >
                       Login
                     </Link>
@@ -1134,13 +1133,39 @@ export default function Navbar() {
                         setMobileOpen(false)
                         window.location.href = '/signup'
                       }}
-                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0E9E83] hover:bg-teal-600 hover:scale-105 text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
+                      className="min-h-[42px] flex items-center justify-center py-2 px-3 rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white text-xs font-bold text-center transition-all duration-300 ease-out shadow-xs active:scale-95 cursor-pointer"
                     >
-                      Sign Up
+                      Get Started
                     </Link>
                   </div>
                 </div>
               )}
+
+              {/* Mobile Drawer Theme Switcher Row */}
+              <div className="pt-2 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+                <span className="font-medium">Theme Mode</span>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-amber-400 font-semibold flex items-center gap-1.5 transition-colors"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z" />
+                      </svg>
+                      <span>Dark</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5 text-slate-700 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.4-11.4A10 10 0 0 0 12.3 2zm-1.8 17.8a8 8 0 1 1 7.3-11.3 8.2 8.2 0 0 1-7.3 11.3z" />
+                      </svg>
+                      <span>Light</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
