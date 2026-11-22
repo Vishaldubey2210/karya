@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useMemo } from 'react'
+import ReferralWalletSection from '@/components/ReferralWalletSection'
 import {
   Copy,
   Check,
@@ -437,6 +438,11 @@ export default function ReferralDashboard() {
               </button>
             </div>
           </div>
+        </section>
+
+        {/* ── 2B. 1-Year Validity Refer & Earn Wallet Breakdown (FIFO) ── */}
+        <section aria-label="Referral Wallet & 1-Year Expiration Breakdown">
+          <ReferralWalletSection userId="1" />
         </section>
 
         {/* ── 3. Earnings & Lead Tracker Table ───────────────────────── */}

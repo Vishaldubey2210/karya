@@ -132,6 +132,7 @@ function DashboardPage() {
   const [invoicesLoaded, setInvoicesLoaded] = useState(false)
   const [pendingFiles, setPendingFiles] = useState<{ file: File; id: string; progress: number; status: 'pending' | 'uploading' | 'completed' | 'failed' }[]>([])
   const [showDMPanel, setShowDMPanel] = useState(false)
+  const [walletSummary, setWalletSummary] = useState<{ activeBalance: number; expiringSoonCreditsCount: number } | null>(null)
 
   const fetchProjects = useCallback(async () => {
     const res = await fetch('/api/projects')
@@ -163,6 +164,12 @@ function DashboardPage() {
         fetchProjects()
         fetchNotifications()
         fetchInvoices()
+        fetch(`/api/wallet?userId=${data.id || '1'}`)
+          .then((r) => r.json())
+          .then((w) => {
+            if (w.success && w.summary) setWalletSummary(w.summary)
+          })
+          .catch(() => {})
       } catch { router.push('/login') }
       finally { setLoading(false) }
     }
@@ -324,7 +331,9 @@ function DashboardPage() {
   const clientNumber = (!isLegacyLowNumber && rawClientNum)
     ? rawClientNum
     : (user ? `KS-CLI-${84920 + (typeof user.id === 'number' ? user.id : 1)}` : 'KS-CLI-84921')
-  const walletBalance = typeof user?.wallet_balance === 'number' ? user.wallet_balance : 500
+  const walletBalance = typeof walletSummary?.activeBalance === 'number'
+    ? walletSummary.activeBalance
+    : (typeof user?.wallet_balance === 'number' ? user.wallet_balance : 500)
   const currentProject =
     (selectedTrackId ? projects.find(p => p.id === selectedTrackId) : null) ||
     projects.find(p => !['completed', 'cancelled'].includes(p.status)) ||
@@ -495,21 +504,29 @@ function DashboardPage() {
         <div className="ks-dash-card ks-card-gold" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #F2A900', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
             <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#B45309' }}>💰 Karya Saarthi Wallet</span>
-            <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 9px' }}>ACTIVE CREDIT</span>
+            <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 9px' }}>1-YR VALIDITY</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
             <div>
               <p style={{ fontSize:27, fontWeight:800, color:'#172B45', margin:0, fontFamily:'var(--font-sora,var(--font-display))' }}>₹{walletBalance.toLocaleString('en-IN')}</p>
-              <p style={{ fontSize:11, color:'#64748B', marginTop:3 }}>Welcome bonus • Usable for project bookings (non-withdrawable)</p>
+              <p style={{ fontSize:11, color:'#64748B', marginTop:3 }}>1-year reward validity • FIFO applied at checkout (non-withdrawable)</p>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowNewProject(true)}
-              className="ks-btn-teal"
-              style={{ background:'#159B83', color:'#FFFFFF', border:'none', borderRadius:999, padding:'8px 15px', fontSize:11.5, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 4px 12px rgba(21,155,131,0.28)' }}
-            >
-              Book Project →
-            </button>
+            <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
+              <Link
+                href="/referral"
+                style={{ fontSize:11.5, fontWeight:700, color:'#0B2545', textDecoration:'underline', whiteSpace:'nowrap' }}
+              >
+                View Rewards →
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowNewProject(true)}
+                className="ks-btn-teal"
+                style={{ background:'#159B83', color:'#FFFFFF', border:'none', borderRadius:999, padding:'8px 15px', fontSize:11.5, fontWeight:800, cursor:'pointer', whiteSpace:'nowrap', boxShadow:'0 4px 12px rgba(21,155,131,0.28)' }}
+              >
+                Book Project →
+              </button>
+            </div>
           </div>
         </div>
 

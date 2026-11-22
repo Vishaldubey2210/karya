@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PaymentButton from '@/components/PaymentButton'
-import { ShieldCheck, CheckCircle2, AlertCircle, CreditCard, Lock, Sparkles, Receipt, ArrowRight } from 'lucide-react'
+import { ShieldCheck, CheckCircle2, AlertCircle, CreditCard, Lock, Sparkles, Receipt, ArrowRight, Wallet, Clock } from 'lucide-react'
+import { WalletSummary } from '@/lib/wallet/referralWallet'
 
 export default function PayPage() {
   const [amount, setAmount] = useState<number>(500)
@@ -17,6 +18,32 @@ export default function PayPage() {
   const [invoiceId, setInvoiceId] = useState('')
   const [agreedToPolicies, setAgreedToPolicies] = useState(false)
   const [paymentSuccess, setPaymentSuccess] = useState<string | null>(null)
+
+  // ── Refer & Earn Wallet State ──────────────────────────────────────
+  const [walletSummary, setWalletSummary] = useState<WalletSummary | null>(null)
+  const [applyWallet, setApplyWallet] = useState<boolean>(false)
+  const [walletRedeemedNotice, setWalletRedeemedNotice] = useState<string | null>(null)
+
+  useEffect(() => {
+    // Automatically triggers server auto-expiry enforcement upon opening checkout
+    const loadWallet = async () => {
+      try {
+        const res = await fetch('/api/wallet?userId=1')
+        const data = await res.json()
+        if (data.success && data.summary) {
+          setWalletSummary(data.summary)
+        }
+      } catch (err) {
+        console.warn('Could not load checkout wallet summary:', err)
+      }
+    }
+    loadWallet()
+  }, [])
+
+  const availableBalance = walletSummary?.activeBalance || 0
+  const maxPossibleDiscount = Math.min(Math.max(0, amount - 1), availableBalance)
+  const walletDiscount = applyWallet ? maxPossibleDiscount : 0
+  const finalPayable = Math.max(1, amount - walletDiscount)
 
   const presetAmounts = [100, 500, 1500, 5000, 10000]
 
@@ -187,11 +214,62 @@ export default function PayPage() {
                 Order Summary
               </h3>
 
+              {/* Karya Saarthi Referral Wallet Discount (FIFO Applied) */}
+              {availableBalance > 0 && (
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white border border-emerald-200/90 mb-5 shadow-xs">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B2545]">
+                      <Wallet className="w-4 h-4 text-[#0E9E83]" />
+                      <span>Karya Saarthi Referral Wallet</span>
+                    </span>
+                    <span className="font-mono font-bold text-xs text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                      ₹{availableBalance.toLocaleString('en-IN')} Available
+                    </span>
+                  </div>
+
+                  {walletSummary?.expiringSoonCreditsCount ? (
+                    <div className="flex items-center gap-1.5 text-[11px] text-amber-800 font-semibold mb-2 bg-amber-100/70 px-2 py-1 rounded-lg">
+                      <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span>{walletSummary.expiringSoonCreditsCount} reward(s) expiring within 30 days! FIFO applies oldest first.</span>
+                    </div>
+                  ) : null}
+
+                  <label className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-emerald-300/80 cursor-pointer hover:border-emerald-500 transition-colors">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={applyWallet}
+                        onChange={(e) => setApplyWallet(e.target.checked)}
+                        className="w-4 h-4 rounded text-emerald-600 accent-[#0E9E83] cursor-pointer"
+                      />
+                      <span className="text-xs font-bold text-slate-800">
+                        Apply Wallet Balance (Save ₹{maxPossibleDiscount.toLocaleString('en-IN')})
+                      </span>
+                    </div>
+                    <span className="text-xs font-black text-emerald-600 font-mono">
+                      -₹{maxPossibleDiscount.toLocaleString('en-IN')}
+                    </span>
+                  </label>
+
+                  <p className="text-[10.5px] text-slate-500 mt-2 leading-relaxed">
+                    * Oldest 1-year reward credits are automatically deducted first (FIFO). Non-withdrawable service credit.
+                  </p>
+                </div>
+              )}
+
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-sm text-slate-600">
                   <span>Subtotal</span>
                   <span className="font-semibold text-slate-800">₹{amount.toLocaleString('en-IN')}</span>
                 </div>
+                {walletDiscount > 0 && (
+                  <div className="flex justify-between text-sm font-semibold text-emerald-700 bg-emerald-50/80 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                    <span className="flex items-center gap-1.5">
+                      <span>Referral Wallet Discount (FIFO):</span>
+                    </span>
+                    <span className="font-mono font-bold">-₹{walletDiscount.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm text-slate-600">
                   <span>Processing Fee</span>
                   <span className="font-semibold text-emerald-600">FREE (Waived)</span>
@@ -203,7 +281,7 @@ export default function PayPage() {
                 <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
                   <span className="text-base font-bold text-[#0B2545]">Total Payable</span>
                   <span className="text-2xl font-black text-[#0E9E83]">
-                    ₹{amount.toLocaleString('en-IN')}
+                    ₹{finalPayable.toLocaleString('en-IN')}
                   </span>
                 </div>
               </div>
@@ -231,6 +309,11 @@ export default function PayPage() {
                   <p className="mt-1 font-mono text-[11px] text-emerald-700">
                     Payment ID: {paymentSuccess}
                   </p>
+                  {walletRedeemedNotice && (
+                    <p className="mt-1.5 text-emerald-800 font-medium">
+                      ✓ {walletRedeemedNotice}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -290,8 +373,8 @@ export default function PayPage() {
               </label>
 
               <PaymentButton
-                amount={amount}
-                label={`Pay Securely ₹${amount.toLocaleString('en-IN')}`}
+                amount={finalPayable}
+                label={`Pay Securely ₹${finalPayable.toLocaleString('en-IN')}`}
                 invoiceId={invoiceId ? Number(invoiceId) : undefined}
                 description={description}
                 customerName={name}
@@ -302,8 +385,29 @@ export default function PayPage() {
                 style={{
                   backgroundColor: '#0E9E83',
                 }}
-                onSuccess={(pId) => {
+                onSuccess={async (pId) => {
                   setPaymentSuccess(pId)
+                  if (applyWallet && walletDiscount > 0) {
+                    try {
+                      const res = await fetch('/api/wallet/redeem', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          userId: '1',
+                          amount: walletDiscount,
+                          description: `Checkout Payment #${pId || 'KS-PAY'} (${description})`,
+                        }),
+                      })
+                      const data = await res.json()
+                      if (data.success) {
+                        setWalletRedeemedNotice(`₹${walletDiscount} referral credit successfully deducted via FIFO!`)
+                        setWalletSummary(data.summary)
+                        setApplyWallet(false)
+                      }
+                    } catch (e) {
+                      console.warn('Wallet redemption notice:', e)
+                    }
+                  }
                 }}
               />
               {!agreedToPolicies && (
