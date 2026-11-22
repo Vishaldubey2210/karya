@@ -48,7 +48,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group cursor-pointer select-none perspective-1000 h-[390px] transition-transform duration-300 hover:-translate-y-1.5"
+      className="group cursor-pointer select-none perspective-1000 h-full min-h-[410px] transition-transform duration-300 hover:-translate-y-1.5 flex flex-col"
       onClick={() => setFlipped(!flipped)}
       role="button"
       tabIndex={0}
@@ -61,7 +61,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       aria-label={`Team profile card for ${member.name}. Click to view vision.`}
     >
       <div
-        className={`relative w-full h-full transition-transform duration-600 ease-in-out transform-3d ${
+        className={`relative w-full h-full flex-1 transition-transform duration-600 ease-in-out transform-3d ${
           flipped ? 'rotate-y-180' : ''
         }`}
         style={{
@@ -71,7 +71,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       >
         {/* ── Front Face ────────────────────────────────────────────── */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm group-hover:shadow-xl border border-slate-200/90 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between p-6 text-center"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm group-hover:shadow-xl border border-slate-200/90 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between p-6 text-center h-full"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -79,14 +79,14 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           }}
         >
           {/* Top Bar: Role Badge & Subtle Flip Cue Icon */}
-          <div className="w-full flex items-center justify-between">
+          <div className="w-full flex items-center justify-between min-h-[28px]">
             <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#159B83] border border-[#159B83]/20 shadow-2xs">
               {member.badge}
             </span>
 
             {/* Top-Right Flip Icon Indicator */}
             <span
-              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-400 group-hover:text-[#159B83] group-hover:bg-teal-50 dark:group-hover:bg-teal-950/50 flex items-center justify-center transition-colors shadow-2xs"
+              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-400 group-hover:text-[#159B83] group-hover:bg-teal-50 dark:group-hover:bg-teal-950/50 flex items-center justify-center transition-colors shadow-2xs shrink-0"
               title="Click card to flip"
               aria-hidden="true"
             >
@@ -107,8 +107,8 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           </div>
 
           {/* Center Profile Content: Avatar, Name, Designation */}
-          <div className="flex flex-col items-center my-auto">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-[#159B83]/20 dark:ring-teal-500/25 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+          <div className="flex flex-col items-center my-auto w-full">
+            <div className="w-24 h-24 rounded-full overflow-hidden mb-3.5 ring-4 ring-[#159B83]/20 dark:ring-teal-500/25 shadow-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
               {!imgError ? (
                 <Image
                   src={member.img}
@@ -125,16 +125,16 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
               )}
             </div>
 
-            <h3 className="font-extrabold text-[#172B45] dark:text-white text-lg leading-tight">
+            <h3 className="font-extrabold text-[#172B45] dark:text-white text-lg leading-tight min-h-[26px] flex items-center justify-center text-center">
               {member.name}
             </h3>
-            <p className="text-[#159B83] dark:text-teal-400 font-bold text-xs mt-1.5 leading-snug">
+            <p className="text-[#159B83] dark:text-teal-400 font-bold text-xs mt-1 leading-snug min-h-[38px] flex items-center justify-center text-center">
               {member.role}
             </p>
           </div>
 
           {/* Consolidated Single Call-to-Action Bar */}
-          <div className="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+          <div className="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs mt-auto">
             <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
               <span className="hidden sm:inline">Click to flip</span>
               <span className="sm:hidden">Tap to flip</span>
@@ -147,9 +147,9 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           </div>
         </div>
 
-        {/* ── Back Face (Matches Front Aesthetic) ───────────────────── */}
+        {/* ── Back Face (Matches Front Aesthetic & Strict Equal Height) ─ */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/20 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] shadow-md group-hover:shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-slate-200/90 dark:border-slate-800 transition-all duration-300 relative"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/20 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] shadow-md group-hover:shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-slate-200/90 dark:border-slate-800 transition-all duration-300 relative h-full"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -167,13 +167,13 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
           </div>
 
           {/* Top Bar of Back Face */}
-          <div className="w-full flex items-center justify-between relative z-10">
+          <div className="w-full flex items-center justify-between min-h-[28px] relative z-10">
             <span className="inline-block text-[10px] font-extrabold tracking-wider uppercase text-[#159B83] bg-teal-50 dark:bg-teal-950/70 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full shadow-2xs">
               {member.badge}
             </span>
 
             <span
-              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[#159B83] flex items-center justify-center shadow-2xs"
+              className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[#159B83] flex items-center justify-center shadow-2xs shrink-0"
               title="Click to return to profile"
               aria-hidden="true"
             >
@@ -193,22 +193,22 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             </span>
           </div>
 
-          {/* Center: Leader Name & Vision Statement */}
-          <div className="my-auto relative z-10 px-1">
-            <h3 className="font-extrabold text-lg text-[#172B45] dark:text-white mb-1">
+          {/* Center: Leader Name, Standardized Role Height & Vertically Centered Bio Quote */}
+          <div className="my-auto relative z-10 w-full px-1 flex flex-col items-center justify-center">
+            <h3 className="font-extrabold text-lg text-[#172B45] dark:text-white leading-tight mb-1 text-center min-h-[26px] flex items-center justify-center">
               {member.name}
             </h3>
-            <p className="text-xs font-bold text-[#159B83] dark:text-teal-400 mb-3">
+            <p className="text-xs font-bold text-[#159B83] dark:text-teal-400 mb-3 min-h-[38px] flex items-center justify-center text-center leading-snug">
               {member.role}
             </p>
-            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal">
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal text-center px-1">
               &ldquo;{member.vision}&rdquo;
             </p>
           </div>
 
-          {/* Bottom Bar: Back to Profile Button & Email Link */}
-          <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 relative z-10">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#159B83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 hover:bg-[#159B83] hover:text-white dark:hover:bg-teal-600 dark:hover:text-white px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-800/60 transition-colors shadow-2xs">
+          {/* Bottom Bar: Never-Wrapping Back Button & Truncated Email */}
+          <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 relative z-10 w-full mt-auto">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#159B83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 hover:bg-[#159B83] hover:text-white dark:hover:bg-teal-600 dark:hover:text-white px-2.5 py-1 rounded-full border border-teal-200 dark:border-teal-800/60 transition-colors shadow-2xs whitespace-nowrap shrink-0">
               <span>&larr;</span>
               <span>Back to Profile</span>
             </span>
@@ -216,10 +216,10 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             <a
               href={`mailto:${member.email}`}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold hover:underline transition-colors truncate"
-              title={`Email ${member.name}`}
+              className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold hover:underline transition-colors truncate max-w-[145px] sm:max-w-[125px] md:max-w-[145px] shrink"
+              title={member.email}
             >
-              <span>✉</span>
+              <span className="shrink-0">✉</span>
               <span className="truncate">{member.email}</span>
             </a>
           </div>
@@ -260,8 +260,8 @@ export default function TeamSection() {
           </p>
         </motion.div>
 
-        {/* 4-Column Grid on Desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4-Column Grid on Desktop with Strict 1fr Equal Height Rows */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 [grid-auto-rows:1fr] items-stretch">
           {teamMembers.map((m) => (
             <TeamCard key={m.name} member={m} />
           ))}
