@@ -76,17 +76,17 @@ export default function BlogSection() {
           <div className="flex items-center gap-3">
             <Link
               href="/podcasts"
-              className="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors"
+              className="text-xs sm:text-sm font-semibold bg-amber-100 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40 hover:bg-amber-200 dark:hover:bg-amber-500/25 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
             >
               <span>🎙️</span>
               <span>Podcasts</span>
             </Link>
             <Link
               href="/blogs"
-              className="text-xs sm:text-sm font-semibold text-[#159B83] dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center gap-1 transition-colors"
+              className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 flex items-center gap-1 transition-colors"
             >
               <span>All Articles</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function BlogSection() {
             <div className="w-full lg:w-[58%] flex">
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83] dark:hover:border-teal-500/50 p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
@@ -110,7 +110,7 @@ export default function BlogSection() {
                   </div>
 
                   <h3
-                    className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors duration-200 leading-snug"
+                    className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 leading-snug"
                   >
                     {featured.title}
                   </h3>
@@ -134,55 +134,81 @@ export default function BlogSection() {
                     </span>
                   </div>
 
-                  <span className="font-semibold text-[#0E9E83] dark:text-teal-400 group-hover:text-[#0B826B] flex items-center gap-1.5 transition-colors">
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300 flex items-center gap-1.5 transition-colors">
                     <span>Read Full Article</span>
-                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                    <span aria-hidden="true" className="group-hover:translate-x-1.5 transition-transform duration-200">&rarr;</span>
                   </span>
                 </div>
               </Link>
             </div>
           )}
 
-          {/* Secondary Articles List (42% width on desktop) */}
+          {/* Secondary Articles & Featured Podcast List (42% width on desktop) */}
           <div className="w-full lg:w-[42%] flex flex-col gap-4">
-            {recentPosts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blogs/${post.slug}`}
-                className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83] dark:hover:border-teal-500/50 p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
-              >
-                <div>
-                  <div className="flex items-center gap-2.5 mb-2.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
-                      {post.category.name}
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                      {post.readingTime}
-                    </span>
+            {recentPosts.map((post, idx) => {
+              const isPodcast = idx === 2 || (post.category && post.category.name.toLowerCase().includes('podcast'))
+              const targetHref = isPodcast ? '/podcasts' : `/blogs/${post.slug}`
+              const displayCategory = isPodcast ? '🎙️ PODCAST • 18 min listen' : post.category.name
+              const ctaText = isPodcast ? 'Listen' : 'Read'
+              const authorText = isPodcast ? 'Karya Saarthi Audio Series' : post.author.fullname
+
+              return (
+                <Link
+                  key={post.id}
+                  href={targetHref}
+                  className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
+                >
+                  <div>
+                    <div className="flex items-center gap-2.5 mb-2.5">
+                      {isPodcast ? (
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 px-2.5 py-0.5 rounded-full shadow-2xs">
+                          {displayCategory}
+                        </span>
+                      ) : (
+                        <>
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
+                            {displayCategory}
+                          </span>
+                          <span className="text-[11px] text-slate-400 font-medium">
+                            {post.readingTime}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    <h4
+                      className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-2"
+                    >
+                      {isPodcast ? 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress' : post.title}
+                    </h4>
+
+                    <p
+                      className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
+                    >
+                      {isPodcast
+                        ? 'Inside our fast-track delivery engine: how specialists evaluate technical feasibility within hours and build verified deliverables.'
+                        : post.excerpt}
+                    </p>
                   </div>
 
-                  <h4
-                    className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors duration-200 line-clamp-2 leading-snug mb-2"
-                  >
-                    {post.title}
-                  </h4>
-
-                  <p
-                    className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
-                  >
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="pt-3.5 mt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                  <span>{post.author.fullname}</span>
-                  <span className="text-[#0E9E83] dark:text-teal-400 font-semibold flex items-center gap-1">
-                    <span>Read</span>
-                    <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="pt-3.5 mt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="font-medium text-slate-700 dark:text-slate-300 truncate mr-2">
+                      {authorText}
+                    </span>
+                    <span
+                      className={`font-semibold flex items-center gap-1 transition-colors ${
+                        isPodcast
+                          ? 'text-amber-700 dark:text-amber-400 group-hover:text-amber-800 dark:group-hover:text-amber-300'
+                          : 'text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300'
+                      }`}
+                    >
+                      <span>{ctaText}</span>
+                      <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </div>
