@@ -59,6 +59,9 @@ export async function POST(request: Request) {
       // Automatically sends authentic 6-digit verification OTP email to user's real Gmail inbox
       if (!emailSent && SUPABASE_AUTH_URL && SUPABASE_AUTH_ANON_KEY) {
         try {
+          const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karyasaarthi.com'
+          const redirectUrl = `${siteUrl.replace(/\/$/, '')}/auth/callback`
+
           const sbRes = await fetch(`${SUPABASE_AUTH_URL}/auth/v1/otp`, {
             method: 'POST',
             headers: {
@@ -68,6 +71,10 @@ export async function POST(request: Request) {
             body: JSON.stringify({
               email: normalizedEmail,
               create_user: true,
+              email_redirect_to: redirectUrl,
+              data: {
+                email_redirect_to: redirectUrl,
+              },
             }),
           })
           if (sbRes.ok) {

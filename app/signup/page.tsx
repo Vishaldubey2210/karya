@@ -525,7 +525,8 @@ function SignupContent() {
 
           {step === 'otp' && (
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#159B83] dark:bg-emerald-400" />
                 <span>Step 2 of 2 • Email Verification</span>
               </div>
               <h2
@@ -562,14 +563,17 @@ function SignupContent() {
                 )}
               </p>
 
-              <div className="mb-5 rounded-xl bg-teal-50 dark:bg-slate-800/80 border border-[#159B83]/30 dark:border-slate-700 px-3.5 py-3 flex items-start gap-2.5">
-                <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold mt-0.5">📩</span>
-                <div>
-                  <p className="text-xs font-bold text-[#172B45] dark:text-slate-100 leading-snug">
+              <div className="mb-5 rounded-xl bg-teal-50/90 dark:bg-slate-900/90 border border-[#159B83]/30 dark:border-slate-700/80 p-3.5 text-xs leading-relaxed whitespace-normal flex items-start gap-2.5 shadow-2xs">
+                <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold shrink-0 mt-0.5">📩</span>
+                <div className="min-w-0 flex-1 whitespace-normal break-words">
+                  <p className="font-bold text-[#172B45] dark:text-white leading-snug mb-1">
                     Real OTP sent to your registered email
                   </p>
-                  <p className="text-[11px] text-[#64748B] dark:text-slate-400 leading-relaxed mt-0.5">
-                    Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] dark:text-slate-200 font-semibold">{formData.email}</strong>.
+                  <p className="text-[11.5px] text-[#64748B] dark:text-slate-200 leading-relaxed whitespace-normal">
+                    Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] dark:text-emerald-300 font-semibold">{formData.email}</strong>.
+                  </p>
+                  <p className="text-[11px] text-[#0D9488] dark:text-emerald-400/90 leading-relaxed mt-2 pt-2 border-t border-teal-200/60 dark:border-slate-800 whitespace-normal">
+                    💡 <strong>Quick Step:</strong> Enter the 6-digit OTP code directly in the 6 boxes below. (If checking on your mobile phone, enter the code here on your computer rather than clicking the local link).
                   </p>
                 </div>
               </div>
@@ -581,8 +585,8 @@ function SignupContent() {
                 </div>
               )}
 
-              <form onSubmit={handleVerifyAndSignup} className="space-y-4 sm:space-y-5">
-                <div className="flex gap-1.5 sm:gap-2.5 justify-center max-w-xs mx-auto" onPaste={handleOtpPaste}>
+              <form onSubmit={handleVerifyAndSignup} className="space-y-5">
+                <div className="flex items-center justify-center gap-2.5 sm:gap-3 max-w-sm mx-auto" onPaste={handleOtpPaste}>
                   {otp.map((digit, i) => (
                     <input
                       key={i}
@@ -595,8 +599,10 @@ function SignupContent() {
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
                       autoFocus={i === 0}
-                      className={`w-9 sm:w-11 md:w-12 h-11 sm:h-13 text-center text-lg sm:text-xl font-extrabold rounded-xl bg-[#F8FAFC] dark:bg-slate-800/90 focus:bg-white dark:focus:bg-slate-800 text-[#172B45] dark:text-white border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
-                        digit ? 'border-[#159B83] dark:border-emerald-500' : 'border-[#E2E8F0] dark:border-slate-700 focus:border-[#159B83] dark:focus:border-emerald-500'
+                      className={`w-11 h-12 sm:w-12 sm:h-14 rounded-xl text-center text-xl font-bold border transition-all duration-200 outline-none select-all ${
+                        digit
+                          ? 'border-[#159B83] dark:border-emerald-500 bg-teal-50/50 dark:bg-emerald-950/30 text-[#172B45] dark:text-white shadow-xs'
+                          : 'border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 text-[#172B45] dark:text-white hover:border-slate-400 dark:hover:border-slate-600 focus:border-[#159B83] dark:focus:border-emerald-500 focus:ring-2 focus:ring-[#159B83]/20 dark:focus:ring-emerald-500/20'
                       }`}
                     />
                   ))}
