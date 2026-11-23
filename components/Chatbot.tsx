@@ -304,11 +304,13 @@ export default function Chatbot() {
     }
   }, [open])
 
-  // Web Speech API Voice Recognition
-  const toggleSpeechMic = useCallback(() => {
+  // Web Speech API Voice Recognition with Permissions & Continuous Dictation
+  const toggleSpeechMic = useCallback(async () => {
     if (isListening) {
       if (recognitionRef.current) {
-        recognitionRef.current.stop()
+        try {
+          recognitionRef.current.stop()
+        } catch {}
       }
       setIsListening(false)
       return
@@ -318,14 +320,29 @@ export default function Chatbot() {
       (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || null
 
     if (!SpeechRecognition) {
-      alert('Speech recognition is not supported in this browser. Please type your message.')
+      alert('Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari, or type your message.')
       return
+    }
+
+    // Explicitly request microphone permission to avoid silent permission drops
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        // Immediately release stream so the speech recognition engine can capture the microphone
+        stream.getTracks().forEach(track => track.stop())
+      } catch (err: any) {
+        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+          alert('Microphone access is blocked. Please allow microphone access in your browser settings (look for the lock or camera icon in your address bar).')
+          setIsListening(false)
+          return
+        }
+      }
     }
 
     try {
       const recognition = new SpeechRecognition()
       recognition.lang = 'en-IN'
-      recognition.continuous = false
+      recognition.continuous = true
       recognition.interimResults = true
 
       recognition.onstart = () => {
@@ -333,15 +350,32 @@ export default function Chatbot() {
       }
 
       recognition.onresult = (event: any) => {
-        const transcript = Array.from(event.results)
-          .map((result: any) => result[0].transcript)
-          .join('')
-        setInput(transcript)
+        let finalTranscript = ''
+        let interimTranscript = ''
+        for (let i = 0; i < event.results.length; i++) {
+          const result = event.results[i]
+          if (result.isFinal) {
+            finalTranscript += result[0].transcript
+          } else {
+            interimTranscript += result[0].transcript
+          }
+        }
+        const text = (finalTranscript || interimTranscript).trim()
+        if (text) {
+          setInput(text)
+        }
       }
 
       recognition.onerror = (event: any) => {
         console.warn('Speech recognition notice:', event.error)
         setIsListening(false)
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          alert('Microphone access was denied. Please allow microphone access in your browser address bar.')
+        } else if (event.error === 'audio-capture') {
+          alert('No microphone was found or microphone is muted. Please check your audio settings.')
+        } else if (event.error === 'network') {
+          alert('Voice recognition service network issue. Please check your connection or type your message.')
+        }
       }
 
       recognition.onend = () => {
@@ -787,17 +821,35 @@ export default function Chatbot() {
 
             {/* Input Bar with Voice Microphone */}
             <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-1.5 flex-shrink-0">
+              {/* Active Listening Indicator */}
+              {isListening && (
+                <div className="flex items-center justify-between px-3 py-1.5 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-300 shadow-2xs">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
+                    <span className="font-semibold text-[11.5px]">Listening... Speak now (English / Hindi)</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleSpeechMic}
+                    className="text-[11px] font-bold text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+                  >
+                    Tap to stop
+                  </button>
+                </div>
+              )}
+
               <div className="ks-chat-input-bar flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
                 {/* Voice Microphone Dictation Button */}
                 <button
                   type="button"
                   onClick={toggleSpeechMic}
-                  className={`p-1.5 rounded-lg transition-colors flex items-center justify-center cursor-pointer ${
+                  className={`p-1.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
                     isListening
-                      ? 'bg-red-500 text-white animate-pulse shadow-sm'
+                      ? 'bg-red-500 text-white animate-pulse shadow-md shadow-red-500/30 scale-105'
                       : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                   }`}
                   title={isListening ? 'Listening... Tap to stop' : 'Tap mic to speak (Voice dictation)'}
+                  aria-label={isListening ? 'Stop voice dictation' : 'Start voice dictation'}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
@@ -813,7 +865,7 @@ export default function Chatbot() {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && send(input)}
-                  placeholder={isListening ? 'Listening... Speak now' : 'Type a message or tap mic...'}
+                  placeholder={isListening ? 'Listening... Speak now 🎙️' : 'Type a message or tap mic...'}
                   className="flex-1 bg-transparent border-0 text-slate-800 dark:text-white text-[13px] placeholder-slate-400 dark:placeholder-slate-500 outline-none"
                 />
 

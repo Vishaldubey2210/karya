@@ -2026,10 +2026,14 @@ export default function Saarthi2Page() {
     }, 600)
   }
 
-  // Voice speech-to-text
-  const toggleMic = useCallback(() => {
+  // Voice speech-to-text with Continuous Dictation & Permissions
+  const toggleMic = useCallback(async () => {
     if (isListening) {
-      recognitionRef.current?.stop()
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop()
+        } catch {}
+      }
       setIsListening(false)
       return
     }
@@ -2038,22 +2042,55 @@ export default function Saarthi2Page() {
       (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || null
 
     if (!SpeechRecognition) {
-      showToast('Speech recognition not supported in this browser')
+      showToast('Speech recognition not supported in this browser. Please use Chrome, Edge, or Safari.')
       return
+    }
+
+    // Explicitly request microphone permission to avoid silent drops
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        stream.getTracks().forEach(track => track.stop())
+      } catch (err: any) {
+        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+          showToast('Microphone access blocked. Please allow mic access in your browser settings.')
+          setIsListening(false)
+          return
+        }
+      }
     }
 
     try {
       const recognition = new SpeechRecognition()
       recognition.lang = 'en-IN'
-      recognition.continuous = false
+      recognition.continuous = true
       recognition.interimResults = true
 
       recognition.onstart = () => setIsListening(true)
       recognition.onresult = (e: any) => {
-        const transcript = Array.from(e.results).map((r: any) => r[0].transcript).join('')
-        setUserInput(transcript)
+        let finalTranscript = ''
+        let interimTranscript = ''
+        for (let i = 0; i < e.results.length; i++) {
+          const res = e.results[i]
+          if (res.isFinal) {
+            finalTranscript += res[0].transcript
+          } else {
+            interimTranscript += res[0].transcript
+          }
+        }
+        const text = (finalTranscript || interimTranscript).trim()
+        if (text) {
+          setUserInput(text)
+        }
       }
-      recognition.onerror = () => setIsListening(false)
+      recognition.onerror = (e: any) => {
+        setIsListening(false)
+        if (e.error === 'not-allowed') {
+          showToast('Microphone access denied. Please allow microphone in URL bar.')
+        } else if (e.error === 'audio-capture') {
+          showToast('No microphone found. Please connect a microphone.')
+        }
+      }
       recognition.onend = () => setIsListening(false)
 
       recognitionRef.current = recognition

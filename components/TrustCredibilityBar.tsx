@@ -1,19 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { GraduationCap, Building2, Award } from 'lucide-react'
-
-const PARTNER_LOGOS = [
-  { name: 'University of Delhi', type: 'Central University', icon: GraduationCap },
-  { name: 'IIT Delhi Alumni', type: 'Tech & Research', icon: Award },
-  { name: 'Amity University', type: 'University Network', icon: GraduationCap },
-  { name: 'Oxford University Network', type: 'Global Research', icon: GraduationCap },
-  { name: 'Stanford University Scholars', type: 'Scholars Community', icon: Award },
-  { name: 'Tata Consultancy Services', type: 'Enterprise Client', icon: Building2 },
-  { name: 'Infosys Tech Hub', type: 'Digital Enterprise', icon: Building2 },
-  { name: 'Microsoft Student Ambassadors', type: 'Global Community', icon: Award },
-]
-
 export default function TrustCredibilityBar() {
   return (
     <section
@@ -77,38 +63,6 @@ export default function TrustCredibilityBar() {
                 Clear scope definitions, defined revision policies, and strict NDA-level project confidentiality.
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Symmetric 4x2 Institutional Trust Grid */}
-        <div className="mt-10 pt-8 sm:mt-12 sm:pt-9 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-6">
-            Trusted by 2,000+ Students &amp; Professionals from Top Global Institutions &amp; Enterprises
-          </p>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
-            {PARTNER_LOGOS.map((item, i) => {
-              const IconComponent = item.icon
-              return (
-                <div
-                  key={i}
-                  className="group p-3 sm:px-4 sm:py-3 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-400/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3 text-left cursor-default"
-                  title={`${item.name} • ${item.type}`}
-                >
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
-                    <IconComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-100 group-hover:text-[#0E9E83] dark:group-hover:text-emerald-300 transition-colors leading-snug truncate">
-                      {item.name}
-                    </p>
-                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-none mt-0.5 truncate font-normal">
-                      {item.type}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
           </div>
         </div>
       </div>
