@@ -8,6 +8,7 @@ import Footer from '@/components/Footer'
 import PageCTABanner from '@/components/PageCTABanner'
 import WhyKaryaSaarthiGraphic from '@/components/WhyKaryaSaarthiGraphic'
 import TeamSection from '@/components/TeamSection'
+import FAQSection from '@/components/FAQSection'
 
 interface TimelineItem {
   id: number
@@ -165,25 +166,6 @@ const COMPARISON_POINTS = [
   },
 ]
 
-const FAQS = [
-  {
-    q: 'What makes Karya Saarthi different from normal academic or coding services?',
-    a: 'Traditional services simply write code or documents and hand them over, leaving you stranded during presentations, code reviews, or viva defenses. Karya Saarthi pairs you with dedicated specialists who build the project AND conduct comprehensive 1-on-1 walkthrough sessions so you deeply understand every line of code and research chapter.',
-  },
-  {
-    q: 'Who owns the intellectual property and copyright of completed projects?',
-    a: 'You own 100% of all intellectual property, source code, research data, and documentation upon project completion and milestone clearance. We operate under strict non-disclosure agreements (NDAs).',
-  },
-  {
-    q: 'How does milestone-based payment work?',
-    a: 'We break projects into clear, transparent milestones (e.g. Chapter 1-2 / Architecture Wireframe, Implementation Sprint, Final Testing & Review). You inspect and approve each stage before releasing payment for subsequent phases.',
-  },
-  {
-    q: 'What if my professor or project manager requests revisions?',
-    a: 'We provide unlimited revisions within the agreed project scope. If your guide provides feedback or suggests changes, our specialists update the work without additional fees until full satisfaction.',
-  },
-]
-
 export default function AboutPage() {
   const [data, setData] = useState<AboutData>({
     company: {
@@ -240,8 +222,6 @@ export default function AboutPage() {
     ],
     members: FALLBACK_MEMBERS,
   })
-
-  const [activeFaq, setActiveFaq] = useState<number | null>(null)
 
   useEffect(() => {
     fetch('/api/admin/about?public=true')
@@ -621,49 +601,7 @@ export default function AboutPage() {
         </section>
 
         {/* ── 8. Frequently Asked Questions ───────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 dark:bg-[#0b1120] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] dark:text-teal-300 bg-[#0E9E83]/10 dark:bg-teal-950/60 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 dark:border-teal-800/80 font-bold shadow-2xs">
-                Common Questions
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
-                About Us FAQs
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {FAQS.map((faq, idx) => {
-                const isOpen = activeFaq === idx
-                return (
-                  <div
-                    key={idx}
-                    className={`bg-white dark:bg-slate-900/90 rounded-2xl border p-5 shadow-xs transition-all ${
-                      isOpen
-                        ? 'border-[#0E9E83] dark:border-teal-400 shadow-sm ring-1 ring-[#0E9E83]/20'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                    }`}
-                  >
-                    <button
-                      onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between text-left font-bold text-slate-900 dark:text-white text-sm sm:text-base gap-4 cursor-pointer"
-                    >
-                      <span>{faq.q}</span>
-                      <span className="w-7 h-7 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#0E9E83] dark:text-teal-300 flex items-center justify-center text-lg font-bold transition-transform duration-200 shrink-0">
-                        {isOpen ? '−' : '+'}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal border-t border-slate-100 dark:border-slate-800 pt-3">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
+        <FAQSection />
 
         {/* ── 9. Official Registered Credentials ──────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">

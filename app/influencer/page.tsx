@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import FAQSection from '@/components/FAQSection'
 import InfluencerDashboard from '@/components/InfluencerDashboard'
 import { ArrowLeft, Upload, CheckCircle, ExternalLink, FileText, Check, Copy, X } from 'lucide-react'
 import {
@@ -994,45 +995,9 @@ export default function InfluencerPage() {
         </section>
 
         {/* ── FAQ Section ─────────────────────────────────────────── */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
-          <div className="text-center mb-8">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Everything you need to know about payouts, cookies, and referral tracking.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
-                How much commission do I earn per project?
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                You earn between 10% to 20% direct commission on every verified project order placed through your referral code or tracking link. For enterprise software and large thesis executions, payouts often exceed ₹5,000 – ₹25,000 per client.
-              </p>
-            </div>
-
-            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
-                Why are PAN details required during registration?
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                As per Indian tax laws, TDS compliance is applicable on commissions exceeding ₹10,000. Securely collecting your PAN card upfront ensures frictionless, automatic milestone payouts directly to your UPI or Bank Account.
-              </p>
-            </div>
-
-            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
-                What is the minimum payout threshold and payment cycle?
-              </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                The minimum payout threshold is ₹1,000. Payouts are transferred automatically via UPI (Google Pay, PhonePe, Paytm, BHIM) or Direct Bank Transfer upon milestone completion.
-              </p>
-            </div>
-          </div>
-        </section>
+        <div className="mt-8">
+          <FAQSection />
+        </div>
       </main>
 
       {/* ── Terms & Conditions Responsive Modal ─────────────────── */}
