@@ -133,7 +133,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   return (
     <>
       <Navbar />
-      <main className="pt-40 sm:pt-44 md:pt-48 lg:pt-52 pb-20 bg-white min-h-screen">
+      <main className="pt-40 sm:pt-44 md:pt-48 lg:pt-52 pb-20 bg-white dark:bg-[#07101E] min-h-screen text-slate-900 dark:text-slate-100">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -145,42 +145,42 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
         <article className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb nav */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-            <Link href="/" className="hover:text-[#0E9E83] transition-colors">Home</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
+            <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/blogs" className="hover:text-[#0E9E83] transition-colors">Blog</Link>
+            <Link href="/blogs" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Blog</Link>
             <span>/</span>
-            <span className="text-slate-800 font-medium truncate max-w-xs">{blog.category.name}</span>
+            <span className="text-slate-800 dark:text-slate-200 font-medium truncate max-w-xs">{blog.category.name}</span>
           </nav>
 
           {/* Category Pill */}
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 rounded-full">
               {blog.category.name}
             </span>
-            <span className="text-xs text-slate-500 font-medium">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               {blog.readingTime}
             </span>
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15] mb-6">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
             {blog.title}
           </h1>
 
           {/* Meta Author & Date */}
-          <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-200 text-xs text-slate-600 mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs">
+              <div className="w-9 h-9 rounded-full bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-bold flex items-center justify-center text-xs">
                 {blog.author.fullname.charAt(0)}
               </div>
               <div>
-                <p className="font-semibold text-slate-900">{blog.author.fullname}</p>
-                <p className="text-[11px] text-slate-500">Karya Saarthi Research & Technical Division</p>
+                <p className="font-semibold text-slate-900 dark:text-white">{blog.author.fullname}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Karya Saarthi Research & Technical Division</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-slate-500">
+            <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400">
               <time dateTime={blog.published_at}>
                 {new Date(blog.published_at).toLocaleDateString('en-US', {
                   year: 'numeric',
@@ -195,7 +195,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
           {/* Featured Image if present */}
           {blog.featured_image && (
-            <div className="mb-10 rounded-2xl overflow-hidden relative aspect-video border border-slate-200 shadow-sm">
+            <div className="mb-10 rounded-2xl overflow-hidden relative aspect-video border border-slate-200 dark:border-slate-800 shadow-sm">
               <Image
                 src={blog.featured_image}
                 alt={blog.title}
@@ -208,33 +208,33 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           )}
 
           {/* Lead Excerpt */}
-          <p className="text-lg text-slate-700 leading-relaxed font-normal mb-8 pb-6 border-b border-slate-100 italic">
+          <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal mb-8 pb-6 border-b border-slate-100 dark:border-slate-800 italic">
             &ldquo;{blog.excerpt}&rdquo;
           </p>
 
           {/* Article HTML Content */}
           <div
-            className="prose prose-slate max-w-none text-slate-700 text-base leading-relaxed
-              prose-headings:text-slate-900 prose-headings:font-bold prose-headings:tracking-tight
+            className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 text-base leading-relaxed
+              prose-headings:text-slate-900 dark:prose-headings:text-white prose-headings:font-bold prose-headings:tracking-tight
               prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
               prose-p:mb-5 prose-p:leading-relaxed
-              prose-a:text-[#0E9E83] prose-a:underline hover:prose-a:text-[#0B826B]
-              prose-strong:text-slate-900
+              prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:underline hover:prose-a:text-emerald-700
+              prose-strong:text-slate-900 dark:prose-strong:text-white
               prose-ul:list-disc prose-ul:pl-5 prose-li:mb-2"
             dangerouslySetInnerHTML={{ __html: blog.content }}
           />
 
           {/* Tags */}
           {blog.tags && blog.tags.length > 0 && (
-            <div className="mt-12 pt-6 border-t border-slate-200">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-3">
+            <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-3">
                 Related Topics
               </span>
               <div className="flex flex-wrap gap-2">
                 {blog.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200"
+                    className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700"
                   >
                     #{tag}
                   </span>
@@ -244,8 +244,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           )}
 
           {/* Share Section */}
-          <div className="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs font-semibold text-slate-700">
+          <div className="mt-8 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
               Share this guide with colleagues & peers:
             </span>
             <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 href={`https://x.com/intent/tweet?text=${encodeURIComponent(blog.title)}&url=${encodeURIComponent(`https://karyasaarthi.vercel.app/blogs/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-[#0E9E83] font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors"
               >
                 Share on X
               </a>
@@ -261,7 +261,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://karyasaarthi.vercel.app/blogs/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-[#0E9E83] font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors"
               >
                 Share on LinkedIn
               </a>
@@ -271,14 +271,14 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
 
         {/* Related Articles Section */}
         {related.length > 0 && (
-          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-20 pt-16 border-t border-slate-200">
+          <section className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-20 pt-16 border-t border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between mb-8">
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                 Related Articles & Guides
               </h3>
               <Link
                 href="/blogs"
-                className="text-xs font-semibold text-[#0E9E83] hover:underline"
+                className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
               >
                 View all articles →
               </Link>
@@ -289,22 +289,22 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 <Link
                   key={item.id}
                   href={`/blogs/${item.slug}`}
-                  className="group bg-slate-50 hover:bg-slate-100/80 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between transition-all"
+                  className="group bg-slate-50 dark:bg-[#0A1424] hover:bg-slate-100/80 dark:hover:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between transition-all"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full inline-block mb-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2 py-0.5 rounded-full inline-block mb-3">
                       {item.category.name}
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors mb-2 line-clamp-2">
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2 line-clamp-2">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
                       {item.excerpt}
                     </p>
                   </div>
-                  <div className="pt-4 mt-4 border-t border-slate-200/60 text-xs text-slate-500 flex items-center justify-between">
+                  <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
                     <span>{item.readingTime}</span>
-                    <span className="text-[#0E9E83] font-semibold group-hover:underline">Read →</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold group-hover:underline">Read →</span>
                   </div>
                 </Link>
               ))}

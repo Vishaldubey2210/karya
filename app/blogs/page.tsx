@@ -107,14 +107,14 @@ export default function BlogsPage() {
     <>
       <Navbar />
       <main
-        className="min-h-screen bg-[#F8FAFC] text-[#1E293B] pb-24"
+        className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] text-slate-900 dark:text-slate-100 pb-24"
         style={{
           paddingTop: 'calc(var(--navbar-height, 148px))',
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
         }}
       >
         {/* ── 1. Editorial Hero Section (Consistent with Influencer & Referral Reference) ── */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-slate-100/75 text-[#172B45] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80">
+        <section className="relative overflow-hidden bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-800">
           {/* Signature Subtle Dotted Pattern */}
           <div
             aria-hidden="true"
@@ -128,30 +128,24 @@ export default function BlogsPage() {
 
           <div className="relative max-w-4xl mx-auto text-center">
             {/* Pill Badge */}
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] font-bold text-xs uppercase tracking-wider mb-6 shadow-2xs">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 font-bold text-xs uppercase tracking-wider mb-6 shadow-2xs">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400" />
               </span>
               <span>Knowledge Base &amp; Insights</span>
             </span>
 
             {/* Main Headline */}
-            <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#172B45] mb-5 leading-[1.15]"
-              style={{ color: '#172B45' }}
-            >
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-5 leading-[1.15]">
               Engineering, Research &amp;{' '}
-              <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+              <span className="text-emerald-700 dark:text-emerald-400">
                 Digital Growth Blog
               </span>
             </h1>
 
             {/* Supporting Description */}
-            <p
-              className="text-sm sm:text-base md:text-lg text-[#64748B] leading-relaxed font-normal max-w-2xl mx-auto"
-              style={{ color: '#64748B' }}
-            >
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
               Practical methodologies, architectural guides, and technical walkthroughs authored by the Karya Saarthi engineering and academic teams.
             </p>
           </div>
@@ -159,10 +153,10 @@ export default function BlogsPage() {
 
         {/* ── 2. Elevated Floating Search & Category Filter Toolbar ── */}
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 sm:-mt-8 relative z-20 mb-10 sm:mb-12">
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-md shadow-[#172B45]/[0.05] p-3.5 sm:p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+          <div className="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-md shadow-[#172B45]/[0.05] p-3.5 sm:p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
             {/* Search Input */}
             <div className="relative w-full lg:max-w-sm shrink-0">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
                 <SearchOutlineIcon className="w-4 h-4" />
               </span>
               <input
@@ -171,7 +165,7 @@ export default function BlogsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 aria-label="Search blog articles"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-[#F8FAFC] text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
             </div>
 
@@ -186,8 +180,8 @@ export default function BlogsPage() {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-[#172B45] text-white shadow-xs border border-[#172B45]'
-                        : 'bg-[#F8FAFC] text-[#475569] hover:text-[#172B45] hover:bg-teal-50/60 border border-slate-200/80 hover:border-[#159B83]/40'
+                        ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-xs'
+                        : 'bg-white text-slate-700 border border-slate-200 dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-700'
                     }`}
                   >
                     {cat}
@@ -200,19 +194,19 @@ export default function BlogsPage() {
 
         {/* ── 3. Editorial Blog Grid ── */}
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-6 text-xs text-[#64748B] font-medium">
+          <div className="flex items-center justify-between mb-6 text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>
-              Showing <strong className="text-[#172B45] font-bold">{filteredBlogs.length}</strong>{' '}
+              Showing <strong className="text-slate-900 dark:text-white font-bold">{filteredBlogs.length}</strong>{' '}
               article{filteredBlogs.length !== 1 ? 's' : ''}
               {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
             </span>
-            {loading && <span className="text-[#159B83]">Syncing latest posts…</span>}
+            {loading && <span className="text-emerald-700 dark:text-emerald-400">Syncing latest posts…</span>}
           </div>
 
           {filteredBlogs.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-slate-200/90 shadow-xs max-w-xl mx-auto px-6">
-              <p className="text-[#172B45] text-base font-bold mb-1.5">No matching articles found</p>
-              <p className="text-[#64748B] text-sm mb-6">
+            <div className="text-center py-20 bg-white dark:bg-[#0A1424] rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs max-w-xl mx-auto px-6">
+              <p className="text-slate-900 dark:text-white text-base font-bold mb-1.5">No matching articles found</p>
+              <p className="text-slate-600 dark:text-slate-300 text-sm mb-6">
                 No articles matched your search or category filter. Try another keyword or view all categories.
               </p>
               <button
@@ -221,7 +215,7 @@ export default function BlogsPage() {
                   setActiveCategory('All')
                   setSearch('')
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#159B83] hover:bg-[#117F6B] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -232,26 +226,26 @@ export default function BlogsPage() {
               {featured && (
                 <Link
                   href={`/blogs/${featured.slug}`}
-                  className="group relative block rounded-3xl border border-slate-200/90 hover:border-[#159B83]/50 bg-white p-7 sm:p-10 transition-all duration-200 shadow-xs hover:shadow-xl hover:shadow-[#172B45]/[0.06] hover:-translate-y-1 overflow-hidden"
+                  className="group relative block rounded-3xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 bg-white dark:bg-[#0A1424] p-7 sm:p-10 transition-all duration-200 shadow-xs hover:shadow-xl hover:shadow-emerald-950/20 hover:-translate-y-1 overflow-hidden"
                 >
                   {/* Top Brand Accent Hairline */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500"
                   />
 
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-3 py-1 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 rounded-full">
                       {featured.category.name}
                     </span>
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9A6700] bg-[#F2A900]/15 border border-[#F2A900]/30 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 px-2.5 py-0.5 rounded-full">
                       Featured Insight
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#64748B] font-medium">
-                      <ClockOutlineIcon className="w-3.5 h-3.5 text-[#159B83]" />
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      <ClockOutlineIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       {featured.readingTime}
                     </span>
-                    <span className="text-xs text-[#475569] font-semibold font-mono">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold font-mono">
                       {new Date(featured.published_at).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'short',
@@ -260,30 +254,24 @@ export default function BlogsPage() {
                     </span>
                   </div>
 
-                  <h2
-                    className="text-2xl sm:text-3xl font-extrabold text-[#172B45] group-hover:text-[#286A9B] transition-colors leading-snug mb-3.5"
-                    style={{ color: '#172B45' }}
-                  >
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug mb-3.5">
                     {featured.title}
                   </h2>
 
-                  <p
-                    className="text-sm sm:text-base text-[#64748B] leading-relaxed font-normal mb-7 max-w-3xl"
-                    style={{ color: '#64748B' }}
-                  >
+                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-7 max-w-3xl">
                     {featured.excerpt}
                   </p>
 
-                  <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="pt-5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] font-bold flex items-center justify-center text-xs shrink-0">
+                      <span className="w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center text-xs shrink-0">
                         {featured.author.fullname.charAt(0)}
                       </span>
-                      <span className="font-semibold text-[#1E293B]">
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
                         Author: {featured.author.fullname}
                       </span>
                     </div>
-                    <span className="font-bold text-[#159B83] inline-flex items-center gap-1.5 group-hover:text-[#117F6B]">
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
                       <span>Read Full Article</span>
                       <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">
                         →
@@ -300,45 +288,39 @@ export default function BlogsPage() {
                     <Link
                       key={post.id}
                       href={`/blogs/${post.slug}`}
-                      className="group relative bg-white rounded-2xl border border-slate-200/90 hover:border-[#159B83]/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-lg hover:shadow-[#172B45]/[0.05] hover:-translate-y-1 transition-all duration-200 text-left overflow-hidden"
+                      className="group relative bg-white dark:bg-[#0A1424] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-lg hover:shadow-emerald-950/20 hover:-translate-y-1 transition-all duration-200 text-left overflow-hidden"
                     >
                       {/* Subtle top accent reveal on hover */}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                       />
 
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3.5">
-                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-[#159B83]/25 px-2.5 py-0.5 rounded-full">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
                             {post.category.name}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] text-[#64748B] font-medium">
-                            <ClockOutlineIcon className="w-3 h-3 text-[#159B83]" />
+                          <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                            <ClockOutlineIcon className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                             {post.readingTime}
                           </span>
                         </div>
 
-                        <h3
-                          className="text-base sm:text-[17px] font-bold text-[#172B45] group-hover:text-[#286A9B] transition-colors leading-snug mb-2.5 line-clamp-2"
-                          style={{ color: '#172B45' }}
-                        >
+                        <h3 className="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug mb-2.5 line-clamp-2">
                           {post.title}
                         </h3>
 
-                        <p
-                          className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed line-clamp-3 font-normal mb-6"
-                          style={{ color: '#64748B' }}
-                        >
+                        <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 font-normal mb-6">
                           {post.excerpt}
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[11.5px] text-[#64748B]">
-                        <span className="font-medium text-[#475569] truncate">
+                      <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-[11.5px] text-slate-500 dark:text-slate-400">
+                        <span className="font-medium text-slate-700 dark:text-slate-300 truncate">
                           {post.author.fullname}
                         </span>
-                        <span className="text-[#159B83] font-bold inline-flex items-center gap-1 shrink-0 group-hover:text-[#117F6B]">
+                        <span className="text-emerald-700 dark:text-emerald-400 font-bold inline-flex items-center gap-1 shrink-0 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
                           <span>Read Full Article</span>
                           <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">
                             →
