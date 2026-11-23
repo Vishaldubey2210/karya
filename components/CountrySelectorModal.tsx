@@ -85,40 +85,45 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[88vh] text-slate-900"
+        className="relative w-full max-w-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl dark:bg-[#0f172a] dark:text-slate-100 dark:border-slate-700/80 rounded-2xl overflow-hidden flex flex-col max-h-[88vh]"
       >
         {/* Header */}
-        <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/95">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl">🌐</span>
-              <h3 id="country-modal-title" className="text-base sm:text-lg font-bold text-slate-900">
+              <h3 id="country-modal-title" className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 {t('modal.selectCountry', 'Select Country & Currency (195 Countries Supported)')}
               </h3>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Website language and prices automatically update in real time based on your selected region.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
-            aria-label={t('modal.close', 'Close')}
-          >
-            ✕
-          </button>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-flex text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/50 px-2.5 py-1 rounded-full whitespace-nowrap">
+              195 Countries
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
+              aria-label={t('modal.close', 'Close')}
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         {/* ── Quick Currency Switcher Bar ──────────────────────── */}
-        <div className="px-4 sm:px-6 py-2.5 bg-slate-50/70 border-b border-slate-100">
+        <div className="px-4 sm:px-6 py-2.5 bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center justify-between mb-1.5 px-0.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <span>💱</span>
               <span>Quick Currency:</span>
             </span>
-            <span className="text-[10.5px] font-mono text-teal-800 font-bold bg-teal-50 border border-teal-200/80 px-2 py-0.5 rounded">
+            <span className="text-[10.5px] font-mono text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-700/50 px-2 py-0.5 rounded">
               Active: {currencySymbol.trim()} {currencyCode}
             </span>
           </div>
@@ -132,8 +137,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                   onClick={() => handleSelectCurrency(curr.code)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
                     isCurrActive
-                      ? 'bg-[#0B2545] text-white shadow-xs ring-1 ring-amber-400/50 font-bold'
-                      : 'bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900'
+                      ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-xs ring-1 ring-amber-400/50 font-bold'
+                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span>{curr.flag}</span>
@@ -146,9 +151,9 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         </div>
 
         {/* Search Input Bar */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 bg-white">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a]">
           <div className="relative">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none">
               🔍
             </span>
             <input
@@ -157,13 +162,13 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('modal.searchPlaceholder', 'Search 195 countries or cities (e.g. India, USA, UK, Canada, London, Dubai)...')}
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0E9E83] transition-all"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all text-xs sm:text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -181,8 +186,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                   onClick={() => setActiveRegion(tab.id)}
                   className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#0B2545] text-white font-bold shadow-2xs ring-1 ring-amber-400/50'
-                      : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700'
+                      ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-2xs'
+                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -193,8 +198,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
 
           {/* Quick Filter Badges */}
           {!searchQuery && activeRegion === 'All' && (
-            <div className="mt-3 flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100">
-              <span className="text-[11px] font-semibold text-slate-400 mr-1">Popular:</span>
+            <div className="mt-3 flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mr-1">Popular:</span>
               {FEATURED_COUNTRY_CODES.map((code) => {
                 const c = COUNTRIES_DATA.find((x) => x.code === code)
                 if (!c) return null
@@ -206,8 +211,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                     onClick={() => handleSelectCountry(c)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       isCurrent
-                        ? 'bg-teal-50 border-teal-300 text-teal-800 font-bold'
-                        : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300 font-bold'
+                        : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <span>{c.flag}</span>
@@ -220,8 +225,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         </div>
 
         {/* Countries List */}
-        <div ref={listRef} className="flex-1 overflow-y-auto p-3 sm:p-5">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-2 px-2">
+        <div ref={listRef} className="flex-1 overflow-y-auto p-3 sm:p-5 bg-white dark:bg-[#0f172a]">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-2 px-2">
             <span>
               {searchResults.length} {searchResults.length === 1 ? 'Country' : 'Countries'} Found
             </span>
@@ -231,10 +236,10 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
           {searchResults.length === 0 ? (
             <div className="text-center py-12 px-4">
               <span className="text-4xl block mb-2">🌍</span>
-              <p className="text-sm font-semibold text-slate-700">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                 {t('modal.noResults', 'No matching countries or cities found')}
               </p>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
                 Try searching by sovereign country name, country code, or major city name.
               </p>
             </div>
@@ -249,8 +254,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                     onClick={() => handleSelectCountry(country)}
                     className={`text-left p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between group ${
                       isSelected
-                        ? 'bg-teal-50 border-teal-300 text-teal-950 font-semibold ring-1 ring-teal-500/20'
-                        : 'bg-white hover:bg-slate-50 border-slate-100 hover:border-teal-200 text-slate-800'
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-950 dark:text-emerald-100 font-semibold ring-1 ring-emerald-500/20'
+                        : 'bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/70 border-slate-100 dark:border-slate-800 hover:border-emerald-200 dark:hover:border-emerald-700 text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
@@ -258,27 +263,27 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                         {country.flag}
                       </span>
                       <div className="min-w-0">
-                        <span className="text-xs sm:text-sm font-medium block truncate group-hover:text-[#0E9E83] transition-colors">
+                        <span className="text-xs sm:text-sm font-medium block truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                           {country.name}
                         </span>
                         {matchedCity && (
-                          <span className="text-[10px] text-emerald-600 block truncate font-medium">
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block truncate font-medium">
                             📍 {matchedCity}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-1.5 border-t border-slate-100/80 text-[10.5px]">
-                      <span className="font-mono text-slate-500 font-semibold">
+                    <div className="flex items-center justify-between pt-1.5 border-t border-slate-100/80 dark:border-slate-800/80 text-[10.5px]">
+                      <span className="bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded text-xs font-mono">
                         {country.currency}
                       </span>
                       {isSelected ? (
-                        <span className="w-4 h-4 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-[10px] font-bold">
+                        <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center text-[10px] font-bold">
                           ✓
                         </span>
                       ) : (
-                        <span className="text-slate-300 group-hover:text-teal-600 font-mono">
+                        <span className="text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 font-mono">
                           {country.code}
                         </span>
                       )}
@@ -291,17 +296,17 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
-          <span className="flex items-center gap-1 font-medium text-slate-700">
+        <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between text-xs text-slate-700 dark:text-slate-200">
+          <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
             <span>Active Selection:</span>
-            <span className="font-bold text-[#0E9E83]">{activeCountry.flag} {activeCountry.name}</span>
-            <span className="text-slate-500 font-mono font-semibold">({currencySymbol.trim()} {currencyCode})</span>
+            <span className="font-bold text-emerald-700 dark:text-emerald-400">{activeCountry.flag} {activeCountry.name}</span>
+            <span className="text-slate-600 dark:text-slate-300 font-mono font-semibold">({currencySymbol.trim()} {currencyCode})</span>
           </span>
 
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-semibold cursor-pointer transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-semibold text-xs cursor-pointer transition-colors"
           >
             Done
           </button>

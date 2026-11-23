@@ -152,32 +152,32 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
         <div
           role="menu"
           aria-orientation="vertical"
-          className="absolute right-0 top-full mt-2 w-[92vw] sm:w-[520px] md:w-[600px] lg:w-[660px] max-w-[96vw] bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden z-50 text-slate-900 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 top-full mt-2 w-[92vw] sm:w-[520px] md:w-[600px] lg:w-[660px] max-w-[96vw] bg-white text-slate-900 border border-slate-200 shadow-2xl dark:bg-[#0f172a] dark:text-slate-100 dark:border-slate-700/80 rounded-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150"
           style={{ boxShadow: '0 25px 60px -15px rgba(15, 23, 42, 0.35)' }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-100 bg-slate-50/90 flex items-center justify-between">
+          <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/95 flex items-center justify-between">
             <div className="min-w-0 pr-2">
               <div className="flex items-center gap-1.5">
                 <span className="text-base sm:text-lg">🌐</span>
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                   {t('modal.selectCountry', 'Select Country & Currency (195 Countries Supported)')}
                 </h4>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 truncate">
+              <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                 Prices and language automatically convert in real time across the website.
               </p>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200/70 px-2 py-0.5 rounded-full whitespace-nowrap">
+              <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/50 px-2 py-0.5 rounded-full whitespace-nowrap">
                 {searchResults.length} / 195
               </span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-6 h-6 rounded-full bg-white hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
+                className="w-6 h-6 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
                 aria-label="Close menu"
               >
                 ✕
@@ -186,13 +186,13 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           </div>
 
           {/* ── Quick Currency Switcher Bar ──────────────────────── */}
-          <div className="px-3 sm:px-4 py-2.5 bg-slate-50/60 border-b border-slate-100">
+          <div className="px-3 sm:px-4 py-2.5 bg-slate-50/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between mb-1.5 px-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
                 <span>💱</span>
                 <span>Quick Currency:</span>
               </span>
-              <span className="text-[10px] font-mono text-teal-700 font-bold bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/60 dark:border-emerald-700/50 px-2 py-0.5 rounded">
                 Active: {currencySymbol.trim()} {currencyCode}
               </span>
             </div>
@@ -206,8 +206,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                     onClick={() => handleSelectCurrency(curr.code)}
                     className={`px-2.5 py-1 rounded-lg text-[10.5px] sm:text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
                       isCurrActive
-                        ? 'bg-[#0B2545] text-white shadow-xs ring-1 ring-amber-400/50 font-bold'
-                        : 'bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900'
+                        ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 shadow-xs ring-1 ring-amber-400/50 font-bold'
+                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <span>{curr.flag}</span>
@@ -220,9 +220,9 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           </div>
 
           {/* Search Bar */}
-          <div className="p-3 border-b border-slate-100 bg-white">
+          <div className="p-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a]">
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm pointer-events-none">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-xs sm:text-sm pointer-events-none">
                 🔍
               </span>
               <input
@@ -231,13 +231,13 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('modal.searchPlaceholder', 'Search 195 countries or cities (e.g. India, USA, UK, Canada, London, Dubai)...')}
-                className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-[#0E9E83] transition-all"
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 dark:bg-slate-800/90 dark:text-slate-100 dark:placeholder:text-slate-400 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
                 >
                   ✕
                 </button>
@@ -255,8 +255,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                     onClick={() => setActiveRegion(tab.id)}
                     className={`px-2.5 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#0B2545] text-white shadow-2xs ring-1 ring-amber-400/50'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900'
+                        ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-2xs'
+                        : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -267,14 +267,14 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           </div>
 
           {/* Countries Scrollable Grid */}
-          <div className="max-h-[320px] sm:max-h-[360px] overflow-y-auto p-2 sm:p-3 divide-y divide-slate-50 overscroll-contain">
+          <div className="max-h-[320px] sm:max-h-[360px] overflow-y-auto p-2 sm:p-3 divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-[#0f172a] overscroll-contain">
             {searchResults.length === 0 ? (
               <div className="text-center py-10 px-4">
                 <span className="text-3xl block mb-2">🌍</span>
-                <p className="text-xs sm:text-sm font-semibold text-slate-700">
+                <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
                   {t('modal.noResults', 'No matching countries or cities found')}
                 </p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                   Try searching by sovereign country name, country code, or major city.
                 </p>
               </div>
@@ -289,8 +289,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                       onClick={() => handleSelectCountry(country)}
                       className={`w-full text-left p-2 rounded-xl flex items-center justify-between gap-2.5 border transition-all cursor-pointer group ${
                         isSelected
-                          ? 'bg-teal-50/90 border-teal-300 text-teal-950 font-semibold ring-1 ring-teal-500/20'
-                          : 'bg-white hover:bg-slate-50 border-slate-100 hover:border-teal-200 text-slate-800'
+                          ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-950 dark:text-emerald-100 font-semibold ring-1 ring-emerald-500/20'
+                          : 'bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/70 border-slate-100 dark:border-slate-800 hover:border-emerald-200 dark:hover:border-emerald-700 text-slate-800 dark:text-slate-200'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -299,16 +299,16 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs sm:text-[13px] font-medium truncate group-hover:text-teal-700 transition-colors">
+                            <span className="text-xs sm:text-[13px] font-medium truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                               {country.name}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
                               ({country.code})
                             </span>
                           </div>
 
                           {matchedCity && (
-                            <div className="flex items-center gap-1 text-[9px] text-emerald-600 font-medium">
+                            <div className="flex items-center gap-1 text-[9px] text-emerald-600 dark:text-emerald-400 font-medium">
                               <span>📍 City:</span>
                               <span className="font-semibold">{matchedCity}</span>
                             </div>
@@ -317,11 +317,11 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 group-hover:bg-teal-100/70 group-hover:text-teal-800 px-1.5 py-0.5 rounded transition-colors">
+                        <span className="bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded text-xs font-mono">
                           {country.currency}
                         </span>
                         {isSelected && (
-                          <span className="w-4 h-4 rounded-full bg-[#0E9E83] text-white flex items-center justify-center text-[10px] font-bold">
+                          <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center text-[10px] font-bold">
                             ✓
                           </span>
                         )}
@@ -334,11 +334,11 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           </div>
 
           {/* Footer Bar */}
-          <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
-            <span className="flex items-center gap-1 font-medium text-slate-700 truncate">
+          <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between text-[11px] text-slate-700 dark:text-slate-200">
+            <span className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200 truncate">
               <span>Selected:</span>
-              <span className="font-bold text-[#0E9E83]">{activeCountry.flag} {activeCountry.name}</span>
-              <span className="text-slate-500 font-mono font-semibold">({currencySymbol.trim()} {currencyCode})</span>
+              <span className="font-bold text-emerald-700 dark:text-emerald-400">{activeCountry.flag} {activeCountry.name}</span>
+              <span className="text-slate-600 dark:text-slate-300 font-mono font-semibold">({currencySymbol.trim()} {currencyCode})</span>
             </span>
 
             {onOpenFullModal && (
@@ -348,7 +348,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                   setIsOpen(false)
                   onOpenFullModal()
                 }}
-                className="text-[#0E9E83] hover:text-teal-800 font-bold hover:underline cursor-pointer shrink-0 ml-2 text-[10px] sm:text-[11px]"
+                className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-semibold hover:underline cursor-pointer shrink-0 ml-2 text-[10px] sm:text-[11px]"
               >
                 Expand View ↗
               </button>
