@@ -56,7 +56,7 @@ const FALLBACK_MEMBERS: Member[] = [
     id: 1,
     name: 'Adv. Saloni Kumari',
     role: 'Founder & Director',
-    image_url: '/images/team/Saloni.jpg',
+    image_url: '/images/team/saloni-kumari-official.jpg',
     vision: 'To create a global platform where knowledge meets opportunity, making quality technical development and academic guidance accessible to all.',
     mission: 'To empower 10 million students and 1 million businesses by 2030 through structured execution and mentorship.',
     statement: "As a legal professional turned entrepreneur, I've witnessed the massive gap between what university education teaches and what industry execution demands. Karya Saarthi bridges that gap with integrity.",
@@ -480,7 +480,7 @@ export default function AboutPage() {
               <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#0E9E83]/25 dark:ring-teal-500/30 bg-[#0B2545]/10 dark:bg-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
                   <Image
-                    src="/images/team/Saloni.jpg"
+                    src="/images/team/saloni-kumari-official.jpg"
                     alt="Adv. Saloni Kumari"
                     width={40}
                     height={40}

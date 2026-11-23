@@ -9,7 +9,7 @@ const teamMembers = [
     name: 'Adv. Saloni Kumari',
     role: 'Founder & Director',
     badge: 'Executive Leadership',
-    img: '/images/team/Saloni.jpg',
+    img: '/images/team/saloni-kumari-official.jpg',
     email: 'founder@karyasaarthi.com',
     vision: 'Leading Karya Saarthi with vision and dedication to empower students and enterprise clients through collaborative execution and transparent guidance.',
   },
