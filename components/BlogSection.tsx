@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { FALLBACK_BLOGS, BlogPost } from '@/lib/blogData'
 
 export default function BlogSection() {
@@ -22,6 +23,10 @@ export default function BlogSection() {
             title: b.title,
             slug: b.slug,
             excerpt: b.excerpt || b.meta_description || 'Explore our comprehensive technical analysis and strategic roadmap.',
+            featured_image: b.featured_image || FALLBACK_BLOGS[idx]?.featured_image || '/images/articles/academic-research-paper-guide.jpg',
+            content: b.content || '',
+            views: b.views || 0,
+            tags: b.tags || [],
             category: {
               name: b.category || 'Engineering',
               slug: (b.category || 'engineering').toLowerCase().replace(/\s+/g, '-'),
@@ -97,9 +102,23 @@ export default function BlogSection() {
             <div className="w-full lg:w-[58%] flex">
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-7 sm:p-9 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 sm:p-8 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
               >
                 <div>
+                  {/* Main Featured Article Poster Image with Official Logo */}
+                  {featured.featured_image && (
+                    <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-slate-200/90 dark:border-slate-800 shadow-sm bg-slate-950">
+                      <Image
+                        src={featured.featured_image}
+                        alt={featured.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-xs font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 px-3 py-1 rounded-full shadow-2xs">
                       {featured.category.name}
@@ -151,60 +170,76 @@ export default function BlogSection() {
               const displayCategory = isPodcast ? '🎙️ PODCAST • 18 min listen' : post.category.name
               const ctaText = isPodcast ? 'Listen' : 'Read'
               const authorText = isPodcast ? 'Karya Saarthi Audio Series' : post.author.fullname
+              const postImage = isPodcast
+                ? '/images/articles/saarthi-xpress-podcast-banner.jpg'
+                : (post.featured_image || (idx === 0 ? '/images/articles/modern-fullstack-architecture.jpg' : '/images/articles/international-technical-seo.jpg'))
 
               return (
                 <Link
                   key={post.id}
                   href={targetHref}
-                  className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col justify-between flex-1"
+                  className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-4 sm:p-5 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col sm:flex-row gap-4 justify-between flex-1 items-stretch"
                 >
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-2.5">
-                      {isPodcast ? (
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 px-2.5 py-0.5 rounded-full shadow-2xs">
-                          {displayCategory}
-                        </span>
-                      ) : (
-                        <>
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
-                            {displayCategory}
-                          </span>
-                          <span className="text-[11px] text-slate-400 font-medium">
-                            {post.readingTime}
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    <h4
-                      className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-2"
-                    >
-                      {isPodcast ? 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress' : post.title}
-                    </h4>
-
-                    <p
-                      className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
-                    >
-                      {isPodcast
-                        ? 'Inside our fast-track delivery engine: how specialists evaluate technical feasibility within hours and build verified deliverables.'
-                        : post.excerpt}
-                    </p>
+                  {/* Article Thumbnail with Brand Logo */}
+                  <div className="relative w-full sm:w-36 md:w-44 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border border-slate-200/90 dark:border-slate-800 bg-slate-950">
+                    <Image
+                      src={postImage}
+                      alt={post.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 176px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
 
-                  <div className="pt-3.5 mt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="font-medium text-slate-700 dark:text-slate-300 truncate mr-2">
-                      {authorText}
-                    </span>
-                    <span
-                      className={`font-semibold flex items-center gap-1 transition-colors ${
-                        isPodcast
-                          ? 'text-amber-700 dark:text-amber-400 group-hover:text-amber-800 dark:group-hover:text-amber-300'
-                          : 'text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300'
-                      }`}
-                    >
-                      <span>{ctaText}</span>
-                      <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-                    </span>
+                  <div className="flex flex-col justify-between flex-1 min-w-0">
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        {isPodcast ? (
+                          <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            {displayCategory}
+                          </span>
+                        ) : (
+                          <>
+                            <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">
+                              {displayCategory}
+                            </span>
+                            <span className="text-[11px] text-slate-400 font-medium">
+                              {post.readingTime}
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      <h4
+                        className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-1.5"
+                      >
+                        {isPodcast ? 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress' : post.title}
+                      </h4>
+
+                      <p
+                        className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
+                      >
+                        {isPodcast
+                          ? 'Inside our fast-track delivery engine: how specialists evaluate technical feasibility within hours and build verified deliverables.'
+                          : post.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="font-medium text-slate-700 dark:text-slate-300 truncate mr-2">
+                        {authorText}
+                      </span>
+                      <span
+                        className={`font-semibold flex items-center gap-1 transition-colors ${
+                          isPodcast
+                            ? 'text-amber-700 dark:text-amber-400 group-hover:text-amber-800 dark:group-hover:text-amber-300'
+                            : 'text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300'
+                        }`}
+                      >
+                        <span>{ctaText}</span>
+                        <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+                      </span>
+                    </div>
                   </div>
                 </Link>
               )

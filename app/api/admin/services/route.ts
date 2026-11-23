@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
+const ALLOWED_ADMIN_ROLES = ['super_admin', 'admin', 'board_member', 'pillar_member']
+
 /** Convert Google Drive share links to a direct-renderable image URL */
 function convertImageUrl(url: string | null | undefined): string | null {
   if (!url) return null
@@ -15,7 +17,7 @@ function convertImageUrl(url: string | null | undefined): string | null {
 // GET /api/admin/services - admin view (all services incl inactive)
 export async function GET(request: Request) {
   const user = await getCurrentUser()
-  if (!user || !['super_admin', 'admin'].includes(user.role)) {
+  if (!user || !ALLOWED_ADMIN_ROLES.includes(user.role)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
   }
 
@@ -45,7 +47,7 @@ export async function GET(request: Request) {
 // POST /api/admin/services - create service
 export async function POST(request: Request) {
   const user = await getCurrentUser()
-  if (!user || !['super_admin', 'admin'].includes(user.role)) {
+  if (!user || !ALLOWED_ADMIN_ROLES.includes(user.role)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
   }
 
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
 // PATCH /api/admin/services - update service
 export async function PATCH(request: Request) {
   const user = await getCurrentUser()
-  if (!user || !['super_admin', 'admin'].includes(user.role)) {
+  if (!user || !ALLOWED_ADMIN_ROLES.includes(user.role)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
   }
 
@@ -156,7 +158,7 @@ export async function PATCH(request: Request) {
 // DELETE /api/admin/services - soft delete
 export async function DELETE(request: Request) {
   const user = await getCurrentUser()
-  if (!user || !['super_admin', 'admin'].includes(user.role)) {
+  if (!user || !ALLOWED_ADMIN_ROLES.includes(user.role)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
   }
 

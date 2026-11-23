@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { requireDepartment, authErrorResponse } from '@/lib/auth/middleware'
+import { getCurrentUser, authErrorResponse } from '@/lib/auth/middleware'
 import { createClient } from '@/lib/supabase/server'
 import slugify from 'slugify'
 
@@ -31,7 +31,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireDepartment('marketing')
+    const user = await getCurrentUser()
+    if (!user || !['super_admin', 'board_member', 'admin', 'pillar_member'].includes(user.role)) {
+      return NextResponse.json({ error: 'Unauthorized: Admin access required' }, { status: 403 })
+    }
     const { id } = await params
     const body = await request.json()
     const supabase = await createClient()
@@ -73,7 +76,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireDepartment('marketing')
+    const user = await getCurrentUser()
+    if (!user || !['super_admin', 'board_member', 'admin', 'pillar_member'].includes(user.role)) {
+      return NextResponse.json({ error: 'Unauthorized: Admin access required' }, { status: 403 })
+    }
     const { id } = await params
     const supabase = await createClient()
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { FALLBACK_BLOGS, BlogPost } from '@/lib/blogData'
@@ -226,13 +227,27 @@ export default function BlogsPage() {
               {featured && (
                 <Link
                   href={`/blogs/${featured.slug}`}
-                  className="group relative block rounded-3xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 bg-white dark:bg-[#0A1424] p-7 sm:p-10 transition-all duration-200 shadow-xs hover:shadow-xl hover:shadow-emerald-950/20 hover:-translate-y-1 overflow-hidden"
+                  className="group relative block rounded-3xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 bg-white dark:bg-[#0A1424] p-6 sm:p-9 transition-all duration-200 shadow-xs hover:shadow-xl hover:shadow-emerald-950/20 hover:-translate-y-1 overflow-hidden"
                 >
                   {/* Top Brand Accent Hairline */}
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500"
                   />
+
+                  {/* Featured Article Poster Image with Brand Logo */}
+                  {featured.featured_image && (
+                    <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-6 border border-slate-200/90 dark:border-slate-800 shadow-sm bg-slate-950">
+                      <Image
+                        src={featured.featured_image}
+                        alt={featured.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1200px) 100vw, 1200px"
+                        className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 rounded-full">
@@ -288,7 +303,7 @@ export default function BlogsPage() {
                     <Link
                       key={post.id}
                       href={`/blogs/${post.slug}`}
-                      className="group relative bg-white dark:bg-[#0A1424] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-lg hover:shadow-emerald-950/20 hover:-translate-y-1 transition-all duration-200 text-left overflow-hidden"
+                      className="group relative bg-white dark:bg-[#0A1424] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-lg hover:shadow-emerald-950/20 hover:-translate-y-1 transition-all duration-200 text-left overflow-hidden"
                     >
                       {/* Subtle top accent reveal on hover */}
                       <div
@@ -297,6 +312,19 @@ export default function BlogsPage() {
                       />
 
                       <div>
+                        {/* Article Poster Thumbnail with Logo */}
+                        {post.featured_image && (
+                          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-4 border border-slate-200/90 dark:border-slate-800 shadow-xs bg-slate-950">
+                            <Image
+                              src={post.featured_image}
+                              alt={post.title}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          </div>
+                        )}
+
                         <div className="flex items-center justify-between gap-2 mb-3.5">
                           <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
                             {post.category.name}

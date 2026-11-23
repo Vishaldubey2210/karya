@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 
-const ALLOWED = ['super_admin', 'admin', 'board_member']
+const ALLOWED = ['super_admin', 'admin', 'board_member', 'pillar_member']
 
 export async function GET(req: Request) {
   const user = await getCurrentUser()

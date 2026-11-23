@@ -12,13 +12,9 @@ export async function GET(request: Request) {
 
     // Admin access check (for non-public requests)
     if (!isPublic) {
-      try {
-        await requireDepartment('marketing')
-      } catch {
-        const user = await getCurrentUser()
-        if (!user || !['super_admin', 'board_member', 'admin'].includes(user.role)) {
-          return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
-        }
+      const user = await getCurrentUser()
+      if (!user || !['super_admin', 'board_member', 'admin', 'pillar_member'].includes(user.role)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
       }
     }
 
@@ -82,7 +78,10 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const user = await requireDepartment('marketing')
+    const user = await getCurrentUser()
+    if (!user || !['super_admin', 'board_member', 'admin', 'pillar_member'].includes(user.role)) {
+      return NextResponse.json({ error: 'Unauthorized: Admin access required' }, { status: 403 })
+    }
     const body = await request.json()
     const supabase = await createClient()
 
@@ -104,7 +103,7 @@ export async function POST(request: Request) {
         content: body.content,
         excerpt: body.excerpt || body.content.replace(/<[^>]+>/g, '').substring(0, 200),
         category_id: body.category_id || null,
-        author_id: user.userId,
+        author_id: user.userId || user.id || null,
         featured_image: body.featured_image || null,
         tags: body.tags || [],
         is_published: body.is_published || false,
