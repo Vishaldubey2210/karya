@@ -266,14 +266,14 @@ export default function AboutPage() {
           />
           <div className="relative z-10 max-w-5xl mx-auto">
             {/* Top Corporate Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/60 shadow-2xs mb-6">
+            <div className="about-hero-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/60 shadow-2xs mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Official Company Profile • Karyanex Private Limited</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
               Real Work. Real Learning. <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 dark:from-emerald-400 dark:via-teal-200 dark:to-amber-400 bg-clip-text text-transparent">
+              <span className="about-hero-gradient bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 dark:from-emerald-400 dark:via-teal-200 dark:to-amber-400 bg-clip-text text-transparent">
                 Real Career &amp; Business Growth.
               </span>
             </h1>
