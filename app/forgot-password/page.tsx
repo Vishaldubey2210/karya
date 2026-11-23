@@ -253,7 +253,8 @@ function ForgotPasswordContent() {
             alt="Logo"
             width={54}
             height={54}
-            style={{ borderRadius: 12, margin: '0 auto 16px', display: 'block' }}
+            className="rounded-full border border-slate-200/90 dark:border-teal-500/40 shadow-xs"
+            style={{ margin: '0 auto 16px', display: 'block' }}
           />
 
           {step === 'email' && (

@@ -41,7 +41,7 @@ export default function FestiveLogo({
       <div className="relative inline-flex items-center justify-center shrink-0">
         {/* Core Karya Saarthi Logo Box */}
         <div
-          className={`relative rounded-lg overflow-hidden border border-teal-500/30 ring-1 ring-amber-400/30 bg-white dark:bg-slate-900 flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform ${
+          className={`relative rounded-full overflow-hidden border border-teal-500/30 dark:border-teal-400/50 ring-1 ring-amber-400/30 dark:ring-amber-400/60 bg-white flex items-center justify-center p-0.5 shadow-2xs group-hover:scale-105 transition-transform ${
             activeFestival ? 'ring-2 ring-amber-400/60' : ''
           }`}
           style={{ width: size, height: size }}
@@ -51,7 +51,7 @@ export default function FestiveLogo({
             alt="Karya Saarthi Logo"
             width={size}
             height={size}
-            className="object-contain"
+            className="object-contain rounded-full"
             priority
           />
         </div>

@@ -200,7 +200,7 @@ export default function StaffLoginPage() {
               <Link
                 href="/"
                 aria-label="Karya Saarthi Homepage"
-                className="w-16 h-16 rounded-2xl bg-white border border-slate-200/90 ring-4 ring-[#159B83]/8 shadow-[0_6px_20px_rgba(23,43,69,0.08)] p-2 flex items-center justify-center hover:border-[#159B83]/50 hover:ring-[#159B83]/18 hover:scale-[1.04] transition-all duration-200 mb-3.5"
+                className="w-16 h-16 rounded-2xl dark:rounded-full bg-white border border-slate-200/90 dark:border-teal-500/40 ring-4 ring-[#159B83]/8 dark:ring-amber-400/30 shadow-[0_6px_20px_rgba(23,43,69,0.08)] p-2 flex items-center justify-center hover:border-[#159B83]/50 hover:ring-[#159B83]/18 hover:scale-[1.04] transition-all duration-200 mb-3.5 overflow-hidden"
               >
                 <Image
                   src="/images/karyasaarthi.png"
@@ -208,7 +208,7 @@ export default function StaffLoginPage() {
                   width={48}
                   height={48}
                   priority
-                  className="object-contain"
+                  className="object-contain rounded-2xl dark:rounded-full"
                 />
               </Link>
 

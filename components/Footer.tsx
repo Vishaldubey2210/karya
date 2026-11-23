@@ -185,13 +185,13 @@ export default function Footer() {
               className="inline-flex items-center gap-3.5 group"
               aria-label="Karya Saarthi homepage"
             >
-              <div className="relative w-11 h-11 rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center p-1 shadow-[0_1px_2px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 transition-colors">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden border border-slate-200/90 dark:border-teal-500/30 ring-1 ring-transparent dark:ring-amber-400/40 bg-white flex items-center justify-center p-0.5 shadow-[0_1px_2px_rgba(23,43,69,0.06)] group-hover:border-[#159B83]/40 transition-colors">
                 <Image
                   src="/images/karyasaarthi.png"
                   alt="Karya Saarthi Logo"
                   width={38}
                   height={38}
-                  className="object-contain"
+                  className="object-contain rounded-full"
                 />
               </div>
               <div className="flex flex-col">
