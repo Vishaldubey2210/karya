@@ -425,6 +425,7 @@ export default function Footer() {
                   Official Policies &amp; Guidelines
                 </Link>
               </li>
+              {/* Canonical Privacy Policy Route (/privacypolicy) - Governed under Indian IT Act 2000 & GDPR */}
               <li>
                 <Link
                   href="/privacypolicy"

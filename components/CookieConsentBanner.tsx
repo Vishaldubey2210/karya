@@ -49,6 +49,7 @@ export default function CookieConsentBanner() {
           <p className="font-bold text-slate-900 dark:text-white mb-1">
             We value your privacy
           </p>
+          {/* GDPR / Digital Personal Data Protection (DPDP) Advisory text linking directly to canonical /privacypolicy */}
           <p className="text-slate-600 dark:text-slate-300">
             Karya Saarthi uses cookies to improve security, deliver personalized learning experiences, and analyze traffic under strict GDPR compliance. Read our{' '}
             <Link href="/privacypolicy" className="text-teal-600 dark:text-teal-400 font-semibold underline hover:text-teal-700">

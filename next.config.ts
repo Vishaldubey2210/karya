@@ -64,9 +64,12 @@ const nextConfig: NextConfig = {
   // ── React ──────────────────────────────────────────────────────────────────
   reactStrictMode: true,
 
-  // ── Permanent 308/301 redirects for route integrity ────────────────────────
+  // ── Permanent 308/301 redirects for route integrity & SEO compliance ──────
+  // Guarantees zero 404 errors for legacy, hyphenated, or snake_case policy URLs
+  // by permanently mapping them to their official canonical routes.
   async redirects() {
     return [
+      // Canonical Privacy Policy route: /privacypolicy
       {
         source: '/privacy',
         destination: '/privacypolicy',
@@ -82,16 +85,19 @@ const nextConfig: NextConfig = {
         destination: '/privacypolicy',
         permanent: true,
       },
+      // Canonical Terms of Service route: /terms
       {
         source: '/termsofservice',
         destination: '/terms',
         permanent: true,
       },
+      // Canonical Refund & Cancellation Policy route: /refund-policy
       {
         source: '/refundpolicy',
         destination: '/refund-policy',
         permanent: true,
       },
+      // Canonical Cookie Policy route: /cookie-policy
       {
         source: '/cookiepolicy',
         destination: '/cookie-policy',
