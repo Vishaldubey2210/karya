@@ -1,3 +1,4 @@
+// Release Sync: Modern Global SaaS Refactor - Bento Grid, Dark Mode Switcher, Hero 3D Workspace, Core Team, 7 Global FAQs, Discord Community & GDPR Banner
 // Karya Saarthi Production Release: Bento Grid 2-Tier Architecture, 5-Second Create Account Popup, Flawless Responsive Mobile & Desktop Layout, and Verified In-App Case Studies
 // Verified Production Parity: Both main and features-4-updated-website-about-page-damini branches share identical functional code and responsive architecture
 import Navbar from '@/components/Navbar'

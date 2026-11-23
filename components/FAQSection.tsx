@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 
 interface FAQItem {
   q: string
@@ -153,24 +154,19 @@ export default function FAQSection() {
                     </span>
                   </div>
 
-                  {/* Teal Expand / Collapse Circle Button */}
+                  {/* High-Contrast Expand / Collapse Circle Button */}
                   <span
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
                       isOpen
-                        ? 'bg-[#159B83] text-white shadow-xs'
-                        : 'bg-teal-50/80 dark:bg-slate-800 border border-[#159B83]/25 text-[#159B83] group-hover:bg-[#159B83] group-hover:text-white group-hover:border-[#159B83]'
+                        ? 'bg-emerald-700 text-white dark:bg-emerald-400 dark:text-slate-950 shadow-xs'
+                        : 'bg-teal-50/80 dark:bg-slate-800 border border-[#159B83]/25 dark:border-slate-700 text-[#159B83] dark:text-emerald-400 group-hover:bg-[#159B83] group-hover:text-white dark:group-hover:bg-emerald-400 dark:group-hover:text-slate-950 dark:group-hover:border-emerald-400'
                     }`}
                     aria-hidden="true"
                   >
-                    <svg
+                    <ChevronDown
                       className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
+                      strokeWidth={2.5}
+                    />
                   </span>
                 </button>
 
