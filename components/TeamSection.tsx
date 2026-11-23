@@ -10,7 +10,7 @@ const teamMembers = [
     role: 'Founder & Director',
     badge: 'Executive Leadership',
     img: '/images/team/Saloni.jpg',
-    email: 'karyasaarthi@gmail.com',
+    email: 'founder@karyasaarthi.com',
     vision: 'Leading Karya Saarthi with vision and dedication to empower students and enterprise clients through collaborative execution and transparent guidance.',
   },
   {
@@ -26,7 +26,7 @@ const teamMembers = [
     role: 'Digital Marketing Head',
     badge: 'Growth & Strategy',
     img: '/images/team/annu-priya.jpg',
-    email: 'digitalmarketingkaryasaarthi@gmail.com',
+    email: 'support@karyasaarthi.com',
     vision: 'Driving digital presence, high-ROI marketing campaigns, and data-backed brand visibility across multi-channel ecosystems.',
   },
   {
@@ -34,7 +34,7 @@ const teamMembers = [
     role: 'Marketing Executive & Client Relations',
     badge: 'Client Success',
     img: '/images/team/divya-bhalla.jpg',
-    email: 'info@karyasaarthi.net',
+    email: 'marketing@karyasaarthi.com',
     vision: 'Managing client engagements, quality assurance touchpoints, and clear milestone communications with unwavering dedication.',
   },
 ]
@@ -216,10 +216,10 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
             <a
               href={`mailto:${member.email}`}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold hover:underline transition-colors truncate max-w-[145px] sm:max-w-[125px] md:max-w-[145px] shrink"
+              className="inline-flex items-center justify-end gap-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold hover:underline transition-colors truncate min-w-0 flex-1"
               title={member.email}
             >
-              <span className="shrink-0">✉</span>
+              <span className="shrink-0 text-xs">✉</span>
               <span className="truncate">{member.email}</span>
             </a>
           </div>
