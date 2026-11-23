@@ -955,78 +955,50 @@ export default function Chatbot() {
                 </div>
               )}
 
-              {/* 4. Multi-Language & All-Country Voice Selector Bar */}
+              {/* 4. Voice Dictation Language Bar: 195 Countries (Default: English) */}
               <div className="flex items-center justify-between text-[11px] px-1 text-slate-600 dark:text-slate-400">
-                <div className="flex items-center gap-1">
-                  <span className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 mr-0.5">Voice:</span>
-                  {/* English Fast Pill */}
-                  <button
-                    type="button"
-                    onClick={() => changeVoiceLang('en-IN')}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
-                      selectedVoiceLang === 'en-IN'
-                        ? 'bg-[#0E9E83] text-white shadow-2xs'
-                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
-                    }`}
-                    title="Speak in English (India)"
-                  >
-                    🇮🇳 English
-                  </button>
-                  {/* Hindi Fast Pill */}
-                  <button
-                    type="button"
-                    onClick={() => changeVoiceLang('hi-IN')}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
-                      selectedVoiceLang === 'hi-IN'
-                        ? 'bg-[#0E9E83] text-white shadow-2xs'
-                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
-                    }`}
-                    title="हिन्दी में बोलें (Hindi Voice Dictation)"
-                  >
-                    🇮🇳 हिन्दी
-                  </button>
+                <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-medium text-[10.5px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Voice Dictation:</span>
                 </div>
 
-                {/* All Countries / Languages Dropdown */}
                 <div className="flex items-center gap-1">
                   <select
                     value={selectedVoiceLang}
                     onChange={e => changeVoiceLang(e.target.value)}
-                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-md px-1.5 py-0.5 text-[10.5px] font-medium outline-none cursor-pointer hover:border-teal-500 transition-colors"
-                    title="Select any Country or Language for Voice Dictation"
-                    aria-label="Select Country or Language"
+                    className="bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-2.5 py-1 text-[11px] font-semibold outline-none cursor-pointer hover:border-teal-500 transition-colors shadow-2xs max-w-[210px] truncate"
+                    title="Select Voice Language (Default: English - 195 Countries Supported)"
+                    aria-label="195 Countries Voice Language Selection"
                   >
-                    <optgroup label="India & Regional">
-                      <option value="en-IN">🇮🇳 English (India)</option>
-                      <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
-                      <option value="bn-IN">🇮🇳 বাংলা (Bengali)</option>
-                      <option value="mr-IN">🇮🇳 मराठी (Marathi)</option>
-                      <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
-                      <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
-                      <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
-                      <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
-                      <option value="ml-IN">🇮🇳 മലയാളം (Malayalam)</option>
-                      <option value="pa-IN">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
-                      <option value="ur-IN">🇮🇳 اردو (Urdu)</option>
-                    </optgroup>
-                    <optgroup label="Global Countries">
-                      <option value="en-US">🇺🇸 English (US)</option>
-                      <option value="en-GB">🇬🇧 English (UK)</option>
-                      <option value="en-AU">🇦🇺 English (Australia)</option>
-                      <option value="en-CA">🇨🇦 English (Canada)</option>
-                      <option value="en-SG">🇸🇬 English (Singapore)</option>
-                      <option value="en-AE">🇦🇪 English (UAE / Dubai)</option>
-                      <option value="ar-SA">🇸🇦 العربية (Arabic)</option>
-                      <option value="es-ES">🇪🇸 Español (Spain)</option>
-                      <option value="fr-FR">🇫🇷 Français (French)</option>
-                      <option value="de-DE">🇩🇪 Deutsch (German)</option>
-                      <option value="it-IT">🇮🇹 Italiano (Italian)</option>
-                      <option value="pt-BR">🇧🇷 Português (Brazil)</option>
-                      <option value="ru-RU">🇷🇺 Русский (Russian)</option>
-                      <option value="ja-JP">🇯🇵 日本語 (Japanese)</option>
-                      <option value="zh-CN">🇨🇳 中文 (Mandarin)</option>
-                      <option value="ko-KR">🇰🇷 한국어 (Korean)</option>
-                      <option value="tr-TR">🇹🇷 Türkçe (Turkey)</option>
+                    <option value="en-IN">🌐 195 Countries (English)</option>
+                    <optgroup label="Global Countries & Languages">
+                      <option value="en-US">🇺🇸 United States (English)</option>
+                      <option value="en-GB">🇬🇧 United Kingdom (English)</option>
+                      <option value="en-AU">🇦🇺 Australia (English)</option>
+                      <option value="en-CA">🇨🇦 Canada (English)</option>
+                      <option value="en-SG">🇸🇬 Singapore (English)</option>
+                      <option value="en-AE">🇦🇪 UAE / Gulf (English)</option>
+                      <option value="hi-IN">🇮🇳 India (हिन्दी - Hindi)</option>
+                      <option value="bn-IN">🇮🇳 India (বাংলা - Bengali)</option>
+                      <option value="mr-IN">🇮🇳 India (मराठी - Marathi)</option>
+                      <option value="te-IN">🇮🇳 India (తెలుగు - Telugu)</option>
+                      <option value="ta-IN">🇮🇳 India (தமிழ் - Tamil)</option>
+                      <option value="gu-IN">🇮🇳 India (ગુજરાતી - Gujarati)</option>
+                      <option value="kn-IN">🇮🇳 India (ಕನ್ನಡ - Kannada)</option>
+                      <option value="ml-IN">🇮🇳 India (മലയാളം - Malayalam)</option>
+                      <option value="pa-IN">🇮🇳 India (ਪੰਜਾਬੀ - Punjabi)</option>
+                      <option value="ur-IN">🇮🇳 India / PK (اردو - Urdu)</option>
+                      <option value="ar-SA">🇸🇦 Saudi Arabia (العربية)</option>
+                      <option value="es-ES">🇪🇸 Spain (Español)</option>
+                      <option value="fr-FR">🇫🇷 France (Français)</option>
+                      <option value="de-DE">🇩🇪 Germany (Deutsch)</option>
+                      <option value="it-IT">🇮🇹 Italy (Italiano)</option>
+                      <option value="pt-BR">🇧🇷 Brazil (Português)</option>
+                      <option value="ru-RU">🇷🇺 Russia (Русский)</option>
+                      <option value="ja-JP">🇯🇵 Japan (日本語)</option>
+                      <option value="zh-CN">🇨🇳 China (中文)</option>
+                      <option value="ko-KR">🇰🇷 South Korea (한국어)</option>
+                      <option value="tr-TR">🇹🇷 Turkey (Türkçe)</option>
                     </optgroup>
                   </select>
                 </div>
@@ -1042,7 +1014,7 @@ export default function Chatbot() {
                       ? 'bg-red-500 text-white animate-pulse shadow-md shadow-red-500/40 scale-110'
                       : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                   }`}
-                  title={isListening ? 'Listening... Tap to stop' : `Tap mic to speak (${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'})`}
+                  title={isListening ? 'Listening... Tap to stop' : 'Tap mic to speak (English by default)'}
                   aria-label={isListening ? 'Stop voice dictation' : 'Start voice dictation'}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1061,8 +1033,8 @@ export default function Chatbot() {
                   onKeyDown={e => e.key === 'Enter' && send(input)}
                   placeholder={
                     isListening
-                      ? `Listening in ${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'}... Speak now 🎙️`
-                      : `Type a message or tap mic (${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'})...`
+                      ? `Listening in ${selectedVoiceLang === 'hi-IN' ? 'Hindi' : 'English'}... Speak now 🎙️`
+                      : 'Type a message or tap mic...'
                   }
                   className="flex-1 bg-transparent border-0 text-slate-800 dark:text-white text-[13px] placeholder-slate-400 dark:placeholder-slate-500 outline-none"
                 />
