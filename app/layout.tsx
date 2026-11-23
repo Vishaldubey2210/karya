@@ -46,7 +46,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Karya Saarthi - Technology Solutions, Expert Guidance & Project Execution',
+    default: 'Karya Saarthi - Your Trusted Work Companion',
     template: '%s | Karya Saarthi',
   },
   description:
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'Karya Saarthi',
-    title: 'Karya Saarthi - Technology Solutions, Expert Guidance & Project Execution',
+    title: 'Karya Saarthi - Your Trusted Work Companion',
     description:
       'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes through structured execution and expert guidance.',
     images: [
@@ -83,14 +83,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Karya Saarthi - Technology Solutions & Expert Guidance',
+        alt: 'Karya Saarthi - Your Trusted Work Companion',
       },
     ],
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Karya Saarthi - Technology Solutions, Expert Guidance & Project Execution',
+    title: 'Karya Saarthi - Your Trusted Work Companion',
     description:
       'From research and technical projects to modern web applications and digital solutions, Karya Saarthi helps individuals and businesses turn ideas into outcomes.',
     images: ['/og-image.png'],
