@@ -315,11 +315,11 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links (UX Ordered: Home, About Us, Services, How It Works, Portfolio, Enterprise, Resources) */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 2xl:gap-2 whitespace-nowrap min-w-0">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2 whitespace-nowrap shrink-0">
               {/* 1. Home */}
               <Link
                 href="/"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/') && pathname === '/'
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -327,7 +327,7 @@ export default function Navbar() {
               >
                 <span>{t('nav.home', 'Home')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/') && pathname === '/' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -336,7 +336,7 @@ export default function Navbar() {
               {/* 2. About Us */}
               <Link
                 href="/about"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/about')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -344,7 +344,7 @@ export default function Navbar() {
               >
                 <span>{t('nav.about', 'About Us')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/about') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -353,7 +353,7 @@ export default function Navbar() {
               {/* 3. Services */}
               <Link
                 href="/services"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/services')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -361,7 +361,7 @@ export default function Navbar() {
               >
                 <span>{t('nav.services', 'Services')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/services') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -370,16 +370,16 @@ export default function Navbar() {
               {/* 4. How It Works */}
               <Link
                 href="/#workflow"
-                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
+                className="desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
               >
                 <span>{t('nav.howItWorks', 'How It Works')}</span>
-                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
+                <span className="absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
               </Link>
 
               {/* 5. Portfolio */}
               <Link
                 href="/portfolio"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/portfolio')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -387,7 +387,7 @@ export default function Navbar() {
               >
                 <span>{t('nav.portfolio', 'Portfolio')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/portfolio') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -396,7 +396,7 @@ export default function Navbar() {
               {/* 6. Enterprise */}
               <Link
                 href="/enterprise"
-                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
                   isActive('/enterprise')
                     ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-teal-950/70 font-semibold'
                     : 'text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -404,7 +404,7 @@ export default function Navbar() {
               >
                 <span>{t('nav.enterprise', 'Enterprise')}</span>
                 <span
-                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
                     isActive('/enterprise') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                   }`}
                 />
@@ -420,7 +420,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setResourcesOpen(!resourcesOpen)}
-                  className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer group ${
+                  className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer group ${
                     resourcesOpen ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800' : ''
                   }`}
                   aria-expanded={resourcesOpen}
@@ -629,25 +629,25 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Actions & CTAs (Far Right) */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0 whitespace-nowrap ml-auto">
+            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0 whitespace-nowrap ml-auto pl-3 xl:pl-6">
               {/* Saarthi Xpress High-Priority CTA Pill */}
               <Link
                 href="/saarthi-xpress"
                 prefetch={false}
                 onClick={handleDirectNav('/saarthi-xpress')}
-                className="h-9 px-3.5 rounded-full text-xs xl:text-[13px] font-extrabold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 border border-amber-400/80 shadow-xs hover:shadow-lg hover:shadow-amber-500/35 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-300 ease-out inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="h-8 xl:h-9 px-2.5 xl:px-3.5 rounded-full text-[11px] xl:text-[13px] font-extrabold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 border border-amber-400/80 shadow-xs hover:shadow-lg hover:shadow-amber-500/35 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-300 ease-out inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-950 animate-ping shrink-0" />
                 <span>Saarthi Xpress</span>
               </Link>
 
-              {/* WhatsApp Shortcut Icon Button */}
+              {/* WhatsApp Shortcut Icon Button (Visible on xl+ screens so 1024-1279px screens have ample breathing room) */}
               <a
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-xs hover:shadow-md hover:shadow-emerald-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
+                className="hidden xl:flex w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white items-center justify-center shadow-xs hover:shadow-md hover:shadow-emerald-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
                 title="Chat with specialist on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
@@ -656,10 +656,10 @@ export default function Navbar() {
                 </svg>
               </a>
 
-              {/* Email Shortcut Icon Button */}
+              {/* Email Shortcut Icon Button (Visible on 2xl+ screens) */}
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="w-9 h-9 rounded-full bg-[#0B2545] dark:bg-slate-800 dark:border dark:border-slate-700/80 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-white flex items-center justify-center shadow-xs hover:shadow-md hover:shadow-teal-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
+                className="hidden 2xl:flex w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#0B2545] dark:bg-slate-800 dark:border dark:border-slate-700/80 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-white items-center justify-center shadow-xs hover:shadow-md hover:shadow-teal-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
                 title="Send an email (support@karyasaarthi.com)"
                 aria-label="Email Support (support@karyasaarthi.com)"
               >
@@ -738,7 +738,7 @@ export default function Navbar() {
                       href="/login"
                       prefetch={false}
                       onClick={handleDirectNav('/login')}
-                      className="h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 shadow-2xs hover:shadow-md hover:shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
+                      className="h-8 xl:h-9 px-2.5 xl:px-3.5 text-[11px] xl:text-[13px] font-semibold rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 shadow-2xs hover:shadow-md hover:shadow-emerald-500/20 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Log In to your Account"
                     >
                       Login
@@ -749,7 +749,7 @@ export default function Navbar() {
                       href="/signup"
                       prefetch={false}
                       onClick={handleDirectNav('/signup')}
-                      className="h-9 px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white border border-transparent shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:shadow-lg hover:shadow-teal-500/30 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
+                      className="h-8 xl:h-9 px-3 xl:px-4 text-[11px] xl:text-[13px] font-bold rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white border border-transparent shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:shadow-lg hover:shadow-teal-500/30 active:scale-95 inline-flex items-center justify-center shrink-0 cursor-pointer"
                       title="Get Started - Create a Free Account"
                     >
                       Get Started
@@ -761,7 +761,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-400 hover:text-[#0E9E83] dark:hover:text-amber-300 hover:border-teal-300 dark:hover:border-amber-500/50 transition-all duration-300 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ml-1.5 group relative"
+                  className="w-8 h-8 xl:w-9 xl:h-9 rounded-full border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-400 hover:text-[#0E9E83] dark:hover:text-amber-300 hover:border-teal-300 dark:hover:border-amber-500/50 transition-all duration-300 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ml-1 xl:ml-1.5 group relative"
                   title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                   aria-label="Toggle theme"
                 >
