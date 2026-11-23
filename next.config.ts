@@ -69,17 +69,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/privacy',
-        destination: '/privacy-policy',
+        destination: '/privacypolicy',
         permanent: true,
       },
       {
-        source: '/privacypolicy',
-        destination: '/privacy-policy',
+        source: '/privacy-policy',
+        destination: '/privacypolicy',
         permanent: true,
       },
       {
         source: '/privacy_policy',
-        destination: '/privacy-policy',
+        destination: '/privacypolicy',
         permanent: true,
       },
       {

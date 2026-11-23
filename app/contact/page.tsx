@@ -808,7 +808,7 @@ function ContactForm() {
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
               <span className="text-[#64748B] font-mono">CIN: U85500BR2026PTC085054</span>
               <Link
-                href="/privacy-policy"
+                href="/privacypolicy"
                 className="font-bold text-[#286A9B] hover:text-[#159B83] transition-colors whitespace-nowrap"
               >
                 Governance →

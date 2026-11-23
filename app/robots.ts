@@ -26,6 +26,7 @@ export default function robots(): MetadataRoute.Robots {
           '/podcasts/',
           '/referral',
           '/influencer',
+          '/privacypolicy',
           '/privacy',
           '/privacy-policy',
           '/terms',
