@@ -394,11 +394,19 @@ export default function Navbar() {
 
               {/* 6. Enterprise */}
               <Link
-                href="/saarthi-2"
-                className="desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
+                href="/enterprise"
+                className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
+                  isActive('/enterprise')
+                    ? 'text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800 font-semibold'
+                    : 'text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
+                }`}
               >
                 <span>{t('nav.enterprise', 'Enterprise')}</span>
-                <span className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
+                <span
+                  className={`absolute bottom-0.5 left-2.5 right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
+                    isActive('/enterprise') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
+                  }`}
+                />
               </Link>
 
               {/* 7. Resources Dropdown */}
@@ -980,9 +988,13 @@ export default function Navbar() {
               </Link>
 
               <Link
-                href="/saarthi-2"
+                href="/enterprise"
                 onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300 rounded-lg transition-colors"
+                className={`min-h-[44px] flex items-center px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                  isActive('/enterprise')
+                    ? 'text-[#0E9E83] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 font-bold'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-[#0E9E83] dark:hover:text-teal-300'
+                }`}
               >
                 {t('nav.enterprise', 'Enterprise')}
               </Link>
