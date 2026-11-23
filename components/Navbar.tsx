@@ -301,7 +301,7 @@ export default function Navbar() {
               ? 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/90 dark:border-slate-800 shadow-sm'
               : 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
           }`}
-          style={theme === 'dark' ? { backgroundColor: 'rgba(7, 19, 36, 0.96)', borderColor: '#1e293b' } : undefined}
+          style={theme === 'dark' ? { backgroundColor: 'rgba(7, 19, 36, 0.98)', borderColor: '#1e293b' } : undefined}
           aria-label="Main navigation"
         >
           <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-4 lg:px-5 xl:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 lg:gap-3">
@@ -321,7 +321,7 @@ export default function Navbar() {
                 href="/"
                 className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/') && pathname === '/'
-                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
@@ -338,7 +338,7 @@ export default function Navbar() {
                 href="/about"
                 className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/about')
-                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
@@ -355,7 +355,7 @@ export default function Navbar() {
                 href="/services"
                 className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/services')
-                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
@@ -381,7 +381,7 @@ export default function Navbar() {
                 href="/portfolio"
                 className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/portfolio')
-                    ? 'text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/60 shadow-2xs'
+                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
@@ -398,7 +398,7 @@ export default function Navbar() {
                 href="/enterprise"
                 className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
                   isActive('/enterprise')
-                    ? 'text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800 font-semibold'
+                    ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-teal-950/70 font-semibold'
                     : 'text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
                 }`}
               >
@@ -421,7 +421,7 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setResourcesOpen(!resourcesOpen)}
                   className={`desktop-nav-link relative px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer group ${
-                    resourcesOpen ? 'text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800' : ''
+                    resourcesOpen ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-slate-800' : ''
                   }`}
                   aria-expanded={resourcesOpen}
                   aria-haspopup="true"
@@ -659,7 +659,7 @@ export default function Navbar() {
               {/* Email Shortcut Icon Button */}
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="w-9 h-9 rounded-full bg-[#0B2545] hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-white flex items-center justify-center shadow-xs hover:shadow-md hover:shadow-teal-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#0B2545] dark:bg-slate-800 dark:border dark:border-slate-700/80 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 text-white flex items-center justify-center shadow-xs hover:shadow-md hover:shadow-teal-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
                 title="Send an email (support@karyasaarthi.com)"
                 aria-label="Email Support (support@karyasaarthi.com)"
               >
