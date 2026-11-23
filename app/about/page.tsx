@@ -478,8 +478,14 @@ export default function AboutPage() {
                 &ldquo;{data.company.vision}&rdquo;
               </p>
               <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0B2545]/10 dark:bg-slate-800 text-[#0B2545] dark:text-teal-300 flex items-center justify-center font-bold text-sm">
-                  SK
+                <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#0E9E83]/25 dark:ring-teal-500/30 bg-[#0B2545]/10 dark:bg-slate-800 flex items-center justify-center shrink-0 shadow-2xs">
+                  <Image
+                    src="/images/team/Saloni.jpg"
+                    alt="Adv. Saloni Kumari"
+                    width={40}
+                    height={40}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">Adv. Saloni Kumari</h4>
