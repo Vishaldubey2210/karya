@@ -99,7 +99,9 @@ html.dark #case-studies p,
 html.dark #final-cta button,
 [data-theme="dark"] #final-cta button,
 html.dark [aria-label="Final Call to Action"] button,
-[data-theme="dark"] [aria-label="Final Call to Action"] button {
+[data-theme="dark"] [aria-label="Final Call to Action"] button,
+html.dark .ks-cta-start-btn,
+[data-theme="dark"] .ks-cta-start-btn {
   background-color: #10b981 !important;
   color: #020617 !important;
 }
@@ -107,7 +109,9 @@ html.dark [aria-label="Final Call to Action"] button,
 html.dark #final-cta button:hover,
 [data-theme="dark"] #final-cta button:hover,
 html.dark [aria-label="Final Call to Action"] button:hover,
-[data-theme="dark"] [aria-label="Final Call to Action"] button:hover {
+[data-theme="dark"] [aria-label="Final Call to Action"] button:hover,
+html.dark .ks-cta-start-btn:hover,
+[data-theme="dark"] .ks-cta-start-btn:hover {
   background-color: #34d399 !important;
   color: #020617 !important;
 }
@@ -115,7 +119,9 @@ html.dark [aria-label="Final Call to Action"] button:hover,
 html.dark #final-cta a,
 [data-theme="dark"] #final-cta a,
 html.dark [aria-label="Final Call to Action"] a,
-[data-theme="dark"] [aria-label="Final Call to Action"] a {
+[data-theme="dark"] [aria-label="Final Call to Action"] a,
+html.dark .ks-cta-contact-btn,
+[data-theme="dark"] .ks-cta-contact-btn {
   background-color: #0A1628 !important;
   border-color: #475569 !important;
   color: #f1f5f9 !important;
@@ -124,7 +130,9 @@ html.dark [aria-label="Final Call to Action"] a,
 html.dark #final-cta a:hover,
 [data-theme="dark"] #final-cta a:hover,
 html.dark [aria-label="Final Call to Action"] a:hover,
-[data-theme="dark"] [aria-label="Final Call to Action"] a:hover {
+[data-theme="dark"] [aria-label="Final Call to Action"] a:hover,
+html.dark .ks-cta-contact-btn:hover,
+[data-theme="dark"] .ks-cta-contact-btn:hover {
   background-color: #1e293b !important;
   border-color: #14b8a6 !important;
   color: #ffffff !important;

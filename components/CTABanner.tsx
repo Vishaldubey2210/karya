@@ -100,7 +100,7 @@ export default function CTABanner() {
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
-                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-sm shadow-lg shadow-emerald-700/20 dark:shadow-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
+                className="ks-cta-start-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
               >
                 <span>Start Your Project Now</span>
                 <span
@@ -114,7 +114,7 @@ export default function CTABanner() {
               {/* Secondary CTA */}
               <Link
                 href="/contact"
-                className="w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm border border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-teal-400 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="ks-cta-contact-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] border border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800 font-semibold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Contact Our Team</span>
               </Link>
@@ -145,6 +145,32 @@ export default function CTABanner() {
         isOpen={estimateOpen}
         onClose={() => setEstimateOpen(false)}
       />
+
+      <style jsx>{`
+        :global(html.dark) .ks-cta-start-btn,
+        :global([data-theme="dark"]) .ks-cta-start-btn {
+          background-color: #10b981 !important;
+          color: #020617 !important;
+          box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25) !important;
+        }
+        :global(html.dark) .ks-cta-start-btn:hover,
+        :global([data-theme="dark"]) .ks-cta-start-btn:hover {
+          background-color: #34d399 !important;
+          color: #020617 !important;
+        }
+        :global(html.dark) .ks-cta-contact-btn,
+        :global([data-theme="dark"]) .ks-cta-contact-btn {
+          background-color: #0A1628 !important;
+          border-color: #475569 !important;
+          color: #f1f5f9 !important;
+        }
+        :global(html.dark) .ks-cta-contact-btn:hover,
+        :global([data-theme="dark"]) .ks-cta-contact-btn:hover {
+          background-color: #1e293b !important;
+          border-color: #14b8a6 !important;
+          color: #ffffff !important;
+        }
+      `}</style>
     </>
   )
 }
