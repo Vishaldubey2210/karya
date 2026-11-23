@@ -87,7 +87,7 @@ export default function PortfolioLiveDemoModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-scaleUp"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-white dark:bg-[#0f172a] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700/80 flex flex-col overflow-hidden animate-scaleUp text-slate-900 dark:text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── Modal Header ────────────────────────────────────── */}
@@ -129,15 +129,15 @@ export default function PortfolioLiveDemoModal({
         )}
 
         {/* ── View Switcher: Case Study vs Interactive Live Demo ── */}
-        <div className="flex flex-wrap items-center justify-between px-5 sm:px-7 py-3 bg-white border-b border-slate-200 gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-between px-5 sm:px-7 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 gap-2 shrink-0">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('case-study')}
               className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'case-study'
-                  ? 'bg-[#172B45] text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                  ? 'bg-[#172B45] dark:bg-emerald-500 text-white dark:text-slate-950 shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span>📄</span>
@@ -148,11 +148,11 @@ export default function PortfolioLiveDemoModal({
               onClick={() => setActiveTab('demo')}
               className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'demo'
-                  ? 'bg-[#0E9E83] text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                  ? 'bg-emerald-700 dark:bg-emerald-500 text-white dark:text-slate-950 shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-slate-950 animate-pulse" />
               <span>Interactive Live Demo</span>
             </button>
           </div>
@@ -162,7 +162,7 @@ export default function PortfolioLiveDemoModal({
               href={study.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0E9E83] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-[#0E9E83] dark:hover:text-emerald-400 transition-colors"
             >
               <span>Visit External Live Deployment</span>
               <span>↗</span>
@@ -171,24 +171,24 @@ export default function PortfolioLiveDemoModal({
         </div>
 
         {/* ── Modal Body (Scrollable) ─────────────────────────── */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-slate-50/60">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-slate-50/60 dark:bg-[#07101E]">
           {/* =======================================================
               VIEW TAB 1: DETAILED VERIFIED CASE STUDY OVERVIEW
              ======================================================= */}
           {activeTab === 'case-study' && (
             <div className="space-y-6 animate-fadeIn">
               {/* Executive Summary Card */}
-              <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div className="p-5 sm:p-6 bg-white dark:bg-[#0e1b30] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div>
-                    <span className="text-xs text-teal-700 font-bold uppercase tracking-wider block mb-1">
+                    <span className="text-xs text-teal-700 dark:text-teal-400 font-bold uppercase tracking-wider block mb-1">
                       {study.type}
                     </span>
-                    <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
+                    <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">
                       {study.title}
                     </h4>
                   </div>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 shadow-2xs">
                     {study.badge || 'Verified Client Deliverable'}
                   </span>
                 </div>
@@ -828,22 +828,22 @@ export default function PortfolioLiveDemoModal({
         </div>
 
         {/* ── Modal Footer ────────────────────────────────────── */}
-        <div className="p-4 sm:p-5 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-slate-600 font-medium">
+        <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
             🔒 Anonymized Client Data Protected Under Non-Disclosure Agreement
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
             >
               Close Demo
             </button>
             <Link
               href="/contact"
               onClick={onClose}
-              className="px-5 py-2 rounded-xl bg-[#00163d] hover:bg-[#07214f] text-white font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
             >
               Get Custom Quote →
             </Link>

@@ -185,8 +185,8 @@ export default function PortfolioCaseStudies() {
                 onClick={() => setActiveTab(cat.id)}
                 className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B2545] dark:bg-teal-600 text-white shadow-md shadow-[#0B2545]/20 scale-105'
-                    : 'bg-white dark:bg-[#0A1120] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#0E9E83] hover:text-[#0B2545] dark:hover:text-white shadow-2xs'
+                    ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-md shadow-slate-900/20 scale-105'
+                    : 'bg-white text-slate-700 border border-slate-200 dark:bg-slate-800/70 dark:text-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-slate-900 dark:hover:text-white shadow-2xs'
                 }`}
               >
                 {cat.label}
@@ -330,7 +330,7 @@ export default function PortfolioCaseStudies() {
                     <button
                       type="button"
                       onClick={() => setActiveModal({ study, initialTab: 'case-study' })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 dark:border-slate-700 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer border border-[#172B45] dark:border-slate-700"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white font-semibold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer border border-transparent"
                     >
                       <span>View Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
@@ -338,9 +338,9 @@ export default function PortfolioCaseStudies() {
                     <button
                       type="button"
                       onClick={() => setActiveModal({ study, initialTab: 'demo' })}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0E9E83] to-[#159B83] hover:from-[#159B83] hover:to-[#172B45] text-white font-bold text-xs sm:text-sm border border-[#0E9E83] dark:border-teal-500 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 font-semibold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer border border-transparent"
                     >
-                      <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-white dark:bg-slate-950 animate-pulse" />
                       <span>Live Demo &rarr;</span>
                     </button>
                   </div>
