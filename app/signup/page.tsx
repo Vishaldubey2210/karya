@@ -471,7 +471,7 @@ function SignupContent() {
                       Terms
                     </Link>{' '}
                     &amp;{' '}
-                    <Link href="/privacy" className="font-semibold text-[#159B83] dark:text-emerald-400 hover:text-[#172B45] dark:hover:text-white hover:underline underline-offset-2 transition-colors">
+                    <Link href="/privacy-policy" className="font-semibold text-[#159B83] dark:text-emerald-400 hover:text-[#172B45] dark:hover:text-white hover:underline underline-offset-2 transition-colors">
                       Privacy Policy
                     </Link>
                   </span>

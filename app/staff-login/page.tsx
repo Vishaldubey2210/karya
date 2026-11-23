@@ -401,7 +401,7 @@ export default function StaffLoginPage() {
               </Link>{' '}
               and{' '}
               <Link
-                href="/privacy?from=staff-login"
+                href="/privacy-policy?from=staff-login"
                 className="font-semibold text-[#286A9B] hover:text-[#159B83] underline decoration-[#286A9B]/35 hover:decoration-[#159B83] underline-offset-2 transition-colors duration-200"
               >
                 Privacy Policy

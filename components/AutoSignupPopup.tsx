@@ -660,7 +660,7 @@ export default function AutoSignupPopup() {
                           Terms
                         </Link>{' '}
                         &amp;{' '}
-                        <Link href="/privacy" onClick={handleClose} className="font-semibold text-[#159B83] hover:underline">
+                        <Link href="/privacy-policy" onClick={handleClose} className="font-semibold text-[#159B83] hover:underline">
                           Privacy Policy
                         </Link>
                       </span>

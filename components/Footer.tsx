@@ -427,7 +427,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/privacy"
+                  href="/privacy-policy"
                   className="text-[#475569] dark:text-slate-300 hover:text-[#159B83] dark:hover:text-teal-300 font-medium transition-colors duration-150 inline-block"
                 >
                   Privacy Policy

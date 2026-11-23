@@ -355,7 +355,7 @@ export default function PayPage() {
                   </Link>
                   , and{' '}
                   <Link
-                    href="/privacy"
+                    href="/privacy-policy"
                     target="_blank"
                     className="font-bold text-[#0B2545] hover:text-[#0E9E83] underline underline-offset-2"
                   >

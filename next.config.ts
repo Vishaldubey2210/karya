@@ -68,18 +68,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/privacypolicy',
-        destination: '/privacy',
+        source: '/privacy',
+        destination: '/privacy-policy',
         permanent: true,
       },
       {
-        source: '/privacy-policy',
-        destination: '/privacy',
+        source: '/privacypolicy',
+        destination: '/privacy-policy',
         permanent: true,
       },
       {
         source: '/privacy_policy',
-        destination: '/privacy',
+        destination: '/privacy-policy',
         permanent: true,
       },
       {

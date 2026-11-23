@@ -1,25 +1,5 @@
-import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import ApplePolicyPortal from '@/components/policy/ApplePolicyPortal'
-
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Karya Saarthi • Karyanex Private Limited',
-  description:
-    'Official Privacy Policy for Karya Saarthi (Karyanex Private Limited) governing www.karyasaarthi.com and official Google Chrome extensions. Zero third-party data sales, 6-month file retention, and encrypted infrastructure.',
-}
+import { permanentRedirect } from 'next/navigation'
 
 export default function PrivacyPage() {
-  return (
-    <>
-      <Navbar />
-      <div style={{ paddingTop: 'calc(var(--navbar-height, 195px) - 24px)' }}>
-        <Suspense fallback={<div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">Loading Privacy Portal...</div>}>
-          <ApplePolicyPortal defaultTab="privacy" />
-        </Suspense>
-      </div>
-      <Footer />
-    </>
-  )
+  permanentRedirect('/privacy-policy')
 }
