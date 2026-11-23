@@ -730,7 +730,7 @@ export default function Chatbot() {
                               className="ks-chat-card text-left p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/60 dark:bg-[#132238] hover:bg-teal-50/70 dark:hover:bg-[#1A2E4C] hover:border-teal-300 dark:hover:border-teal-400 transition-all group flex flex-col justify-between cursor-pointer shadow-2xs"
                             >
                               <div className="ks-chat-card-title flex items-center gap-1.5 text-teal-700 dark:text-teal-300 font-bold text-[11.5px] group-hover:text-teal-900 dark:group-hover:text-teal-200">
-                                <span className="p-1 rounded-md bg-white dark:bg-teal-950/80 border border-slate-200/70 dark:border-teal-700/60 text-teal-600 dark:text-teal-300 shadow-2xs">
+                                <span className="ks-chat-card-icon p-1 rounded-md bg-white dark:bg-teal-950/80 border border-slate-200/70 dark:border-teal-700/60 text-teal-600 dark:text-teal-300 shadow-2xs">
                                   {card.icon}
                                 </span>
                                 <span className="leading-tight">{card.title}</span>
@@ -777,7 +777,7 @@ export default function Chatbot() {
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800/90 hover:bg-teal-50 dark:hover:bg-teal-950/70 text-slate-700 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-600 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
+                    className="ks-chat-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800/90 hover:bg-teal-50 dark:hover:bg-teal-950/70 text-slate-700 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-600 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
                   >
                     {s}
                   </button>
@@ -787,7 +787,7 @@ export default function Chatbot() {
 
             {/* Input Bar with Voice Microphone */}
             <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-1.5 flex-shrink-0">
-              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
+              <div className="ks-chat-input-bar flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
                 {/* Voice Microphone Dictation Button */}
                 <button
                   type="button"
@@ -870,9 +870,40 @@ export default function Chatbot() {
         :global([data-theme="dark"]) .ks-chat-card-title {
           color: #5eead4 !important;
         }
+        :global(html.dark) .ks-chat-card-icon,
+        :global([data-theme="dark"]) .ks-chat-card-icon {
+          background-color: rgba(13, 148, 136, 0.25) !important;
+          border-color: rgba(45, 212, 191, 0.4) !important;
+          color: #2dd4bf !important;
+        }
         :global(html.dark) .ks-chat-card-desc,
         :global([data-theme="dark"]) .ks-chat-card-desc {
           color: #cbd5e1 !important;
+        }
+        :global(html.dark) .ks-chat-pill,
+        :global([data-theme="dark"]) .ks-chat-pill {
+          background-color: #121e33 !important;
+          border-color: #334155 !important;
+          color: #cbd5e1 !important;
+        }
+        :global(html.dark) .ks-chat-pill:hover,
+        :global([data-theme="dark"]) .ks-chat-pill:hover {
+          background-color: #1a3254 !important;
+          border-color: #2dd4bf !important;
+          color: #5eead4 !important;
+        }
+        :global(html.dark) .ks-chat-input-bar,
+        :global([data-theme="dark"]) .ks-chat-input-bar {
+          background-color: #101c2e !important;
+          border-color: #334155 !important;
+        }
+        :global(html.dark) .ks-chat-input-bar input,
+        :global([data-theme="dark"]) .ks-chat-input-bar input {
+          color: #ffffff !important;
+        }
+        :global(html.dark) .ks-chat-input-bar input::placeholder,
+        :global([data-theme="dark"]) .ks-chat-input-bar input::placeholder {
+          color: #94a3b8 !important;
         }
       `}</style>
     </>
