@@ -185,12 +185,12 @@ function SignupContent() {
         className="flex-1 flex flex-col lg:flex-row items-stretch"
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
-        {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
-        <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:bg-none dark:bg-[#0b1120] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
+        {/* ── Left Showcase Panel (Premium Corporate Light/Dark Theme + Signature Dots) ── */}
+        <div className="ks-left-panel order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:from-[#07101E] dark:via-[#0b1120] dark:to-[#07101E] dark:bg-[#080f1d] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
           {/* Signature Subtle Brand Dot-Dot Pattern */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
+            className="ks-dot-pattern absolute inset-0 pointer-events-none"
             style={{
               backgroundImage: 'radial-gradient(#159B83 1.5px, transparent 1.5px)',
               backgroundSize: '24px 24px',
@@ -735,6 +735,18 @@ function SignupContent() {
         :global(html.dark) .ks-account-word-inline:hover,
         :global([data-theme="dark"]) .ks-account-word-inline:hover {
           color: #34d399 !important;
+        }
+
+        /* Left Showcase Panel Dark Mode (Ensures deep dark background with zero white leakage) */
+        :global(html.dark) .ks-left-panel,
+        :global([data-theme="dark"]) .ks-left-panel {
+          background: #080f1d !important;
+          background-image: none !important;
+          border-color: #1e293b !important;
+        }
+        :global(html.dark) .ks-dot-pattern,
+        :global([data-theme="dark"]) .ks-dot-pattern {
+          opacity: 0.08 !important;
         }
       `}</style>
     </div>
