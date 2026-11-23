@@ -143,6 +143,21 @@ html.dark #faqs button[aria-expanded="true"] span.rounded-full svg,
   stroke: #020617 !important;
 }
 
+/* Dark Mode Inline Color Overrides for High Contrast Readability */
+html.dark [style*="color: #0f172a"],
+[data-theme="dark"] [style*="color: #0f172a"],
+html.dark [style*="color:#0f172a"],
+[data-theme="dark"] [style*="color:#0f172a"] {
+  color: #f8fafc !important;
+}
+
+html.dark [style*="color: #475569"],
+[data-theme="dark"] [style*="color: #475569"],
+html.dark [style*="color:#475569"],
+[data-theme="dark"] [style*="color:#475569"] {
+  color: #cbd5e1 !important;
+}
+
 html.dark .bg-white, [data-theme="dark"] .bg-white {
   background-color: #0A1120 !important;
   color: #f8fafc;

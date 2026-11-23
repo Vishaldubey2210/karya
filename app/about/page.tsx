@@ -263,66 +263,59 @@ export default function AboutPage() {
 
   // Minor update for PR sync.
   return (
-    <div className="min-h-screen bg-white text-slate-900" style={{ backgroundColor: '#ffffff', color: '#0f172a' }}>
+    <div className="min-h-screen bg-white dark:bg-[#050D1A] text-slate-900 dark:text-slate-100 transition-colors duration-200">
       <Navbar />
 
       <main className="pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-20" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* ── 1. Hero Header: Rich, Full & Authoritative ───────── */}
-        <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 bg-white">
+        <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#050D1A] transition-colors duration-200">
           {/* Signature Home Dot-Dot Background Pattern */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none opacity-16 dark:opacity-5"
             style={{
               backgroundImage: 'radial-gradient(#0E9E83 1.6px, transparent 1.6px)',
               backgroundSize: '24px 24px',
-              opacity: 0.16,
             }}
           />
           {/* Soft atmospheric radial glows matching Home Hero */}
           <div
             aria-hidden="true"
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent blur-3xl pointer-events-none"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-gradient-to-b from-teal-100/40 via-sky-50/20 to-transparent dark:from-teal-950/20 dark:via-transparent blur-3xl pointer-events-none"
           />
           <div className="relative z-10 max-w-5xl mx-auto">
             {/* Top Corporate Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-teal-50/90 border border-teal-200 text-teal-900 shadow-2xs mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/60 shadow-2xs mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Official Company Profile • Karyanex Private Limited</span>
             </div>
 
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6"
-              style={{ color: '#0f172a' }}
-            >
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-6">
               Real Work. Real Learning. <br className="hidden sm:inline" />
-              <span className="bg-linear-to-r from-teal-600 via-slate-800 to-amber-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 dark:from-emerald-400 dark:via-teal-200 dark:to-amber-400 bg-clip-text text-transparent">
                 Real Career &amp; Business Growth.
               </span>
             </h1>
 
-            <p
-              className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-10 font-normal"
-              style={{ color: '#475569' }}
-            >
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
               Karya Saarthi bridges the gap between academic theory and production-grade engineering. We deliver verified project solutions across full-stack development, postgraduate research, and digital growth - paired with direct 1-on-1 walkthroughs so you master your work.
             </p>
 
             {/* Legal Credentials Ribbon */}
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-12 text-xs font-medium text-slate-600">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-12 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <span>🏛️</span>
-                <span>Entity: <strong className="text-slate-900">Karyanex Private Limited</strong></span>
+                <span>Entity: <strong className="text-slate-900 dark:text-white">Karyanex Private Limited</strong></span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <span>📜</span>
-                <span>CIN: <strong className="text-slate-900">U85500BR2026PTC085054</strong></span>
+                <span>CIN: <strong className="text-slate-900 dark:text-white font-mono">U85500BR2026PTC085054</strong></span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <span>📑</span>
-                <span>GSTIN: <strong className="text-slate-900">10AAMCK8870B1ZN</strong></span>
+                <span>GSTIN: <strong className="text-slate-900 dark:text-white font-mono">10AAMCK8870B1ZN</strong></span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <span>🔒</span>
                 <span>ISO &amp; Turnitin Verified Standards</span>
               </span>
@@ -333,21 +326,29 @@ export default function AboutPage() {
               {data.achievements.slice(0, 4).map((a, idx) => {
                 const isGold = idx === 1
                 const isTeal = idx === 0 || idx === 2
-                const valColor = isGold ? 'text-amber-600' : isTeal ? 'text-teal-600' : 'text-[#00163d]'
-                const hoverBorder = isGold ? 'hover:border-amber-300' : isTeal ? 'hover:border-teal-300' : 'hover:border-slate-400'
+                const valColor = isGold
+                  ? 'text-amber-600 dark:text-amber-400'
+                  : isTeal
+                  ? 'text-teal-600 dark:text-teal-400'
+                  : 'text-[#00163d] dark:text-slate-100'
+                const hoverBorder = isGold
+                  ? 'hover:border-amber-300 dark:hover:border-amber-500/50'
+                  : isTeal
+                  ? 'hover:border-teal-300 dark:hover:border-teal-500/50'
+                  : 'hover:border-slate-400 dark:hover:border-slate-600'
 
                 return (
                   <div
                     key={a.id}
-                    className={`bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md ${hoverBorder} transition-all`}
+                    className={`bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-md ${hoverBorder} transition-all`}
                   >
                     <div className="text-2xl mb-2">{a.icon}</div>
                     <div className={`text-2xl sm:text-3xl font-extrabold ${valColor} tracking-tight`}>
                       {a.value}
                     </div>
-                    <div className="text-xs font-bold text-slate-800 mt-1">{a.label}</div>
+                    <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">{a.label}</div>
                     {a.sublabel && (
-                      <div className="text-[11px] text-slate-500 mt-0.5">{a.sublabel}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{a.sublabel}</div>
                     )}
                   </div>
                 )
