@@ -2046,20 +2046,6 @@ export default function Saarthi2Page() {
       return
     }
 
-    // Explicitly request microphone permission to avoid silent drops
-    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-        stream.getTracks().forEach(track => track.stop())
-      } catch (err: any) {
-        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-          showToast('Microphone access blocked. Please allow mic access in your browser settings.')
-          setIsListening(false)
-          return
-        }
-      }
-    }
-
     try {
       const recognition = new SpeechRecognition()
       recognition.lang = 'en-IN'
@@ -2086,7 +2072,7 @@ export default function Saarthi2Page() {
       recognition.onerror = (e: any) => {
         setIsListening(false)
         if (e.error === 'not-allowed') {
-          showToast('Microphone access denied. Please allow microphone in URL bar.')
+          showToast('Microphone access blocked. Click the lock icon in your address bar to Allow.')
         } else if (e.error === 'audio-capture') {
           showToast('No microphone found. Please connect a microphone.')
         }
@@ -2095,8 +2081,9 @@ export default function Saarthi2Page() {
 
       recognitionRef.current = recognition
       recognition.start()
-    } catch (err) {
+    } catch (err: any) {
       setIsListening(false)
+      showToast('Microphone access required. Please check your browser settings.')
     }
   }, [isListening])
 

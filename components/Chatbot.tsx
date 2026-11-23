@@ -254,6 +254,39 @@ const PROMPT_CARDS = [
   },
 ]
 
+const VOICE_LANGUAGES = [
+  // India & Regional Languages
+  { code: 'en-IN', label: 'English (India)', flag: '🇮🇳' },
+  { code: 'hi-IN', label: 'हिन्दी (Hindi)', flag: '🇮🇳' },
+  { code: 'bn-IN', label: 'বাংলা (Bengali)', flag: '🇮🇳' },
+  { code: 'mr-IN', label: 'मराठी (Marathi)', flag: '🇮🇳' },
+  { code: 'te-IN', label: 'తెలుగు (Telugu)', flag: '🇮🇳' },
+  { code: 'ta-IN', label: 'தமிழ் (Tamil)', flag: '🇮🇳' },
+  { code: 'gu-IN', label: 'ગુજરાતી (Gujarati)', flag: '🇮🇳' },
+  { code: 'kn-IN', label: 'ಕನ್ನಡ (Kannada)', flag: '🇮🇳' },
+  { code: 'ml-IN', label: 'മലയാളം (Malayalam)', flag: '🇮🇳' },
+  { code: 'pa-IN', label: 'ਪੰਜਾਬੀ (Punjabi)', flag: '🇮🇳' },
+  { code: 'ur-IN', label: 'اردو (Urdu)', flag: '🇮🇳' },
+  // Global Countries
+  { code: 'en-US', label: 'English (United States)', flag: '🇺🇸' },
+  { code: 'en-GB', label: 'English (United Kingdom)', flag: '🇬🇧' },
+  { code: 'en-AU', label: 'English (Australia)', flag: '🇦🇺' },
+  { code: 'en-CA', label: 'English (Canada)', flag: '🇨🇦' },
+  { code: 'en-SG', label: 'English (Singapore)', flag: '🇸🇬' },
+  { code: 'en-AE', label: 'English (UAE / Dubai)', flag: '🇦🇪' },
+  { code: 'ar-SA', label: 'العربية (Arabic - Saudi)', flag: '🇸🇦' },
+  { code: 'es-ES', label: 'Español (Spain)', flag: '🇪🇸' },
+  { code: 'fr-FR', label: 'Français (France)', flag: '🇫🇷' },
+  { code: 'de-DE', label: 'Deutsch (Germany)', flag: '🇩🇪' },
+  { code: 'it-IT', label: 'Italiano (Italy)', flag: '🇮🇹' },
+  { code: 'pt-BR', label: 'Português (Brazil)', flag: '🇧🇷' },
+  { code: 'ru-RU', label: 'Русский (Russia)', flag: '🇷🇺' },
+  { code: 'ja-JP', label: '日本語 (Japanese)', flag: '🇯🇵' },
+  { code: 'zh-CN', label: '中文 (Mandarin)', flag: '🇨🇳' },
+  { code: 'ko-KR', label: '한국어 (Korean)', flag: '🇰🇷' },
+  { code: 'tr-TR', label: 'Türkçe (Turkey)', flag: '🇹🇷' },
+]
+
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
@@ -266,6 +299,9 @@ export default function Chatbot() {
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
   const [isListening, setIsListening] = useState(false)
+  const [selectedVoiceLang, setSelectedVoiceLang] = useState('en-IN')
+  const [micPermissionError, setMicPermissionError] = useState(false)
+  const [micErrorMsg, setMicErrorMsg] = useState('')
   const [showCallbackModal, setShowCallbackModal] = useState(false)
   const [callbackName, setCallbackName] = useState('')
   const [callbackPhone, setCallbackPhone] = useState('')
@@ -304,8 +340,9 @@ export default function Chatbot() {
     }
   }, [open])
 
-  // Web Speech API Voice Recognition with Permissions & Continuous Dictation
-  const toggleSpeechMic = useCallback(async () => {
+  // ChatGPT-style Continuous Voice Recognition: Click once to speak, click again to stop
+  const toggleSpeechMic = useCallback(() => {
+    // 1. If currently listening, tap again to stop (ChatGPT behavior)
     if (isListening) {
       if (recognitionRef.current) {
         try {
@@ -320,33 +357,22 @@ export default function Chatbot() {
       (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || null
 
     if (!SpeechRecognition) {
-      alert('Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari, or type your message.')
+      setMicErrorMsg('Speech recognition is not supported in this browser. Please use Google Chrome, Microsoft Edge, or Safari.')
       return
     }
 
-    // Explicitly request microphone permission to avoid silent permission drops
-    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-        // Immediately release stream so the speech recognition engine can capture the microphone
-        stream.getTracks().forEach(track => track.stop())
-      } catch (err: any) {
-        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-          alert('Microphone access is blocked. Please allow microphone access in your browser settings (look for the lock or camera icon in your address bar).')
-          setIsListening(false)
-          return
-        }
-      }
-    }
+    setMicPermissionError(false)
+    setMicErrorMsg('')
 
     try {
       const recognition = new SpeechRecognition()
-      recognition.lang = 'en-IN'
+      recognition.lang = selectedVoiceLang
       recognition.continuous = true
       recognition.interimResults = true
 
       recognition.onstart = () => {
         setIsListening(true)
+        setMicPermissionError(false)
       }
 
       recognition.onresult = (event: any) => {
@@ -370,11 +396,12 @@ export default function Chatbot() {
         console.warn('Speech recognition notice:', event.error)
         setIsListening(false)
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          alert('Microphone access was denied. Please allow microphone access in your browser address bar.')
+          // Gracefully prompt user to unblock mic via lock icon in address bar
+          setMicPermissionError(true)
         } else if (event.error === 'audio-capture') {
-          alert('No microphone was found or microphone is muted. Please check your audio settings.')
+          setMicErrorMsg('No microphone detected. Please plug in or enable your microphone.')
         } else if (event.error === 'network') {
-          alert('Voice recognition service network issue. Please check your connection or type your message.')
+          setMicErrorMsg('Speech service network issue. Please check your internet connection.')
         }
       }
 
@@ -384,11 +411,26 @@ export default function Chatbot() {
 
       recognitionRef.current = recognition
       recognition.start()
-    } catch (err) {
-      console.error('Failed to start speech recognition:', err)
+    } catch (err: any) {
+      console.warn('Speech recognition start failed:', err)
+      setIsListening(false)
+      if (err?.name === 'NotAllowedError') {
+        setMicPermissionError(true)
+      } else {
+        setMicErrorMsg('Unable to access microphone. Please check your browser permissions.')
+      }
+    }
+  }, [isListening, selectedVoiceLang])
+
+  const changeVoiceLang = (langCode: string) => {
+    setSelectedVoiceLang(langCode)
+    if (isListening && recognitionRef.current) {
+      try {
+        recognitionRef.current.stop()
+      } catch {}
       setIsListening(false)
     }
-  }, [isListening])
+  }
 
   const send = useCallback(
     async (text: string) => {
@@ -820,23 +862,175 @@ export default function Chatbot() {
             )}
 
             {/* Input Bar with Voice Microphone */}
-            <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-1.5 flex-shrink-0">
-              {/* Active Listening Indicator */}
+            <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2 flex-shrink-0">
+              {/* 1. Microphone Blocked In Browser Guidance Card (Appears if user's browser blocked mic) */}
+              {micPermissionError && (
+                <div className="p-3 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/80 dark:from-amber-950/80 dark:to-orange-950/60 border border-amber-300 dark:border-amber-700/80 text-amber-950 dark:text-amber-100 text-xs flex flex-col gap-2 shadow-md animate-in fade-in duration-200">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-200 text-xs">
+                      <span className="text-base">🎙️</span>
+                      <span>Microphone Access Unblock Required</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setMicPermissionError(false)}
+                      className="text-amber-600 dark:text-amber-400 hover:text-amber-950 dark:hover:text-white font-bold px-1.5 py-0.5 rounded cursor-pointer"
+                      title="Dismiss"
+                      aria-label="Dismiss notice"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <p className="text-[11.5px] leading-relaxed text-amber-900 dark:text-amber-200">
+                    Your browser has microphone set to <strong>Blocked</strong> for this site.
+                  </p>
+                  <div className="bg-white/90 dark:bg-black/40 p-2.5 rounded-lg border border-amber-200/80 dark:border-amber-800/80 text-[11px] space-y-1.5 text-slate-800 dark:text-slate-200">
+                    <div className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                      <span>✓ How to Enable in 3 Seconds:</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+                      <span>Look at your address bar top-left (near <code>https://...</code>).</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+                      <span>Click the <strong>🔒 Lock icon</strong> (or tune permissions icon).</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
+                      <span>Change <strong>Microphone</strong> from <em>Block</em> to <strong>Allow</strong>.</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
+                      <span>Click the 🎙️ mic button below and speak!</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 2. Generic Mic Error Notification */}
+              {micErrorMsg && (
+                <div className="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs flex items-center justify-between">
+                  <span>{micErrorMsg}</span>
+                  <button
+                    type="button"
+                    onClick={() => setMicErrorMsg('')}
+                    className="text-red-500 hover:text-red-800 dark:hover:text-red-100 font-bold ml-2 cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+
+              {/* 3. ChatGPT-style Live Audio Waveform & Status when Listening */}
               {isListening && (
-                <div className="flex items-center justify-between px-3 py-1.5 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 rounded-xl text-xs text-red-700 dark:text-red-300 shadow-2xs">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
-                    <span className="font-semibold text-[11.5px]">Listening... Speak now (English / Hindi)</span>
+                <div className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-emerald-500/10 via-teal-500/15 to-emerald-500/10 dark:from-emerald-950/70 dark:via-teal-950/80 dark:to-emerald-950/70 border border-emerald-400/50 dark:border-emerald-600/60 rounded-xl text-xs shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    {/* Live Audio Visualizer Wave */}
+                    <div className="flex items-center gap-1 h-4">
+                      <span className="w-1 bg-emerald-500 rounded-full animate-bounce h-2.5" />
+                      <span className="w-1 bg-teal-500 rounded-full animate-bounce h-4 [animation-delay:0.15s]" />
+                      <span className="w-1 bg-emerald-600 rounded-full animate-bounce h-3 [animation-delay:0.3s]" />
+                      <span className="w-1 bg-teal-400 rounded-full animate-bounce h-4.5 [animation-delay:0.1s]" />
+                      <span className="w-1 bg-emerald-500 rounded-full animate-bounce h-2 [animation-delay:0.25s]" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-bold text-[12px] text-emerald-900 dark:text-emerald-200 leading-tight">
+                        Listening in {VOICE_LANGUAGES.find(l => l.code === selectedVoiceLang)?.label || 'English'}...
+                      </span>
+                      <span className="text-[10px] text-emerald-700 dark:text-emerald-400">
+                        Speak naturally • Tap mic or Done when finished
+                      </span>
+                    </div>
                   </div>
                   <button
                     type="button"
                     onClick={toggleSpeechMic}
-                    className="text-[11px] font-bold text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-red-500 hover:bg-red-600 active:scale-95 text-white font-semibold text-[11px] shadow-xs transition-all cursor-pointer flex items-center gap-1"
+                    title="Stop listening and keep dictated text"
                   >
-                    Tap to stop
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                    <span>Done</span>
                   </button>
                 </div>
               )}
+
+              {/* 4. Multi-Language & All-Country Voice Selector Bar */}
+              <div className="flex items-center justify-between text-[11px] px-1 text-slate-600 dark:text-slate-400">
+                <div className="flex items-center gap-1">
+                  <span className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 mr-0.5">Voice:</span>
+                  {/* English Fast Pill */}
+                  <button
+                    type="button"
+                    onClick={() => changeVoiceLang('en-IN')}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
+                      selectedVoiceLang === 'en-IN'
+                        ? 'bg-[#0E9E83] text-white shadow-2xs'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                    }`}
+                    title="Speak in English (India)"
+                  >
+                    🇮🇳 English
+                  </button>
+                  {/* Hindi Fast Pill */}
+                  <button
+                    type="button"
+                    onClick={() => changeVoiceLang('hi-IN')}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
+                      selectedVoiceLang === 'hi-IN'
+                        ? 'bg-[#0E9E83] text-white shadow-2xs'
+                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                    }`}
+                    title="हिन्दी में बोलें (Hindi Voice Dictation)"
+                  >
+                    🇮🇳 हिन्दी
+                  </button>
+                </div>
+
+                {/* All Countries / Languages Dropdown */}
+                <div className="flex items-center gap-1">
+                  <select
+                    value={selectedVoiceLang}
+                    onChange={e => changeVoiceLang(e.target.value)}
+                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-md px-1.5 py-0.5 text-[10.5px] font-medium outline-none cursor-pointer hover:border-teal-500 transition-colors"
+                    title="Select any Country or Language for Voice Dictation"
+                    aria-label="Select Country or Language"
+                  >
+                    <optgroup label="India & Regional">
+                      <option value="en-IN">🇮🇳 English (India)</option>
+                      <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+                      <option value="bn-IN">🇮🇳 বাংলা (Bengali)</option>
+                      <option value="mr-IN">🇮🇳 मराठी (Marathi)</option>
+                      <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+                      <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+                      <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
+                      <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+                      <option value="ml-IN">🇮🇳 മലയാളം (Malayalam)</option>
+                      <option value="pa-IN">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+                      <option value="ur-IN">🇮🇳 اردو (Urdu)</option>
+                    </optgroup>
+                    <optgroup label="Global Countries">
+                      <option value="en-US">🇺🇸 English (US)</option>
+                      <option value="en-GB">🇬🇧 English (UK)</option>
+                      <option value="en-AU">🇦🇺 English (Australia)</option>
+                      <option value="en-CA">🇨🇦 English (Canada)</option>
+                      <option value="en-SG">🇸🇬 English (Singapore)</option>
+                      <option value="en-AE">🇦🇪 English (UAE / Dubai)</option>
+                      <option value="ar-SA">🇸🇦 العربية (Arabic)</option>
+                      <option value="es-ES">🇪🇸 Español (Spain)</option>
+                      <option value="fr-FR">🇫🇷 Français (French)</option>
+                      <option value="de-DE">🇩🇪 Deutsch (German)</option>
+                      <option value="it-IT">🇮🇹 Italiano (Italian)</option>
+                      <option value="pt-BR">🇧🇷 Português (Brazil)</option>
+                      <option value="ru-RU">🇷🇺 Русский (Russian)</option>
+                      <option value="ja-JP">🇯🇵 日本語 (Japanese)</option>
+                      <option value="zh-CN">🇨🇳 中文 (Mandarin)</option>
+                      <option value="ko-KR">🇰🇷 한국어 (Korean)</option>
+                      <option value="tr-TR">🇹🇷 Türkçe (Turkey)</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
 
               <div className="ks-chat-input-bar flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
                 {/* Voice Microphone Dictation Button */}
@@ -845,10 +1039,10 @@ export default function Chatbot() {
                   onClick={toggleSpeechMic}
                   className={`p-1.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
                     isListening
-                      ? 'bg-red-500 text-white animate-pulse shadow-md shadow-red-500/30 scale-105'
+                      ? 'bg-red-500 text-white animate-pulse shadow-md shadow-red-500/40 scale-110'
                       : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                   }`}
-                  title={isListening ? 'Listening... Tap to stop' : 'Tap mic to speak (Voice dictation)'}
+                  title={isListening ? 'Listening... Tap to stop' : `Tap mic to speak (${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'})`}
                   aria-label={isListening ? 'Stop voice dictation' : 'Start voice dictation'}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -865,7 +1059,11 @@ export default function Chatbot() {
                   value={input}
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && send(input)}
-                  placeholder={isListening ? 'Listening... Speak now 🎙️' : 'Type a message or tap mic...'}
+                  placeholder={
+                    isListening
+                      ? `Listening in ${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'}... Speak now 🎙️`
+                      : `Type a message or tap mic (${selectedVoiceLang === 'hi-IN' ? 'हिन्दी' : 'English'})...`
+                  }
                   className="flex-1 bg-transparent border-0 text-slate-800 dark:text-white text-[13px] placeholder-slate-400 dark:placeholder-slate-500 outline-none"
                 />
 
