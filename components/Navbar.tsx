@@ -444,12 +444,13 @@ export default function Navbar() {
 
                 {resourcesOpen && (
                   <div
-                    className="absolute top-full left-0 mt-2 w-72 bg-white/98 dark:bg-[#0A1628] backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute top-full left-0 mt-2 w-80 bg-white/98 dark:bg-[#0A1628] backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     style={{
                       boxShadow: '0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
                     }}
                   >
                     <div className="space-y-1">
+                      {/* 1. Saarthi Solution Services */}
                       <Link
                         href="/services?tab=solution"
                         prefetch={false}
@@ -470,6 +471,28 @@ export default function Navbar() {
                         </div>
                       </Link>
 
+                      {/* 2. Saarthi Xpress (Fast Track) */}
+                      <Link
+                        href="/saarthi-xpress"
+                        prefetch={false}
+                        onClick={handleDirectNav('/saarthi-xpress')}
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-amber-50/60 dark:hover:bg-slate-800/80 transition-colors group"
+                      >
+                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-200/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
+                          🚀
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
+                            <span>Saarthi Xpress</span>
+                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700">1-24h Fast Track</span>
+                          </span>
+                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
+                            Rapid sprint delivery &amp; urgent technical execution
+                          </span>
+                        </div>
+                      </Link>
+
+                      {/* 3. Saarthi Craft */}
                       <Link
                         href="/services?tab=craft"
                         prefetch={false}
@@ -490,24 +513,28 @@ export default function Navbar() {
                         </div>
                       </Link>
 
+                      {/* 4. Saarthi 2.0 AI Assistant */}
                       <Link
                         href="/saarthi-2"
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
                         <span className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0 ring-1 ring-teal-500/40 group-hover:scale-105 transition-transform bg-[#090D16]">
-                          <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
+                          <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0 AI" className="w-full h-full object-cover" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
-                            <span>Saarthi 2.0 Enterprise</span>
-                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700">AI Hub</span>
+                            <span>Saarthi 2.0 AI Assistant</span>
+                            <span className="text-[9.5px] px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700">AI Advisor</span>
                           </span>
                           <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
-                            Conversational AI &amp; workflow engine
+                            Interactive project scoping &amp; instant AI guidance
                           </span>
                         </div>
                       </Link>
+
+                      {/* Subtle Divider between Core Platforms & Community */}
+                      <div className="border-t border-slate-100 dark:border-slate-800 my-1.5" />
 
                       <Link
                         href="/blogs"
@@ -1019,6 +1046,23 @@ export default function Navbar() {
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">1,210+</span>
                 </Link>
+
+                <Link
+                  href="/saarthi-xpress"
+                  prefetch={false}
+                  onClick={() => {
+                    setMobileOpen(false)
+                    window.location.href = '/saarthi-xpress'
+                  }}
+                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/60 hover:bg-amber-100/70 dark:hover:bg-amber-900/60 rounded-lg transition-colors mb-1"
+                >
+                  <span className="flex items-center gap-2">
+                    <span>🚀</span>
+                    <span>Saarthi Xpress (Fast Track)</span>
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-950 dark:text-amber-200 font-bold">1-24h</span>
+                </Link>
+
                 <Link
                   href="/services?tab=craft"
                   prefetch={false}
@@ -1034,6 +1078,7 @@ export default function Navbar() {
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">500+ Items</span>
                 </Link>
+
                 <Link
                   href="/saarthi-2"
                   onClick={() => setMobileOpen(false)}
@@ -1043,10 +1088,12 @@ export default function Navbar() {
                     <span className="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-[#090D16]">
                       <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
                     </span>
-                    <span>Saarthi 2.0 Enterprise</span>
+                    <span>Saarthi 2.0 AI Assistant</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700">AI Hub</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700">AI Advisor</span>
                 </Link>
+
+                <div className="border-t border-slate-100 dark:border-slate-800 my-1.5" />
                 <Link
                   href="/blogs"
                   onClick={() => setMobileOpen(false)}
