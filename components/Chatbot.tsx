@@ -554,14 +554,14 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 22, scale: 0.94 }}
             transition={{ type: 'spring', damping: 26, stiffness: 360 }}
-            className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white text-slate-800 rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] border border-slate-200"
+            className="ks-chat-window fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white dark:bg-[#070D18] text-slate-800 dark:text-slate-100 rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-200 dark:border-slate-800"
             style={{ maxHeight: 'calc(84vh - 20px)', height: '620px' }}
           >
             {/* Header Lockup */}
-            <div className="px-3.5 py-3 bg-white border-b border-slate-100 flex items-center justify-between gap-2 flex-shrink-0">
+            <div className="px-3.5 py-3 bg-white dark:bg-[#0B1322] border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 flex-shrink-0">
               {/* Brand Identity */}
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="relative w-9 h-9 rounded-full ring-2 ring-teal-500/30 overflow-hidden flex-shrink-0 bg-[#090D16]">
+                <div className="relative w-9 h-9 rounded-full ring-2 ring-teal-500/30 dark:ring-teal-400/50 overflow-hidden flex-shrink-0 bg-[#090D16]">
                   <img
                     src="/images/saarthi-2-logo.jpg"
                     alt="Saarthi 2.0 Logo"
@@ -570,18 +570,18 @@ export default function Chatbot() {
                       ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
                     }}
                   />
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white dark:border-[#0B1322]" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[14px] font-bold text-slate-900 tracking-tight leading-none">
+                    <span className="text-[14px] font-bold text-slate-900 dark:text-white tracking-tight leading-none">
                       Saarthi 2.0
                     </span>
-                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 leading-none">
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 leading-none">
                       Enterprise
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 dark:text-slate-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
                     <span className="truncate font-medium">Online • Voice + AI Advisor</span>
                   </div>
@@ -593,7 +593,7 @@ export default function Chatbot() {
                 {/* 📞 Callback Button */}
                 <button
                   onClick={() => setShowCallbackModal(true)}
-                  className="px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors flex items-center gap-1 shadow-sm"
+                  className="px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/80 hover:bg-amber-100 dark:hover:bg-amber-900/90 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-700/60 transition-colors flex items-center gap-1 shadow-sm cursor-pointer"
                   title="Request Instant Callback"
                 >
                   <span>📞</span>
@@ -617,7 +617,7 @@ export default function Chatbot() {
                 {/* Close Button */}
                 <button
                   onClick={() => setOpen(false)}
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors ml-0.5 text-base font-bold"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors ml-0.5 text-base font-bold cursor-pointer"
                   aria-label="Close chat"
                 >
                   ✕
@@ -632,21 +632,21 @@ export default function Chatbot() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="p-4 bg-amber-50/90 border-b border-amber-200 z-10 text-left"
+                  className="p-4 bg-amber-50/95 dark:bg-[#101c2e] border-b border-amber-200 dark:border-amber-800/60 z-10 text-left"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
                       <span>📞</span> Request 15-Min Specialist Callback
                     </span>
                     <button
                       onClick={() => setShowCallbackModal(false)}
-                      className="text-xs text-amber-700 hover:text-amber-950 font-bold"
+                      className="text-xs text-amber-700 dark:text-slate-400 hover:text-amber-950 dark:hover:text-white font-bold cursor-pointer"
                     >
                       ✕
                     </button>
                   </div>
                   {callbackSubmitted ? (
-                    <div className="text-xs font-semibold text-emerald-700 py-2">
+                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 py-2">
                       ✅ Request submitted! An advisor will call you shortly.
                     </div>
                   ) : (
@@ -656,7 +656,7 @@ export default function Chatbot() {
                         placeholder="Your Full Name"
                         value={callbackName}
                         onChange={e => setCallbackName(e.target.value)}
-                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-1 focus:ring-amber-500"
+                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-1 focus:ring-amber-500 dark:focus:ring-teal-500"
                       />
                       <input
                         type="tel"
@@ -664,19 +664,19 @@ export default function Chatbot() {
                         placeholder="10-digit Phone Number *"
                         value={callbackPhone}
                         onChange={e => setCallbackPhone(e.target.value)}
-                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 bg-white text-slate-800 placeholder-slate-400 outline-none focus:ring-1 focus:ring-amber-500"
+                        className="w-full text-xs px-2.5 py-1.5 rounded border border-amber-300 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-1 focus:ring-amber-500 dark:focus:ring-teal-500"
                       />
                       <div className="flex gap-2 justify-end pt-1">
                         <button
                           type="button"
                           onClick={() => setShowCallbackModal(false)}
-                          className="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-800 font-medium"
+                          className="px-2.5 py-1 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-medium cursor-pointer"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
-                          className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded shadow-sm"
+                          className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded shadow-sm cursor-pointer"
                         >
                           Submit
                         </button>
@@ -688,14 +688,14 @@ export default function Chatbot() {
             </AnimatePresence>
 
             {/* Messages Feed Area */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-50/70 text-[13px] leading-relaxed">
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-50/70 dark:bg-[#070D18] text-[13px] leading-relaxed">
               {messages.map((m, i) => (
                 <div
                   key={i}
                   className={`flex items-start gap-2 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   {m.role === 'bot' && (
-                    <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 bg-[#090D16] mt-0.5">
+                    <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 dark:ring-teal-400/50 bg-[#090D16] mt-0.5">
                       <img
                         src="/images/saarthi-2-logo.jpg"
                         alt="Saarthi 2.0"
@@ -707,34 +707,35 @@ export default function Chatbot() {
                     </div>
                   )}
                   <div
-                    className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl whitespace-pre-line ${
+                    className={`max-w-[84%] px-3.5 py-2.5 rounded-2xl whitespace-pre-line ${
                       m.role === 'user'
-                        ? 'bg-gradient-to-r from-[#0B2545] to-[#0D9488] text-white rounded-tr-xs shadow-sm'
-                        : 'bg-white text-slate-800 border border-slate-200/80 rounded-tl-xs shadow-xs'
+                        ? 'bg-gradient-to-r from-[#0B2545] to-[#0D9488] text-white rounded-tr-xs shadow-sm font-medium'
+                        : 'bg-white dark:bg-[#0F1A2E] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-tl-xs shadow-xs'
                     }`}
                   >
                     {m.text}
 
                     {/* Prompt Cards from screenshot_1340 inside initial greeting */}
                     {i === 0 && m.role === 'bot' && (
-                      <div className="mt-3.5 pt-3 border-t border-slate-100">
-                        <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                          Quick Explorations
+                      <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+                        <div className="text-[11px] font-bold text-slate-500 dark:text-teal-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
+                          <span>Quick Explorations</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {PROMPT_CARDS.map(card => (
                             <button
                               key={card.title}
                               onClick={() => send(card.prompt)}
-                              className="text-left p-2.5 rounded-xl border border-slate-200/90 bg-slate-50/60 hover:bg-teal-50/70 hover:border-teal-300 transition-all group flex flex-col justify-between"
+                              className="ks-chat-card text-left p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/60 dark:bg-[#132238] hover:bg-teal-50/70 dark:hover:bg-[#1A2E4C] hover:border-teal-300 dark:hover:border-teal-400 transition-all group flex flex-col justify-between cursor-pointer shadow-2xs"
                             >
-                              <div className="flex items-center gap-1.5 text-teal-700 font-bold text-[11.5px] group-hover:text-teal-900">
-                                <span className="p-1 rounded-md bg-white border border-slate-200/70 text-teal-600 shadow-2xs">
+                              <div className="ks-chat-card-title flex items-center gap-1.5 text-teal-700 dark:text-teal-300 font-bold text-[11.5px] group-hover:text-teal-900 dark:group-hover:text-teal-200">
+                                <span className="p-1 rounded-md bg-white dark:bg-teal-950/80 border border-slate-200/70 dark:border-teal-700/60 text-teal-600 dark:text-teal-300 shadow-2xs">
                                   {card.icon}
                                 </span>
-                                <span>{card.title}</span>
+                                <span className="leading-tight">{card.title}</span>
                               </div>
-                              <span className="text-[10px] text-slate-500 mt-1 line-clamp-2 leading-tight">
+                              <span className="ks-chat-card-desc text-[10.5px] text-slate-500 dark:text-slate-300 mt-1.5 line-clamp-2 leading-relaxed">
                                 {card.desc}
                               </span>
                             </button>
@@ -749,7 +750,7 @@ export default function Chatbot() {
               {/* Typing indicator */}
               {typing && (
                 <div className="flex items-start gap-2">
-                  <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 bg-[#090D16]">
+                  <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-teal-500/30 dark:ring-teal-400/50 bg-[#090D16]">
                     <img
                       src="/images/saarthi-2-logo.jpg"
                       alt="Saarthi 2.0"
@@ -759,7 +760,7 @@ export default function Chatbot() {
                       }}
                     />
                   </div>
-                  <div className="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 rounded-tl-xs flex items-center gap-1.5">
+                  <div className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#0F1A2E] border border-slate-200 dark:border-slate-800 rounded-tl-xs flex items-center gap-1.5 shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce" />
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.2s]" />
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.4s]" />
@@ -771,12 +772,12 @@ export default function Chatbot() {
 
             {/* Suggestion Chips */}
             {currentSuggestions.length > 0 && !typing && (
-              <div className="px-3 py-1.5 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto scrollbar-none flex-shrink-0">
+              <div className="px-3 py-2 bg-white dark:bg-[#0B1322] border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto scrollbar-none flex-shrink-0">
                 {currentSuggestions.map(s => (
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
+                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800/90 hover:bg-teal-50 dark:hover:bg-teal-950/70 text-slate-700 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-600 transition-colors whitespace-nowrap cursor-pointer flex-shrink-0"
                   >
                     {s}
                   </button>
@@ -785,16 +786,16 @@ export default function Chatbot() {
             )}
 
             {/* Input Bar with Voice Microphone */}
-            <div className="p-2.5 bg-white border-t border-slate-200/80 flex flex-col gap-1.5 flex-shrink-0">
-              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
+            <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-1.5 flex-shrink-0">
+              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
                 {/* Voice Microphone Dictation Button */}
                 <button
                   type="button"
                   onClick={toggleSpeechMic}
-                  className={`p-1.5 rounded-lg transition-colors flex items-center justify-center ${
+                  className={`p-1.5 rounded-lg transition-colors flex items-center justify-center cursor-pointer ${
                     isListening
                       ? 'bg-red-500 text-white animate-pulse shadow-sm'
-                      : 'text-slate-500 hover:text-teal-700 hover:bg-slate-200/60'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
                   }`}
                   title={isListening ? 'Listening... Tap to stop' : 'Tap mic to speak (Voice dictation)'}
                 >
@@ -813,7 +814,7 @@ export default function Chatbot() {
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && send(input)}
                   placeholder={isListening ? 'Listening... Speak now' : 'Type a message or tap mic...'}
-                  className="flex-1 bg-transparent border-0 text-slate-800 text-[13px] placeholder-slate-400 outline-none"
+                  className="flex-1 bg-transparent border-0 text-slate-800 dark:text-white text-[13px] placeholder-slate-400 dark:placeholder-slate-500 outline-none"
                 />
 
                 {/* Send Button */}
@@ -824,7 +825,7 @@ export default function Chatbot() {
                   className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
                     input.trim()
                       ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-sm cursor-pointer'
-                      : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
                   }`}
                   aria-label="Send message"
                 >
@@ -836,8 +837,8 @@ export default function Chatbot() {
               </div>
 
               {/* Verified Documentation Footnote (from screenshot_1340) */}
-              <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400 text-center font-normal">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-teal-600">
+              <div className="flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400 dark:text-slate-400 text-center font-normal">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-teal-600 dark:text-teal-400">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
                 <span>Saarthi 2.0 retrieves context from verified Karya Saarthi documentation.</span>
@@ -846,6 +847,34 @@ export default function Chatbot() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <style>{`
+        /* Chatbot Dark Mode High-Contrast Rules */
+        :global(html.dark) .ks-chat-window,
+        :global([data-theme="dark"]) .ks-chat-window {
+          background-color: #070D18 !important;
+          border-color: #1e293b !important;
+          color: #f8fafc !important;
+        }
+        :global(html.dark) .ks-chat-card,
+        :global([data-theme="dark"]) .ks-chat-card {
+          background-color: #132238 !important;
+          border-color: #334155 !important;
+        }
+        :global(html.dark) .ks-chat-card:hover,
+        :global([data-theme="dark"]) .ks-chat-card:hover {
+          background-color: #1A2E4C !important;
+          border-color: #2dd4bf !important;
+        }
+        :global(html.dark) .ks-chat-card-title,
+        :global([data-theme="dark"]) .ks-chat-card-title {
+          color: #5eead4 !important;
+        }
+        :global(html.dark) .ks-chat-card-desc,
+        :global([data-theme="dark"]) .ks-chat-card-desc {
+          color: #cbd5e1 !important;
+        }
+      `}</style>
     </>
   )
 }
