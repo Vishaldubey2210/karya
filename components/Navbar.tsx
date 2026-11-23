@@ -461,9 +461,8 @@ export default function Navbar() {
                           ⚡
                         </span>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
-                            <span>Saarthi Solution Services</span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 font-bold">1,210+</span>
+                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
+                            Saarthi Solution Services
                           </span>
                           <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
                             AI, software, thesis &amp; engineering solutions
@@ -1044,7 +1043,6 @@ export default function Navbar() {
                     <span>⚡</span>
                     <span>Saarthi Solution Services</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">1,210+</span>
                 </Link>
 
                 <Link

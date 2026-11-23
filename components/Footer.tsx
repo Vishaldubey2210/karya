@@ -277,9 +277,6 @@ export default function Footer() {
                   className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
                   <span className="truncate">⚡ Saarthi Solution Services</span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
-                    1,210+
-                  </span>
                 </Link>
               </li>
               <li>
