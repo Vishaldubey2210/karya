@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PageCTABanner from '@/components/PageCTABanner'
 import WhyKaryaSaarthiGraphic from '@/components/WhyKaryaSaarthiGraphic'
+import TeamSection from '@/components/TeamSection'
 
 interface TimelineItem {
   id: number
@@ -362,55 +363,52 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Story Column */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 border border-teal-200 text-teal-800">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300">
                 <span>🚀</span>
                 <span>The Karya Saarthi Story</span>
               </div>
 
-              <h2
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight"
-                style={{ color: '#0f172a' }}
-              >
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                 Why We Built Karya Saarthi: <br />
                 The Problem With Traditional Services
               </h2>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 For years, students and startups faced the same painful dilemma: freelancers often deliver plagiarized or broken code without explanation, while traditional agencies charge enterprise prices and disappear the moment you need to defend your project in viva or explain your architecture to stakeholders.
               </p>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 We built <strong>Karya Saarthi (Your Project Companion)</strong> on a fundamental principle: <em>Execution without comprehension is useless</em>. We pair qualified domain experts - from legal scholars and PhD researchers to full-stack engineers - directly with you. You receive guaranteed deliverables alongside hands-on walkthrough sessions so you master the methodology.
               </p>
 
               {/* 4 Feature Checklist Items */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span className="text-emerald-600 text-base font-bold">✓</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+                  <span className="text-emerald-600 dark:text-emerald-400 text-base font-bold">✓</span>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">100% Original Content</h4>
-                    <p className="text-[11px] text-slate-500">Turnitin plagiarism report included</p>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">100% Original Content</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Turnitin plagiarism report included</p>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span className="text-[#0E9E83] text-base font-bold">✓</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+                  <span className="text-[#0E9E83] dark:text-teal-400 text-base font-bold">✓</span>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">1-on-1 Walkthroughs</h4>
-                    <p className="text-[11px] text-slate-500">Viva &amp; technical defense prep</p>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">1-on-1 Walkthroughs</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Viva &amp; technical defense prep</p>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span className="text-blue-600 text-base font-bold">✓</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+                  <span className="text-blue-600 dark:text-blue-400 text-base font-bold">✓</span>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">Milestone Escrow</h4>
-                    <p className="text-[11px] text-slate-500">Pay as stages are approved</p>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Milestone Escrow</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Pay as stages are approved</p>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                  <span className="text-amber-600 text-base font-bold">✓</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+                  <span className="text-amber-600 dark:text-amber-400 text-base font-bold">✓</span>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">Free Revisions</h4>
-                    <p className="text-[11px] text-slate-500">Continuous supervisor adjustments</p>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Free Revisions</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Continuous supervisor adjustments</p>
                   </div>
                 </div>
               </div>
@@ -424,19 +422,16 @@ export default function AboutPage() {
         </section>
 
         {/* ── 3. Core Values & Principles (6-Card Rich Bento) ───── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
+        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 dark:bg-[#0b1120] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
           <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/5 dark:bg-teal-950/60 px-3 py-1 rounded-full border border-[#0B2545]/15 dark:border-teal-800/80 font-semibold">
                 Our Foundation
               </span>
-              <h2
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-                style={{ color: '#0f172a' }}
-              >
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
                 The 6 Principles We Stand By
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600" style={{ color: '#475569' }}>
+              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 Every milestone, research paper, and software repository is governed by these non-negotiable rules.
               </p>
             </div>
@@ -445,25 +440,25 @@ export default function AboutPage() {
               {CORE_PILLARS.map((pillar, idx) => (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl border border-slate-200 p-7 shadow-xs hover:shadow-lg hover:border-[#0E9E83] transition-all flex flex-col justify-between"
+                  className="bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-800 p-7 shadow-xs hover:shadow-lg hover:border-[#0E9E83] dark:hover:border-teal-400 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-3xl">{pillar.icon}</span>
-                      <span className="text-[10px] font-bold text-[#0B2545] bg-[#0B2545]/10 border border-[#0B2545]/20 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/10 dark:bg-teal-950/60 border border-[#0B2545]/20 dark:border-teal-800 px-2.5 py-0.5 rounded-full">
                         {pillar.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 mb-2.5" style={{ color: '#0f172a' }}>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2.5">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal" style={{ color: '#475569' }}>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                     <span>✓</span>
                     <span>Verified Commitment</span>
                   </div>
@@ -476,109 +471,103 @@ export default function AboutPage() {
         {/* ── 4. Vision & Mission (Substantial Showcase Cards) ─── */}
         <section className="px-4 sm:px-6 lg:px-8 py-20 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/5 dark:bg-teal-950/60 px-3 py-1 rounded-full border border-[#0B2545]/15 dark:border-teal-800/80 font-semibold">
               Long-Term Horizon
             </span>
-            <h2
-              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-              style={{ color: '#0f172a' }}
-            >
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
               Our Vision &amp; Strategic Mission
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600" style={{ color: '#475569' }}>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
               Where we are heading and how we plan to impact higher education and digital enterprise.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Vision Card */}
-            <div className="bg-gradient-to-br from-white via-slate-50 to-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
-              <span className="absolute top-4 right-6 text-7xl font-serif text-slate-200 pointer-events-none select-none">
+            <div className="bg-white dark:bg-slate-900/80 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
+              <span className="absolute top-4 right-6 text-7xl font-serif text-slate-200 dark:text-slate-800/40 pointer-events-none select-none">
                 “
               </span>
-              <div className="w-12 h-12 rounded-2xl bg-[#0B2545] text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-[#0B2545] dark:bg-slate-800 text-white dark:text-teal-300 flex items-center justify-center text-2xl mb-6 shadow-xs border border-slate-700/40">
                 🎯
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4" style={{ color: '#0f172a' }}>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 Our Vision
               </h3>
-              <p className="text-base text-slate-700 leading-relaxed italic mb-8" style={{ color: '#334155' }}>
+              <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed italic mb-8">
                 &ldquo;{data.company.vision}&rdquo;
               </p>
-              <div className="pt-6 border-t border-slate-200/80 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0B2545]/10 text-[#0B2545] flex items-center justify-center font-bold text-sm">
+              <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#0B2545]/10 dark:bg-slate-800 text-[#0B2545] dark:text-teal-300 flex items-center justify-center font-bold text-sm">
                   SK
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">Adv. Saloni Kumari</h4>
-                  <p className="text-xs text-[#0E9E83] font-bold">Founder &amp; Director, Karya Saarthi</p>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">Adv. Saloni Kumari</h4>
+                  <p className="text-xs text-[#0E9E83] dark:text-teal-400 font-bold">Founder &amp; Director, Karya Saarthi</p>
                 </div>
               </div>
             </div>
 
             {/* Mission Card */}
-            <div className="bg-linear-to-br from-white via-emerald-50/30 to-white rounded-3xl border border-emerald-200 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
-              <span className="absolute top-4 right-6 text-7xl font-serif text-emerald-100 pointer-events-none select-none">
+            <div className="bg-white dark:bg-slate-900/80 rounded-3xl border border-emerald-200 dark:border-emerald-800/80 p-8 sm:p-10 shadow-xs hover:shadow-lg transition-all relative overflow-hidden">
+              <span className="absolute top-4 right-6 text-7xl font-serif text-emerald-100 dark:text-emerald-950/40 pointer-events-none select-none">
                 “
               </span>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 dark:bg-emerald-500 text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
                 🚀
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4" style={{ color: '#0f172a' }}>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 Our Mission
               </h3>
-              <p className="text-base text-slate-700 leading-relaxed italic mb-8" style={{ color: '#334155' }}>
+              <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed italic mb-8">
                 &ldquo;{data.company.mission}&rdquo;
               </p>
-              <div className="pt-6 border-t border-slate-200/80">
-                <p className="text-xs text-emerald-600 font-medium">Karya Saarthi Team</p>
+              <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800">
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Karya Saarthi Team</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* ── 5. Comparison: Why Karya Saarthi Wins ────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
+        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 dark:bg-[#0b1120] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
           <div className="w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/5 dark:bg-teal-950/60 px-3 py-1 rounded-full border border-[#0B2545]/15 dark:border-teal-800/80 font-semibold">
                 Transparent Accountability
               </span>
-              <h2
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-                style={{ color: '#0f172a' }}
-              >
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
                 How We Compare
               </h2>
-              <p className="mt-2 text-sm text-slate-600" style={{ color: '#475569' }}>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                 See why over 500+ students, researchers, and startups trust Karya Saarthi over random freelancers.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 shadow-xs">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-700 font-bold">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-bold">
                     <th className="p-4 sm:p-5">Feature &amp; Commitment</th>
-                    <th className="p-4 sm:p-5 bg-[#0B2545]/5 text-[#0B2545] border-x border-slate-200 font-bold">
+                    <th className="p-4 sm:p-5 bg-[#0B2545]/5 dark:bg-teal-950/40 text-[#0B2545] dark:text-teal-300 border-x border-slate-200 dark:border-slate-800 font-bold">
                       ✨ Karya Saarthi (Platform)
                     </th>
                     <th className="p-4 sm:p-5">Random Freelancers</th>
                     <th className="p-4 sm:p-5">Traditional Agencies</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-600">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
                   {COMPARISON_POINTS.map((row, i) => (
-                    <tr key={i} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="p-4 sm:p-5 font-bold text-slate-900">{row.feature}</td>
-                      <td className="p-4 sm:p-5 bg-[#0B2545]/5 text-[#0B2545] font-semibold border-x border-slate-200">
+                    <tr key={i} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
+                      <td className="p-4 sm:p-5 font-bold text-slate-900 dark:text-white">{row.feature}</td>
+                      <td className="p-4 sm:p-5 bg-[#0B2545]/5 dark:bg-teal-950/40 text-[#0B2545] dark:text-teal-300 font-semibold border-x border-slate-200 dark:border-slate-800">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="text-emerald-600 font-bold">✓</span>
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
                           <span>{row.karyaSaarthi}</span>
                         </span>
                       </td>
-                      <td className="p-4 sm:p-5 text-slate-500">{row.freelancers}</td>
-                      <td className="p-4 sm:p-5 text-slate-500">{row.agencies}</td>
+                      <td className="p-4 sm:p-5 text-slate-500 dark:text-slate-400">{row.freelancers}</td>
+                      <td className="p-4 sm:p-5 text-slate-500 dark:text-slate-400">{row.agencies}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -587,128 +576,42 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ── 6. Leadership & Team Profiles (Full-Bodied Cards) ── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-20 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2545] bg-[#0B2545]/5 px-3 py-1 rounded-full border border-[#0B2545]/15 font-semibold">
-              The Innovators Behind KS
-            </span>
-            <h2
-              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-              style={{ color: '#0f172a' }}
-            >
-              Meet Our Core Leadership
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600" style={{ color: '#475569' }}>
-              Qualified legal professionals, experienced project managers, and technical coordinators dedicated to your success.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {data.members.map((m) => (
-              <div
-                key={m.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#0E9E83] transition-all flex flex-col justify-between overflow-hidden group"
-              >
-                <div>
-                  {/* Photo area */}
-                  <div className="h-64 bg-slate-100 relative flex items-center justify-center border-b border-slate-100 group-hover:bg-slate-50 transition-colors">
-                    {m.image_url ? (
-                      <Image
-                        src={m.image_url}
-                        alt={m.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 300px"
-                        className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
-                        onError={() => {}}
-                      />
-                    ) : (
-                      <div className="w-20 h-20 rounded-full bg-[#0B2545]/10 text-[#0B2545] flex items-center justify-center text-2xl font-bold">
-                        {m.name.charAt(0)}
-                      </div>
-                    )}
-
-                    <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-bold text-slate-700 shadow-xs">
-                      Verified
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6">
-                    <h3 className="font-bold text-slate-900 text-lg leading-snug" style={{ color: '#0f172a' }}>
-                      {m.name}
-                    </h3>
-                    <p className="text-xs font-bold text-[#0E9E83] mt-1 mb-3">
-                      {m.role}
-                    </p>
-
-                    {m.statement && (
-                      <p className="text-xs text-slate-600 leading-relaxed italic mb-4" style={{ color: '#475569' }}>
-                        &ldquo;{m.statement}&rdquo;
-                      </p>
-                    )}
-
-                    {/* Expertise Pills */}
-                    {m.expertise && m.expertise.length > 0 && (
-                      <div className="flex flex-wrap gap-1 pt-2">
-                        {m.expertise.map((exp, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600"
-                          >
-                            {exp}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0E9E83]">
-                  <span>Connect with Specialist</span>
-                  <span>→</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* ── 6. Leadership & Team Profiles (3D Flip Cards - Unified with Home Page) ── */}
+        <TeamSection />
 
         {/* ── 7. Milestones & Timeline ─────────────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-4xl mx-auto border-t border-slate-200/80">
+        <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-4xl mx-auto border-t border-slate-200/80 dark:border-slate-800">
           <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-[#0E9E83]/10 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 font-bold shadow-2xs">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] dark:text-teal-300 bg-[#0E9E83]/10 dark:bg-teal-950/60 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 dark:border-teal-800/80 font-bold shadow-2xs">
               Track Record
             </span>
-            <h2
-              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-              style={{ color: '#0f172a' }}
-            >
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
               Our Growth Roadmap
             </h2>
-            <p className="mt-2 text-sm text-slate-600" style={{ color: '#475569' }}>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               How Karya Saarthi expanded from an initial prototype to a trusted global partner.
             </p>
           </div>
 
-          <div className="relative border-l-[3px] border-[#0E9E83] ml-4 sm:ml-52 space-y-8 pl-6 sm:pl-10">
+          <div className="relative border-l-[3px] border-[#0E9E83] dark:border-teal-400 ml-4 sm:ml-52 space-y-8 pl-6 sm:pl-10">
             {data.timeline.map((item) => (
               <div key={item.id} className="relative group">
                 {/* Pulsing indicator */}
-                <span className="absolute -left-[31px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-[#0E9E83] border-4 border-white shadow-sm group-hover:scale-125 transition-transform" />
+                <span className="absolute -left-[31px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-teal-400 border-4 border-white dark:border-slate-900 shadow-sm group-hover:scale-125 transition-transform" />
 
                 {/* Desktop Year on Left */}
-                <span className="hidden sm:inline-flex absolute -left-[204px] w-40 top-1 items-center justify-center text-xs font-bold text-[#0B2545] bg-[#0B2545]/10 px-2.5 py-1 rounded-lg border border-[#0B2545]/20 text-center shadow-2xs">
+                <span className="hidden sm:inline-flex absolute -left-[204px] w-40 top-1 items-center justify-center text-xs font-bold text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/10 dark:bg-teal-950/60 px-2.5 py-1 rounded-lg border border-[#0B2545]/20 dark:border-teal-800/80 text-center shadow-2xs">
                   {item.year}
                 </span>
 
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs group-hover:shadow-md group-hover:border-[#0E9E83] transition-all">
-                  <span className="sm:hidden inline-block text-xs font-bold text-[#0B2545] bg-[#0B2545]/10 px-2.5 py-0.5 rounded-md mb-2 border border-[#0B2545]/20">
+                <div className="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs group-hover:shadow-md group-hover:border-[#0E9E83] dark:group-hover:border-teal-400 transition-all">
+                  <span className="sm:hidden inline-block text-xs font-bold text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/10 dark:bg-teal-950/60 px-2.5 py-0.5 rounded-md mb-2 border border-[#0B2545]/20 dark:border-teal-800/80">
                     {item.year}
                   </span>
-                  <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-2" style={{ color: '#0f172a' }}>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-gray-700 dark:text-slate-300 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
@@ -718,16 +621,13 @@ export default function AboutPage() {
         </section>
 
         {/* ── 8. Frequently Asked Questions ───────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 border-y border-slate-200/80">
+        <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-50/70 dark:bg-[#0b1120] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-[#0E9E83]/10 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 font-bold shadow-2xs">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9E83] dark:text-teal-300 bg-[#0E9E83]/10 dark:bg-teal-950/60 px-3.5 py-1.5 rounded-full border border-[#0E9E83]/20 dark:border-teal-800/80 font-bold shadow-2xs">
                 Common Questions
               </span>
-              <h2
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-3"
-                style={{ color: '#0f172a' }}
-              >
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-3">
                 About Us FAQs
               </h2>
             </div>
@@ -738,21 +638,23 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className={`bg-white rounded-2xl border p-5 shadow-xs transition-all ${
-                      isOpen ? 'border-[#0E9E83] shadow-sm' : 'border-slate-200'
+                    className={`bg-white dark:bg-slate-900/90 rounded-2xl border p-5 shadow-xs transition-all ${
+                      isOpen
+                        ? 'border-[#0E9E83] dark:border-teal-400 shadow-sm ring-1 ring-[#0E9E83]/20'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <button
                       onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm sm:text-base gap-4 cursor-pointer"
+                      className="w-full flex items-center justify-between text-left font-bold text-slate-900 dark:text-white text-sm sm:text-base gap-4 cursor-pointer"
                     >
                       <span>{faq.q}</span>
-                      <span className="text-[#0E9E83] text-xl font-bold transition-transform duration-200">
+                      <span className="w-7 h-7 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#0E9E83] dark:text-teal-300 flex items-center justify-center text-lg font-bold transition-transform duration-200 shrink-0">
                         {isOpen ? '−' : '+'}
                       </span>
                     </button>
                     {isOpen && (
-                      <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100 pt-3" style={{ color: '#475569' }}>
+                      <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal border-t border-slate-100 dark:border-slate-800 pt-3">
                         {faq.a}
                       </p>
                     )}
@@ -765,7 +667,7 @@ export default function AboutPage() {
 
         {/* ── 9. Official Registered Credentials ──────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">
-          <div className="relative overflow-hidden p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#ECFDF5]/60 border border-[#286A9B]/20 shadow-md shadow-[#172B45]/5 max-w-4xl mx-auto space-y-4">
+          <div className="relative overflow-hidden p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#ECFDF5]/60 dark:from-[#0A1120] dark:via-slate-900 dark:to-[#050D1A] border border-[#286A9B]/20 dark:border-slate-800 shadow-md shadow-[#172B45]/5 max-w-4xl mx-auto space-y-4">
             {/* Subtle Brand Top Accent Strip */}
             <div
               aria-hidden="true"
@@ -775,46 +677,46 @@ export default function AboutPage() {
             {/* Soft corner brand glow */}
             <div
               aria-hidden="true"
-              className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#0E9E83]/10 blur-3xl pointer-events-none"
+              className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#0E9E83]/10 dark:bg-[#0E9E83]/5 blur-3xl pointer-events-none"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-[#286A9B]/10 blur-3xl pointer-events-none"
+              className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-[#286A9B]/10 dark:bg-[#286A9B]/5 blur-3xl pointer-events-none"
             />
 
             <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0E9E83] uppercase tracking-wider bg-teal-50 border border-[#0E9E83]/30 px-3.5 py-1.5 rounded-full shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#0E9E83]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0E9E83] dark:text-teal-300 uppercase tracking-wider bg-teal-50 dark:bg-teal-950/70 border border-[#0E9E83]/30 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-[#0E9E83] dark:bg-teal-400" />
                 <span>🏛️ Verified Corporate Entity</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#172B45]">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#172B45] dark:text-white">
                 Karyanex Private Limited{' '}
                 <span className="text-[#F2A900] mx-1">•</span>{' '}
-                <span className="text-[#0E9E83]">Official Registry Details</span>
+                <span className="text-[#0E9E83] dark:text-teal-400">Official Registry Details</span>
               </h3>
 
               {/* Highlighted CIN & GSTIN Credential Badges */}
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#286A9B]/25 text-xs shadow-2xs">
-                  <span className="font-bold text-[#286A9B] uppercase tracking-wider">CIN:</span>
-                  <span className="font-mono font-bold text-[#172B45]">U85500BR2026PTC085054</span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-[#286A9B]/25 dark:border-slate-700 text-xs shadow-2xs">
+                  <span className="font-bold text-[#286A9B] dark:text-sky-400 uppercase tracking-wider">CIN:</span>
+                  <span className="font-mono font-bold text-[#172B45] dark:text-slate-100">U85500BR2026PTC085054</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#0E9E83]/30 text-xs shadow-2xs">
-                  <span className="font-bold text-[#0E9E83] uppercase tracking-wider">GSTIN:</span>
-                  <span className="font-mono font-bold text-[#172B45]">10AAMCK8870B1ZN</span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-[#0E9E83]/30 dark:border-slate-700 text-xs shadow-2xs">
+                  <span className="font-bold text-[#0E9E83] dark:text-teal-400 uppercase tracking-wider">GSTIN:</span>
+                  <span className="font-mono font-bold text-[#172B45] dark:text-slate-100">10AAMCK8870B1ZN</span>
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-[#475569] max-w-3xl mx-auto leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-[#475569] dark:text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
                 Karya Saarthi operates as a registered corporate entity under{' '}
-                <strong className="font-bold text-[#172B45]">Karyanex Private Limited</strong>. Registered office:{' '}
-                <span className="text-[#1E293B] font-medium">
+                <strong className="font-bold text-[#172B45] dark:text-white">Karyanex Private Limited</strong>. Registered office:{' '}
+                <span className="text-[#1E293B] dark:text-slate-200 font-medium">
                   Gali No 1, Block A, Uttarakhand Enclave, Nathupura, Burari, North Delhi 110084, IN
                 </span>
                 . All projects are governed under Indian contract law,{' '}
-                <span className="text-[#0E9E83] font-semibold">verified NDAs</span>, and{' '}
-                <span className="text-[#286A9B] font-semibold">international client escrow agreements</span>.
+                <span className="text-[#0E9E83] dark:text-teal-300 font-semibold">verified NDAs</span>, and{' '}
+                <span className="text-[#286A9B] dark:text-sky-300 font-semibold">international client escrow agreements</span>.
               </p>
             </div>
           </div>
