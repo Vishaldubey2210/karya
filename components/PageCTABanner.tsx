@@ -84,10 +84,10 @@ export default function PageCTABanner({
     : primaryLabel
 
   return (
-    <div className="w-full bg-[#F8FAFC] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="w-full bg-[#F8FAFC] dark:bg-[#07101E] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <section
         aria-label="Call to action"
-        className="w-full max-w-[1280px] mx-auto rounded-3xl relative overflow-hidden border border-white/15 shadow-xl shadow-[#172B45]/15 px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center"
+        className="w-full max-w-[1280px] mx-auto rounded-3xl relative overflow-hidden border border-white/15 dark:border-slate-800 shadow-xl shadow-[#172B45]/15 px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center"
         style={{
           background: bg,
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
@@ -134,7 +134,7 @@ export default function PageCTABanner({
             <Link
               href={primaryHref}
               id="page-cta-primary"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group border border-[#159B83]/50"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0E9E83] hover:bg-[#0B856E] text-white dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 font-semibold text-sm sm:text-[15px] shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group border border-[#159B83]/50 dark:border-white"
             >
               <span>{cleanPrimaryText}</span>
               <span
@@ -155,7 +155,7 @@ export default function PageCTABanner({
                 className={
                   isWhatsApp
                     ? 'inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-[#25D366]/60'
-                    : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-[15px] border border-white/25 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer backdrop-blur-sm'
+                    : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white dark:bg-slate-900/80 dark:text-white dark:border-white/30 dark:hover:bg-slate-800 font-bold text-sm sm:text-[15px] border border-white/25 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer backdrop-blur-sm'
                 }
               >
                 {isWhatsApp && <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />}
@@ -168,7 +168,7 @@ export default function PageCTABanner({
                 className={
                   isWhatsApp
                     ? 'inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-[#25D366]/60'
-                    : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-[15px] border border-white/25 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer backdrop-blur-sm'
+                    : 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white dark:bg-slate-900/80 dark:text-white dark:border-white/30 dark:hover:bg-slate-800 font-bold text-sm sm:text-[15px] border border-white/25 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer backdrop-blur-sm'
                 }
               >
                 {isWhatsApp && <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />}

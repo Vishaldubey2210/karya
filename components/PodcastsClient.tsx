@@ -122,6 +122,27 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'live' | 'completed'>('all')
   const [search, setSearch] = useState('')
   const [playingId, setPlayingId] = useState<number | null>(null)
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+  const [subscribing, setSubscribing] = useState(false)
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email || !email.includes('@')) return
+    setSubscribing(true)
+    try {
+      await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+    } catch {
+      // Safe fallback
+    } finally {
+      setSubscribing(false)
+      setSubscribed(true)
+    }
+  }
 
   const filtered = useMemo(() => {
     return initialPodcasts.filter(ep => {
@@ -153,14 +174,14 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] text-[#1E293B]"
+      className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] text-[#1E293B] dark:text-slate-100"
       style={{
         paddingTop: 'calc(var(--navbar-height, 148px))',
         fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
       }}
     >
       {/* ── 1. Two-Column Balanced Hero Section (Influencer & Referral Design System) ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-slate-100/75 py-12 sm:py-16 lg:py-20 border-b border-slate-200/80">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-slate-100/75 dark:bg-[#0b1120] dark:from-[#0b1120] dark:via-[#0b1120] dark:to-[#0b1120] py-12 sm:py-16 lg:py-20 border-b border-slate-200/80 dark:border-slate-800">
         {/* Signature Subtle Dotted Background Pattern */}
         <div
           aria-hidden="true"
@@ -182,30 +203,24 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               className="lg:col-span-7 text-center lg:text-left"
             >
               {/* Brand Pill Badge */}
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] shadow-2xs mb-6">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 shadow-2xs mb-6">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83] dark:bg-emerald-400" />
                 </span>
                 <span>🎙️ Karya Saarthi Podcasts</span>
               </span>
 
               {/* Main Heading with Teal Highlight on "Grow" */}
-              <h1
-                className="text-3xl sm:text-5xl lg:text-[54px] font-black text-[#172B45] tracking-tight mb-5 leading-[1.12]"
-                style={{ color: '#172B45' }}
-              >
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-[#172B45] dark:text-white tracking-tight mb-5 leading-[1.12]">
                 Listen, Learn &amp;{' '}
-                <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+                <span className="text-[#159B83] dark:text-emerald-400">
                   Grow
                 </span>
               </h1>
 
               {/* Introductory Description */}
-              <p
-                className="text-[#64748B] text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal"
-                style={{ color: '#64748B' }}
-              >
+              <p className="text-[#64748B] dark:text-slate-300 text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
                 Expert conversations, industry insights, and inspiring stories — curated by Karya Saarthi for ambitious students, researchers, and engineering teams.
               </p>
 
@@ -218,23 +233,23 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                 ].map(s => (
                   <div
                     key={s.label}
-                    className="bg-white border border-slate-200/90 rounded-2xl px-4 py-3.5 shadow-xs text-center hover:border-[#159B83]/40 transition-colors"
+                    className="bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 rounded-2xl px-4 py-3.5 shadow-xs text-center hover:border-[#159B83]/40 dark:hover:border-emerald-500/40 transition-colors"
                   >
                     <p
-                      className="text-2xl sm:text-3xl font-black tracking-tight"
-                      style={{ color: s.accent }}
+                      className="text-2xl sm:text-3xl font-black tracking-tight text-[#172B45] dark:text-white"
+                      style={{ color: undefined }}
                     >
                       {s.n}
                     </p>
-                    <p className="text-[#64748B] text-[11px] font-semibold mt-0.5">{s.label}</p>
+                    <p className="text-[#64748B] dark:text-slate-400 text-[11px] font-semibold mt-0.5">{s.label}</p>
                   </div>
                 ))}
               </div>
 
               {/* Audio Waveform Decoration & Upcoming Sessions Message */}
-              <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+              <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 shadow-2xs">
                 <SoundWave active={liveCount > 0 || isFeaturedPlaying} color="#159B83" />
-                <span className="text-[#172B45] text-xs font-semibold">
+                <span className="text-[#172B45] dark:text-slate-200 text-xs font-semibold">
                   {liveCount > 0 ? '🔴 Live right now!' : 'Stay tuned for upcoming live sessions'}
                 </span>
               </div>
@@ -248,11 +263,11 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="lg:col-span-5"
               >
-                <div className="w-full rounded-3xl p-6 sm:p-7 bg-white border border-[#159B83]/35 shadow-lg shadow-[#172B45]/[0.06] relative overflow-hidden text-left">
+                <div className="w-full rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#0A1424] border border-[#159B83]/35 dark:border-slate-800 shadow-lg shadow-[#172B45]/[0.06] dark:shadow-none relative overflow-hidden text-left">
                   {/* Refined Top Brand Hairline */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500"
                   />
 
                   {/* Top Badges */}
@@ -262,33 +277,27 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         🔴 LIVE NOW
                       </span>
                     ) : (
-                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-[#F2A900]/15 border border-[#F2A900]/35 text-[#9A6700]">
+                      <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-[#F2A900]/15 dark:bg-amber-950/60 border border-[#F2A900]/35 dark:border-amber-700/60 text-[#9A6700] dark:text-amber-300">
                         ⭐ Featured Episode
                       </span>
                     )}
                     {featured.registration_fee === 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-teal-50 border border-[#159B83]/25 text-[#159B83]">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-teal-50 dark:bg-emerald-950/60 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300">
                         Free
                       </span>
                     )}
                   </div>
 
                   {/* Episode Title & Description */}
-                  <h2
-                    className="font-extrabold text-[#172B45] text-lg sm:text-xl mb-2.5 line-clamp-2 leading-snug"
-                    style={{ color: '#172B45' }}
-                  >
+                  <h2 className="font-extrabold text-[#172B45] dark:text-white text-lg sm:text-xl mb-2.5 line-clamp-2 leading-snug">
                     {featured.title}
                   </h2>
-                  <p
-                    className="text-[#64748B] text-xs sm:text-sm mb-4 line-clamp-3 leading-relaxed"
-                    style={{ color: '#64748B' }}
-                  >
+                  <p className="text-[#64748B] dark:text-slate-300 text-xs sm:text-sm mb-4 line-clamp-3 leading-relaxed">
                     {featured.short_description}
                   </p>
 
                   {/* Episode Date */}
-                  <p className="text-[#159B83] text-xs font-bold mb-5 inline-flex items-center gap-1.5">
+                  <p className="text-[#159B83] dark:text-emerald-400 text-xs font-bold mb-5 inline-flex items-center gap-1.5">
                     <CalendarOutlineIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       {new Date(featured.event_date).toLocaleDateString('en-IN', {
@@ -300,9 +309,9 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                   </p>
 
                   {/* Audio Preview Section */}
-                  <div className="p-3.5 bg-[#F8FAFC] border border-slate-200/80 rounded-2xl mb-5 space-y-2.5">
+                  <div className="p-3.5 bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl mb-5 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#172B45]">Audio Preview</span>
+                      <span className="text-xs font-bold text-[#172B45] dark:text-white">Audio Preview</span>
                       <SoundWave active={featured.status === 'live' || isFeaturedPlaying} color="#159B83" />
                     </div>
                     {isFeaturedPlaying && featured.audio_url && (
@@ -323,7 +332,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         onClick={() => setPlayingId(isFeaturedPlaying ? null : featured.id)}
                         className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white shadow-xs transition-all cursor-pointer ${
                           isFeaturedPlaying
-                            ? 'bg-[#172B45] hover:bg-[#286A9B]'
+                            ? 'bg-[#172B45] dark:bg-slate-800 hover:bg-[#286A9B]'
                             : 'bg-[#159B83] hover:bg-[#117F6B]'
                         }`}
                       >
@@ -343,7 +352,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                     ) : null}
                     <Link
                       href={`/events/${featured.id}`}
-                      className="py-2.5 px-4 rounded-xl text-xs font-bold text-[#172B45] bg-white border border-[#172B45]/25 hover:border-[#159B83] hover:text-[#159B83] hover:bg-teal-50/40 transition-colors"
+                      className="py-2.5 px-4 rounded-xl text-xs font-bold text-[#172B45] dark:text-slate-200 bg-white dark:bg-slate-900 border border-[#172B45]/25 dark:border-slate-700 hover:border-[#159B83] dark:hover:border-emerald-500 hover:text-[#159B83] dark:hover:text-emerald-400 hover:bg-teal-50/40 dark:hover:bg-slate-800 transition-colors"
                     >
                       Details
                     </Link>
@@ -357,15 +366,15 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
       {/* ── 2. Search, Filters & Podcast Episodes Grid ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        {/* Elevated White Filter Toolbar */}
+        {/* Elevated Filter Toolbar */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-4 flex flex-col lg:flex-row gap-3.5 mb-8 items-stretch lg:items-center justify-between"
+          className="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-3.5 sm:p-4 flex flex-col lg:flex-row gap-3.5 mb-8 items-stretch lg:items-center justify-between"
         >
           {/* Search Input */}
           <div className="relative flex-1 lg:max-w-md">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B] dark:text-slate-400">
               <SearchOutlineIcon className="w-4 h-4" />
             </span>
             <input
@@ -374,7 +383,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               onChange={e => setSearch(e.target.value)}
               placeholder="Search episodes, guests, topics..."
               aria-label="Search podcast episodes"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200 text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 focus:bg-white transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[#1E293B] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-[#159B83] dark:focus:border-emerald-500 focus:ring-2 focus:ring-[#159B83]/20 dark:focus:ring-emerald-500/20 focus:bg-white dark:focus:bg-slate-900 transition-all"
             />
           </div>
 
@@ -397,8 +406,8 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                   onClick={() => setFilter(s)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#172B45] text-white shadow-xs border border-[#172B45]'
-                      : 'bg-[#F8FAFC] text-[#475569] hover:text-[#172B45] hover:bg-teal-50/60 border border-slate-200/80 hover:border-[#159B83]/40'
+                      ? 'bg-[#172B45] text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold shadow-xs border border-[#172B45] dark:border-emerald-500'
+                      : 'bg-[#F8FAFC] dark:bg-slate-800 text-[#475569] dark:text-slate-300 hover:text-[#172B45] dark:hover:text-white hover:bg-teal-50/60 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 hover:border-[#159B83]/40 dark:hover:border-emerald-500/40'
                   }`}
                 >
                   {cfg.label}
@@ -408,16 +417,16 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
           </div>
         </motion.div>
 
-        <p className="text-[#64748B] text-xs font-semibold mb-6">
-          Showing <strong className="text-[#172B45] font-bold">{filtered.length}</strong> episode
+        <p className="text-[#64748B] dark:text-slate-400 text-xs font-semibold mb-6">
+          Showing <strong className="text-[#172B45] dark:text-white font-bold">{filtered.length}</strong> episode
           {filtered.length !== 1 ? 's' : ''}
         </p>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-20 bg-white border border-slate-200/90 rounded-3xl p-8 max-w-lg mx-auto shadow-xs">
+          <div className="text-center py-20 bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 rounded-3xl p-8 max-w-lg mx-auto shadow-xs">
             <span className="text-4xl block mb-3">🎙️</span>
-            <p className="text-[#172B45] text-lg font-bold mb-1">No episodes found</p>
-            <p className="text-[#64748B] text-sm mb-6">
+            <p className="text-[#172B45] dark:text-white text-lg font-bold mb-1">No episodes found</p>
+            <p className="text-[#64748B] dark:text-slate-300 text-sm mb-6">
               Try adjusting your search query or switching filters.
             </p>
             <button
@@ -452,11 +461,11 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.04 }}
-                    className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#159B83]/50 shadow-xs hover:shadow-lg hover:shadow-[#172B45]/[0.06] hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden text-left"
+                    className="group rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 hover:border-[#159B83]/50 dark:hover:border-emerald-500/50 shadow-xs hover:shadow-lg hover:shadow-[#172B45]/[0.06] dark:hover:shadow-emerald-950/20 hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden text-left"
                   >
-                    {/* Brand Corporate Blue-Navy Audio Header */}
+                    {/* Brand Corporate Audio Header with Animated Audio Equalizer */}
                     <div
-                      className="relative h-44 flex items-center justify-center overflow-hidden"
+                      className="relative h-44 flex flex-col items-center justify-center overflow-hidden dark:bg-gradient-to-br dark:from-slate-900 dark:via-emerald-950/70 dark:to-teal-900/50"
                       style={{
                         background: 'linear-gradient(135deg, #172B45 0%, #1E446D 55%, #286A9B 100%)',
                       }}
@@ -470,39 +479,81 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         }}
                       />
 
+                      {/* Ambient Headphone/Mic Vector Backdrop (Glow) */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-center opacity-10 dark:opacity-20 pointer-events-none"
+                      >
+                        <svg
+                          className="w-32 h-32 text-white dark:text-emerald-400"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.2"
+                        >
+                          <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+                        </svg>
+                      </div>
+
+                      {/* Floating Glass Pill: EPISODE • AUDIO */}
+                      <div className="relative z-10 mb-3">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 dark:bg-white/5 border border-white/20 dark:border-emerald-500/30 text-teal-200 dark:text-emerald-300 backdrop-blur-md shadow-xs">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>Episode • Audio</span>
+                        </span>
+                      </div>
+
+                      {/* 7-Bar Animated CSS Audio Equalizer Waveform */}
+                      <div
+                        className={`relative z-10 flex items-end justify-center gap-1.5 h-9 px-4 py-1.5 rounded-xl bg-black/20 dark:bg-black/40 backdrop-blur-md border border-white/10 dark:border-white/5 transition-transform duration-300 group-hover:scale-105 ${
+                          isPlaying ? 'opacity-100' : 'opacity-90'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {[35, 70, 95, 55, 90, 45, 75].map((h, barIdx) => (
+                          <motion.span
+                            key={barIdx}
+                            className="w-1.5 rounded-full bg-teal-300 dark:bg-emerald-400"
+                            animate={{
+                              height: isPlaying || isLive
+                                ? ['25%', `${h}%`, '15%', `${Math.min(100, h * 1.2)}%`, '25%']
+                                : [`${h * 0.4}%`, `${h}%`, `${h * 0.6}%`, `${h}%`],
+                            }}
+                            transition={{
+                              duration: isPlaying ? 0.9 : 1.6,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                              delay: barIdx * 0.12,
+                            }}
+                            style={{ height: `${h}%` }}
+                          />
+                        ))}
+                      </div>
+
                       {/* Play/Pause Interactive Overlay */}
                       <div
-                        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
+                        className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-200 ${
                           isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                        } bg-[#172B45]/45 backdrop-blur-[2px]`}
+                        } bg-[#172B45]/55 dark:bg-[#07101E]/75 backdrop-blur-[2px]`}
                       >
                         <button
                           type="button"
                           onClick={() => setPlayingId(isPlaying ? null : ep.id)}
-                          className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] hover:bg-[#117F6B] text-white"
+                          className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] dark:bg-emerald-500 hover:bg-[#117F6B] dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold"
                           aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
                         >
                           {isPlaying ? (
-                            <span className="text-white text-base">⏸</span>
+                            <span className="text-white dark:text-slate-950 text-base">⏸</span>
                           ) : (
-                            <span className="text-white text-lg ml-0.5">▶</span>
+                            <span className="text-white dark:text-slate-950 text-lg ml-0.5">▶</span>
                           )}
                         </button>
                       </div>
 
-                      {/* Animated SoundWave */}
-                      <div
-                        className={`transition-opacity ${
-                          isPlaying || isLive ? 'opacity-100' : 'opacity-85 group-hover:opacity-0'
-                        }`}
-                      >
-                        <SoundWave active={isPlaying || isLive} color={isLive ? '#FCA5A5' : '#5EEAD4'} />
-                      </div>
-
                       {/* Top-left Status Badge */}
-                      <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+                      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
                         <span
-                          className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs"
+                          className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs dark:bg-slate-900/90 dark:border-slate-700 dark:text-slate-200"
                           style={{ background: sc.bg, color: sc.color, border: `1px solid ${sc.border}` }}
                         >
                           {sc.label}
@@ -510,9 +561,9 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                       </div>
 
                       {/* Top-right Badges */}
-                      <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
+                      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5 items-end">
                         {ep.registration_fee === 0 && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] text-white shadow-2xs">
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] dark:bg-emerald-500 text-white dark:text-slate-950 shadow-2xs">
                             FREE
                           </span>
                         )}
@@ -521,7 +572,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
                       {/* Episode code tag bottom-left */}
                       {ep.title.match(/^EP\d+/i) && (
-                        <div className="absolute bottom-2.5 left-3 text-white/60 text-[11px] font-mono font-bold tracking-wider">
+                        <div className="absolute bottom-2.5 left-3 text-white/60 dark:text-slate-400 text-[11px] font-mono font-bold tracking-wider z-10">
                           {ep.title.match(/^(EP\d+)/i)?.[1]}
                         </div>
                       )}
@@ -529,7 +580,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
                     {/* Card Body */}
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-[#159B83] text-xs font-bold mb-2 inline-flex items-center gap-1.5">
+                      <p className="text-[#159B83] dark:text-emerald-400 text-xs font-bold mb-2 inline-flex items-center gap-1.5">
                         <CalendarOutlineIcon className="w-3.5 h-3.5 shrink-0" />
                         <span>
                           {new Date(ep.event_date).toLocaleDateString('en-IN', {
@@ -540,28 +591,22 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         </span>
                       </p>
 
-                      <h3
-                        className="font-bold text-[#172B45] text-base mb-2.5 line-clamp-2 group-hover:text-[#286A9B] transition-colors flex-1 leading-snug"
-                        style={{ color: '#172B45' }}
-                      >
+                      <h3 className="font-bold text-[#172B45] dark:text-white text-base mb-2.5 line-clamp-2 group-hover:text-[#286A9B] dark:group-hover:text-emerald-400 transition-colors flex-1 leading-snug">
                         {ep.title}
                       </h3>
 
                       {ep.guest_name && (
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="w-6 h-6 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] flex items-center justify-center text-[10.5px] font-bold shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-teal-50 dark:bg-emerald-950/60 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 flex items-center justify-center text-[10.5px] font-bold shrink-0">
                             {ep.guest_name.charAt(0)}
                           </span>
-                          <span className="text-[#1E293B] text-xs font-semibold truncate">
+                          <span className="text-[#1E293B] dark:text-slate-200 text-xs font-semibold truncate">
                             {ep.guest_name}
                           </span>
                         </div>
                       )}
 
-                      <p
-                        className="text-[#64748B] text-xs sm:text-[13px] mb-4 line-clamp-2 leading-relaxed"
-                        style={{ color: '#64748B' }}
-                      >
+                      <p className="text-[#64748B] dark:text-slate-300 text-xs sm:text-[13px] mb-4 line-clamp-2 leading-relaxed">
                         {ep.short_description}
                       </p>
 
@@ -570,7 +615,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                           {ep.tags.slice(0, 3).map(t => (
                             <span
                               key={t}
-                              className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F8FAFC] text-[#475569] border border-slate-200"
+                              className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F8FAFC] dark:bg-slate-800 text-[#475569] dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                             >
                               #{t}
                             </span>
@@ -585,13 +630,13 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                             controls
                             autoPlay
                             src={ep.audio_url}
-                            className="w-full h-10 rounded-lg bg-slate-100"
+                            className="w-full h-10 rounded-lg bg-slate-100 dark:bg-slate-900"
                           />
                         </div>
                       )}
 
                       {/* Action Buttons */}
-                      <div className="flex items-center gap-2 mt-auto pt-3 border-t border-slate-100">
+                      <div className="flex items-center gap-2 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800">
                         {ep.meeting_link && !ep.audio_url ? (
                           <a
                             href={ep.meeting_link}
@@ -617,14 +662,14 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         ) : (
                           <Link
                             href={`/events/${ep.id}`}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#172B45] hover:bg-[#286A9B] transition-colors"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#172B45] dark:bg-slate-800 hover:bg-[#286A9B] dark:hover:bg-slate-700 dark:border dark:border-slate-700 transition-colors"
                           >
                             View Episode
                           </Link>
                         )}
                         <Link
                           href={`/events/${ep.id}`}
-                          className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] border border-slate-200 text-[#172B45] hover:border-[#159B83]/50 hover:text-[#159B83] transition-colors"
+                          className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#172B45] dark:text-slate-200 hover:border-[#159B83] dark:hover:border-emerald-500 hover:text-[#159B83] dark:hover:text-emerald-400 transition-colors"
                         >
                           Info
                         </Link>
@@ -637,17 +682,17 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
           </AnimatePresence>
         )}
 
-        {/* ── 3. Clean Light-Themed Subscribe Card (Avoids double dark block above PageCTABanner) ── */}
+        {/* ── 3. Subscribe Card with Inline Email Input & High-Contrast Buttons ── */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden bg-white border border-slate-200/90 shadow-md shadow-[#172B45]/[0.04]"
+          className="mt-16 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 shadow-md shadow-[#172B45]/[0.04] dark:shadow-none"
         >
           {/* Top Brand Accent Hairline */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#172B45] via-[#286A9B] to-[#159B83]"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500"
           />
           {/* Subtle dotted background */}
           <div
@@ -664,22 +709,39 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
             <div className="flex justify-center mb-4">
               <SoundWave active color="#159B83" />
             </div>
-            <h2
-              className="text-2xl sm:text-3xl font-extrabold text-[#172B45] mb-3 tracking-tight"
-              style={{ color: '#172B45' }}
-            >
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] dark:text-white mb-3 tracking-tight">
               🔔 Never Miss an Episode
             </h2>
-            <p className="text-[#64748B] mb-7 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#64748B] dark:text-slate-300 mb-7 text-sm sm:text-base leading-relaxed">
               Subscribe to receive instant notifications about new podcast releases, upcoming live defense workshops, and executive interviews.
             </p>
-            <Link
-              href="/#newsletter"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white text-sm bg-[#159B83] hover:bg-[#117F6B] shadow-md shadow-[#159B83]/20 hover:-translate-y-0.5 transition-all"
-            >
-              <span>Subscribe Now</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+
+            {subscribed ? (
+              <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-bold inline-flex items-center gap-2">
+                <span>🎉</span>
+                <span>You&apos;re subscribed! We&apos;ll notify you when new episodes air.</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address..."
+                  aria-label="Email address for podcast updates"
+                  className="w-full sm:flex-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 text-[#1E293B] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#159B83] dark:focus:border-emerald-500 focus:ring-2 focus:ring-[#159B83]/20 transition-all"
+                />
+                <button
+                  type="submit"
+                  disabled={subscribing}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#159B83] hover:bg-[#117F6B] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 font-semibold shadow-md shadow-[#159B83]/20 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
+                >
+                  <span>{subscribing ? 'Subscribing...' : 'Subscribe'}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+            )}
           </div>
         </motion.div>
       </section>

@@ -136,10 +136,10 @@ export default async function PodcastsPage() {
       <PageCTABanner
         headline="Want to Share Your Story?"
         subtext="Are you an expert, founder, or industry professional? Join our podcast and inspire thousands of students and engineering teams."
-        primaryLabel="Apply to Speak →"
+        primaryLabel="Apply as a Guest →"
         primaryHref="/contact"
-        secondaryLabel="💬 WhatsApp Host"
-        secondaryHref="https://wa.me/918595025753"
+        secondaryLabel="Suggest a Topic"
+        secondaryHref="/contact"
         variant="navy"
       />
       <Footer />
