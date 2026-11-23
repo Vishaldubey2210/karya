@@ -51,7 +51,7 @@ export default function CookieConsentBanner() {
           </p>
           <p className="text-slate-600 dark:text-slate-300">
             Karya Saarthi uses cookies to improve security, deliver personalized learning experiences, and analyze traffic under strict GDPR compliance. Read our{' '}
-            <Link href="/privacy-policy" className="text-teal-600 dark:text-teal-400 font-semibold underline hover:text-teal-700">
+            <Link href="/privacy" className="text-teal-600 dark:text-teal-400 font-semibold underline hover:text-teal-700">
               Privacy Policy
             </Link>.
           </p>

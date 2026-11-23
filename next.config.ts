@@ -64,6 +64,42 @@ const nextConfig: NextConfig = {
   // ── React ──────────────────────────────────────────────────────────────────
   reactStrictMode: true,
 
+  // ── Permanent 308/301 redirects for route integrity ────────────────────────
+  async redirects() {
+    return [
+      {
+        source: '/privacypolicy',
+        destination: '/privacy',
+        permanent: true,
+      },
+      {
+        source: '/privacy-policy',
+        destination: '/privacy',
+        permanent: true,
+      },
+      {
+        source: '/privacy_policy',
+        destination: '/privacy',
+        permanent: true,
+      },
+      {
+        source: '/termsofservice',
+        destination: '/terms',
+        permanent: true,
+      },
+      {
+        source: '/refundpolicy',
+        destination: '/refund-policy',
+        permanent: true,
+      },
+      {
+        source: '/cookiepolicy',
+        destination: '/cookie-policy',
+        permanent: true,
+      },
+    ]
+  },
+
   // ── Security headers on all routes ────────────────────────────────────────
   async headers() {
     return [

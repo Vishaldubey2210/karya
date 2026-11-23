@@ -2550,8 +2550,8 @@ export default function Saarthi2Page() {
           <span>© 2026 Karya Saarthi. All rights reserved.</span>
         </div>
         <div style={{ display: 'flex', gap: 14 }}>
-          <Link href="/privacy-policy" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</Link>
-          <Link href="/terms-of-service" style={{ color: 'inherit', textDecoration: 'none' }}>Terms of Service</Link>
+          <Link href="/privacy" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</Link>
+          <Link href="/terms" style={{ color: 'inherit', textDecoration: 'none' }}>Terms of Service</Link>
           <Link href="/how-it-works" style={{ color: 'inherit', textDecoration: 'none' }}>Documentation</Link>
         </div>
       </footer>
