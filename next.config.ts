@@ -11,10 +11,10 @@ const securityHeaders = [
   { key: 'X-XSS-Protection', value: '1; mode=block' },
   // Strict referrer for privacy
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  // Disable browser features we don't use
+  // Disable browser features we don't use, allow microphone for AI voice dictation
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    value: 'camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()',
   },
   // Force HTTPS for 2 years (production only — localhost doesn\'t use HTTPS)
   ...(!isDev ? [{
