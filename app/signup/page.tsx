@@ -171,11 +171,11 @@ function SignupContent() {
   }
 
   const inputClass =
-    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#286A9B]/45 bg-[#F8FAFC] focus:bg-white text-base sm:text-sm font-medium text-[#172B45] placeholder:text-[#64748B]/75 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
+    'w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] dark:border-slate-700 hover:border-[#286A9B]/45 bg-[#F8FAFC] dark:bg-slate-800/90 focus:bg-white dark:focus:bg-slate-800 text-base sm:text-sm font-medium text-[#172B45] dark:text-white placeholder:text-[#64748B]/75 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#159B83] focus:ring-2 focus:ring-[#159B83]/20 transition-all duration-200'
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1E293B]"
+      className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] flex flex-col text-[#1E293B] dark:text-slate-100"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       {/* ── Existing Global Karya Saarthi Website Header (100% Reused) ── */}
@@ -186,7 +186,7 @@ function SignupContent() {
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
         {/* ── Left Showcase Panel (Premium Corporate Light Theme + Signature Dots) ── */}
-        <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+        <div className="order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:bg-none dark:bg-[#0b1120] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
           {/* Signature Subtle Brand Dot-Dot Pattern */}
           <div
             aria-hidden="true"
@@ -213,7 +213,7 @@ function SignupContent() {
             <div className="mb-5">
               <Link
                 href="/"
-                className="group/homeback inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-[#159B83]/40 hover:border-[#159B83] text-xs font-bold shadow-[0_2px_8px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
+                className="group/homeback inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-[#159B83] dark:hover:bg-[#159B83] text-[#172B45] dark:text-slate-100 hover:text-white border border-[#159B83]/40 dark:border-slate-700 hover:border-[#159B83] text-xs font-bold shadow-[0_2px_8px_rgba(23,43,69,0.06)] hover:shadow-[0_6px_18px_rgba(21,155,131,0.25)] transition-all duration-200 hover:-translate-x-0.5"
               >
                 <span aria-hidden="true" className="transition-transform duration-200 group-hover/homeback:-translate-x-0.5">←</span>
                 <span>Back to Home</span>
@@ -221,80 +221,80 @@ function SignupContent() {
             </div>
 
             {/* Pulsing Teal Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-[#159B83]/25 text-[#159B83] text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5 shadow-2xs">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] dark:bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83] dark:bg-emerald-400" />
             </span>
             <span>Start Your Project Journey</span>
           </div>
 
           <h1
-            className="text-3xl sm:text-4xl xl:text-[44px] 2xl:text-5xl font-extrabold tracking-tight text-[#172B45] leading-[1.14] mb-4"
-            style={{ color: '#172B45', fontWeight: 800 }}
+            className="text-3xl sm:text-4xl xl:text-[44px] 2xl:text-5xl font-extrabold tracking-tight text-[#172B45] dark:text-white leading-[1.14] mb-4"
+            style={{ fontWeight: 800 }}
           >
-            Join{' '}
-            <span className="text-[#159B83]" style={{ color: '#159B83' }}>
+            Build Your Vision with{' '}
+            <span className="text-[#159B83] dark:text-emerald-400">
               Karya Saarthi
             </span>
-            <span className="text-[#F2A900]" style={{ color: '#F2A900' }}>.</span>
+            <span className="text-[#F2A900]">.</span>
           </h1>
 
-          <p className="text-sm xl:text-[15px] text-[#64748B] leading-relaxed mb-7 font-medium max-w-lg" style={{ color: '#64748B' }}>
+          <p className="text-sm xl:text-[15px] text-[#64748B] dark:text-slate-300 leading-relaxed mb-7 font-medium max-w-lg">
             Thousands of students and businesses trust us. Your journey starts here.
           </p>
 
           {/* Premium White Value & Assurance Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6">
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#172B45] via-[#159B83] to-[#F2A900]" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SIGNUP_BENEFITS.map((item) => (
                 <div
                   key={item.title}
-                  className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/75 hover:border-[#159B83]/35 transition-colors flex items-start gap-2.5"
+                  className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700/80 hover:border-[#159B83]/35 transition-colors flex items-start gap-2.5"
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#159B83]/12 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#159B83]/12 dark:bg-[#159B83]/25 text-[#159B83] dark:text-emerald-400 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
                     ✓
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#172B45] leading-snug">{item.title}</p>
-                    <p className="text-[11px] text-[#64748B] leading-relaxed mt-0.5">{item.desc}</p>
+                    <p className="text-xs font-bold text-[#172B45] dark:text-slate-100 leading-snug">{item.title}</p>
+                    <p className="text-[11px] text-[#64748B] dark:text-slate-400 leading-relaxed mt-0.5">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* 3 Elegant White Brand Statistics Cards */}
+          {/* 3 Elegant Brand Statistics Cards */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#172B45] tracking-tight" style={{ color: '#172B45' }}>500+</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Happy Clients</p>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#172B45]/25 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#172B45] dark:text-white tracking-tight">500+</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-0.5">Happy Clients</p>
             </div>
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#D99400] tracking-tight" style={{ color: '#D99400' }}>98.6%</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">Client Rating</p>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#F2A900]/40 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#D99400] dark:text-amber-400 tracking-tight">98.6%</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-0.5">Client Rating</p>
             </div>
-            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
-              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#159B83] tracking-tight" style={{ color: '#159B83' }}>100%</p>
-              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] mt-0.5">NDA Protected</p>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_2px_8px_rgba(23,43,69,0.04)] hover:border-[#159B83]/35 transition-colors">
+              <p className="text-base sm:text-lg xl:text-xl font-extrabold text-[#159B83] dark:text-emerald-400 tracking-tight">100%</p>
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#64748B] dark:text-slate-400 mt-0.5">NDA Protected</p>
             </div>
           </div>
         </div>
 
         {/* Bottom Corporate Accreditation Ribbon (Clear of bottom-left floating WhatsApp icon) */}
-        <div className="relative z-10 pt-4 mt-4 lg:mt-0 lg:pl-14 border-t border-slate-200/80 text-[11px] text-[#64748B] flex flex-wrap items-center justify-between gap-2">
-          <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span>GSTIN: <strong className="font-mono text-[#172B45] font-semibold">10AAMCK8870B1ZN</strong></span>
+        <div className="relative z-10 pt-4 mt-4 lg:mt-0 lg:pl-14 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <span>Entity: <strong className="text-[#172B45] dark:text-slate-200 font-semibold">Karyanex Private Limited</strong></span>
+          <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
+          <span>CIN: <strong className="font-mono text-[#172B45] dark:text-slate-200 font-semibold">U85500BR2026PTC085054</strong></span>
+          <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
+          <span>GSTIN: <strong className="font-mono text-[#172B45] dark:text-slate-200 font-semibold">10AAMCK8870B1ZN</strong></span>
         </div>
       </div>
 
       {/* ── Right Panel: Clean Centered White Signup Form ─────────────────── */}
-      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-14 py-8 sm:py-10 lg:py-10 bg-white overflow-y-auto">
+      <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-14 py-8 sm:py-10 lg:py-10 bg-white dark:bg-[#07101E] overflow-y-auto">
         <div className="max-w-[460px] w-full mx-auto">
           {step === 'form' && (
             <>
@@ -305,7 +305,7 @@ function SignupContent() {
                   style={{ fontWeight: 800 }}
                   title="Karya Saarthi • Create Account"
                 >
-                  <span className="ks-create-word text-[#172B45] group-hover/acctitle:text-[#159B83] transition-colors duration-300">
+                  <span className="ks-create-word text-[#172B45] dark:text-white group-hover/acctitle:text-[#159B83] transition-colors duration-300">
                     Create{' '}
                   </span>
                   <span className="ks-account-word relative inline-block text-[#159B83] group-hover/acctitle:text-[#F2A900] hover:!text-[#F2A900] transition-all duration-300 group-hover/acctitle:scale-105 origin-left">
@@ -314,16 +314,16 @@ function SignupContent() {
                     <span className="ks-account-underline absolute -bottom-0.5 left-0 w-0 group-hover/acctitle:w-full h-[2.5px] bg-gradient-to-r from-[#159B83] via-[#F2A900] to-[#FF6B35] rounded-full transition-all duration-300 pointer-events-none" />
                   </span>
                 </h2>
-                <p className="text-xs sm:text-[13px] text-[#64748B]">
+                <p className="text-xs sm:text-[13px] text-[#64748B] dark:text-slate-400">
                   Fill in your details below to start your Karya Saarthi workspace.
                 </p>
               </div>
 
               {/* Error Alert */}
               {error && (
-                <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
-                  <span className="text-rose-600 font-bold text-sm leading-none mt-0.5">⚠</span>
-                  <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
+                <div role="alert" className="mb-5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3.5 py-3 flex items-start gap-2.5">
+                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <p className="text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed">{error}</p>
                 </div>
               )}
 
@@ -331,20 +331,20 @@ function SignupContent() {
               <form onSubmit={handleSendOTP} className="space-y-3.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="signup-fullname" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    <label htmlFor="signup-fullname" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                       Full Name
                     </label>
                     <input
                       id="signup-fullname"
                       type="text"
                       name="fullname"
-                      placeholder="Jane Doe"
+                      placeholder="e.g. Aarav Sharma"
                       required
                       className={inputClass}
                     />
                   </div>
                   <div>
-                    <label htmlFor="signup-phone" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    <label htmlFor="signup-phone" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                       Phone
                     </label>
                     <input
@@ -360,7 +360,7 @@ function SignupContent() {
                 </div>
 
                 <div>
-                  <label htmlFor="signup-email" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                  <label htmlFor="signup-email" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                     Email
                   </label>
                   <input
@@ -375,7 +375,7 @@ function SignupContent() {
 
                 {!pillar && (
                   <div>
-                    <label htmlFor="signup-user-type" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    <label htmlFor="signup-user-type" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                       I am a…
                     </label>
                     <select
@@ -385,18 +385,18 @@ function SignupContent() {
                       defaultValue=""
                       className={`${inputClass} cursor-pointer`}
                     >
-                      <option value="" disabled>Select type</option>
-                      <option value="student">Student</option>
-                      <option value="business">Business Owner</option>
-                      <option value="professional">Professional</option>
-                      <option value="freelancer">Freelancer</option>
+                      <option value="" disabled className="bg-white dark:bg-slate-800 text-[#172B45] dark:text-white">Select type</option>
+                      <option value="student" className="bg-white dark:bg-slate-800 text-[#172B45] dark:text-white">Student</option>
+                      <option value="business" className="bg-white dark:bg-slate-800 text-[#172B45] dark:text-white">Business Owner</option>
+                      <option value="professional" className="bg-white dark:bg-slate-800 text-[#172B45] dark:text-white">Professional</option>
+                      <option value="freelancer" className="bg-white dark:bg-slate-800 text-[#172B45] dark:text-white">Freelancer</option>
                     </select>
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="signup-password" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    <label htmlFor="signup-password" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                       Password
                     </label>
                     <div className="relative">
@@ -414,13 +414,13 @@ function SignupContent() {
                         type="button"
                         onClick={() => setShowPw((v) => !v)}
                         aria-label={showPw ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#159B83] transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] dark:text-slate-400 hover:text-[#159B83] dark:hover:text-emerald-400 transition-colors cursor-pointer"
                       >
                         {showPw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                       </button>
                     </div>
                     <div className="mt-1.5 flex items-center gap-2">
-                      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="flex-1 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-300"
                           style={{ width: PW_STRENGTH_WIDTHS[pwStrength], backgroundColor: PW_STRENGTH_COLORS[pwStrength] }}
@@ -434,7 +434,7 @@ function SignupContent() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="signup-confirm-password" className="block text-xs font-bold text-[#172B45] mb-1.5">
+                    <label htmlFor="signup-confirm-password" className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
                       Confirm Password
                     </label>
                     <div className="relative">
@@ -451,7 +451,7 @@ function SignupContent() {
                         type="button"
                         onClick={() => setShowCpw((v) => !v)}
                         aria-label={showCpw ? 'Hide confirm password' : 'Show confirm password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#159B83] transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] dark:text-slate-400 hover:text-[#159B83] dark:hover:text-emerald-400 transition-colors cursor-pointer"
                       >
                         {showCpw ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                       </button>
@@ -463,15 +463,15 @@ function SignupContent() {
                   <input
                     type="checkbox"
                     required
-                    className="w-4 h-4 mt-0.5 rounded border-slate-300 text-[#159B83] accent-[#159B83] focus:ring-[#159B83] cursor-pointer shrink-0"
+                    className="w-4 h-4 mt-0.5 rounded border-slate-300 dark:border-slate-700 text-[#159B83] accent-[#159B83] focus:ring-[#159B83] cursor-pointer shrink-0"
                   />
-                  <span className="text-xs text-[#64748B] leading-relaxed">
+                  <span className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
                     I agree to the{' '}
-                    <Link href="/terms" className="font-semibold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 transition-colors">
+                    <Link href="/terms" className="font-semibold text-[#159B83] dark:text-emerald-400 hover:text-[#172B45] dark:hover:text-white hover:underline underline-offset-2 transition-colors">
                       Terms
                     </Link>{' '}
                     &amp;{' '}
-                    <Link href="/privacy" className="font-semibold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 transition-colors">
+                    <Link href="/privacy" className="font-semibold text-[#159B83] dark:text-emerald-400 hover:text-[#172B45] dark:hover:text-white hover:underline underline-offset-2 transition-colors">
                       Privacy Policy
                     </Link>
                   </span>
@@ -481,7 +481,7 @@ function SignupContent() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group/cta w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2 mt-1"
+                  className="group/cta w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] dark:hover:bg-emerald-600 active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2 mt-1"
                 >
                   {loading ? (
                     <>
@@ -498,17 +498,17 @@ function SignupContent() {
               </form>
 
               {/* Prominent Full-Width "Already have an account? Sign In" Big Button */}
-              <div className="mt-5 pt-5 border-t border-slate-100 text-center">
-                <p className="text-xs font-semibold text-[#64748B] mb-2.5">
+              <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+                <p className="text-xs font-semibold text-[#64748B] dark:text-slate-400 mb-2.5">
                   Already have an{' '}
-                  <span className="ks-account-word-inline font-bold text-[#172B45] hover:text-[#159B83] transition-colors duration-200 cursor-pointer">
+                  <span className="ks-account-word-inline font-bold text-[#172B45] dark:text-white hover:text-[#159B83] dark:hover:text-emerald-400 transition-colors duration-200 cursor-pointer">
                     account
                   </span>
                   ?
                 </p>
                 <Link
                   href="/login"
-                  className="group/signinbig w-full h-11 px-5 rounded-xl bg-white hover:bg-[#172B45] active:bg-[#286A9B] border-2 border-[#172B45]/80 hover:border-[#172B45] text-[#172B45] hover:text-white font-bold text-sm shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_8px_20px_rgba(23,43,69,0.24)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2"
+                  className="group/signinbig w-full h-11 px-5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-[#172B45] dark:hover:bg-slate-700 active:bg-[#286A9B] border-2 border-[#172B45]/80 dark:border-slate-700 hover:border-[#172B45] dark:hover:border-slate-600 text-[#172B45] dark:text-slate-100 hover:text-white font-bold text-sm shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:shadow-[0_8px_20px_rgba(23,43,69,0.24)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2"
                 >
                   <span>Sign In</span>
                   <span aria-hidden="true" className="transition-all duration-200 group-hover/signinbig:translate-x-1 group-hover/signinbig:text-[#F2A900]">→</span>
@@ -516,7 +516,7 @@ function SignupContent() {
               </div>
 
               {/* Security Footnote */}
-              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
+              <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 text-[11px] text-[#64748B] dark:text-slate-400">
                 <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
                 <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
               </div>
@@ -525,7 +525,7 @@ function SignupContent() {
 
           {step === 'otp' && (
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4">
                 <span>Step 2 of 2 • Email Verification</span>
               </div>
               <h2
@@ -533,7 +533,7 @@ function SignupContent() {
                 style={{ fontWeight: 800 }}
                 title="Karya Saarthi • Verify Email"
               >
-                <span className="ks-verify-word text-[#172B45] group-hover/otptitle:text-[#159B83] transition-colors duration-300">
+                <span className="ks-verify-word text-[#172B45] dark:text-white group-hover/otptitle:text-[#159B83] transition-colors duration-300">
                   Verify{' '}
                 </span>
                 <span className="ks-email-word relative inline-block text-[#159B83] group-hover/otptitle:text-[#F2A900] hover:!text-[#F2A900] transition-all duration-300 group-hover/otptitle:scale-105 origin-left">
@@ -541,43 +541,43 @@ function SignupContent() {
                   <span className="ks-email-underline absolute -bottom-0.5 left-0 w-0 group-hover/otptitle:w-full h-[2.5px] bg-gradient-to-r from-[#159B83] via-[#F2A900] to-[#FF6B35] rounded-full transition-all duration-300 pointer-events-none" />
                 </span>
               </h2>
-              <p className="text-sm text-[#64748B] mb-5 leading-relaxed">
+              <p className="text-sm text-[#64748B] dark:text-slate-300 mb-5 leading-relaxed">
                 {otpDelivery.emailSent && otpDelivery.smsSent ? (
                   <>
-                    Enter the 6-digit OTP sent to <strong className="text-[#172B45] font-bold">{formData.email}</strong> &amp; <strong className="text-[#172B45] font-bold">{formData.phone}</strong>.
+                    Enter the 6-digit OTP sent to <strong className="text-[#172B45] dark:text-white font-bold">{formData.email}</strong> &amp; <strong className="text-[#172B45] dark:text-white font-bold">{formData.phone}</strong>.
                   </>
                 ) : otpDelivery.emailSent ? (
                   <>
-                    Enter the 6-digit OTP sent to your email <strong className="text-[#172B45] font-bold">{formData.email}</strong>.
+                    Enter the 6-digit OTP sent to your email <strong className="text-[#172B45] dark:text-white font-bold">{formData.email}</strong>.
                   </>
                 ) : otpDelivery.smsSent ? (
                   <>
-                    Enter the 6-digit OTP sent to your mobile <strong className="text-[#172B45] font-bold">{formData.phone}</strong>.
+                    Enter the 6-digit OTP sent to your mobile <strong className="text-[#172B45] dark:text-white font-bold">{formData.phone}</strong>.
                   </>
                 ) : (
                   <>
-                    Enter the 6-digit verification code for <strong className="text-[#172B45] font-bold">{formData.email}</strong>
-                    {formData.phone ? <> / <strong className="text-[#172B45] font-bold">{formData.phone}</strong></> : null}.
+                    Enter the 6-digit verification code for <strong className="text-[#172B45] dark:text-white font-bold">{formData.email}</strong>
+                    {formData.phone ? <> / <strong className="text-[#172B45] dark:text-white font-bold">{formData.phone}</strong></> : null}.
                   </>
                 )}
               </p>
 
-              <div className="mb-5 rounded-xl bg-teal-50 border border-[#159B83]/30 px-3.5 py-3 flex items-start gap-2.5">
-                <span className="text-[#159B83] text-base font-bold mt-0.5">📩</span>
+              <div className="mb-5 rounded-xl bg-teal-50 dark:bg-slate-800/80 border border-[#159B83]/30 dark:border-slate-700 px-3.5 py-3 flex items-start gap-2.5">
+                <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold mt-0.5">📩</span>
                 <div>
-                  <p className="text-xs font-bold text-[#172B45] leading-snug">
+                  <p className="text-xs font-bold text-[#172B45] dark:text-slate-100 leading-snug">
                     Real OTP sent to your registered email
                   </p>
-                  <p className="text-[11px] text-[#64748B] leading-relaxed mt-0.5">
-                    Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] font-semibold">{formData.email}</strong>.
+                  <p className="text-[11px] text-[#64748B] dark:text-slate-400 leading-relaxed mt-0.5">
+                    Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] dark:text-slate-200 font-semibold">{formData.email}</strong>.
                   </p>
                 </div>
               </div>
 
               {error && (
-                <div role="alert" className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5">
-                  <span className="text-rose-600 font-bold text-sm leading-none mt-0.5">⚠</span>
-                  <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
+                <div role="alert" className="mb-5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3.5 py-3 flex items-start gap-2.5">
+                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <p className="text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed">{error}</p>
                 </div>
               )}
 
@@ -595,22 +595,22 @@ function SignupContent() {
                       onChange={e => handleOtpChange(i, e.target.value)}
                       onKeyDown={e => handleOtpKeyDown(i, e)}
                       autoFocus={i === 0}
-                      className={`w-9 sm:w-11 md:w-12 h-11 sm:h-13 text-center text-lg sm:text-xl font-extrabold rounded-xl bg-[#F8FAFC] focus:bg-white text-[#172B45] border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
-                        digit ? 'border-[#159B83]' : 'border-[#E2E8F0] focus:border-[#159B83]'
+                      className={`w-9 sm:w-11 md:w-12 h-11 sm:h-13 text-center text-lg sm:text-xl font-extrabold rounded-xl bg-[#F8FAFC] dark:bg-slate-800/90 focus:bg-white dark:focus:bg-slate-800 text-[#172B45] dark:text-white border-2 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 transition-all ${
+                        digit ? 'border-[#159B83] dark:border-emerald-500' : 'border-[#E2E8F0] dark:border-slate-700 focus:border-[#159B83] dark:focus:border-emerald-500'
                       }`}
                     />
                   ))}
                 </div>
 
-                <div className="text-center text-xs text-[#64748B]">
+                <div className="text-center text-xs text-[#64748B] dark:text-slate-400">
                   {countdown > 0 ? (
-                    <span>Resend code in <strong className="text-[#172B45] font-bold">{countdown}s</strong></span>
+                    <span>Resend code in <strong className="text-[#172B45] dark:text-white font-bold">{countdown}s</strong></span>
                   ) : (
                     <button
                       type="button"
                       onClick={handleResend}
                       disabled={loading}
-                      className="font-bold text-[#159B83] hover:text-[#172B45] hover:underline underline-offset-2 cursor-pointer transition-colors"
+                      className="font-bold text-[#159B83] dark:text-emerald-400 hover:text-[#172B45] dark:hover:text-white hover:underline underline-offset-2 cursor-pointer transition-colors"
                     >
                       Resend OTP
                     </button>
@@ -620,7 +620,7 @@ function SignupContent() {
                 <button
                   type="submit"
                   disabled={loading || otp.join('').length !== 6}
-                  className="group/verify w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2"
+                  className="group/verify w-full h-11 px-5 rounded-xl bg-[#159B83] hover:bg-[#172B45] dark:hover:bg-emerald-600 active:bg-[#286A9B] text-white font-bold text-sm shadow-[0_6px_18px_rgba(21,155,131,0.28)] hover:shadow-[0_10px_24px_rgba(23,43,69,0.28)] transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none cursor-pointer inline-flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -639,7 +639,7 @@ function SignupContent() {
                 <button
                   type="button"
                   onClick={() => { setStep('form'); setOtp(['', '', '', '', '', '']); setError('') }}
-                  className="w-full py-2 text-xs font-semibold text-[#64748B] hover:text-[#172B45] cursor-pointer transition-colors"
+                  className="w-full py-2 text-xs font-semibold text-[#64748B] dark:text-slate-400 hover:text-[#172B45] dark:hover:text-white cursor-pointer transition-colors"
                 >
                   ← Back to form
                 </button>
@@ -649,11 +649,11 @@ function SignupContent() {
 
           {step === 'complete' && (
             <div className="text-center py-4">
-              <div className="w-16 h-16 rounded-2xl bg-teal-50 border border-[#159B83]/25 text-3xl flex items-center justify-center mx-auto mb-5">
+              <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-3xl flex items-center justify-center mx-auto mb-5">
                 🎉
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] mb-2">You&apos;re in!</h2>
-              {success && <p className="text-sm font-medium text-[#159B83] mb-6">{success}</p>}
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] dark:text-white mb-2">You&apos;re in!</h2>
+              {success && <p className="text-sm font-medium text-[#159B83] dark:text-emerald-400 mb-6">{success}</p>}
               <Link
                 href="/login"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#159B83] hover:bg-[#172B45] text-white font-bold text-sm shadow-md transition-all"
@@ -708,6 +708,27 @@ function SignupContent() {
         .ks-otp-title:hover .ks-email-underline,
         .ks-email-word:hover .ks-email-underline {
           width: 100% !important;
+        }
+        /* Dark Mode Overrides */
+        :global(html.dark) .ks-create-word,
+        :global([data-theme="dark"]) .ks-create-word,
+        :global(html.dark) .ks-verify-word,
+        :global([data-theme="dark"]) .ks-verify-word {
+          color: #f8fafc !important;
+        }
+        :global(html.dark) .ks-account-title:hover .ks-create-word,
+        :global([data-theme="dark"]) .ks-account-title:hover .ks-create-word,
+        :global(html.dark) .ks-otp-title:hover .ks-verify-word,
+        :global([data-theme="dark"]) .ks-otp-title:hover .ks-verify-word {
+          color: #34d399 !important;
+        }
+        :global(html.dark) .ks-account-word-inline,
+        :global([data-theme="dark"]) .ks-account-word-inline {
+          color: #f8fafc !important;
+        }
+        :global(html.dark) .ks-account-word-inline:hover,
+        :global([data-theme="dark"]) .ks-account-word-inline:hover {
+          color: #34d399 !important;
         }
       `}</style>
     </div>
