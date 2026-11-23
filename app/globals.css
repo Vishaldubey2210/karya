@@ -95,6 +95,19 @@ html.dark #case-studies p,
   color: #e2e8f0 !important;
 }
 
+/* FAQ Accordion Toggle Icon Contrast */
+html.dark #faqs button[aria-expanded="true"] span.rounded-full,
+[data-theme="dark"] #faqs button[aria-expanded="true"] span.rounded-full {
+  background-color: #34d399 !important;
+  color: #020617 !important;
+}
+
+html.dark #faqs button[aria-expanded="true"] span.rounded-full svg,
+[data-theme="dark"] #faqs button[aria-expanded="true"] span.rounded-full svg {
+  color: #020617 !important;
+  stroke: #020617 !important;
+}
+
 html.dark .bg-white, [data-theme="dark"] .bg-white {
   background-color: #0A1120 !important;
   color: #f8fafc;
