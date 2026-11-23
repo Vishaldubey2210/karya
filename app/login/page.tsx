@@ -154,7 +154,7 @@ function LoginContent() {
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
         {/* ── Left Showcase Panel (Interactive Color-Changing Ambient Background) ── */}
-        <div className="ks-left-panel order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-[#F1F6FB] to-[#EDFAF7] dark:from-[#07101E] dark:via-[#0b1120] dark:to-[#07101E] dark:bg-[#080f1d] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
+        <div className="ks-left-panel order-2 lg:order-1 lg:w-[55%] xl:w-[57%] bg-gradient-to-br from-[#F8FAFC] via-[#F1F6FB] to-[#EDFAF7] dark:bg-[#0b1120] dark:border-r dark:border-slate-800 relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
           {/* Signature Dot-Dot Pattern */}
           <div
             aria-hidden="true"
@@ -218,7 +218,7 @@ function LoginContent() {
             </p>
 
             {/* Premium Interactive Workspace Preview Card with Color Shift on Hover */}
-            <div className="ks-workspace-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6 transition-all duration-300">
+            <div className="ks-workspace-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 dark:text-slate-200 backdrop-blur-md p-5 shadow-[0_10px_30px_rgba(23,43,69,0.06)] relative overflow-hidden mb-6 transition-all duration-300">
               {/* Dynamic Color-Shifting Accent Hairline */}
               <div className="ks-hairline-glow absolute top-0 left-0 right-0 h-[3.5px]" />
 
@@ -487,14 +487,14 @@ function LoginContent() {
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20need%20help%20logging%20in."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ks-btn-whatsapp py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer dark:bg-slate-800/90 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                className="ks-btn-whatsapp py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
               >
                 <WhatsAppIcon className="ks-icon-wa w-4 h-4 shrink-0 transition-colors" />
                 <span>WhatsApp Desk</span>
               </a>
               <a
                 href="tel:+918595025753"
-                className="ks-btn-call py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer dark:bg-slate-800/90 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                className="ks-btn-call py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700"
               >
                 <PhoneIcon className="ks-icon-call w-4 h-4 shrink-0 transition-colors" />
                 <span>Call Support</span>
@@ -766,13 +766,27 @@ function LoginContent() {
         /* Left Showcase Panel Dark Mode (Ensures deep dark background with zero white leakage) */
         :global(html.dark) .ks-left-panel,
         :global([data-theme="dark"]) .ks-left-panel {
-          background: #080f1d !important;
+          background: #0b1120 !important;
           background-image: none !important;
           border-color: #1e293b !important;
         }
         :global(html.dark) .ks-dot-pattern,
         :global([data-theme="dark"]) .ks-dot-pattern {
           opacity: 0.08 !important;
+        }
+
+        /* Direct Assistance Buttons Dark Mode */
+        :global(html.dark) .ks-btn-whatsapp,
+        :global([data-theme="dark"]) .ks-btn-whatsapp {
+          background-color: #1e293b !important;
+          color: #f1f5f9 !important;
+          border-color: #334155 !important;
+        }
+        :global(html.dark) .ks-btn-call,
+        :global([data-theme="dark"]) .ks-btn-call {
+          background-color: #1e293b !important;
+          color: #f1f5f9 !important;
+          border-color: #334155 !important;
         }
 
         /* Keyframe Animations */

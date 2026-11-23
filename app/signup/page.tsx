@@ -186,7 +186,7 @@ function SignupContent() {
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
         {/* ── Left Showcase Panel (Premium Corporate Light/Dark Theme + Signature Dots) ── */}
-        <div className="ks-left-panel order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:from-[#07101E] dark:via-[#0b1120] dark:to-[#07101E] dark:bg-[#080f1d] relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
+        <div className="ks-left-panel order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:bg-[#0b1120] dark:border-r dark:border-slate-800 relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
           {/* Signature Subtle Brand Dot-Dot Pattern */}
           <div
             aria-hidden="true"
@@ -525,7 +525,7 @@ function SignupContent() {
 
           {step === 'otp' && (
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-[#159B83] dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border dark:border-emerald-700/60 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-4 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#159B83] dark:bg-emerald-400" />
                 <span>Step 2 of 2 • Email Verification</span>
               </div>
@@ -563,7 +563,7 @@ function SignupContent() {
                 )}
               </p>
 
-              <div className="mb-5 rounded-xl bg-teal-50/90 dark:bg-slate-900/90 border border-[#159B83]/30 dark:border-slate-700/80 p-3.5 text-xs leading-relaxed whitespace-normal flex items-start gap-2.5 shadow-2xs">
+              <div className="mb-5 rounded-xl bg-teal-50/90 dark:bg-slate-900/90 dark:border dark:border-slate-700/80 dark:text-slate-200 border border-[#159B83]/30 p-3.5 text-xs leading-relaxed whitespace-normal flex items-start gap-2.5 shadow-2xs">
                 <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold shrink-0 mt-0.5">📩</span>
                 <div className="min-w-0 flex-1 whitespace-normal break-words">
                   <p className="font-bold text-[#172B45] dark:text-white leading-snug mb-1">
@@ -740,7 +740,7 @@ function SignupContent() {
         /* Left Showcase Panel Dark Mode (Ensures deep dark background with zero white leakage) */
         :global(html.dark) .ks-left-panel,
         :global([data-theme="dark"]) .ks-left-panel {
-          background: #080f1d !important;
+          background: #0b1120 !important;
           background-image: none !important;
           border-color: #1e293b !important;
         }
