@@ -144,7 +144,7 @@ export default function HowItWorksWorkflow() {
           </div>
           <Link
             href="/services"
-            className="px-6 py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5 shrink-0"
+            className="bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold px-6 py-3 rounded-full shadow-lg shadow-emerald-500/20 text-xs sm:text-sm transition-all hover:-translate-y-0.5 shrink-0 inline-flex items-center justify-center gap-1.5"
           >
             Start Scoping Now →
           </Link>
