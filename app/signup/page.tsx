@@ -186,7 +186,7 @@ function SignupContent() {
         style={{ paddingTop: 'var(--navbar-height, 148px)' }}
       >
         {/* ── Left Showcase Panel (Premium Corporate Light/Dark Theme + Signature Dots) ── */}
-        <div className="ks-left-panel order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:bg-[#0b1120] dark:border-r dark:border-slate-800 relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
+        <div className="ks-left-panel order-2 lg:order-1 lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] dark:from-[#0b1120] dark:via-[#0b1120] dark:to-[#0b1120] dark:bg-none dark:bg-[#0b1120] dark:border-r dark:border-slate-800 relative overflow-hidden flex flex-col justify-between p-6 pb-24 sm:p-10 sm:pb-24 lg:py-10 lg:px-10 xl:px-14 border-t lg:border-t-0 lg:border-r border-slate-200/90 dark:border-slate-800">
           {/* Signature Subtle Brand Dot-Dot Pattern */}
           <div
             aria-hidden="true"

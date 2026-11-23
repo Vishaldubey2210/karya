@@ -151,6 +151,38 @@ html.dark #faqs button[aria-expanded="true"] span.rounded-full svg,
   stroke: #020617 !important;
 }
 
+/* Auth Pages (Login & Signup) Left Showcase Panel Dark Mode */
+html.dark .ks-left-panel,
+[data-theme="dark"] .ks-left-panel {
+  background-color: #0b1120 !important;
+  background-image: none !important;
+  border-color: #1e293b !important;
+}
+
+html.dark .ks-dot-pattern,
+[data-theme="dark"] .ks-dot-pattern {
+  opacity: 0.08 !important;
+}
+
+html.dark .ks-color-orb,
+[data-theme="dark"] .ks-color-orb {
+  opacity: 0.25 !important;
+}
+
+html.dark .ks-btn-whatsapp,
+[data-theme="dark"] .ks-btn-whatsapp {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .ks-btn-call,
+[data-theme="dark"] .ks-btn-call {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
 /* Dark Mode Inline Color Overrides for High Contrast Readability */
 html.dark [style*="color: #0f172a"],
 [data-theme="dark"] [style*="color: #0f172a"],
