@@ -176,12 +176,12 @@ export default function SaarthiCraftCatalog({
   const renderSidebar = () => (
     <div className="space-y-5">
       {/* Craft Categories */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center justify-between mb-3 px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#172B45]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#172B45] dark:text-white">
             Craft Categories
           </h3>
-          <span className="text-[10px] font-bold text-[#159B83] bg-teal-50 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-[#159B83] dark:text-emerald-300 bg-teal-50 dark:bg-teal-950/60 px-2 py-0.5 rounded-full">
             6 Domains
           </span>
         </div>
@@ -201,7 +201,7 @@ export default function SaarthiCraftCatalog({
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-left ${
                   isSelected
                     ? 'bg-[#172B45] text-white shadow-xs font-bold ring-1 ring-[#F2A900]/45'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-[#172B45]'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-[#172B45] dark:hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -212,7 +212,7 @@ export default function SaarthiCraftCatalog({
                   className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold shrink-0 ${
                     isSelected
                       ? 'bg-white/20 text-white'
-                      : 'bg-slate-100 text-slate-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   {count}
@@ -224,8 +224,8 @@ export default function SaarthiCraftCatalog({
       </div>
 
       {/* Budget Filter */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 px-1">
           Min Price Range
         </h3>
         <div className="space-y-1.5">
@@ -242,7 +242,7 @@ export default function SaarthiCraftCatalog({
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border flex items-center justify-between ${
                   isSelected
                     ? 'bg-[#172B45] border-[#172B45] text-white font-bold'
-                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700'
+                    : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <span>{opt.label}</span>
@@ -257,7 +257,7 @@ export default function SaarthiCraftCatalog({
         <button
           type="button"
           onClick={resetFilters}
-          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-xs border border-slate-200 hover:border-rose-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 font-semibold text-xs border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <span>✕</span>
           <span>Reset Craft Filters</span>
@@ -298,9 +298,9 @@ export default function SaarthiCraftCatalog({
       />
 
       {/* Search Bar & Mobile Filter Trigger */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-sm mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none">
             🔍
           </span>
           <input
@@ -308,13 +308,13 @@ export default function SaarthiCraftCatalog({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search 500 Saarthi Craft files, TLM aids, MBBS models, Arduino robots, gifts..."
-            className="w-full h-10 pl-10 pr-9 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white text-xs sm:text-sm text-[#172B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] transition-all"
+            className="w-full h-10 pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-900 text-xs sm:text-sm text-[#172B45] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
               aria-label="Clear search"
             >
               ✕
@@ -390,14 +390,14 @@ export default function SaarthiCraftCatalog({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <label htmlFor="craft-sort" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <label htmlFor="craft-sort" className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Sort:
                 </label>
                 <select
                   id="craft-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] cursor-pointer shadow-2xs"
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] cursor-pointer shadow-2xs"
                 >
                   {CRAFT_SORT_OPTIONS.map((opt) => (
                     <option key={opt.key} value={opt.key}>
@@ -417,7 +417,7 @@ export default function SaarthiCraftCatalog({
               disabled={!canScrollCraftLeft}
               aria-label="Scroll craft categories left"
               title="Scroll Left"
-              className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 hover:bg-[#159B83] dark:hover:bg-emerald-600 text-[#172B45] dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-[#159B83] dark:hover:border-emerald-600 shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 18-6-6 6-6" />
@@ -439,14 +439,14 @@ export default function SaarthiCraftCatalog({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border shrink-0 ${
                       isActive
                         ? 'bg-[#172B45] border-[#172B45] text-white shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#159B83]/50 hover:text-[#159B83]'
+                        : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#159B83]/50 hover:text-[#159B83] dark:hover:text-white'
                     }`}
                   >
                     <span>{cat.icon}</span>
                     <span>{cat.shortLabel}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                        isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
                       }`}
                     >
                       {count}
@@ -462,7 +462,7 @@ export default function SaarthiCraftCatalog({
               disabled={!canScrollCraftRight}
               aria-label="Scroll craft categories right"
               title="Scroll Right"
-              className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 hover:bg-[#159B83] dark:hover:bg-emerald-600 text-[#172B45] dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-[#159B83] dark:hover:border-emerald-600 shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m9 18 6-6-6-6" />
@@ -472,12 +472,12 @@ export default function SaarthiCraftCatalog({
 
           {/* 3-Column Branded Saarthi Craft Cards */}
           {paginatedItems.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-xs">
+            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center shadow-xs">
               <p className="text-3xl mb-3">🎨</p>
-              <h3 className="text-base font-bold text-[#172B45] mb-1">
+              <h3 className="text-base font-bold text-[#172B45] dark:text-white mb-1">
                 No matching Saarthi Craft items found
               </h3>
-              <p className="text-xs text-slate-500 mb-4">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                 Try a different keyword or reset filters to browse all 500 models &amp; handmade files.
               </p>
               <button
@@ -495,10 +495,10 @@ export default function SaarthiCraftCatalog({
                 return (
                   <div
                     key={item.id}
-                    className="group bg-white rounded-2xl border border-slate-200/90 hover:border-[#159B83]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-250 overflow-hidden flex flex-col"
+                    className="group bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-[#159B83]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-250 overflow-hidden flex flex-col"
                   >
                     {/* Branded 16:9 Studio Image with Official Karya Saarthi Logo Baked In */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800">
                       <img
                         src={item.image}
                         alt={`${item.title} — Karya Saarthi Craft`}
@@ -516,45 +516,45 @@ export default function SaarthiCraftCatalog({
                       <div>
                         {/* Price Row: Prominent Min – Max Price Range */}
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#286A9B] bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded-md">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#286A9B] dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800 px-2 py-0.5 rounded-md">
                             Min – Max Price
                           </span>
-                          <span className="text-xs sm:text-[13px] font-extrabold text-[#159B83] whitespace-nowrap">
+                          <span className="text-xs sm:text-[13px] font-extrabold text-[#159B83] dark:text-emerald-400 whitespace-nowrap">
                             {priceRangeStr}
                           </span>
                         </div>
 
                         <h3
-                          className="text-sm font-extrabold text-[#172B45] group-hover:text-[#159B83] transition-colors leading-snug line-clamp-2 min-h-[2.4rem] mb-1.5"
+                          className="text-sm font-extrabold text-[#172B45] dark:text-white group-hover:text-[#159B83] dark:group-hover:text-emerald-400 transition-colors leading-snug line-clamp-2 min-h-[2.4rem] mb-1.5"
                           title={item.title}
                         >
                           {item.title}
                         </h3>
 
-                        <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-3">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-3">
                           {item.description}
                         </p>
 
                         {/* Craft Highlights */}
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                            <span className="text-[#159B83] font-bold shrink-0">✓</span>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                            <span className="text-[#159B83] dark:text-emerald-400 font-bold shrink-0">✓</span>
                             <span className="truncate">100% handcrafted &amp; syllabus-aligned</span>
                           </div>
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                            <span className="text-[#159B83] font-bold shrink-0">✓</span>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                            <span className="text-[#159B83] dark:text-emerald-400 font-bold shrink-0">✓</span>
                             <span className="truncate">Protective packaging &amp; custom labelling</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Card Footer */}
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[9.5px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded truncate max-w-[115px]">
+                          <span className="text-[9.5px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded truncate max-w-[115px]">
                             {item.categoryLabel}
                           </span>
-                          <span className="text-[10px] font-semibold text-slate-500 flex items-center gap-0.5 shrink-0">
+                          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-0.5 shrink-0">
                             <span>⏱️</span>
                             <span>{item.deliveryDays}</span>
                           </span>
@@ -584,14 +584,14 @@ export default function SaarthiCraftCatalog({
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-6 pt-5 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-xs text-slate-600">
+            <div className="mt-6 pt-5 border-t border-slate-200/90 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Showing{' '}
-                <strong className="text-[#172B45] font-bold">
+                <strong className="text-[#172B45] dark:text-white font-bold">
                   {(safePage - 1) * cardsPerPage + 1}–
                   {Math.min(safePage * cardsPerPage, filteredItems.length)}
                 </strong>{' '}
-                of <strong className="text-[#172B45] font-bold">{filteredItems.length}</strong>{' '}
+                of <strong className="text-[#172B45] dark:text-white font-bold">{filteredItems.length}</strong>{' '}
                 Saarthi Craft items
               </p>
 
@@ -603,14 +603,14 @@ export default function SaarthiCraftCatalog({
                     setCurrentPage((p) => Math.max(1, p - 1))
                     scrollToTop()
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#172B45] hover:border-[#159B83] hover:text-[#159B83] disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#172B45] dark:text-slate-200 hover:border-[#159B83] hover:text-[#159B83] disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors"
                 >
                   ← Prev
                 </button>
 
                 {getPageNumbers().map((pg, idx) =>
                   pg === '...' ? (
-                    <span key={`ellipsis-${idx}`} className="px-2 text-xs text-slate-400">
+                    <span key={`ellipsis-${idx}`} className="px-2 text-xs text-slate-400 dark:text-slate-500">
                       …
                     </span>
                   ) : (
@@ -624,7 +624,7 @@ export default function SaarthiCraftCatalog({
                       className={`w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                         safePage === pg
                           ? 'bg-[#172B45] border-[#172B45] text-white shadow-xs'
-                          : 'bg-white border-slate-200 text-slate-700 hover:border-[#159B83] hover:text-[#159B83]'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#159B83] hover:text-[#159B83]'
                       }`}
                     >
                       {pg}
@@ -639,7 +639,7 @@ export default function SaarthiCraftCatalog({
                     setCurrentPage((p) => Math.min(totalPages, p + 1))
                     scrollToTop()
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#172B45] hover:border-[#159B83] hover:text-[#159B83] disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#172B45] dark:text-slate-200 hover:border-[#159B83] hover:text-[#159B83] disabled:opacity-40 disabled:pointer-events-none cursor-pointer transition-colors"
                 >
                   Next →
                 </button>

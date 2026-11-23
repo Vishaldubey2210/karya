@@ -390,12 +390,12 @@ function ServicesMarketplace() {
   const renderSidebarFilters = () => (
     <div className="space-y-6">
       {/* Categories Card */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center justify-between mb-3 px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Categories
           </h3>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
             {SIDEBAR_CATEGORIES.length - 1} Domains
           </span>
         </div>
@@ -419,7 +419,7 @@ function ServicesMarketplace() {
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-[#0B2545] text-white shadow-xs font-bold ring-1 ring-amber-400/40'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -430,7 +430,7 @@ function ServicesMarketplace() {
                   className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-medium ${
                     isSelected
                       ? 'bg-white/20 text-white font-bold'
-                      : 'bg-slate-100 text-slate-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   {count}
@@ -442,8 +442,8 @@ function ServicesMarketplace() {
       </div>
 
       {/* Starting Budget Filter */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 px-1">
           Starting Budget
         </h3>
         <div className="grid grid-cols-2 gap-1.5">
@@ -460,7 +460,7 @@ function ServicesMarketplace() {
                 className={`px-2.5 py-2 rounded-xl text-xs font-semibold text-center transition-all cursor-pointer border ${
                   isSelected
                     ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs font-bold ring-1 ring-amber-400/30'
-                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700'
+                    : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 {opt.label}
@@ -471,8 +471,8 @@ function ServicesMarketplace() {
       </div>
 
       {/* Turnaround / Delivery Speed Card */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 px-1">
           Turnaround Time
         </h3>
         <div className="space-y-1.5">
@@ -489,7 +489,7 @@ function ServicesMarketplace() {
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border flex items-center justify-between ${
                   isSelected
                     ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs font-bold ring-1 ring-amber-400/30'
-                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700'
+                    : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <span>{opt.label}</span>
@@ -505,7 +505,7 @@ function ServicesMarketplace() {
         <button
           type="button"
           onClick={resetAllFilters}
-          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-xs border border-slate-200 hover:border-rose-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 font-semibold text-xs border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
         >
           <span>✕</span>
           <span>Reset All Active Filters</span>
@@ -539,7 +539,7 @@ function ServicesMarketplace() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-white text-slate-900 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
+      <main className="min-h-screen bg-white dark:bg-[#070d19] text-slate-900 dark:text-slate-100 pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-24 relative overflow-x-clip font-sans" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* Signature Home Dot-Dot Background Pattern */}
         <div
           aria-hidden="true"
@@ -562,12 +562,12 @@ function ServicesMarketplace() {
             <div className="mb-4 sm:mb-6 flex items-center justify-between flex-wrap gap-3 pt-2">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#172B45] bg-white border border-[#CBD5E1] shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:bg-[#159B83] hover:text-white hover:border-[#159B83] hover:shadow-[0_4px_16px_rgba(21,155,131,0.28)] transition-all duration-200 group cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#172B45] dark:text-white bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:bg-[#159B83] hover:text-white hover:border-[#159B83] hover:shadow-[0_4px_16px_rgba(21,155,131,0.28)] transition-all duration-200 group cursor-pointer"
               >
                 <span className="text-base font-bold transition-transform duration-200 group-hover:-translate-x-1">←</span>
                 <span>Back to Dashboard</span>
               </Link>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-teal-200/80 px-3.5 py-1.5 rounded-full">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] dark:text-emerald-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 px-3.5 py-1.5 rounded-full">
                 📁 Client Workspace Active
               </span>
             </div>
@@ -576,30 +576,30 @@ function ServicesMarketplace() {
           {/* Header Banner (Centered like Home Hero) */}
           <div className="mb-8 md:mb-10 text-center max-w-4xl mx-auto pt-4 sm:pt-6">
             <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E9E83] bg-teal-50/90 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83]" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700/60 px-3.5 py-1.5 rounded-full shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] dark:bg-emerald-400" />
                 <span>Verified Technical Services Catalog</span>
               </span>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 • {currentServices.length} Services Available
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight" style={{ color: '#0f172a' }}>
-              Explore <span className="text-[#0E9E83]">Specialized Services</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+              Explore <span className="text-[#0E9E83] dark:text-emerald-400">Specialized Services</span>
             </h1>
-            <p className="text-sm sm:text-base md:text-lg text-slate-600 mt-3 max-w-3xl mx-auto leading-relaxed" style={{ color: '#475569' }}>
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 mt-3 max-w-3xl mx-auto leading-relaxed">
               Browse transparent, milestone-protected solutions across Artificial Intelligence, Data Science, Engineering, Academic Research, Business Consulting, Creative Design, and Legal Advisory.
             </p>
 
             {/* Two-Division Switcher: Saarthi Solution | Saarthi Craft */}
-            <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_24px_rgba(23,43,69,0.07)]">
+            <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_8px_24px_rgba(23,43,69,0.07)]">
               <button
                 type="button"
                 onClick={() => setActiveDivision('solution')}
                 className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
                   activeDivision === 'solution'
                     ? 'bg-[#172B45] text-white shadow-md shadow-[#172B45]/20 ring-1 ring-[#F2A900]/40'
-                    : 'bg-transparent text-[#172B45] hover:bg-slate-50 hover:text-[#159B83]'
+                    : 'bg-transparent text-[#172B45] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#159B83] dark:hover:text-emerald-400'
                 }`}
               >
                 <span>⚡</span>
@@ -612,7 +612,7 @@ function ServicesMarketplace() {
                 className={`inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer ${
                   activeDivision === 'craft'
                     ? 'bg-[#159B83] text-white shadow-md shadow-[#159B83]/25 ring-1 ring-[#F2A900]/50'
-                    : 'bg-transparent text-[#172B45] hover:bg-teal-50/70 hover:text-[#159B83]'
+                    : 'bg-transparent text-[#172B45] dark:text-slate-200 hover:bg-teal-50/70 dark:hover:bg-slate-800 hover:text-[#159B83] dark:hover:text-emerald-400'
                 }`}
               >
                 <span>🎨</span>
@@ -633,7 +633,7 @@ function ServicesMarketplace() {
           />
 
           {/* Search and Audience Top Bar */}
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative flex-1">
               <input
@@ -641,9 +641,9 @@ function ServicesMarketplace() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search across 1,209+ services, technologies, models, or deliverables..."
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#0E9E83] focus:ring-2 focus:ring-[#0E9E83]/15 transition-all shadow-2xs"
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 dark:bg-slate-900/90 dark:text-slate-100 dark:placeholder:text-slate-400 dark:border-slate-700 text-sm focus:outline-none focus:border-[#0E9E83] dark:focus:border-emerald-500 focus:ring-2 focus:ring-[#0E9E83]/15 transition-all shadow-2xs"
               />
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-base">
                 🔍
               </span>
             </div>
@@ -673,8 +673,8 @@ function ServicesMarketplace() {
                       onClick={() => setActiveAudience(aud.key)}
                       className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
                         isSelected
-                          ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
-                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 border-transparent shadow-2xs'
+                          : 'bg-white text-slate-700 border-slate-200 dark:bg-slate-800/60 dark:text-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                     >
                       <span>{aud.label}</span>
@@ -704,13 +704,13 @@ function ServicesMarketplace() {
             {/* Main Listing Area */}
             <div className="flex-1 w-full min-w-0 space-y-5">
               {/* Controls bar: Results Count + Page info + Per-page selector + Sort */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-base sm:text-lg font-bold text-slate-900">
+                  <span className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                     {displayedServices.length} Services
                   </span>
                   {displayedServices.length > 0 && (
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       • Showing {(safeCurrentPage - 1) * cardsPerPage + 1}–{Math.min(safeCurrentPage * cardsPerPage, displayedServices.length)} (Page {safeCurrentPage}/{totalPages})
                     </span>
                   )}
@@ -728,8 +728,8 @@ function ServicesMarketplace() {
 
                 <div className="flex items-center gap-3 ml-auto flex-wrap">
                   {/* Per-Page Selector (Quick 3-column control) */}
-                  <div className="hidden sm:flex items-center gap-1 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-500">Per page:</span>
+                  <div className="hidden sm:flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-slate-500 dark:text-slate-400">Per page:</span>
                     {[6, 9, 12].map((num) => (
                       <button
                         key={num}
@@ -742,7 +742,7 @@ function ServicesMarketplace() {
                         className={`px-2 py-0.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                           cardsPerPage === num
                             ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                         }`}
                       >
                         {num}
@@ -752,14 +752,14 @@ function ServicesMarketplace() {
 
                   {/* Sort Selector */}
                   <div className="flex items-center gap-1.5">
-                    <label htmlFor="desktop-sort" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <label htmlFor="desktop-sort" className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Sort:
                     </label>
                     <select
                       id="desktop-sort"
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 cursor-pointer shadow-2xs"
+                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 cursor-pointer shadow-2xs"
                     >
                       {SORT_OPTIONS.map((opt) => (
                         <option key={opt.key} value={opt.key}>
@@ -779,7 +779,7 @@ function ServicesMarketplace() {
                   disabled={!canScrollCatsLeft}
                   aria-label="Scroll categories left"
                   title="Scroll Left"
-                  className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 hover:bg-[#159B83] dark:hover:bg-emerald-600 text-[#172B45] dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-[#159B83] dark:hover:border-emerald-600 shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m15 18-6-6 6-6" />
@@ -808,12 +808,12 @@ function ServicesMarketplace() {
                         className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border flex items-center gap-1.5 shrink-0 ${
                           isActive
                             ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-2xs'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                            : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <span>{cat.icon}</span>
                         <span>{cat.label}</span>
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'}`}>
                           {count}
                         </span>
                       </button>
@@ -827,7 +827,7 @@ function ServicesMarketplace() {
                   disabled={!canScrollCatsRight}
                   aria-label="Scroll categories right"
                   title="Scroll Right"
-                  className="w-8 h-8 rounded-full bg-white hover:bg-[#159B83] text-[#172B45] hover:text-white border border-slate-200 hover:border-[#159B83] shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 hover:bg-[#159B83] dark:hover:bg-emerald-600 text-[#172B45] dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 hover:border-[#159B83] dark:hover:border-emerald-600 shadow-xs flex items-center justify-center shrink-0 transition-all active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                     <path d="m9 18 6-6-6-6" />
@@ -837,10 +837,10 @@ function ServicesMarketplace() {
 
               {/* Empty State */}
               {displayedServices.length === 0 ? (
-                <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 max-w-lg mx-auto shadow-xs">
+                <div className="text-center py-20 bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 max-w-lg mx-auto shadow-xs">
                   <span className="text-4xl block mb-3">🔍</span>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">No matching services found</h3>
-                  <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">No matching services found</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
                     Try adjusting your category, price range, or search terms. We also create bespoke solutions for specific technical requirements.
                   </p>
                   <button
@@ -861,10 +861,10 @@ function ServicesMarketplace() {
                       return (
                         <div
                           key={svc.id}
-                          className="group relative rounded-xl bg-white border border-slate-200/90 hover:border-[#0E9E83]/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 transition-all duration-300 hover:-translate-y-1 w-full text-left"
+                          className="group relative rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83]/80 dark:hover:border-emerald-500/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 dark:hover:shadow-black/50 transition-all duration-300 hover:-translate-y-1 w-full text-left"
                         >
                         {/* 1:1 Aspect Ratio Square Image Container with Graceful Fallback */}
-                        <div className="relative w-full aspect-square bg-slate-900 overflow-hidden border-b border-slate-100 group-hover:border-[#0E9E83]/40 transition-colors">
+                        <div className="relative w-full aspect-square bg-slate-900 overflow-hidden border-b border-slate-100 dark:border-slate-800 group-hover:border-[#0E9E83]/40 transition-colors">
                           {/* Graceful brand poster fallback (shown immediately while loading or if poster unavailable) */}
                           <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
                             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
@@ -926,29 +926,29 @@ function ServicesMarketplace() {
                           <div>
                             {/* Rating and Price Header */}
                             <div className="flex items-center justify-between text-xs mb-2">
-                              <span className="flex items-center gap-1 font-bold text-slate-800">
-                                <span className="text-amber-500">★</span> {svc.rating} <span className="text-[10px] text-slate-400 font-normal">({svc.totalOrders})</span>
+                              <span className="flex items-center gap-1 font-bold text-slate-800 dark:text-slate-200">
+                                <span className="text-amber-500">★</span> {svc.rating} <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">({svc.totalOrders})</span>
                               </span>
-                              <span className="font-extrabold text-[#0E9E83] text-xs">
+                              <span className="font-extrabold text-[#0E9E83] dark:text-emerald-400 text-xs">
                                 {currencyCode === 'INR'
                                   ? (svc.priceRange ? svc.priceRange : `Starts ${svc.priceStarting || '₹10,000'}`)
                                   : `Starts ${formatPrice(svc.priceUSD)}`}
                               </span>
                             </div>
 
-                            <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0E9E83] transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
+                            <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-emerald-400 transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
                               {svc.title}
                             </h3>
 
-                            <p className="text-[11px] text-slate-600 leading-relaxed font-normal mb-2.5 line-clamp-2">
+                            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-2.5 line-clamp-2">
                               {svc.shortDescription}
                             </p>
 
                             {/* Deliverables snippet */}
                             <div className="space-y-1 mb-3">
                               {svc.deliverables.slice(0, 2).map((del, i) => (
-                                <div key={i} className="flex items-center gap-1.5 text-[10px] text-slate-600 truncate">
-                                  <span className="text-[#0E9E83] font-bold shrink-0">✓</span>
+                                <div key={i} className="flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-slate-300 truncate">
+                                  <span className="text-[#0E9E83] dark:text-emerald-400 font-bold shrink-0">✓</span>
                                   <span className="truncate">{del}</span>
                                 </div>
                               ))}
@@ -956,12 +956,12 @@ function ServicesMarketplace() {
                           </div>
 
                           {/* Card Footer: Category pill + delivery badge + CTA button */}
-                          <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                          <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1.5">
                             <div className="flex items-center gap-1.5 min-w-0">
-                              <span className="text-[9px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded capitalize truncate max-w-[95px] sm:max-w-[110px]">
+                              <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded capitalize truncate max-w-[95px] sm:max-w-[110px]">
                                 {svc.categoryLabel}
                               </span>
-                              <span className="text-[9px] font-semibold text-slate-500 flex items-center gap-0.5 shrink-0">
+                              <span className="text-[9px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-0.5 shrink-0">
                                 <span>⏱️</span>
                                 <span>{svc.deliveryDays}</span>
                               </span>
@@ -984,16 +984,16 @@ function ServicesMarketplace() {
 
                 {/* Modern Pagination Controls (Option 1) */}
                 {totalPages > 1 && (
-                  <div className="mt-8 pt-6 border-t border-slate-200/90 flex flex-col gap-4">
+                  <div className="mt-8 pt-6 border-t border-slate-200/90 dark:border-slate-800 flex flex-col gap-4">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                       {/* Summary & Per-Page Selector */}
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
                         <span>
-                          Showing <strong className="text-slate-900 font-bold">{(safeCurrentPage - 1) * cardsPerPage + 1}–{Math.min(safeCurrentPage * cardsPerPage, displayedServices.length)}</strong> of <strong className="text-slate-900 font-bold">{displayedServices.length.toLocaleString('en-IN')}</strong> services
+                          Showing <strong className="text-slate-900 dark:text-white font-bold">{(safeCurrentPage - 1) * cardsPerPage + 1}–{Math.min(safeCurrentPage * cardsPerPage, displayedServices.length)}</strong> of <strong className="text-slate-900 dark:text-white font-bold">{displayedServices.length.toLocaleString('en-IN')}</strong> services
                         </span>
-                        <span className="text-slate-300 hidden sm:inline">•</span>
+                        <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">•</span>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-500 font-semibold">Per page:</span>
+                          <span className="text-slate-500 dark:text-slate-400 font-semibold">Per page:</span>
                           {[6, 9, 12].map((num) => (
                             <button
                               key={num}
@@ -1006,7 +1006,7 @@ function ServicesMarketplace() {
                               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                                 cardsPerPage === num
                                   ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-2xs'
-                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                               }`}
                             >
                               {num}
@@ -1022,7 +1022,7 @@ function ServicesMarketplace() {
                           type="button"
                           onClick={() => handlePageChange(safeCurrentPage - 1)}
                           disabled={safeCurrentPage === 1}
-                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83]"
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83] dark:hover:border-emerald-500"
                           aria-label="Previous Page"
                         >
                           <span>←</span>
@@ -1033,7 +1033,7 @@ function ServicesMarketplace() {
                         {getPaginationNumbers().map((p, idx) => {
                           if (p === '...') {
                             return (
-                              <span key={`ellipsis-${idx}`} className="px-2 py-1 text-slate-400 text-xs font-bold select-none">
+                              <span key={`ellipsis-${idx}`} className="px-2 py-1 text-slate-400 dark:text-slate-500 text-xs font-bold select-none">
                                 ...
                               </span>
                             )
@@ -1047,7 +1047,7 @@ function ServicesMarketplace() {
                               className={`min-w-8 h-8 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center justify-center ${
                                 isCurrent
                                   ? 'bg-[#0B2545] border-[#0B2545] text-white ring-1 ring-amber-400/40 shadow-xs'
-                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-2xs'
+                                  : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white shadow-2xs'
                               }`}
                               aria-current={isCurrent ? 'page' : undefined}
                             >
@@ -1061,7 +1061,7 @@ function ServicesMarketplace() {
                           type="button"
                           onClick={() => handlePageChange(safeCurrentPage + 1)}
                           disabled={safeCurrentPage === totalPages}
-                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83]"
+                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer shadow-2xs hover:border-[#0E9E83] dark:hover:border-emerald-500"
                           aria-label="Next Page"
                         >
                           <span className="hidden sm:inline">Next</span>
@@ -1070,7 +1070,7 @@ function ServicesMarketplace() {
                       </nav>
 
                       {/* Quick Jump to Page */}
-                      <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
                         <span>Go to:</span>
                         <input
                           type="number"
@@ -1084,9 +1084,9 @@ function ServicesMarketplace() {
                               if (!isNaN(val)) handlePageChange(val)
                             }
                           }}
-                          className="w-14 px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs text-center font-bold focus:outline-none focus:border-[#0E9E83] focus:ring-1 focus:ring-[#0E9E83]"
+                          className="w-14 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs text-center font-bold focus:outline-none focus:border-[#0E9E83] dark:focus:border-emerald-500 focus:ring-1 focus:ring-[#0E9E83] dark:focus:ring-emerald-500"
                         />
-                        <span className="text-slate-400 font-mono">/ {totalPages}</span>
+                        <span className="text-slate-400 dark:text-slate-500 font-mono">/ {totalPages}</span>
                       </div>
                     </div>
                   </div>
@@ -1116,18 +1116,18 @@ function ServicesMarketplace() {
           onClick={() => setMobileFilterOpen(false)}
         >
           <div
-            className="w-full max-w-xs sm:max-w-sm bg-white h-full shadow-2xl flex flex-col p-5 overflow-y-auto"
+            className="w-full max-w-xs sm:max-w-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white h-full shadow-2xl flex flex-col p-5 overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
-              <h2 className="text-base font-bold text-[#172B45] flex items-center gap-2">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+              <h2 className="text-base font-bold text-[#172B45] dark:text-white flex items-center gap-2">
                 <span>⚙️</span>
                 <span>Filters &amp; Budget</span>
               </h2>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-sm cursor-pointer"
                 aria-label="Close filters"
               >
                 ✕
@@ -1138,11 +1138,11 @@ function ServicesMarketplace() {
               {renderSidebarFilters()}
             </div>
 
-            <div className="pt-4 border-t border-slate-200 mt-4 flex items-center gap-2">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 flex items-center gap-2">
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 text-center cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-center cursor-pointer"
               >
                 Reset All
               </button>
@@ -1172,7 +1172,7 @@ function ServicesMarketplace() {
 
 export default function ServicesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#070d19]" />}>
       <ServicesMarketplace />
     </Suspense>
   )
