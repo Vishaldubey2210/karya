@@ -87,7 +87,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
   if (division === 'solutions') {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
           <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#159B83] dark:text-emerald-400 shrink-0" />
             A. Scope of Work &amp; Communication
@@ -101,7 +101,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
           <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#159B83] dark:text-emerald-400 shrink-0" />
             B. Payment Terms
@@ -116,25 +116,25 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-teal-50/70 border border-teal-200/80 dark:bg-teal-950/40 dark:border-teal-800/70 p-4 space-y-1.5">
-          <h4 className="font-bold text-teal-950 dark:text-teal-200 flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
+        <div className="rounded-2xl bg-teal-50/70 border border-teal-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
+          <h4 className="font-bold text-teal-950 dark:text-emerald-300 flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-emerald-400 shrink-0" />
             C. Revisions &amp; Support
           </h4>
-          <ul className="list-disc pl-5 space-y-1 text-teal-900 dark:text-teal-100">
+          <ul className="list-disc pl-5 space-y-1 text-teal-900 dark:text-slate-200">
             <li>
-              We offer <strong className="font-bold text-teal-950 dark:text-teal-200">Unlimited Revisions</strong> (for academic) and{' '}
-              <strong className="font-bold text-teal-950 dark:text-teal-200">3–5 Rounds of Revisions</strong> (for tech/web) until
+              We offer <strong className="font-bold text-teal-950 dark:text-white">Unlimited Revisions</strong> (for academic) and{' '}
+              <strong className="font-bold text-teal-950 dark:text-white">3–5 Rounds of Revisions</strong> (for tech/web) until
               the project matches the agreed scope.
             </li>
             <li>
-              <strong className="font-bold text-teal-950 dark:text-teal-200">6 Months Free Support:</strong> Post-delivery, we
+              <strong className="font-bold text-teal-950 dark:text-emerald-300">6 Months Free Support:</strong> Post-delivery, we
               provide 6 months of free technical/academic support for minor bug fixes or queries.
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
           <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-[#159B83] dark:text-emerald-400 shrink-0" />
             D. Intellectual Property (IP)
@@ -148,18 +148,18 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
           </ul>
         </div>
 
-        <div className="md:col-span-2 rounded-2xl bg-sky-50/70 border border-sky-200/80 dark:bg-sky-950/40 dark:border-sky-800/70 p-4 space-y-1.5">
-          <h4 className="font-bold text-sky-950 dark:text-sky-200 flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
+        <div className="md:col-span-2 rounded-2xl bg-sky-50/70 border border-sky-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
+          <h4 className="font-bold text-sky-950 dark:text-cyan-300 flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-sky-700 dark:text-cyan-400 shrink-0" />
             E. Academic Integrity
           </h4>
-          <ul className="list-disc pl-5 space-y-1 text-sky-900 dark:text-sky-100">
+          <ul className="list-disc pl-5 space-y-1 text-sky-900 dark:text-slate-200">
             <li>
-              We provide <strong className="font-bold text-sky-950 dark:text-sky-200">100% original, plagiarism-free work</strong>{' '}
-              (<strong className="font-bold text-sky-950 dark:text-sky-200">Turnitin reports provided</strong>).
+              We provide <strong className="font-bold text-sky-950 dark:text-white">100% original, plagiarism-free work</strong>{' '}
+              (<strong className="font-bold text-sky-950 dark:text-cyan-300">Turnitin reports provided</strong>).
             </li>
             <li>
-              Our work is meant for <strong className="font-bold text-sky-950 dark:text-sky-200">Reference and Guidance only</strong>.
+              Our work is meant for <strong className="font-bold text-sky-950 dark:text-white">Reference and Guidance only</strong>.
               The student is solely responsible for adhering to their university&apos;s submission
               rules. We do not guarantee grades.
             </li>
@@ -172,7 +172,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
   if (division === 'craft') {
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] rounded-xl p-5 space-y-2">
           <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>A. Production &amp; Delivery Time</span>
@@ -187,7 +187,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
           </ul>
         </div>
 
-        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] rounded-xl p-5 space-y-2">
           <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>B. Delivery &amp; Shipping Charges</span>
@@ -205,7 +205,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
           </ul>
         </div>
 
-        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] rounded-xl p-5 space-y-2">
           <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
             <span>C. Damage &amp; Return Policy</span>
@@ -228,7 +228,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
         <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
           A. Turnaround Time
@@ -244,7 +244,7 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
         </ul>
       </div>
 
-      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
         <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
           B. Scope &amp; Acceptance
@@ -260,26 +260,26 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
         </ul>
       </div>
 
-      <div className="rounded-2xl bg-amber-50/80 border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/70 p-4 space-y-1.5">
-        <h4 className="font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
+      <div className="rounded-2xl bg-amber-50/80 border border-amber-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
+        <h4 className="font-bold text-amber-950 dark:text-amber-300 flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
           C. Cancellation &amp; Refunds
         </h4>
-        <ul className="list-disc pl-5 space-y-1 text-amber-950/90 dark:text-amber-100">
+        <ul className="list-disc pl-5 space-y-1 text-amber-950/90 dark:text-slate-200">
           <li>
-            <strong className="font-bold text-amber-950 dark:text-amber-200">Strict Policy:</strong> Once the Saarthi Express order is
+            <strong className="font-bold text-amber-950 dark:text-amber-300">Strict Policy:</strong> Once the Saarthi Express order is
             confirmed and work has started, the payment is{' '}
-            <strong className="font-bold text-amber-950 dark:text-amber-200">100% Non-Refundable</strong>.
+            <strong className="font-bold text-amber-950 dark:text-amber-300">100% Non-Refundable</strong>.
           </li>
           <li>
             If we fail to deliver within the promised timeframe due to our error, a{' '}
-            <strong className="font-bold text-amber-950 dark:text-amber-200">partial or full refund</strong> will be processed
+            <strong className="font-bold text-amber-950 dark:text-white">partial or full refund</strong> will be processed
             immediately.
           </li>
         </ul>
       </div>
 
-      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
+      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-[#1E293B] dark:border-[#334155] p-4 space-y-1.5">
         <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
           D. Quality Check

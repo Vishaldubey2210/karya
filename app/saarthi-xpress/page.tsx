@@ -184,9 +184,9 @@ const XServiceCard = memo(function XServiceCard({
     : 'Best Quote'
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+    <div className="bg-white dark:bg-[#131F33] rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden flex flex-col h-full shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
       {/* ── Square Shape Image Container (1:1 Aspect Ratio, Full Image, Zero Cropping of Logo or Details) ── */}
-      <div className="relative aspect-square w-full bg-[#071220] overflow-hidden border-b border-slate-200/80">
+      <div className="relative aspect-square w-full bg-[#071220] overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
         {!imgError && imageSrc ? (
           <Image
             src={imageSrc}
@@ -263,25 +263,25 @@ const XServiceCard = memo(function XServiceCard({
         <div>
           {/* Service Title */}
           <h3
-            className="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5 group-hover:text-orange-600 transition-colors"
+            className="font-bold text-slate-900 dark:text-white text-sm sm:text-[15px] leading-snug line-clamp-2 mb-1.5 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors"
             title={svc.title}
           >
             {svc.title}
           </h3>
 
           {/* 2-line Description */}
-          <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 m-0">
+          <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2 m-0">
             {svc.short_description}
           </p>
         </div>
 
         {/* Card Footer: Starting Price in ₹ + Proper Clickable Solid Orange Button */}
-        <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5 mt-auto">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5 mt-auto">
           <div className="flex items-baseline justify-between">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
               {svc.price_max ? 'Price' : 'Starting at'}
             </span>
-            <span className="text-sm sm:text-base font-extrabold text-emerald-600">
+            <span className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
               {priceDisplay}
             </span>
           </div>
@@ -303,17 +303,17 @@ const XServiceCard = memo(function XServiceCard({
 // ── Fixed-Height Skeleton Card (Zero Layout Shift) ───────────────────────────
 const ServiceCardSkeleton = memo(function ServiceCardSkeleton() {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col h-full min-h-[340px] sx-skeleton-card">
-      <div className="relative aspect-square bg-slate-100 sx-shimmer" />
+    <div className="bg-white dark:bg-[#131F33] border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col h-full min-h-[340px] sx-skeleton-card">
+      <div className="relative aspect-square bg-slate-100 dark:bg-slate-800/80 sx-shimmer" />
       <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
         <div className="flex justify-between items-center">
-          <div className="w-1/3 h-3 rounded bg-slate-100 sx-shimmer" />
-          <div className="w-1/4 h-3 rounded bg-slate-100 sx-shimmer" />
+          <div className="w-1/3 h-3 rounded bg-slate-100 dark:bg-slate-800 sx-shimmer" />
+          <div className="w-1/4 h-3 rounded bg-slate-100 dark:bg-slate-800 sx-shimmer" />
         </div>
-        <div className="w-4/5 h-4 rounded bg-slate-100 sx-shimmer" />
-        <div className="w-full h-3 rounded bg-slate-100 sx-shimmer" />
-        <div className="w-2/3 h-3 rounded bg-slate-100 sx-shimmer mb-3" />
-        <div className="mt-auto w-full h-9 rounded-xl bg-slate-100 sx-shimmer" />
+        <div className="w-4/5 h-4 rounded bg-slate-100 dark:bg-slate-800 sx-shimmer" />
+        <div className="w-full h-3 rounded bg-slate-100 dark:bg-slate-800 sx-shimmer" />
+        <div className="w-2/3 h-3 rounded bg-slate-100 dark:bg-slate-800 sx-shimmer mb-3" />
+        <div className="mt-auto w-full h-9 rounded-xl bg-slate-100 dark:bg-slate-800 sx-shimmer" />
       </div>
     </div>
   )
@@ -764,10 +764,9 @@ export default function SaarthiXpressPage() {
     <>
       <Navbar />
       <div
-        className="w-full overflow-x-hidden min-h-screen bg-white"
+        className="w-full overflow-x-hidden min-h-screen bg-white dark:bg-[#070D18] transition-colors duration-200"
         style={{
           paddingTop: 'calc(var(--navbar-height, 195px) + 20px)',
-          backgroundColor: '#ffffff',
         }}
       >
         {/* ── Hero ─────────────────────────────── */}
@@ -973,7 +972,7 @@ export default function SaarthiXpressPage() {
         >
           <div className="w-full">
             {/* ── Search Input & Category Filters Bar ── */}
-            <div className="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-slate-50/90 p-3 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
+            <div className="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-slate-50/90 dark:bg-[#131F33] p-3 sm:p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
               {/* Category Filter Pills (All, Web & App Dev, Design & Branding, Academic, Business & Legal) */}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none shrink-0">
                 {CATEGORY_PILLS.map((cat) => {
@@ -986,7 +985,7 @@ export default function SaarthiXpressPage() {
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer border ${
                         isActive
                           ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-xs'
-                          : 'bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 border-slate-200'
+                          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700'
                       }`}
                     >
                       {cat}
@@ -1005,13 +1004,13 @@ export default function SaarthiXpressPage() {
                   placeholder="Search express services…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 transition-all"
+                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 transition-all"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1"
                   >
                     ✕
                   </button>
@@ -1029,19 +1028,19 @@ export default function SaarthiXpressPage() {
             {/* Status Header: Count & View Full Catalog */}
             <div className="flex items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <p className="text-xs sm:text-sm text-slate-600 m-0 font-medium">
-                  Showing <strong className="text-slate-900">{totalItems > 0 ? startIndex + 1 : 0}–{endIndex}</strong> of{' '}
-                  <strong className="text-orange-600 font-bold">{totalItems}</strong> express services
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 m-0 font-medium">
+                  Showing <strong className="text-slate-900 dark:text-white">{totalItems > 0 ? startIndex + 1 : 0}–{endIndex}</strong> of{' '}
+                  <strong className="text-orange-600 dark:text-orange-400 font-bold">{totalItems}</strong> express services
                 </p>
                 {isFetching && (
-                  <span className="text-[11px] text-amber-600 font-semibold inline-flex items-center gap-1.5 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
                     <span className="sx-pulse-dot" /> Updating…
                   </span>
                 )}
               </div>
               <Link
                 href="/services"
-                className="text-xs sm:text-sm text-teal-700 hover:text-teal-800 font-semibold hover:underline"
+                className="text-xs sm:text-sm text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 font-semibold hover:underline"
               >
                 View Full Catalog →
               </Link>
@@ -1136,7 +1135,7 @@ export default function SaarthiXpressPage() {
             {/* ── Enhanced Pagination Bar ── */}
             {totalPages > 1 && (
               <div
-                className="mt-8 p-4 sm:p-5 bg-white border border-slate-200/90 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
+                className="mt-8 p-4 sm:p-5 bg-white dark:bg-[#131F33] border border-slate-200/90 dark:border-slate-800 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs"
               >
                 <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', margin: 0, fontWeight: 500 }}>
                   Showing <strong style={{ color: 'var(--color-ink)' }}>{startIndex + 1}</strong> –{' '}
@@ -1240,13 +1239,13 @@ export default function SaarthiXpressPage() {
             />
 
             {/* ── Why Choose Saarthi Express? (Symmetrical 3x2 Grid) ── */}
-            <div className="mt-14 w-full bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-8">
+            <div className="mt-14 w-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 m-0 flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white m-0 flex items-center gap-2">
                     <span className="text-amber-500">⚡</span> Why Choose Saarthi Express?
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1 mb-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-0">
                     Guaranteed turnaround, expert specialists, and strict quality assurance on every order.
                   </p>
                 </div>
@@ -1264,14 +1263,14 @@ export default function SaarthiXpressPage() {
                 {WHY_REASONS.map((r) => (
                   <div
                     key={r.title}
-                    className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex items-start gap-4 group"
+                    className="bg-white dark:bg-[#1E293B] p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex items-start gap-4 group"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl shrink-0 border border-orange-200/70 group-hover:scale-105 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl shrink-0 border border-orange-200/70 dark:border-orange-800/60 group-hover:scale-105 transition-transform">
                       {r.icon}
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-1">{r.title}</h4>
-                      <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed m-0">{r.desc}</p>
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mb-1">{r.title}</h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed m-0">{r.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -1281,16 +1280,16 @@ export default function SaarthiXpressPage() {
         </div>
 
         {/* ── How It Works (4-Step Horizontal Process Flow) ── */}
-        <section className="py-16 sm:py-20 bg-slate-50/70 border-t border-slate-200/80">
+        <section className="py-16 sm:py-20 bg-slate-50/70 dark:bg-[#0B1120] border-t border-slate-200/80 dark:border-slate-800">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
             <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-orange-600 bg-orange-100/70 px-3 py-1 rounded-full border border-orange-200/60">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400 bg-orange-100/70 dark:bg-orange-950/60 px-3 py-1 rounded-full border border-orange-200/60 dark:border-orange-800/60">
                 Simple 4-Step Process
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-2 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2 tracking-tight">
                 How Saarthi Express Works
               </h2>
-              <p className="text-slate-500 text-xs sm:text-sm m-0">
+              <p className="text-slate-500 dark:text-slate-300 text-xs sm:text-sm m-0">
                 From order placement to final handover in as little as 1 to 24 hours.
               </p>
             </div>
@@ -1299,7 +1298,7 @@ export default function SaarthiXpressPage() {
               {HOW_IT_WORKS_STEPS.map((s, idx) => (
                 <div
                   key={s.step}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col items-center text-center group"
+                  className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/80 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 relative flex flex-col items-center text-center group"
                 >
                   {/* Step Number Badge */}
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white font-extrabold text-base flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
@@ -1310,12 +1309,12 @@ export default function SaarthiXpressPage() {
                   <div className="text-2xl mb-2">{s.icon}</div>
 
                   {/* Step Title */}
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1.5">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1.5">
                     {s.title}
                   </h3>
 
                   {/* Step Description */}
-                  <p className="text-slate-500 text-xs leading-relaxed m-0">
+                  <p className="text-slate-500 dark:text-slate-300 text-xs leading-relaxed m-0">
                     {s.desc}
                   </p>
 
@@ -1323,7 +1322,7 @@ export default function SaarthiXpressPage() {
                   {idx < 3 && (
                     <div
                       aria-hidden="true"
-                      className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white border border-slate-300 text-slate-400 items-center justify-center text-xs shadow-xs font-bold"
+                      className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-400 dark:text-slate-300 items-center justify-center text-xs shadow-xs font-bold"
                     >
                       →
                     </div>
@@ -1335,7 +1334,7 @@ export default function SaarthiXpressPage() {
         </section>
 
         {/* ── Urgent CTA Banner (with Proper Bottom Spacing) ── */}
-        <div className="bg-white border-t border-slate-200/80 py-12 px-6 sm:px-8 pb-28">
+        <div className="bg-white dark:bg-[#070D18] border-t border-slate-200/80 dark:border-slate-800 py-12 px-6 sm:px-8 pb-28">
           <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white shadow-xl relative overflow-hidden">
             <div
               aria-hidden

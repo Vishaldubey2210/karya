@@ -144,7 +144,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans", geist.variable)}
-      style={{ backgroundColor: '#ffffff', colorScheme: 'light' }}
     >
       <head>
         {/* Favicons */}
@@ -198,11 +197,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="antialiased bg-white text-slate-900 overflow-x-clip w-full max-w-full"
+        className="antialiased bg-white dark:bg-[#050d1a] text-slate-900 dark:text-slate-100 overflow-x-clip w-full max-w-full"
         style={{
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
-          backgroundColor: '#ffffff',
-          color: '#0f172a',
         }}
         suppressHydrationWarning
       >
