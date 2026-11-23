@@ -902,7 +902,7 @@ function DashboardPage() {
               </svg>
             </div>
             <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.06em', background: '#F0FDF9', color: '#0F766E', border: '1px solid #99F6E4', borderRadius: 999, padding: '3px 9px' }}>
-              1,210+ SERVICES
+              VERIFIED SERVICES
             </span>
           </div>
           <div>

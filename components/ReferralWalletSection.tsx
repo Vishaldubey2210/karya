@@ -285,29 +285,32 @@ export default function ReferralWalletSection({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             {(
               [
-                { id: 'all', label: 'All Rewards' },
+                { id: 'all', label: `All Rewards (${summary?.credits.length || 0} Total)` },
                 { id: 'active', label: 'Active' },
                 { id: 'expiring', label: 'Expiring Soon' },
                 { id: 'used', label: 'Used' },
                 { id: 'expired', label: 'Expired' },
               ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setFilter(t.id)}
-                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
-                  filter === t.id
-                    ? 'bg-[#0B2545] dark:bg-teal-600 text-white shadow-xs'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+            ).map((t) => {
+              const isActive = filter === t.id
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setFilter(t.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs transition-all cursor-pointer border ${
+                    isActive
+                      ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold border-slate-900 dark:border-emerald-500 shadow-xs'
+                      : 'bg-white text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              )
+            })}
           </div>
         </div>
 

@@ -131,9 +131,9 @@ export default function ReferralPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
-        {/* ── Light Theme Hero Section ─────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 text-slate-900 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80">
+      <main className="min-h-screen bg-slate-50 dark:bg-[#07101E] text-slate-900 dark:text-slate-100 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
+        {/* ── Theme-Aware Hero Section ─────────────────────────── */}
+        <section className="relative overflow-hidden bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-white py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-800">
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
@@ -146,74 +146,74 @@ export default function ReferralPage() {
 
           <div className="relative max-w-4xl mx-auto text-center">
             {/* Pill Badge (Brand Teal System) */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-teal-200 text-teal-800 font-extrabold text-xs uppercase tracking-wider mb-6 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 font-extrabold text-xs uppercase tracking-wider mb-6 shadow-2xs">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400" />
               </span>
               <span>Karya Saarthi Refer &amp; Earn Program</span>
             </div>
 
-            {/* Main Light Theme Headline */}
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-black tracking-tight text-slate-900 mb-4 sm:mb-6 leading-[1.18] break-words">
+            {/* Main Headline */}
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-4 sm:mb-6 leading-[1.18] break-words">
               Invite Friends &amp; Earn <br />
-              <span className="text-[#0E9E83] block sm:inline mt-1" style={{ color: '#0E9E83' }}>
+              <span className="text-emerald-700 dark:text-emerald-400 block sm:inline mt-1">
                 {rewardAmount} Cash Rewards
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
               Share Karya Saarthi with your friends, classmates, and colleagues. When they complete their first project, you get{' '}
-              <strong className="text-[#0E9E83] font-bold">{rewardAmount}</strong> cash reward directly in your account and they get an instant{' '}
-              <strong className="text-[#0E9E83] font-bold">{friendDiscount}</strong> discount!
+              <strong className="text-emerald-700 dark:text-emerald-400 font-bold">{rewardAmount} in Karya Saarthi Wallet Credits</strong> (valid for 365 days until midnight, automatically redeemed on a First-In, First-Out basis on any project or service) and they get an instant{' '}
+              <strong className="text-emerald-700 dark:text-emerald-400 font-bold">{friendDiscount}</strong> discount!
             </p>
 
-            {/* Step Highlights (Clean Light Cards) */}
+            {/* Step Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
-                <span className="text-[#0E9E83] font-black text-2xl mb-1.5 block">01</span>
-                <h2 className="font-bold text-sm text-slate-900 mb-1">Generate Your Code</h2>
-                <p className="text-xs text-slate-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow">
+                <span className="text-emerald-700 dark:text-emerald-400 font-black text-2xl mb-1.5 block">01</span>
+                <h2 className="font-bold text-sm text-slate-900 dark:text-white mb-1">Generate Your Code</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Fill the quick form below to get your unique confidential referral code &amp; link.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
-                <span className="text-[#0E9E83] font-black text-2xl mb-1.5 block">02</span>
-                <h2 className="font-bold text-sm text-slate-900 mb-1">Friend Books Project</h2>
-                <p className="text-xs text-slate-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow">
+                <span className="text-emerald-700 dark:text-emerald-400 font-black text-2xl mb-1.5 block">02</span>
+                <h2 className="font-bold text-sm text-slate-900 dark:text-white mb-1">Friend Books Project</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Your friend uses your code on checkout and receives an instant {friendDiscount} discount.
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
-                <span className="text-[#0E9E83] font-black text-2xl mb-1.5 block">03</span>
-                <h2 className="font-bold text-sm text-slate-900 mb-1">Earn {rewardAmount} Payout</h2>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Once project milestone is completed, {rewardAmount} is credited directly via UPI or Bank.
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow">
+                <span className="text-emerald-700 dark:text-emerald-400 font-black text-2xl mb-1.5 block">03</span>
+                <h2 className="font-bold text-sm text-slate-900 dark:text-white mb-1">Earn {rewardAmount} Credits</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Once project milestone is completed, {rewardAmount} is credited to your wallet with 1-year validity.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── Referral Form & Code Result (Clean Light Theme) ──── */}
+        {/* ── Referral Form & Code Result ──── */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-20">
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
-            {/* Header (Clean Light Gradient) */}
-            <div className="bg-gradient-to-r from-slate-50 via-teal-50/40 to-slate-50 text-slate-900 p-6 sm:p-8 flex items-center justify-between gap-4 border-b border-slate-200">
+          <div className="bg-white border border-slate-200 dark:bg-slate-900/90 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+            {/* Header (Theme-Aware Header Band) */}
+            <div className="bg-slate-50 border-b border-slate-200 dark:bg-slate-800/80 dark:border-slate-700/80 text-slate-900 dark:text-white p-6 sm:p-8 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase tracking-widest text-teal-700 font-extrabold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-extrabold block mb-1">
                   Referral Portal
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {referralCode ? 'Your Referral Code is Ready' : 'Get Your Personal Referral Code'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                   Private &amp; secure. Your personal code will be generated instantly.
                 </p>
               </div>
-              <div className="hidden sm:flex px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs items-center gap-1.5 shrink-0">
+              <div className="hidden sm:flex px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-700/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs items-center gap-1.5 shrink-0">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Instant Reward</span>
               </div>
@@ -227,47 +227,47 @@ export default function ReferralPage() {
                   <button
                     type="button"
                     onClick={handleBackToEdit}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 transition-all cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5 text-slate-600" />
+                    <ArrowLeft className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                     <span>← Back to Edit Details</span>
                   </button>
                   <span className="text-[11px] text-slate-400 font-medium">Inputs safely preserved</span>
                 </div>
 
-                <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-slate-50 border-2 border-emerald-500/30 text-center shadow-xs">
+                <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-slate-50 dark:from-slate-900 dark:via-emerald-950/40 dark:to-slate-900 border-2 border-emerald-500/30 dark:border-emerald-500/20 text-center shadow-xs">
                   {/* Clean SVG Vector Icon */}
                   <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-teal-600 text-white shadow-md mb-4">
                     <CheckCircle className="w-7 h-7 text-white" />
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">
                     Your Referral Code is Ready, {firstName || 'Friend'}!
                   </h3>
-                  <p className="text-sm text-slate-600 max-w-lg mx-auto mb-6">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto mb-6">
                     Share your code with friends. When they book their software, web dev, or academic project, they get {friendDiscount} OFF and you earn {rewardAmount}!
                   </p>
 
                   {/* Primary Code Display Box */}
-                  <div className="max-w-md mx-auto p-4 rounded-2xl bg-white border-2 border-dashed border-teal-500 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 mb-6">
+                  <div className="max-w-md mx-auto p-4 rounded-2xl bg-white dark:bg-slate-800/90 border-2 border-dashed border-teal-500 dark:border-emerald-500 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 mb-6">
                     <div className="text-center sm:text-left">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+                      <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 tracking-wider block">
                         Your Unique Referral Code
                       </span>
-                      <span className="text-2xl sm:text-3xl font-black text-[#0B2545] tracking-wider font-mono">
+                      <span className="text-2xl sm:text-3xl font-black text-[#0B2545] dark:text-emerald-300 tracking-wider font-mono">
                         {referralCode}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => copyToClipboard(referralCode, 'code')}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-xs shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold text-xs shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       {copiedCode ? '✓ Copied!' : 'Copy Code'}
                     </button>
                   </div>
 
                   {/* Tracking Link */}
-                  <div className="max-w-md mx-auto p-3 bg-white rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-2 text-slate-700 shadow-2xs mb-6">
+                  <div className="max-w-md mx-auto p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between gap-2 text-slate-700 dark:text-slate-300 shadow-2xs mb-6">
                     <span className="truncate font-mono text-[11px] select-all">{shareLink}</span>
                     <button
                       type="button"
@@ -279,8 +279,8 @@ export default function ReferralPage() {
                   </div>
 
                   {/* Direct Friend WhatsApp Share Form */}
-                  <div className="max-w-md mx-auto p-4 bg-white rounded-xl border border-slate-200 text-left mb-6 shadow-2xs">
-                    <label className="block text-xs font-bold text-slate-800 mb-1.5">
+                  <div className="max-w-md mx-auto p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-left mb-6 shadow-2xs">
+                    <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                       Send Directly to Friend&apos;s WhatsApp (Optional):
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -289,7 +289,7 @@ export default function ReferralPage() {
                         value={friendWhatsApp}
                         onChange={(e) => setFriendWhatsApp(e.target.value)}
                         placeholder="e.g. 9876543210"
-                        className="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
                       />
                       <button
                         type="button"
@@ -323,8 +323,8 @@ export default function ReferralPage() {
                   </div>
 
                   {/* Confirmation text */}
-                  <div className="pt-4 border-t border-emerald-200/60 text-xs text-slate-600 flex items-center justify-center gap-2">
-                    <span className="text-emerald-600 font-bold">✓</span>
+                  <div className="pt-4 border-t border-emerald-200/60 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-center gap-2">
+                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
                     <span>
                       Registered to <strong>{email}</strong> &amp; WhatsApp <strong>{phone}</strong>.
                     </span>
@@ -332,11 +332,11 @@ export default function ReferralPage() {
                 </div>
 
                 {/* Bottom Secondary Action: Back to Edit Details */}
-                <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-slate-200 gap-3">
+                <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 gap-3">
                   <button
                     type="button"
                     onClick={handleBackToEdit}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0B2545] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#0B2545] dark:hover:text-white cursor-pointer transition-colors"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>← Back to Edit Details (Preserves Inputs)</span>
@@ -345,7 +345,7 @@ export default function ReferralPage() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+                    className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer"
                   >
                     Generate Another Code
                   </button>
@@ -355,7 +355,7 @@ export default function ReferralPage() {
               /* Referral Generation Form: Clean, Fast & Frictionless */
               <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-5">
                 {errorMsg && (
-                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                  <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
                     <svg className="w-4 h-4 text-red-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
@@ -368,7 +368,7 @@ export default function ReferralPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* First Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       First Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -376,28 +376,28 @@ export default function ReferralPage() {
                       required
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="e.g. Damini"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. Aarav"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800 shadow-2xs"
                     />
                   </div>
 
                   {/* Last Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Last Name
                     </label>
                     <input
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      placeholder="e.g. Yadav"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. Sharma"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800 shadow-2xs"
                     />
                   </div>
 
                   {/* Email Address */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -405,14 +405,14 @@ export default function ReferralPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. damini@gmail.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. aarav@example.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800 shadow-2xs"
                     />
                   </div>
 
                   {/* WhatsApp Number to receive code and award */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       WhatsApp Number to receive code and award <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -421,13 +421,13 @@ export default function ReferralPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. +91 9876543210"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800 shadow-2xs"
                     />
                   </div>
 
                   {/* Terms & Conditions Checkbox with Clickable Link */}
                   <div className="sm:col-span-2 pt-2">
-                    <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                    <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-700/60 transition-colors">
                       <input
                         type="checkbox"
                         checked={termsAccepted}
@@ -435,7 +435,7 @@ export default function ReferralPage() {
                         className="mt-0.5 w-4 h-4 rounded text-[#0E9E83] focus:ring-[#0E9E83] border-slate-300 cursor-pointer"
                         required
                       />
-                      <span className="text-xs text-slate-700 leading-relaxed select-none">
+                      <span className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed select-none">
                         I have read and agree to the{' '}
                         <button
                           type="button"
@@ -444,7 +444,7 @@ export default function ReferralPage() {
                             e.stopPropagation()
                             setShowTermsModal(true)
                           }}
-                          className="text-blue-600 hover:text-blue-800 underline font-semibold transition-colors cursor-pointer"
+                          className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline font-semibold transition-colors cursor-pointer"
                         >
                           Terms &amp; Conditions
                         </button>{' '}
@@ -454,8 +454,8 @@ export default function ReferralPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-xs text-slate-500 flex items-center gap-1.5">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     {/* Clean SVG Lock Icon */}
                     <svg
                       className="w-3.5 h-3.5 text-slate-400 shrink-0"
@@ -473,19 +473,15 @@ export default function ReferralPage() {
                     <span>No public display. Your referral code is confidential and private to you.</span>
                   </div>
 
-                  {/* Clean Submit Button: Get My 500 Refer Reward */}
+                  {/* Submit Button: Get My Refer Reward */}
                   <button
                     type="submit"
                     disabled={loading || !termsAccepted}
                     title={!termsAccepted ? 'Please agree to Terms & Conditions first' : ''}
-                    className={`w-full sm:w-auto px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
-                      !termsAccepted
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
-                        : 'bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white hover:shadow-lg hover:scale-[1.02] active:scale-95 cursor-pointer'
-                    }`}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold cursor-pointer disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none"
                   >
                     <span>{loading ? 'Generating Code...' : `Get My ${rewardAmount} Refer Reward`}</span>
-                    {!loading && <span className="font-black text-white">→</span>}
+                    {!loading && <span className="font-black">→</span>}
                   </button>
                 </div>
               </form>
@@ -498,16 +494,16 @@ export default function ReferralPage() {
           <ReferralWalletSection userId="1" />
         </section>
 
-        {/* ── Terms & Program Info (Clean Light Box) ───────────── */}
+        {/* ── Terms & Program Info (Clean Light / Dark Box) ───────────── */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
           <div className="p-6 sm:p-8 bg-white dark:bg-[#0A1628] rounded-3xl border border-slate-200/90 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-2.5 shadow-xs">
             <h4 className="font-bold text-slate-900 dark:text-white text-sm mb-2">Program Terms &amp; Transparency</h4>
-            <p>• <strong>1-Year Reward Validity:</strong> Each ₹500 referral reward is valid for 1 year from the date of credit and can be redeemed on any Karya Saarthi service or course.</p>
-            <p>• <strong>FIFO Redemption:</strong> When you redeem your wallet credits at checkout, deductions are processed on a First-In, First-Out (FIFO) basis, automatically applying your earliest expiring credits first.</p>
-            <p>• The {rewardAmount} cash reward is released once your referred friend successfully places an order and reaches the initial milestone.</p>
-            <p>• There is no limit to the number of friends you can refer. If you refer 10 friends, you earn 10x rewards!</p>
-            <p>• All payouts are processed directly into your registered UPI ID or Bank account with complete transaction receipts.</p>
-            <p>• Questions? Contact official support at <a href="mailto:support@karyasaarthi.com" className="text-teal-600 font-bold hover:underline">support@karyasaarthi.com</a> or WhatsApp <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-bold hover:underline">+91-8595025753</a>.</p>
+            <p>• <strong>1-Year Reward Validity:</strong> Each ₹500 referral reward is issued as Karya Saarthi Wallet Credits, valid for 365 days until 12:00 AM midnight, and can be redeemed on any project, software build, research guidance, or craft item.</p>
+            <p>• <strong>FIFO Redemption:</strong> When you apply wallet credits at checkout, deductions are strictly processed on a First-In, First-Out (FIFO) basis, automatically applying your earliest expiring credits first.</p>
+            <p>• The {rewardAmount} wallet credit is credited automatically once your referred friend successfully places their order and fulfills the initial project milestone.</p>
+            <p>• There is no limit to the number of friends you can refer. If you refer 10 friends, you earn 10x rewards (₹5,000 credits)!</p>
+            <p>• Non-withdrawable promotional credits; usable across any service booking with transparent ledger history in your wallet.</p>
+            <p>• Questions? Contact official support at <a href="mailto:support@karyasaarthi.com" className="text-teal-600 dark:text-teal-400 font-bold hover:underline">support@karyasaarthi.com</a> or WhatsApp <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="text-teal-600 dark:text-teal-400 font-bold hover:underline">+91-8595025753</a>.</p>
           </div>
         </section>
       </main>
@@ -519,7 +515,7 @@ export default function ReferralPage() {
           onClick={() => setShowTermsModal(false)}
         >
           <div
-            className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 text-slate-900 overflow-hidden animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -543,45 +539,45 @@ export default function ReferralPage() {
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto text-xs text-slate-600 leading-relaxed">
-              <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 font-medium">
-                Karya Saarthi Refer &amp; Earn Program rewards you with {rewardAmount} cash for every friend who completes a project milestone!
+            <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 font-medium">
+                Karya Saarthi Refer &amp; Earn Program rewards you with {rewardAmount} in wallet credits for every friend who completes a project milestone!
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">1. Eligibility &amp; Enrollment</strong>
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">1. Eligibility &amp; Enrollment</strong>
                 Participation is 100% free. Any student, developer, freelancer, or professional can generate their unique confidential referral code without any minimum criteria.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">2. Reward Milestone Disbursement &amp; 1-Year Expiry</strong>
-                The {rewardAmount} cash reward is unlocked and disbursed once your referred contact successfully submits their project requirements and fulfills the first project milestone. <strong>Each ₹500 referral reward is valid for 1 year from the date of credit and can be redeemed on any Karya Saarthi service or course.</strong>
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">2. Reward Milestone Disbursement &amp; 1-Year Expiry</strong>
+                The {rewardAmount} wallet credit is unlocked and credited to your wallet once your referred contact successfully submits their project requirements and fulfills the first project milestone. <strong>Each ₹500 referral reward is valid for 365 days until 12:00 AM midnight and can be redeemed on any Karya Saarthi project, service, or craft booking.</strong>
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">3. FIFO Wallet Redemption</strong>
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">3. FIFO Wallet Redemption</strong>
                 When applying wallet credits at checkout, deductions are processed on a First-In, First-Out (FIFO) basis—using your oldest active credits first so rewards nearing expiration never go unused.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">4. Friend Benefit ({friendDiscount} Discount)</strong>
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">4. Friend Benefit ({friendDiscount} Discount)</strong>
                 Your friend gets an instant {friendDiscount} discount on their final quotation when they quote your referral code during inquiry or checkout.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">5. Payout Collection &amp; Method</strong>
-                You do not need to provide bank details upfront. Before releasing your reward, our support team will contact you on your registered WhatsApp number to securely confirm your UPI ID or Bank details.
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">5. Promotional Credit Usage</strong>
+                Referral rewards are issued as non-withdrawable promotional wallet credits that apply directly towards project milestone invoices, software builds, or craft models with transparent ledger tracking.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">6. Fair Usage &amp; Anti-Fraud Policy</strong>
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">6. Fair Usage &amp; Anti-Fraud Policy</strong>
                 Self-referrals, duplicate inquiries, bot submissions, and fictitious contact information are strictly forbidden. Karya Saarthi reserves the right to withhold rewards in case of policy infringement.
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-[11px] text-slate-500">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 By clicking accept, you agree to these program guidelines.
               </span>
               <button
@@ -590,7 +586,7 @@ export default function ReferralPage() {
                   setTermsAccepted(true)
                   setShowTermsModal(false)
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-xs transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition-colors cursor-pointer"
               >
                 I Understand &amp; Agree
               </button>
