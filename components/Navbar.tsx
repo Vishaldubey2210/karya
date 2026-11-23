@@ -16,7 +16,7 @@ import CountrySelectorModal from './CountrySelectorModal'
 import CountryDropdownMenu from './CountryDropdownMenu'
 import FestiveLogo from './FestiveLogo'
 import { useTheme } from '@/context/ThemeContext'
-import { Sun, Moon } from 'lucide-react'
+import { Sun, Moon, ChevronDown } from 'lucide-react'
 
 interface AuthUser {
   id: number
@@ -28,6 +28,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [resourcesOpen, setResourcesOpen] = useState(false)
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(true)
   const [estimateOpen, setEstimateOpen] = useState(false)
   const { country, language, setLanguage, t, availableLanguages, isCountryModalOpen, setIsCountryModalOpen } = useLanguage()
   const { theme, toggleTheme } = useTheme()
@@ -781,7 +782,7 @@ export default function Navbar() {
                   href={getDashboardLink()}
                   prefetch={false}
                   onClick={handleDirectNav(getDashboardLink())}
-                  className="inline-flex h-8 sm:h-9 px-3 rounded-lg sm:rounded-xl bg-[#0B2545] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-8 sm:h-9 px-2.5 sm:px-3 rounded-lg sm:rounded-xl bg-[#0B2545] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                   title="Dashboard Workspace"
                 >
                   Dashboard
@@ -791,7 +792,7 @@ export default function Navbar() {
                   href="/login"
                   prefetch={false}
                   onClick={handleDirectNav('/login')}
-                  className="inline-flex h-8 sm:h-9 px-3 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-8 sm:h-9 px-2.5 sm:px-3 rounded-lg sm:rounded-xl bg-[#0E9E83] hover:bg-[#0b806a] text-white text-[11px] sm:text-xs font-bold items-center justify-center shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
                   title="Log In to your Account"
                 >
                   Login
@@ -811,6 +812,21 @@ export default function Navbar() {
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.167 8.167 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23m-4.52 3.65c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.76 2.69 4.27 3.77.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.09.15-1.19-.06-.11-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.82-.23-.08-.4-.13-.57.12-.17.26-.66.82-.81.99-.15.17-.3.19-.55.07-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.24.25-.4.08-.17.04-.32-.02-.45-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.43-.57-.43z" />
                 </svg>
               </a>
+
+              {/* Direct Sun/Moon Toggle on Mobile (< lg) */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-400 hover:text-[#0E9E83] dark:hover:text-amber-300 transition-all flex items-center justify-center shrink-0 cursor-pointer shadow-2xs active:scale-95"
+                title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 fill-amber-400/20" />
+                ) : (
+                  <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-700 fill-slate-700/10" />
+                )}
+              </button>
 
               {/* Mobile Hamburger Toggle Button */}
               <button
@@ -1026,124 +1042,145 @@ export default function Navbar() {
               </Link>
 
               {/* Resources Accordion Group */}
-              <div className="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800">
-                <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
-                  {t('nav.resources', 'Resources')}
-                </span>
-                <Link
-                  href="/services?tab=solution"
-                  prefetch={false}
-                  onClick={() => {
-                    setMobileOpen(false)
-                    window.location.href = '/services?tab=solution'
-                  }}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
+              <div className="pt-2 mt-2 border-t border-slate-100 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+                  className="w-full min-h-[40px] flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors cursor-pointer group"
+                  aria-expanded={mobileResourcesOpen}
                 >
-                  <span className="flex items-center gap-2">
-                    <span>⚡</span>
-                    <span>Saarthi Solution Services</span>
-                  </span>
-                </Link>
-
-                <Link
-                  href="/saarthi-xpress"
-                  prefetch={false}
-                  onClick={() => {
-                    setMobileOpen(false)
-                    window.location.href = '/saarthi-xpress'
-                  }}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/60 hover:bg-amber-100/70 dark:hover:bg-amber-900/60 rounded-lg transition-colors mb-1"
-                >
-                  <span className="flex items-center gap-2">
-                    <span>🚀</span>
-                    <span>Saarthi Xpress (Fast Track)</span>
-                  </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-950 dark:text-amber-200 font-bold">1-24h</span>
-                </Link>
-
-                <Link
-                  href="/services?tab=craft"
-                  prefetch={false}
-                  onClick={() => {
-                    setMobileOpen(false)
-                    window.location.href = '/services?tab=craft'
-                  }}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
-                >
-                  <span className="flex items-center gap-2">
-                    <span>🎨</span>
-                    <span>Saarthi Craft (Models &amp; Files)</span>
-                  </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">500+ Items</span>
-                </Link>
-
-                <Link
-                  href="/saarthi-2"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-[#090D16]">
-                      <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
+                  <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 group-hover:text-[#0E9E83] dark:group-hover:text-teal-300">
+                    <span>{t('nav.resources', 'Resources')}</span>
+                    <span className="text-[10px] font-semibold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800/80 px-1.5 py-0.2 rounded-full lowercase">
+                      9 items
                     </span>
-                    <span>Saarthi 2.0 AI Assistant</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700">AI Advisor</span>
-                </Link>
+                  <ChevronDown
+                    className={`w-4 h-4 text-slate-400 group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 transition-transform duration-200 ${
+                      mobileResourcesOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
-                <div className="border-t border-slate-100 dark:border-slate-800 my-1.5" />
-                <Link
-                  href="/blogs"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
-                >
-                  📝 Engineering &amp; Research Blog
-                </Link>
-                <Link
-                  href="/podcasts"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
-                >
-                  🎙️ Tech &amp; Career Podcasts
-                </Link>
-                <Link
-                  href="/referral"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-slate-50 rounded-lg transition-colors"
-                >
-                  🎁 Refer &amp; Earn Rewards
-                </Link>
-                <Link
-                  href="/influencer"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-slate-50 rounded-lg transition-colors"
-                >
-                  🌟 Influencer Partner Program
-                </Link>
-                <Link
-                  href="/#faqs"
-                  onClick={() => setMobileOpen(false)}
-                  className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors"
-                >
-                  ❓ Frequently Asked Questions
-                </Link>
+                {mobileResourcesOpen && (
+                  <div className="space-y-1 mt-1 pl-1">
+                    <Link
+                      href="/services?tab=solution"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = '/services?tab=solution'
+                      }}
+                      className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>⚡</span>
+                        <span>Saarthi Solution Services</span>
+                      </span>
+                    </Link>
+
+                    <Link
+                      href="/saarthi-xpress"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = '/saarthi-xpress'
+                      }}
+                      className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/60 hover:bg-amber-100/70 dark:hover:bg-amber-900/60 rounded-lg transition-colors mb-1"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>🚀</span>
+                        <span>Saarthi Xpress (Fast Track)</span>
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-950 dark:text-amber-200 font-bold">1-24h</span>
+                    </Link>
+
+                    <Link
+                      href="/services?tab=craft"
+                      prefetch={false}
+                      onClick={() => {
+                        setMobileOpen(false)
+                        window.location.href = '/services?tab=craft'
+                      }}
+                      className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>🎨</span>
+                        <span>Saarthi Craft (Models &amp; Files)</span>
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">500+ Items</span>
+                    </Link>
+
+                    <Link
+                      href="/saarthi-2"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-[#090D16]">
+                          <img src="/images/saarthi-2-logo.jpg" alt="Saarthi 2.0" className="w-full h-full object-cover" />
+                        </span>
+                        <span>Saarthi 2.0 AI Assistant</span>
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-700">AI Advisor</span>
+                    </Link>
+
+                    <div className="border-t border-slate-100 dark:border-slate-800 my-1.5" />
+
+                    <Link
+                      href="/blogs"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    >
+                      📝 Engineering &amp; Research Blog
+                    </Link>
+                    <Link
+                      href="/podcasts"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    >
+                      🎙️ Tech &amp; Career Podcasts
+                    </Link>
+                    <Link
+                      href="/referral"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    >
+                      🎁 Refer &amp; Earn Rewards
+                    </Link>
+                    <Link
+                      href="/influencer"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    >
+                      🌟 Influencer Partner Program
+                    </Link>
+                    <Link
+                      href="/#faqs"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                    >
+                      ❓ Frequently Asked Questions
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
 
             {/* Bottom Actions: Conditional Authentication Rendering */}
-            <div className="mt-auto pt-4 border-t border-slate-200 space-y-2">
+            <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
               {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                 /* Authenticated User in Mobile Drawer: Dashboard + Logout */
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                     <span className="w-8 h-8 rounded-full bg-[#0B2545] text-white text-xs font-bold flex items-center justify-center">
                       {user.fullname ? user.fullname.charAt(0).toUpperCase() : 'U'}
                     </span>
                     <div className="flex flex-col min-w-0">
-                      <span className="text-xs font-bold text-slate-900 truncate">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {user.fullname || 'Signed in'}
                       </span>
-                      <span className="text-[10px] text-slate-500 capitalize">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 capitalize">
                         {user.role || 'Member'}
                       </span>
                     </div>

@@ -182,26 +182,26 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 p-5 sm:p-8 my-auto max-h-[94vh] overflow-y-auto text-left"
+        className="relative w-[94vw] sm:w-full max-w-xl bg-white dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8 my-auto max-h-[92vh] overflow-y-auto text-left"
         onClick={e => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer z-10"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer z-10"
           aria-label="Close dialog"
         >
           ✕
         </button>
 
         {/* ── Global 195 Country & Regional Currency Indicator ──────────────────────── */}
-        <div className="flex items-center justify-between flex-wrap gap-2 mb-4 p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+        <div className="flex items-center justify-between flex-wrap gap-2 mb-4 p-2.5 sm:p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-xl shrink-0">{country.flag}</span>
             <div className="min-w-0 truncate">
-              <span className="font-bold text-slate-800">{country.name}</span>
-              <span className="text-slate-500 ml-1.5 font-mono font-semibold">
+              <span className="font-bold text-slate-800 dark:text-slate-200">{country.name}</span>
+              <span className="text-slate-500 dark:text-slate-400 ml-1.5 font-mono font-semibold">
                 ({currencySymbol.trim()} {currencyCode})
               </span>
             </div>
@@ -209,7 +209,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
           <button
             type="button"
             onClick={() => setIsCountryModalOpen(true)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#0E9E83] hover:text-[#0B856E] font-bold hover:bg-teal-50 transition-colors cursor-pointer text-[11px] shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#0E9E83] dark:text-teal-400 hover:text-[#0B856E] font-bold hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors cursor-pointer text-[11px] shrink-0"
             title="Switch country and local currency"
           >
             <span>🌐</span>
@@ -218,7 +218,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
         </div>
 
         {/* ── Dual Customer Switcher: Process Inquiry vs Sign In ──────────────────────── */}
-        <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl mb-5">
+        <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800/90 rounded-xl mb-5">
           <button
             type="button"
             onClick={() => {
@@ -227,8 +227,8 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
             }}
             className={`py-2 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'inquiry'
-                ? 'bg-white text-[#0B2545] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-900 text-[#0B2545] dark:text-teal-300 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <span>📝</span>
@@ -242,8 +242,8 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
             }}
             className={`py-2 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'signin'
-                ? 'bg-[#0B2545] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#0B2545] dark:bg-teal-600 text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <span>🔐</span>

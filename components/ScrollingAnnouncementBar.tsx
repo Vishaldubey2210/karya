@@ -16,7 +16,7 @@ export default function ScrollingAnnouncementBar({ onOfferClick }: ScrollingAnno
   return (
     <aside
       aria-label="Karya Saarthi Top Announcement & Refer and Earn Bar"
-      className="relative z-50 w-full py-1.5 px-3 sm:px-6 bg-[#030914] border-b border-teal-500/20 text-slate-100 select-none shadow-xs"
+      className="relative z-50 w-full max-w-full overflow-x-hidden py-1.5 px-3 sm:px-6 bg-[#030914] border-b border-teal-500/20 text-slate-100 select-none shadow-xs"
     >
       <div className="w-full max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-4 text-xs">
         {/* Left: Prominent Clickable Refer & Earn Program Link */}

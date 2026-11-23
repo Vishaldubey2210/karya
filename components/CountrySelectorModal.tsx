@@ -85,7 +85,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl dark:bg-[#0f172a] dark:text-slate-100 dark:border-slate-700/80 rounded-2xl overflow-hidden flex flex-col max-h-[88vh]"
+        className="relative w-[94vw] sm:w-full max-w-3xl bg-white text-slate-900 border border-slate-200 shadow-2xl dark:bg-[#0f172a] dark:text-slate-100 dark:border-slate-700/80 rounded-2xl overflow-hidden flex flex-col max-h-[88vh]"
       >
         {/* Header */}
         <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/95">

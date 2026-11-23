@@ -66,7 +66,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-3 font-heading"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-3 font-heading break-words"
               >
                 Your Vision. Our Expertise.{' '}
                 <span className="text-[#0D9488] dark:text-[#14B8A6] block sm:inline mt-1">
