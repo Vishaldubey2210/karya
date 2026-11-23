@@ -383,44 +383,50 @@ export default function KaryaSaarthiGuidelinesPanel({
 
         {/* 4. SAARTHI CRAFT */}
         {show('craft') && (
-          <article className="rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-8 shadow-xs">
-            <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100 mb-6">
+          <article className="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-8 shadow-xs">
+            <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800 mb-6">
               <div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/70 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 px-2.5 py-0.5 rounded-full">
                   Section 4 • Handmade Models &amp; Physical Files
                 </span>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#172B45] mt-2">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#172B45] dark:text-white mt-2">
                   4. Saarthi Craft (Handmade Models &amp; Physical Files)
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   Science Models, B.Ed Files, Nursing Models, TLM Aids &amp; Customized Handmade Crafts
                 </p>
               </div>
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/70 dark:border-emerald-700/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                 <Palette className="w-5 h-5" />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600">
-              <div className="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-2">
-                <h4 className="font-bold text-[#172B45]">A. Production &amp; Delivery Time</h4>
-                <ul className="list-disc pl-5 space-y-1.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+                <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>A. Production &amp; Delivery Time</span>
+                </h4>
+                <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
                   <li>
-                    Handmade projects take <strong className="text-slate-900">3–7 working days</strong>{' '}
+                    Handmade projects take <strong className="text-slate-900 dark:text-white font-bold">3–7 working days</strong>{' '}
                     to create (depending on complexity).
                   </li>
                   <li>
-                    <strong className="text-slate-900">Saarthi Express (1–24 hr)</strong> does not
+                    <strong className="text-slate-900 dark:text-white font-bold">Saarthi Express (1–24 hr)</strong> does not
                     apply to physical models.
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-2">
-                <h4 className="font-bold text-[#172B45]">B. Delivery &amp; Shipping Charges</h4>
-                <ul className="list-disc pl-5 space-y-1.5">
+              <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+                <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>B. Delivery &amp; Shipping Charges</span>
+                </h4>
+                <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
                   <li>
-                    <strong className="text-slate-900">Shipping charges are NOT included</strong> in
+                    <strong className="text-slate-900 dark:text-white font-bold">Shipping charges are NOT included</strong> in
                     the project price. They are calculated separately based on weight, size,
                     fragility of the model, and delivery pin code.
                   </li>
@@ -429,21 +435,24 @@ export default function KaryaSaarthiGuidelinesPanel({
                     delays (e.g., natural disasters, strikes).
                   </li>
                   <li>
-                    <strong className="text-slate-900">Bulk/Custom Orders:</strong> Large orders
+                    <strong className="text-slate-900 dark:text-white font-bold">Bulk/Custom Orders:</strong> Large orders
                     (like 100+ files for a college) qualify for special bulk pricing and longer
                     timelines.
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-4 sm:p-5 space-y-2">
-                <h4 className="font-bold text-amber-950">C. Damage &amp; Return Policy</h4>
-                <ul className="list-disc pl-5 space-y-1.5 text-amber-950/90">
+              <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+                <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span>C. Damage &amp; Return Policy</span>
+                </h4>
+                <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
                   <li>
-                    <strong className="font-bold">Fragile Items:</strong> Models are packed securely
+                    <strong className="font-bold text-slate-900 dark:text-white">Fragile Items:</strong> Models are packed securely
                     (bubble wrap/thermocol). If a model arrives broken/damaged, the client must
-                    record an <strong className="font-bold">unboxing video</strong> and share it
-                    within <strong className="font-bold">24 hours of delivery</strong>.
+                    record an <strong className="font-bold text-slate-900 dark:text-white">unboxing video</strong> and share it
+                    within <strong className="font-bold text-slate-900 dark:text-white">24 hours of delivery</strong>.
                   </li>
                   <li>
                     We will either repair the model or provide a partial refund for the damaged

@@ -171,65 +171,54 @@ function DivisionDetailsBody({ division }: { division: DivisionGuidelineType }) 
 
   if (division === 'craft') {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
-          <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#159B83] dark:text-emerald-400 shrink-0" />
-            A. Production &amp; Delivery Time
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+          <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>A. Production &amp; Delivery Time</span>
           </h4>
-          <ul className="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+          <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
             <li>
-              Handmade projects take <strong className="text-slate-900 dark:text-white font-bold">3–7 working days</strong> to
-              create (depending on complexity).
+              Handmade projects take <strong className="text-slate-900 dark:text-white font-bold">3–7 working days</strong> to create (depending on complexity).
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white font-bold">Saarthi Express (1–24 hr)</strong> does not apply
-              to physical models.
+              <strong className="text-slate-900 dark:text-white font-bold">Saarthi Express (1–24 hr)</strong> does not apply to physical models.
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/70 dark:border-slate-700/70 p-4 space-y-1.5">
-          <h4 className="font-bold text-[#172B45] dark:text-white flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#159B83] dark:text-emerald-400 shrink-0" />
-            B. Delivery &amp; Shipping Charges
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+          <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>B. Delivery &amp; Shipping Charges</span>
           </h4>
-          <ul className="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+          <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
             <li>
-              <strong className="text-slate-900 dark:text-white font-bold">Shipping charges are NOT included</strong> in the
-              project price. They are calculated separately based on weight, size, fragility, and
-              delivery pin code.
+              <strong className="text-slate-900 dark:text-white font-bold">Shipping charges are NOT included</strong> in the project price. They are calculated separately based on weight, size, fragility, and delivery pin code.
             </li>
             <li>
-              We use trusted third-party courier partners and are not responsible for courier delays
-              (e.g., natural disasters, strikes).
+              We use trusted third-party courier partners and are not responsible for courier delays (e.g., natural disasters, strikes).
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white font-bold">Bulk/Custom Orders:</strong> Large orders (like
-              100+ files for a college) get special bulk pricing and longer timelines.
+              <strong className="text-slate-900 dark:text-white font-bold">Bulk/Custom Orders:</strong> Large orders (like 100+ files for a college) get special bulk pricing and longer timelines.
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-amber-50/80 border border-amber-200/80 dark:bg-amber-950/40 dark:border-amber-800/70 p-4 space-y-1.5">
-          <h4 className="font-bold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
-            C. Damage &amp; Return Policy
+        <div className="bg-slate-50 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/70 rounded-xl p-5 space-y-2">
+          <h4 className="text-slate-900 dark:text-white font-semibold flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span>C. Damage &amp; Return Policy</span>
           </h4>
-          <ul className="list-disc pl-5 space-y-1 text-amber-950/90 dark:text-amber-100">
+          <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
             <li>
-              <strong className="font-bold text-amber-950 dark:text-amber-200">Fragile Items:</strong> Packed securely (bubble
-              wrap/thermocol). If damaged on arrival, record an{' '}
-              <strong className="font-bold text-amber-950 dark:text-amber-200">unboxing video</strong> and share within{' '}
-              <strong className="font-bold text-amber-950 dark:text-amber-200">24 hours of delivery</strong>.
+              <strong className="font-bold text-slate-900 dark:text-white">Fragile Items:</strong> Packed securely (bubble wrap/thermocol). If damaged on arrival, record an <strong className="font-bold text-slate-900 dark:text-white">unboxing video</strong> and share within <strong className="font-bold text-slate-900 dark:text-white">24 hours of delivery</strong>.
             </li>
             <li>
-              We will repair the model or provide a partial refund for the damaged part. No returns
-              for minor cosmetic wear and tear.
+              We will repair the model or provide a partial refund for the damaged part. No returns for minor cosmetic wear and tear.
             </li>
             <li>
-              Customized physical files (like B.Ed handwritten files) cannot be returned or refunded
-              once delivered, as they cannot be resold.
+              Customized physical files (like B.Ed handwritten files) cannot be returned or refunded once delivered, as they cannot be resold.
             </li>
           </ul>
         </div>
@@ -420,14 +409,14 @@ export default function DivisionGuidelinesCard({
           <button
             type="button"
             onClick={onOpenAllPolicies}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#172B45] dark:hover:bg-emerald-500 text-[#172B45] dark:text-slate-200 hover:text-white dark:hover:text-slate-950 text-xs font-bold transition-colors cursor-pointer shrink-0 w-fit"
+            className="inline-flex items-center gap-1.5 bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 font-semibold px-4 py-2 rounded-full text-xs shadow-xs transition-colors cursor-pointer shrink-0 w-fit"
           >
             <span>All 7 Official Policies →</span>
           </button>
         ) : (
           <Link
             href="/guidelines"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#172B45] dark:hover:bg-emerald-500 text-[#172B45] dark:text-slate-200 hover:text-white dark:hover:text-slate-950 text-xs font-bold transition-colors shrink-0 w-fit"
+            className="inline-flex items-center gap-1.5 bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 font-semibold px-4 py-2 rounded-full text-xs shadow-xs transition-colors shrink-0 w-fit"
           >
             <span>All 7 Official Policies</span>
             <ExternalLink className="w-3.5 h-3.5" />

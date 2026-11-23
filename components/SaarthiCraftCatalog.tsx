@@ -307,7 +307,7 @@ export default function SaarthiCraftCatalog({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search 500 Saarthi Craft files, TLM aids, MBBS models, Arduino robots, gifts..."
+            placeholder="Search 500+ Saarthi Craft files, TLM aids, MBBS models, Arduino robots, gifts..."
             className="w-full h-10 pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-900 text-xs sm:text-sm text-[#172B45] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] transition-all"
           />
           {searchQuery && (
@@ -353,13 +353,13 @@ export default function SaarthiCraftCatalog({
         {/* Right Catalog Content */}
         <div className="flex-1 w-full min-w-0 space-y-5">
           {/* Controls Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-base sm:text-lg font-extrabold text-[#172B45]">
-                {filteredItems.length} Saarthi Craft (Models &amp; Files)
+              <span className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                500+ Saarthi Craft (Models &amp; Files)
               </span>
               {filteredItems.length > 0 && (
-                <span className="text-xs text-slate-500 font-medium">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                   • Showing {(safePage - 1) * cardsPerPage + 1}–
                   {Math.min(safePage * cardsPerPage, filteredItems.length)} (Page {safePage}/{totalPages})
                 </span>
