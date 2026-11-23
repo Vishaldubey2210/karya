@@ -300,8 +300,6 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false)
   const [isListening, setIsListening] = useState(false)
   const [selectedVoiceLang, setSelectedVoiceLang] = useState('en-IN')
-  const [micPermissionError, setMicPermissionError] = useState(false)
-  const [micErrorMsg, setMicErrorMsg] = useState('')
   const [showCallbackModal, setShowCallbackModal] = useState(false)
   const [callbackName, setCallbackName] = useState('')
   const [callbackPhone, setCallbackPhone] = useState('')
@@ -340,14 +338,15 @@ export default function Chatbot() {
     }
   }, [open])
 
-  // ChatGPT-style Continuous Voice Recognition: Click once to speak, click again to stop
+  // ChatGPT-style Voice Recognition: Click once to speak, click again to stop (No intrusive access popups)
   const toggleSpeechMic = useCallback(() => {
     // 1. If currently listening, tap again to stop (ChatGPT behavior)
     if (isListening) {
       if (recognitionRef.current) {
         try {
-          recognitionRef.current.stop()
+          recognitionRef.current.abort()
         } catch {}
+        recognitionRef.current = null
       }
       setIsListening(false)
       return
@@ -357,52 +356,43 @@ export default function Chatbot() {
       (typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || null
 
     if (!SpeechRecognition) {
-      setMicErrorMsg('Speech recognition is not supported in this browser. Please use Google Chrome, Microsoft Edge, or Safari.')
       return
     }
 
-    setMicPermissionError(false)
-    setMicErrorMsg('')
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort()
+      } catch {}
+      recognitionRef.current = null
+    }
 
     try {
+      const isMobile = typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
       const recognition = new SpeechRecognition()
-      recognition.lang = selectedVoiceLang
-      recognition.continuous = true
+      recognition.lang = selectedVoiceLang || 'en-IN'
+      // On mobile devices, continuous=false ensures native mobile dictation works cleanly without freezing
+      recognition.continuous = !isMobile
       recognition.interimResults = true
+      recognition.maxAlternatives = 1
 
       recognition.onstart = () => {
         setIsListening(true)
-        setMicPermissionError(false)
       }
 
       recognition.onresult = (event: any) => {
-        let finalTranscript = ''
-        let interimTranscript = ''
+        let transcript = ''
         for (let i = 0; i < event.results.length; i++) {
-          const result = event.results[i]
-          if (result.isFinal) {
-            finalTranscript += result[0].transcript
-          } else {
-            interimTranscript += result[0].transcript
-          }
+          transcript += event.results[i][0].transcript
         }
-        const text = (finalTranscript || interimTranscript).trim()
+        const text = transcript.trim()
         if (text) {
           setInput(text)
         }
       }
 
       recognition.onerror = (event: any) => {
-        console.warn('Speech recognition notice:', event.error)
+        console.warn('Speech recognition notice:', event?.error)
         setIsListening(false)
-        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          // Gracefully prompt user to unblock mic via lock icon in address bar
-          setMicPermissionError(true)
-        } else if (event.error === 'audio-capture') {
-          setMicErrorMsg('No microphone detected. Please plug in or enable your microphone.')
-        } else if (event.error === 'network') {
-          setMicErrorMsg('Speech service network issue. Please check your internet connection.')
-        }
       }
 
       recognition.onend = () => {
@@ -412,13 +402,8 @@ export default function Chatbot() {
       recognitionRef.current = recognition
       recognition.start()
     } catch (err: any) {
-      console.warn('Speech recognition start failed:', err)
+      console.warn('Speech recognition notice:', err)
       setIsListening(false)
-      if (err?.name === 'NotAllowedError') {
-        setMicPermissionError(true)
-      } else {
-        setMicErrorMsg('Unable to access microphone. Please check your browser permissions.')
-      }
     }
   }, [isListening, selectedVoiceLang])
 
@@ -863,66 +848,7 @@ export default function Chatbot() {
 
             {/* Input Bar with Voice Microphone */}
             <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2 flex-shrink-0">
-              {/* 1. Microphone Blocked In Browser Guidance Card (Appears if user's browser blocked mic) */}
-              {micPermissionError && (
-                <div className="p-3 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/80 dark:from-amber-950/80 dark:to-orange-950/60 border border-amber-300 dark:border-amber-700/80 text-amber-950 dark:text-amber-100 text-xs flex flex-col gap-2 shadow-md animate-in fade-in duration-200">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-200 text-xs">
-                      <span className="text-base">🎙️</span>
-                      <span>Microphone Access Unblock Required</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setMicPermissionError(false)}
-                      className="text-amber-600 dark:text-amber-400 hover:text-amber-950 dark:hover:text-white font-bold px-1.5 py-0.5 rounded cursor-pointer"
-                      title="Dismiss"
-                      aria-label="Dismiss notice"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                  <p className="text-[11.5px] leading-relaxed text-amber-900 dark:text-amber-200">
-                    Your browser has microphone set to <strong>Blocked</strong> for this site.
-                  </p>
-                  <div className="bg-white/90 dark:bg-black/40 p-2.5 rounded-lg border border-amber-200/80 dark:border-amber-800/80 text-[11px] space-y-1.5 text-slate-800 dark:text-slate-200">
-                    <div className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
-                      <span>✓ How to Enable in 3 Seconds:</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
-                      <span>Look at your address bar top-left (near <code>https://...</code>).</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
-                      <span>Click the <strong>🔒 Lock icon</strong> (or tune permissions icon).</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
-                      <span>Change <strong>Microphone</strong> from <em>Block</em> to <strong>Allow</strong>.</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-amber-200 dark:bg-amber-800 text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
-                      <span>Click the 🎙️ mic button below and speak!</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 2. Generic Mic Error Notification */}
-              {micErrorMsg && (
-                <div className="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs flex items-center justify-between">
-                  <span>{micErrorMsg}</span>
-                  <button
-                    type="button"
-                    onClick={() => setMicErrorMsg('')}
-                    className="text-red-500 hover:text-red-800 dark:hover:text-red-100 font-bold ml-2 cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
-              )}
-
-              {/* 3. ChatGPT-style Live Audio Waveform & Status when Listening */}
+              {/* ChatGPT-style Live Audio Waveform & Status when Listening */}
               {isListening && (
                 <div className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-emerald-500/10 via-teal-500/15 to-emerald-500/10 dark:from-emerald-950/70 dark:via-teal-950/80 dark:to-emerald-950/70 border border-emerald-400/50 dark:border-emerald-600/60 rounded-xl text-xs shadow-xs">
                   <div className="flex items-center gap-2.5">
