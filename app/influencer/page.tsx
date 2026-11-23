@@ -371,9 +371,9 @@ export default function InfluencerPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
+      <main className="min-h-screen bg-slate-50 dark:bg-[#07101E] text-slate-900 dark:text-slate-100 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
         {/* ── Hero Section ────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 text-slate-900 py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80">
+        <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 dark:bg-none dark:bg-[#0b1120] text-slate-900 dark:text-white py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-800">
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
@@ -386,23 +386,23 @@ export default function InfluencerPage() {
 
           <div className="relative max-w-5xl mx-auto text-center">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-teal-200 text-teal-800 font-extrabold text-xs uppercase tracking-wider mb-6 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-teal-200 text-teal-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700/60 font-extrabold text-xs uppercase tracking-wider mb-6 shadow-2xs">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 dark:bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600 dark:bg-emerald-400" />
               </span>
               <span>Official Creator Program</span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-black tracking-tight text-slate-900 mb-4 sm:mb-6 leading-[1.18] break-words">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-4 sm:mb-6 leading-[1.18] break-words">
               Monetize Your Audience. <br />
-              <span className="text-[#0E9E83] block sm:inline mt-1">
+              <span className="text-[#0E9E83] dark:text-emerald-400 block sm:inline mt-1">
                 Earn 10% – 20% Cash Commission
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
               Whether you run an active YouTube channel, Instagram community, LinkedIn page, or campus network, partner with Karya Saarthi. Give your community an exclusive 20% discount on software, web apps, and thesis support while earning instant cash rewards.
             </p>
 
@@ -411,13 +411,13 @@ export default function InfluencerPage() {
               {BENEFITS.map((b, i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-md transition-shadow"
+                  className="p-5 rounded-2xl bg-white dark:bg-[#0A1628] border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center mb-3 shadow-2xs">
+                  <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center mb-3 shadow-2xs">
                     {b.icon}
                   </div>
-                  <h2 className="font-bold text-sm text-slate-900 mb-1 leading-snug">{b.title}</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed">{b.desc}</p>
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white mb-1 leading-snug">{b.title}</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{b.desc}</p>
                 </div>
               ))}
             </div>
@@ -426,17 +426,17 @@ export default function InfluencerPage() {
 
         {/* ── Creator Registration Form OR Generated Dashboard ───── */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-20">
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+          <div className="bg-white dark:bg-slate-900/90 rounded-3xl shadow-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden">
             {/* Header Banner */}
-            <div className="bg-gradient-to-r from-slate-50 via-teal-50/40 to-slate-50 text-slate-900 p-6 sm:p-8 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-slate-50 via-teal-50/40 to-slate-50 dark:bg-none dark:bg-slate-800/90 text-slate-900 dark:text-white p-6 sm:p-8 border-b border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase tracking-widest text-teal-700 font-extrabold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400 font-extrabold block mb-1">
                   Creator Registration
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {generatedCode ? 'Your Creator Account is Active' : "Join Karya Saarthi's Creator Program"}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
                   {generatedCode
                     ? 'Your unique partner coupon code and live dashboard are ready to use.'
                     : 'Fill the quick details below, review terms, and get your custom coupon code instantly.'}
@@ -460,7 +460,7 @@ export default function InfluencerPage() {
                   </Link>
                 </div>
               ) : (
-                <div className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs shrink-0 flex items-center gap-1.5">
+                <div className="px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-bold text-xs shrink-0 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Instant Auto-Approval</span>
                 </div>
@@ -498,33 +498,33 @@ export default function InfluencerPage() {
                     <button
                       type="button"
                       onClick={handleBackToEdit}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 transition-all cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5 text-slate-600" />
+                      <ArrowLeft className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
                       <span>← Back to Edit Details</span>
                     </button>
-                    <span className="text-[11px] text-slate-400 font-medium">Inputs safely preserved</span>
+                    <span className="text-[11px] text-slate-400 dark:text-slate-400 font-medium">Inputs safely preserved</span>
                   </div>
 
-                  <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-slate-50 border-2 border-emerald-500/30 text-center shadow-xs">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-slate-50 dark:bg-none dark:bg-[#0A1628] border-2 border-emerald-500/30 text-center shadow-xs">
                     <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-teal-600 text-white shadow-md mb-4">
                       <CheckCircle className="w-7 h-7 text-white" />
                     </span>
 
-                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                    <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">
                       Congratulations, {firstName}!
                     </h3>
-                    <p className="text-sm text-slate-600 max-w-xl mx-auto mb-6">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto mb-6">
                       Your official Creator Partner account is ready and active! It grants your followers an instant 20% discount and tracks 10% to 20% cash commission for you on all completed orders.
                     </p>
 
                     {/* Code Highlight Box */}
-                    <div className="max-w-md mx-auto p-4 rounded-2xl bg-white border-2 border-dashed border-[#0E9E83] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+                    <div className="max-w-md mx-auto p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-dashed border-[#0E9E83] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
                       <div className="text-center sm:text-left">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+                        <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 tracking-wider block">
                           Your Custom Partner Code
                         </span>
-                        <span className="text-2xl sm:text-3xl font-black text-[#0B2545] tracking-wider font-mono">
+                        <span className="text-2xl sm:text-3xl font-black text-[#0B2545] dark:text-emerald-400 tracking-wider font-mono">
                           {generatedCode}
                         </span>
                       </div>
@@ -538,7 +538,7 @@ export default function InfluencerPage() {
                     </div>
 
                     {/* Tracking Link Box */}
-                    <div className="max-w-md mx-auto p-3 bg-white rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-2 text-slate-700 shadow-2xs mb-6">
+                    <div className="max-w-md mx-auto p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex items-center justify-between gap-2 text-slate-700 dark:text-slate-300 shadow-2xs mb-6">
                       <span className="truncate font-mono text-[11px] select-all">{shareLink}</span>
                       <button
                         type="button"
@@ -567,8 +567,8 @@ export default function InfluencerPage() {
                       </button>
                     </div>
 
-                    <div className="pt-4 border-t border-emerald-200/60 text-xs text-slate-600 flex items-center justify-center gap-2">
-                      <span className="text-emerald-600 font-bold">✓</span>
+                    <div className="pt-4 border-t border-emerald-200/60 dark:border-emerald-900/60 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-center gap-2">
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
                       <span>
                         {govIdType === 'Other' ? (customGovIdType || 'Government ID') : govIdType} verified ({govIdNumber}) • Onboarding kit dispatched to <strong>{email}</strong> &amp; WhatsApp <strong>{whatsappNumber}</strong>.
                       </span>
@@ -576,11 +576,11 @@ export default function InfluencerPage() {
                   </div>
 
                   {/* Bottom Secondary Action: Back to Edit Details */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-slate-200 gap-3">
+                  <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 gap-3">
                     <button
                       type="button"
                       onClick={handleBackToEdit}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0B2545] cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#0B2545] dark:hover:text-white cursor-pointer transition-colors"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>← Back to Edit Details (Preserves Inputs)</span>
@@ -589,7 +589,7 @@ export default function InfluencerPage() {
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="text-xs text-slate-400 hover:text-slate-600 underline cursor-pointer"
+                      className="text-xs text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline cursor-pointer"
                     >
                       Register Another Creator Account
                     </button>
@@ -600,7 +600,7 @@ export default function InfluencerPage() {
               /* Influencer Registration Form */
               <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-6">
                 {errorMsg && (
-                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                  <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
                     <svg className="w-4 h-4 text-red-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="8" x2="12" y2="12" />
@@ -613,7 +613,7 @@ export default function InfluencerPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* First Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       First Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -621,28 +621,28 @@ export default function InfluencerPage() {
                       required
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="e.g. Damini"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. Aarav"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* Last Name */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Last Name
                     </label>
                     <input
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      placeholder="e.g. Yadav"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. Sharma"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* Official Email Address */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Official Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -650,14 +650,14 @@ export default function InfluencerPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. damini@gmail.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      placeholder="e.g. aarav@example.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* Contact Number */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Contact Number (Call) <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -666,13 +666,13 @@ export default function InfluencerPage() {
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
                       placeholder="e.g. +91 9876543210"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* WhatsApp Number */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       WhatsApp Number (For Rewards &amp; Codes) <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -681,19 +681,19 @@ export default function InfluencerPage() {
                       value={whatsappNumber}
                       onChange={(e) => setWhatsappNumber(e.target.value)}
                       placeholder="e.g. +91 9876543210"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] focus:border-transparent bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* Primary Social Media Platform */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Primary Social Platform <span className="text-red-500">*</span>
                     </label>
                     <select
                       value={platform}
                       onChange={(e) => setPlatform(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs"
                     >
                       {SOCIAL_PLATFORMS.map((p) => (
                         <option key={p} value={p}>
@@ -706,7 +706,7 @@ export default function InfluencerPage() {
                   {/* Custom Platform if 'Other' */}
                   {platform === 'Other' && (
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-teal-800 mb-1">
+                      <label className="block text-xs font-bold text-teal-800 dark:text-teal-300 mb-1">
                         Specify Your Platform / Community <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -715,14 +715,14 @@ export default function InfluencerPage() {
                         value={customPlatform}
                         onChange={(e) => setCustomPlatform(e.target.value)}
                         placeholder="e.g. Discord Server, Telegram Channel, Substack, Reddit"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 shadow-2xs"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 dark:border-teal-600 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 dark:bg-teal-950/30 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                       />
                     </div>
                   )}
 
                   {/* Profile URL / Handle */}
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Profile URL or Handle <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -730,20 +730,20 @@ export default function InfluencerPage() {
                       required
                       value={profileUrl}
                       onChange={(e) => setProfileUrl(e.target.value)}
-                      placeholder="e.g. https://instagram.com/damini_creator or @damini_tech"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                      placeholder="e.g. https://instagram.com/aarav_tech or @aarav_tech"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* Follower / Subscriber Count Range Dropdown */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Follower / Subscriber Count <span className="text-red-500">*</span>
                     </label>
                     <select
                       value={followerRange}
                       onChange={(e) => setFollowerRange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs"
                     >
                       {FOLLOWER_RANGES.map((r) => (
                         <option key={r} value={r}>
@@ -755,7 +755,7 @@ export default function InfluencerPage() {
                     {/* Custom Followers if 'Other' */}
                     {followerRange === 'Other' && (
                       <div className="mt-2.5 animate-in fade-in duration-200">
-                        <label className="block text-xs font-bold text-teal-800 mb-1">
+                        <label className="block text-xs font-bold text-teal-800 dark:text-teal-300 mb-1">
                           Specify Follower Count <span className="text-red-500">*</span>
                         </label>
                         <input
@@ -764,7 +764,7 @@ export default function InfluencerPage() {
                           value={customFollowers}
                           onChange={(e) => setCustomFollowers(e.target.value.replace(/[^0-9]/g, ''))}
                           placeholder="e.g. 25000 (digits only)"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 shadow-2xs font-mono"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 dark:border-teal-600 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 dark:bg-teal-950/30 shadow-2xs font-mono placeholder:text-slate-400 dark:placeholder:text-slate-500"
                         />
                       </div>
                     )}
@@ -772,7 +772,7 @@ export default function InfluencerPage() {
 
                   {/* City / Region */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       City / Region
                     </label>
                     <input
@@ -780,18 +780,18 @@ export default function InfluencerPage() {
                       value={cityRegion}
                       onChange={(e) => setCityRegion(e.target.value)}
                       placeholder="e.g. Delhi, Mumbai, Bengaluru"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
 
                   {/* ── Tax & Compliance Details (Government ID & Upload) ── */}
-                  <div className="sm:col-span-2 pt-3 border-t border-slate-100">
+                  <div className="sm:col-span-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                     <div className="mb-3">
-                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545] flex items-center gap-1.5">
-                        <FileText className="w-4 h-4 text-teal-600" />
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B2545] dark:text-white flex items-center gap-1.5">
+                        <FileText className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         <span>Tax &amp; Compliance Details</span>
                       </h3>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                         Government-mandated KYC compliance for recurring direct payouts.
                       </p>
                     </div>
@@ -799,7 +799,7 @@ export default function InfluencerPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Choose Your Government ID */}
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                           Choose Your Government ID <span className="text-red-500">*</span>
                         </label>
                         <select
@@ -808,7 +808,7 @@ export default function InfluencerPage() {
                             setGovIdType(e.target.value)
                             if (e.target.value !== 'Other') setCustomGovIdType('')
                           }}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs"
                         >
                           {GOV_ID_TYPES.map((type) => (
                             <option key={type} value={type}>
@@ -820,7 +820,7 @@ export default function InfluencerPage() {
                         {/* If 'Other' is chosen, show "Please Specify *" */}
                         {govIdType === 'Other' && (
                           <div className="mt-2.5">
-                            <label className="block text-xs font-bold text-teal-900 mb-1">
+                            <label className="block text-xs font-bold text-teal-900 dark:text-teal-300 mb-1">
                               Please Specify <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -829,7 +829,7 @@ export default function InfluencerPage() {
                               value={customGovIdType}
                               onChange={(e) => setCustomGovIdType(e.target.value)}
                               placeholder="e.g. Voter ID Card, Passport"
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 shadow-2xs"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-teal-400 dark:border-teal-600 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-teal-50/20 dark:bg-teal-950/30 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500"
                             />
                           </div>
                         )}
@@ -837,7 +837,7 @@ export default function InfluencerPage() {
 
                       {/* Your Government ID Card Number */}
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                           Your Government ID Card Number <span className="text-red-500">*</span>
                         </label>
                         <input
@@ -858,11 +858,11 @@ export default function InfluencerPage() {
                               : 'Enter ID Card Number'
                           }
                           maxLength={govIdType === 'PAN Card' ? 10 : govIdType === 'Aadhaar Card' ? 14 : 30}
-                          className={`w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white shadow-2xs ${
+                          className={`w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E9E83] bg-white dark:bg-slate-800/90 shadow-2xs placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
                             govIdType === 'PAN Card' ? 'uppercase' : ''
                           }`}
                         />
-                        <span className="text-[10px] text-slate-400 mt-1 block">
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 block">
                           {govIdType === 'Aadhaar Card'
                             ? '12-digit Aadhaar number'
                             : govIdType === 'PAN Card'
@@ -875,33 +875,33 @@ export default function InfluencerPage() {
 
                       {/* Upload Your Government ID Card (Full width on sm screens) */}
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                           Upload Your Government ID Card <span className="text-red-500">*</span>
                         </label>
 
                         {!govIdFileName ? (
-                          <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/20 cursor-pointer transition-colors group">
+                          <label className="flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 bg-slate-50 dark:bg-slate-800/50 hover:bg-teal-50/20 dark:hover:bg-slate-800 cursor-pointer transition-colors group">
                             <input
                               type="file"
                               accept=".png,.jpg,.jpeg,.pdf"
                               className="hidden"
                               onChange={handleGovIdFileChange}
                             />
-                            <div className="flex items-center gap-2 text-slate-600 group-hover:text-teal-700">
-                              <Upload className="w-4 h-4 text-slate-400 group-hover:text-teal-600" />
+                            <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 group-hover:text-teal-700 dark:group-hover:text-teal-300">
+                              <Upload className="w-4 h-4 text-slate-400 dark:text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400" />
                               <span className="text-xs font-bold">Choose Document or PDF</span>
                             </div>
-                            <span className="text-[10px] text-slate-400 mt-0.5">
+                            <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
                               PNG, JPG, or PDF (Max 5MB)
                             </span>
                           </label>
                         ) : (
-                          <div className="flex items-center justify-between p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+                          <div className="flex items-center justify-between p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800">
                             <div className="flex items-center gap-2 min-w-0">
-                              <FileText className="w-4 h-4 text-teal-700 shrink-0" />
+                              <FileText className="w-4 h-4 text-teal-700 dark:text-teal-300 shrink-0" />
                               <div className="min-w-0">
-                                <p className="text-xs font-bold text-slate-800 truncate">{govIdFileName}</p>
-                                <p className="text-[10px] text-emerald-600 font-semibold">✓ Document attached</p>
+                                <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{govIdFileName}</p>
+                                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">✓ Document attached</p>
                               </div>
                             </div>
                             <button
@@ -910,7 +910,7 @@ export default function InfluencerPage() {
                                 setGovIdFile(null)
                                 setGovIdFileName('')
                               }}
-                              className="w-6 h-6 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0 ml-2"
+                              className="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/80 hover:bg-teal-200 dark:hover:bg-teal-800 text-teal-800 dark:text-teal-200 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0 ml-2"
                               title="Remove file"
                             >
                               ✕
@@ -921,7 +921,7 @@ export default function InfluencerPage() {
                     </div>
 
                     {/* Pro Tip Box */}
-                    <div className="mt-3 p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 text-xs text-teal-900 flex items-start gap-2.5">
+                    <div className="mt-3 p-3 rounded-xl bg-teal-50/70 dark:bg-slate-800/80 border border-teal-200/80 dark:border-slate-700 text-xs text-teal-900 dark:text-slate-200 flex items-start gap-2.5">
                       <div className="w-5 h-5 rounded-md bg-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-black">
                         i
                       </div>
@@ -933,15 +933,15 @@ export default function InfluencerPage() {
 
                   {/* ── Terms & Conditions Checkbox with Clickable Link ── */}
                   <div className="sm:col-span-2 pt-2">
-                    <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                    <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/90 transition-colors">
                       <input
                         type="checkbox"
                         checked={termsAccepted}
                         onChange={(e) => setTermsAccepted(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded text-teal-600 focus:ring-[#0E9E83] border-slate-300 cursor-pointer"
+                        className="mt-0.5 w-4 h-4 rounded text-teal-600 focus:ring-[#0E9E83] border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 cursor-pointer"
                         required
                       />
-                      <span className="text-xs text-slate-700 leading-relaxed select-none">
+                      <span className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed select-none">
                         I agree to the{' '}
                         <button
                           type="button"
@@ -950,7 +950,7 @@ export default function InfluencerPage() {
                             e.stopPropagation()
                             setShowTermsModal(true)
                           }}
-                          className="text-blue-600 hover:underline font-semibold cursor-pointer"
+                          className="text-blue-600 dark:text-teal-400 hover:underline font-semibold cursor-pointer"
                         >
                           Terms &amp; Conditions
                         </button>{' '}
@@ -961,10 +961,10 @@ export default function InfluencerPage() {
                 </div>
 
                 {/* Submit Action */}
-                <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-xs text-slate-500 flex items-center gap-1.5">
+                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                     <svg
-                      className="w-3.5 h-3.5 text-slate-400 shrink-0"
+                      className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -982,14 +982,10 @@ export default function InfluencerPage() {
                     type="submit"
                     disabled={loading || !termsAccepted}
                     title={!termsAccepted ? 'Please agree to Terms & Conditions first' : ''}
-                    className={`w-full sm:w-auto px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
-                      !termsAccepted
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
-                        : 'bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white hover:shadow-lg hover:scale-[1.02] active:scale-95 cursor-pointer'
-                    }`}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white dark:bg-none dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold hover:shadow-lg hover:scale-[1.02] active:scale-95 cursor-pointer disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:scale-100"
                   >
                     <span>{loading ? 'Generating Custom Code...' : 'Generate My Code Now'}</span>
-                    {!loading && <span className="font-black text-white">→</span>}
+                    {!loading && <span className="font-black">→</span>}
                   </button>
                 </div>
               </form>
@@ -1000,38 +996,38 @@ export default function InfluencerPage() {
         {/* ── FAQ Section ─────────────────────────────────────────── */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
           <div className="text-center mb-8">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-              Frequently Asked Questions (Creators)
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+              Frequently Asked Questions
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
               Everything you need to know about payouts, cookies, and referral tracking.
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
+            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
                 How much commission do I earn per project?
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 You earn between 10% to 20% direct commission on every verified project order placed through your referral code or tracking link. For enterprise software and large thesis executions, payouts often exceed ₹5,000 – ₹25,000 per client.
               </p>
             </div>
 
-            <div className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
+            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
                 Why are PAN details required during registration?
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 As per Indian tax laws, TDS compliance is applicable on commissions exceeding ₹10,000. Securely collecting your PAN card upfront ensures frictionless, automatic milestone payouts directly to your UPI or Bank Account.
               </p>
             </div>
 
-            <div className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
-              <h4 className="font-bold text-sm text-slate-900 mb-1">
+            <div className="p-5 bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+              <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1">
                 What is the minimum payout threshold and payment cycle?
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 The minimum payout threshold is ₹1,000. Payouts are transferred automatically via UPI (Google Pay, PhonePe, Paytm, BHIM) or Direct Bank Transfer upon milestone completion.
               </p>
             </div>
@@ -1046,11 +1042,11 @@ export default function InfluencerPage() {
           onClick={() => setShowTermsModal(false)}
         >
           <div
-            className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 text-slate-900 overflow-hidden animate-in zoom-in-95 duration-200"
+            className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="bg-[#0B2545] text-white p-5 sm:p-6 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#0B2545] to-[#13315C] text-white p-5 sm:p-6 flex items-center justify-between">
               <div>
                 <span className="text-[10px] uppercase font-bold text-teal-300 tracking-wider block">
                   Official Creator Policy
@@ -1070,34 +1066,34 @@ export default function InfluencerPage() {
             </div>
 
             {/* Modal Body Clauses */}
-            <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-xs text-slate-600 leading-relaxed">
-              <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 font-medium">
+            <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 font-medium">
                 Please review the official guidelines governing the Karya Saarthi Creator &amp; Referral Partner Program.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">
                   1. Commission Structure (10% to 20%)
                 </strong>
                 Creators earn between 10% to 20% direct cash commission on verified, paid project sales and student/business consultations referred through their unique coupon code or referral link.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">
                   2. Payout Cycle &amp; Threshold (₹1,000 Minimum)
                 </strong>
                 Payouts are processed once the minimum threshold of ₹1,000 is reached. Disbursals are transferred directly via UPI (Google Pay, PhonePe, Paytm, BHIM) or Direct Bank Transfer (IMPS/NEFT) upon milestone verification.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">
                   3. Content &amp; Ethical Promotion Guidelines
                 </strong>
                 Partners must not engage in misleading marketing claims, send automated spam leads, or violate copyright/trademark regulations. Promoting via illegal ads or deceptive claims is strictly prohibited.
               </div>
 
               <div>
-                <strong className="block text-slate-900 font-bold mb-1">
+                <strong className="block text-slate-900 dark:text-white font-bold mb-1">
                   4. Code Validity &amp; Auditing
                 </strong>
                 Referral coupon codes are non-transferable, assigned specifically to your registered social media community, and subject to periodic audit by Karya Saarthi to safeguard platform integrity.
@@ -1105,8 +1101,8 @@ export default function InfluencerPage() {
             </div>
 
             {/* Modal Footer with "I Understand & Accept" Button */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-[11px] text-slate-500">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 Clicking accept automatically verifies your agreement.
               </span>
               <button
@@ -1115,7 +1111,7 @@ export default function InfluencerPage() {
                   setTermsAccepted(true)
                   setShowTermsModal(false)
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-xs transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition-colors cursor-pointer"
               >
                 I Understand &amp; Accept
               </button>
