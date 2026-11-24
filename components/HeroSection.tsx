@@ -177,18 +177,23 @@ export default function HeroSection() {
                 transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
                 className="relative rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white/95 via-teal-50/50 to-white/90 dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] border border-teal-500/25 dark:border-slate-400/25 shadow-[0_20px_50px_rgba(13,148,136,0.14)] dark:shadow-[0_20px_50px_rgba(3,10,24,0.65),0_0_25px_rgba(19,198,164,0.1)] backdrop-blur-xl"
               >
-                {/* Decorative Browser Bar */}
-                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-500/30 text-xs">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                {/* Decorative Browser Bar with Clean Workspace Portal URL */}
+                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-500/30 text-xs gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-2xs" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-2xs" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-2xs" />
                   </div>
-                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-300 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>workspace.karyasaarthi.com</span>
-                  </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-md bg-teal-100 dark:bg-teal-900/80 text-teal-800 dark:text-teal-200 font-bold border dark:border-teal-700/50">
+                  <Link
+                    href="/dashboard"
+                    title="Open Karya Saarthi Client Workspace"
+                    className="flex-1 max-w-[260px] sm:max-w-[280px] mx-auto px-3 py-1 rounded-lg bg-slate-100/90 dark:bg-[#07152B]/90 border border-slate-200/80 dark:border-teal-500/30 hover:border-teal-500/60 dark:hover:border-teal-400/60 text-[11px] font-mono text-slate-600 dark:text-teal-200/90 flex items-center justify-center gap-1.5 shadow-inner transition-all group/url cursor-pointer"
+                  >
+                    <svg className="w-2.5 h-2.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span className="truncate">workspace.karyasaarthi.com</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950/90 text-teal-800 dark:text-teal-300 font-bold border border-teal-200 dark:border-teal-700/60 shrink-0 shadow-2xs">
                     v2.4 Live
                   </span>
                 </div>
