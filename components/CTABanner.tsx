@@ -35,7 +35,7 @@ export default function CTABanner() {
       <section
         id="final-cta"
         aria-label="Final Call to Action"
-        className="relative py-20 sm:py-24 md:py-28 text-center bg-gradient-to-b from-white via-[#F4F9FD] to-[#F8FAFC] dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+        className="relative py-20 sm:py-24 md:py-28 text-center bg-gradient-to-b from-white via-[#F4F9FD] to-[#F8FAFC] dark:from-[#0B2545] dark:via-[#112D4E] dark:to-[#0B2545] border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
         style={{
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
         }}
@@ -79,10 +79,10 @@ export default function CTABanner() {
 
             {/* Main Heading - Deep Navy (#172B45) with Professional Blue (#286A9B) highlight */}
             <h2
-              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mt-5 mb-4 leading-[1.15] text-[#172B45] dark:text-white"
+              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mt-5 mb-4 leading-[1.15] text-[#172B45] dark:text-[#E2E8F0]"
             >
               Ready to Move Your{' '}
-              <span className="text-[#159B83]">
+              <span className="text-[#159B83] dark:text-[#13C6A4]">
                 Project Forward?
               </span>
             </h2>
@@ -100,7 +100,7 @@ export default function CTABanner() {
               <button
                 type="button"
                 onClick={() => setEstimateOpen(true)}
-                className="ks-cta-start-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
+                className="ks-cta-start-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-[#13C6A4] dark:hover:bg-[#10B981] dark:text-[#0B2545] font-semibold dark:font-extrabold shadow-lg shadow-emerald-500/20 dark:shadow-[0_4px_20px_rgba(19,198,164,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
               >
                 <span>Start Your Project Now</span>
                 <span
@@ -114,7 +114,7 @@ export default function CTABanner() {
               {/* Secondary CTA */}
               <Link
                 href="/contact"
-                className="ks-cta-contact-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#0A1628] border border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800 font-semibold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="ks-cta-contact-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-white dark:bg-[#112D4E] border border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-500/40 dark:text-[#E2E8F0] dark:hover:bg-[#183B6B] font-semibold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Contact Our Team</span>
               </Link>

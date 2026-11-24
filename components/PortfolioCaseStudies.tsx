@@ -134,7 +134,7 @@ export default function PortfolioCaseStudies() {
     <section
       id="portfolio"
       aria-label="Portfolio and Case Studies"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-slate-50/50 dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background decoration */}
       <div
@@ -155,7 +155,7 @@ export default function PortfolioCaseStudies() {
             </span>
           </div>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-[#E2E8F0] tracking-tight"
           >
             Featured Work &amp; Case Studies
           </h2>
@@ -203,10 +203,10 @@ export default function PortfolioCaseStudies() {
             return (
               <div
                 key={study.id}
-                className={`group relative bg-white dark:bg-[#0A1424] rounded-3xl border ${
+                className={`group relative bg-white dark:bg-[#112D4E] rounded-3xl border ${
                   isFeatured
-                    ? 'md:col-span-2 border-slate-300 dark:border-slate-700 bg-gradient-to-br from-white via-slate-50/50 to-white dark:from-[#0B172B] dark:via-[#0F1E36] dark:to-[#0B172B] shadow-md hover:border-[#0E9E83] dark:hover:border-teal-400 p-7 sm:p-9'
-                    : 'border-slate-200/90 dark:border-slate-800 hover:border-[#0B2545]/40 dark:hover:border-teal-500/50 p-7 sm:p-8 shadow-xs'
+                    ? 'md:col-span-2 border-slate-300 dark:border-slate-500/40 bg-gradient-to-br from-white via-slate-50/50 to-white dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] shadow-md hover:border-[#0E9E83] dark:hover:border-teal-400 p-7 sm:p-9'
+                    : 'border-slate-200/90 dark:border-slate-500/30 hover:border-[#0B2545]/40 dark:hover:border-teal-500/50 p-7 sm:p-8 shadow-xs'
                 } flex flex-col justify-between hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden`}
               >
                 {/* Subtle top edge shimmer */}
@@ -240,7 +240,7 @@ export default function PortfolioCaseStudies() {
 
                   {/* Title */}
                   <h3
-                    className={`font-bold text-slate-900 dark:text-white group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors mb-5 ${
+                    className={`font-bold text-slate-900 dark:text-[#E2E8F0] group-hover:text-[#0B2545] dark:group-hover:text-teal-300 transition-colors mb-5 ${
                       isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'
                     }`}
                   >

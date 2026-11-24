@@ -58,7 +58,7 @@ export default function LearningResourcesSection() {
   return (
     <section id="resources"
       aria-label="Learning and Resources"
-      className="py-20 md:py-28 bg-white dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
+      className="py-20 md:py-28 bg-white dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background decoration */}
       <div
@@ -74,7 +74,7 @@ export default function LearningResourcesSection() {
               Knowledge Hub
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mt-4 tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-[#E2E8F0] mt-4 tracking-tight"
             >
               Learning &amp; Resources
             </h2>
@@ -101,7 +101,7 @@ export default function LearningResourcesSection() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative bg-slate-50/70 dark:bg-[#0A1628] hover:bg-white dark:hover:bg-[#0E1E38] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl dark:shadow-teal-950/30 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
+              className="group relative bg-slate-50/70 dark:bg-[#112D4E] hover:bg-white dark:hover:bg-[#183B6B] rounded-2xl border border-slate-200/90 dark:border-slate-500/30 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl dark:shadow-teal-950/30 hover:-translate-y-1.5 transition-all duration-300 ease-out text-left overflow-hidden"
             >
               {/* Subtle top edge glow */}
               <div
@@ -123,7 +123,7 @@ export default function LearningResourcesSection() {
                   {item.category}
                 </span>
                 <h3
-                  className="text-base font-bold text-slate-900 dark:text-white mb-2.5 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors"
+                  className="text-base font-bold text-slate-900 dark:text-[#E2E8F0] mb-2.5 leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors"
                 >
                   {item.title}
                 </h3>

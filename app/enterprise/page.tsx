@@ -20,7 +20,7 @@ export default function EnterprisePage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white dark:bg-[#07101E] pt-24 sm:pt-28 md:pt-32">
+      <main className="min-h-screen bg-white dark:bg-[#0B2545] pt-24 sm:pt-28 md:pt-32">
         <EnterpriseClient />
       </main>
       <Footer />

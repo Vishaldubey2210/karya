@@ -87,7 +87,7 @@ export default function TestimonialsSection() {
   return (
     <section
       aria-label="Client Feedback and Reviews"
-      className="py-20 md:py-28 bg-slate-50 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
+      className="py-20 md:py-28 bg-slate-50 dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background decoration */}
       <div
@@ -102,7 +102,7 @@ export default function TestimonialsSection() {
             Verified Client Outcomes
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mt-2 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-[#E2E8F0] mt-2 tracking-tight"
           >
             Feedback from Those We’ve Guided
           </h2>
@@ -118,7 +118,7 @@ export default function TestimonialsSection() {
             return (
               <div
                 key={item.id}
-                className="bg-white dark:bg-[#0A1628] rounded-2xl border border-slate-200/90 dark:border-slate-700/80 hover:border-[#0E9E83]/60 dark:hover:border-teal-400 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl dark:shadow-teal-950/20 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
+                className="bg-white dark:bg-[#112D4E] rounded-2xl border border-slate-200/90 dark:border-slate-500/30 hover:border-[#0E9E83]/60 dark:hover:border-teal-400 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl dark:shadow-teal-950/20 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden"
               >
                 {/* Subtle elegant typographic double quote watermark */}
                 <div
@@ -164,7 +164,7 @@ export default function TestimonialsSection() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <h4
-                        className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-400 transition-colors"
+                        className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#E2E8F0] group-hover:text-[#0E9E83] dark:group-hover:text-teal-400 transition-colors"
                       >
                         {item.name}
                       </h4>

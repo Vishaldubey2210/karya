@@ -108,7 +108,7 @@ export default function BlogsPage() {
     <>
       <Navbar />
       <main
-        className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] text-slate-900 dark:text-slate-100 pb-24"
+        className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] pb-24"
         style={{
           paddingTop: 'calc(var(--navbar-height, 148px))',
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,

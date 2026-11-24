@@ -143,7 +143,7 @@ function LoginContent() {
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] flex flex-col text-[#1E293B] dark:text-slate-100 relative overflow-hidden"
+      className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B2545] flex flex-col text-[#1E293B] dark:text-[#E2E8F0] relative overflow-hidden"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       {/* ── Global Karya Saarthi Website Header ── */}
@@ -302,7 +302,7 @@ function LoginContent() {
         </div>
 
         {/* ── Right Panel: Centered Enhanced Login Form Card with Color Changing Effects ── */}
-        <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white dark:bg-[#07101E] relative">
+        <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-8 sm:py-10 lg:py-10 bg-white dark:bg-[#0B2545] relative">
           <div className="max-w-[460px] w-full mx-auto">
             {/* Quick Back to Create Account Button (Smooth Color Changing on Hover) */}
             <div className="mb-5">

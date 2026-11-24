@@ -35,13 +35,17 @@ body {
 }
 
 html.dark, [data-theme="dark"] {
-  background-color: #050d1a !important;
-  color: #f8fafc !important;
+  background-color: #0B2545 !important;
+  color: #E2E8F0 !important;
   color-scheme: dark;
 }
 html.dark body, [data-theme="dark"] body {
-  background-color: #050d1a !important;
-  color: #f8fafc !important;
+  background-color: #0B2545 !important;
+  color: #E2E8F0 !important;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(19, 198, 164, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 100% 30%, rgba(17, 45, 78, 0.6) 0%, transparent 70%) !important;
+  background-attachment: fixed !important;
 }
 
 /* Global Dark Mode Palette Mappings for High-Contrast SaaS Readability */
@@ -53,8 +57,8 @@ html.dark header nav,
 [data-theme="dark"] header nav,
 html.dark .bg-white\/95,
 [data-theme="dark"] .bg-white\/95 {
-  background-color: rgba(7, 19, 36, 0.98) !important;
-  border-color: #1e293b !important;
+  background-color: rgba(11, 37, 69, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 html.dark nav a.desktop-nav-link,
@@ -90,8 +94,8 @@ html.dark .bg-\[\#F8FAFC\],
 [data-theme="dark"] .bg-\[\#F8FAFC\],
 html.dark .bg-\[\#f8fafc\],
 [data-theme="dark"] .bg-\[\#f8fafc\] {
-  background-color: #0B1120 !important;
-  border-color: #1e293b !important;
+  background-color: #081B33 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
   color: #94a3b8 !important;
 }
 
@@ -236,22 +240,22 @@ html.dark [style*="color:#475569"],
 }
 
 html.dark .bg-white, [data-theme="dark"] .bg-white {
-  background-color: #0A1120 !important;
-  color: #f8fafc;
+  background-color: #112D4E !important;
+  color: #E2E8F0;
 }
 html.dark .bg-slate-50, [data-theme="dark"] .bg-slate-50 {
-  background-color: #0E1626 !important;
+  background-color: #143358 !important;
 }
 html.dark .bg-slate-100, [data-theme="dark"] .bg-slate-100 {
-  background-color: #132238 !important;
-  border-color: #1e293b !important;
+  background-color: #183B6B !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
   color: #e2e8f0 !important;
 }
 html.dark .bg-\[\#F8FAFC\], [data-theme="dark"] .bg-\[\#F8FAFC\] {
-  background-color: #07101E !important;
+  background-color: #0B2545 !important;
 }
 html.dark .text-slate-900, [data-theme="dark"] .text-slate-900 {
-  color: #f8fafc !important;
+  color: #E2E8F0 !important;
 }
 html.dark .text-slate-800, [data-theme="dark"] .text-slate-800 {
   color: #e2e8f0 !important;
@@ -263,7 +267,7 @@ html.dark .text-slate-600, [data-theme="dark"] .text-slate-600 {
   color: #94a3b8 !important;
 }
 html.dark .text-gray-900, [data-theme="dark"] .text-gray-900 {
-  color: #f8fafc !important;
+  color: #E2E8F0 !important;
 }
 html.dark .text-gray-800, [data-theme="dark"] .text-gray-800 {
   color: #e2e8f0 !important;
@@ -272,7 +276,7 @@ html.dark .text-gray-700, [data-theme="dark"] .text-gray-700 {
   color: #cbd5e1 !important;
 }
 html.dark .text-\[\#172B45\], [data-theme="dark"] .text-\[\#172B45\] {
-  color: #f8fafc !important;
+  color: #E2E8F0 !important;
 }
 html.dark .text-\[\#1E293B\], [data-theme="dark"] .text-\[\#1E293B\] {
   color: #f1f5f9 !important;
@@ -284,13 +288,16 @@ html.dark .text-\[\#64748B\], [data-theme="dark"] .text-\[\#64748B\] {
   color: #94a3b8 !important;
 }
 html.dark .border-slate-300, [data-theme="dark"] .border-slate-300 {
-  border-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
 html.dark .border-slate-200, [data-theme="dark"] .border-slate-200 {
-  border-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
 }
 html.dark .border-slate-100, [data-theme="dark"] .border-slate-100 {
-  border-color: #162032 !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+html.dark .border-slate-800, [data-theme="dark"] .border-slate-800 {
+  border-color: rgba(255, 255, 255, 0.10) !important;
 }
 
 /* ── Design Tokens ─────────────────────────────────────────── */
@@ -527,10 +534,15 @@ h1, h2, h3, h4, h5, h6 {
   color: #0f172a;
 }
 
-/* Ensure white headings are always pure white */
+/* Ensure white headings are pure white in light mode, but comfortable off-white (#E2E8F0) in dark mode */
 h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
 .text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6 {
   color: #ffffff !important;
+}
+html.dark h1.text-white, html.dark h2.text-white, html.dark h3.text-white, html.dark h4.text-white, html.dark h5.text-white, html.dark h6.text-white,
+[data-theme="dark"] h1.text-white, [data-theme="dark"] h2.text-white, [data-theme="dark"] h3.text-white, [data-theme="dark"] h4.text-white,
+html.dark .dark\:text-white, [data-theme="dark"] .dark\:text-white {
+  color: #E2E8F0 !important;
 }
 
 /* Explicit high-contrast typography tokens */

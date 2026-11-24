@@ -174,7 +174,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] dark:bg-[#07101E] text-[#1E293B] dark:text-slate-100"
+      className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B2545] text-[#1E293B] dark:text-[#E2E8F0]"
       style={{
         paddingTop: 'calc(var(--navbar-height, 148px))',
         fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,

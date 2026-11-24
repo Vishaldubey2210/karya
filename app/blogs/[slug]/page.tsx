@@ -133,7 +133,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   return (
     <>
       <Navbar />
-      <main className="pt-40 sm:pt-44 md:pt-48 lg:pt-52 pb-20 bg-white dark:bg-[#07101E] min-h-screen text-slate-900 dark:text-slate-100">
+      <main className="pt-40 sm:pt-44 md:pt-48 lg:pt-52 pb-20 bg-white dark:bg-[#0B2545] min-h-screen text-slate-900 dark:text-[#E2E8F0]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

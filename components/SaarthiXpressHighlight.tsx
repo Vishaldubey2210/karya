@@ -11,7 +11,7 @@ export default function SaarthiXpressHighlight() {
     <>
       <section
         aria-label="Saarthi Xpress Urgent Support"
-        className="py-20 md:py-28 bg-white dark:bg-[#050D1A] text-[#0F172A] dark:text-white relative overflow-hidden border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
+        className="py-20 md:py-28 bg-white dark:bg-[#0B2545] text-[#0F172A] dark:text-[#E2E8F0] relative overflow-hidden border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
         style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
       >
         {/* Subtle brand dot background pattern matching main Hero section */}
@@ -109,15 +109,15 @@ export default function SaarthiXpressHighlight() {
 
             {/* Right Column: Live Sprint Console / Elevated White Brand Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0A1628] p-6 sm:p-7 shadow-xl shadow-slate-200/60 dark:shadow-teal-950/20 relative overflow-hidden">
+              <div className="rounded-2xl border border-slate-200/90 dark:border-slate-500/30 bg-white dark:bg-[#112D4E] p-6 sm:p-7 shadow-xl shadow-slate-200/60 dark:shadow-teal-950/20 relative overflow-hidden">
                 {/* Header of card */}
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700/60 mb-5">
                   <div className="flex items-center gap-2">
                     <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-200/80 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 flex items-center justify-center text-sm shrink-0">
                       ⚡
                     </span>
                     <h3
-                      className="text-sm font-bold text-[#1E293B] dark:text-white tracking-wide uppercase"
+                      className="text-sm font-bold text-[#1E293B] dark:text-[#E2E8F0] tracking-wide uppercase"
                       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
                     >
                       Rapid Dispatch Console
@@ -131,17 +131,17 @@ export default function SaarthiXpressHighlight() {
 
                 {/* 3 Key Metrics */}
                 <div className="grid grid-cols-3 gap-3 mb-5">
-                  <div className="bg-[#F8FAFC] dark:bg-[#0E1E34] border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-3 text-center">
-                    <p className="text-lg sm:text-xl font-extrabold text-[#1E293B] dark:text-white">24–72h</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 leading-tight">Turnaround</p>
+                  <div className="bg-[#F8FAFC] dark:bg-[#183B6B] border border-slate-200/80 dark:border-slate-500/30 rounded-xl p-3 text-center">
+                    <p className="text-lg sm:text-xl font-extrabold text-[#1E293B] dark:text-[#E2E8F0]">24–72h</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-300 font-medium mt-0.5 leading-tight">Turnaround</p>
                   </div>
-                  <div className="bg-[#F8FAFC] dark:bg-[#0E1E34] border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-3 text-center">
-                    <p className="text-lg sm:text-xl font-extrabold text-[#0E9E83] dark:text-teal-400">&lt; 2h</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 leading-tight">Feasibility Check</p>
+                  <div className="bg-[#F8FAFC] dark:bg-[#183B6B] border border-slate-200/80 dark:border-slate-500/30 rounded-xl p-3 text-center">
+                    <p className="text-lg sm:text-xl font-extrabold text-[#0E9E83] dark:text-teal-300">&lt; 2h</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-300 font-medium mt-0.5 leading-tight">Feasibility Check</p>
                   </div>
-                  <div className="bg-[#F8FAFC] dark:bg-[#0E1E34] border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-3 text-center">
-                    <p className="text-lg sm:text-xl font-extrabold text-[#16A34A] dark:text-emerald-400">100%</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 leading-tight">NDA Protected</p>
+                  <div className="bg-[#F8FAFC] dark:bg-[#183B6B] border border-slate-200/80 dark:border-slate-500/30 rounded-xl p-3 text-center">
+                    <p className="text-lg sm:text-xl font-extrabold text-[#16A34A] dark:text-emerald-300">100%</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-300 font-medium mt-0.5 leading-tight">NDA Protected</p>
                   </div>
                 </div>
 
@@ -151,19 +151,19 @@ export default function SaarthiXpressHighlight() {
                     Supported Sprint Tracks
                   </p>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0E1E34] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
+                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#183B6B] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-500/30 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] dark:bg-teal-400 shrink-0" />
                       <span>Academic Writing</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0E1E34] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
+                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#183B6B] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-500/30 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] dark:bg-teal-400 shrink-0" />
                       <span>Code &amp; Bug Fixes</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0E1E34] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
+                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#183B6B] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-500/30 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] dark:bg-teal-400 shrink-0" />
                       <span>MVP Prototyping</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0E1E34] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
+                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#183B6B] hover:bg-teal-50/50 dark:hover:bg-teal-950/50 border border-slate-200/80 dark:border-slate-500/30 hover:border-teal-200 dark:hover:border-teal-700 text-[#1E293B] dark:text-slate-200 font-semibold flex items-center gap-2 transition-colors">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0E9E83] dark:bg-teal-400 shrink-0" />
                       <span>Data Analysis</span>
                     </div>

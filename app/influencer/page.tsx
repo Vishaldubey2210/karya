@@ -372,7 +372,7 @@ export default function InfluencerPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50 dark:bg-[#07101E] text-slate-900 dark:text-slate-100 pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
+      <main className="min-h-screen bg-slate-50 dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] pt-32 sm:pt-36 lg:pt-40 pb-20 sm:pb-24">
         {/* ── Hero Section ────────────────────────────────────────── */}
         <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 dark:bg-none dark:bg-[#0b1120] text-slate-900 dark:text-white py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-800">
           <div

@@ -9,7 +9,7 @@ export default function WhyChooseKaryaSaarthi() {
     <section
       id="why-us"
       aria-label="Why Choose Karya Saarthi"
-      className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
+      className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -18,7 +18,7 @@ export default function WhyChooseKaryaSaarthi() {
             <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
             THE KARYA SAARTHI ADVANTAGE
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight font-heading mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#E2E8F0] leading-tight font-heading mb-4">
             Built for Outcomes. Designed for Trust.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
@@ -35,7 +35,7 @@ export default function WhyChooseKaryaSaarthi() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="md:col-span-7 rounded-3xl bg-white dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 p-7 sm:p-9 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            className="md:col-span-7 rounded-3xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-7 sm:p-9 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -46,7 +46,7 @@ export default function WhyChooseKaryaSaarthi() {
                   🎯
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-heading mb-3 group-hover:text-[#0D9488] transition-colors">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#E2E8F0] font-heading mb-3 group-hover:text-[#0D9488] transition-colors">
                 Relevant Technical Expertise &amp; 1-on-1 Walkthroughs
               </h3>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-6">
@@ -55,7 +55,7 @@ export default function WhyChooseKaryaSaarthi() {
             </div>
 
             {/* Interactive Badge Preview within Bento Card */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#183B6B]/80 border border-slate-200/70 dark:border-slate-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300 font-bold">
                 <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
                 <span>6–8 Dedicated Mentorship Sessions Included</span>
@@ -70,7 +70,7 @@ export default function WhyChooseKaryaSaarthi() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-5 rounded-3xl bg-white dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 p-7 sm:p-9 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            className="md:col-span-5 rounded-3xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-7 sm:p-9 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -81,7 +81,7 @@ export default function WhyChooseKaryaSaarthi() {
                   🗺️
                 </span>
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white font-heading mb-3 group-hover:text-[#0D9488] transition-colors">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-[#E2E8F0] font-heading mb-3 group-hover:text-[#0D9488] transition-colors">
                 Structured Milestone Roadmaps
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-4">
@@ -106,13 +106,13 @@ export default function WhyChooseKaryaSaarthi() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
           >
             <div>
               <div className="text-2xl p-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 w-fit mb-4">
                 💬
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#E2E8F0] font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
                 Honest Scoping &amp; SLA
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
@@ -130,13 +130,13 @@ export default function WhyChooseKaryaSaarthi() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
           >
             <div>
               <div className="text-2xl p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 w-fit mb-4">
                 📄
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#E2E8F0] font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
                 100% Original + Turnitin Report
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
@@ -154,13 +154,13 @@ export default function WhyChooseKaryaSaarthi() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+            className="md:col-span-4 rounded-3xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
           >
             <div>
               <div className="text-2xl p-2.5 rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 w-fit mb-4">
                 🔒
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-[#E2E8F0] font-heading mb-2 group-hover:text-[#0D9488] transition-colors">
                 Strict NDA &amp; 100% IP Ownership
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">

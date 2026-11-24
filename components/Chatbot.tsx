@@ -615,11 +615,11 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 22, scale: 0.94 }}
             transition={{ type: 'spring', damping: 26, stiffness: 360 }}
-            className="ks-chat-window fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white dark:bg-[#070D18] text-slate-800 dark:text-slate-100 rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-200 dark:border-slate-800"
+            className="ks-chat-window fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white dark:bg-[#0B2545] text-slate-800 dark:text-[#E2E8F0] rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-200 dark:border-slate-700/80"
             style={{ maxHeight: 'calc(84vh - 20px)', height: '620px' }}
           >
             {/* Header Lockup */}
-            <div className="px-3.5 py-3 bg-white dark:bg-[#0B1322] border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between gap-2 flex-shrink-0">
+            <div className="px-3.5 py-3 bg-white dark:bg-[#07192F] border-b border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-2 flex-shrink-0">
               {/* Brand Identity */}
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="relative w-9 h-9 rounded-full ring-2 ring-teal-500/30 dark:ring-teal-400/50 overflow-hidden flex-shrink-0 bg-[#090D16]">
@@ -749,7 +749,7 @@ export default function Chatbot() {
             </AnimatePresence>
 
             {/* Messages Feed Area */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-50/70 dark:bg-[#070D18] text-[13px] leading-relaxed">
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-50/70 dark:bg-[#0B2545] text-[13px] leading-relaxed">
               {messages.map((m, i) => (
                 <div
                   key={i}
@@ -771,7 +771,7 @@ export default function Chatbot() {
                     className={`max-w-[84%] px-3.5 py-2.5 rounded-2xl whitespace-pre-line ${
                       m.role === 'user'
                         ? 'bg-gradient-to-r from-[#0B2545] to-[#0D9488] text-white rounded-tr-xs shadow-sm font-medium'
-                        : 'bg-white dark:bg-[#0F1A2E] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-tl-xs shadow-xs'
+                        : 'bg-white dark:bg-[#112D4E] text-slate-800 dark:text-[#E2E8F0] border border-slate-200/80 dark:border-slate-700/80 rounded-tl-xs shadow-xs'
                     }`}
                   >
                     {m.text}
@@ -788,7 +788,7 @@ export default function Chatbot() {
                             <button
                               key={card.title}
                               onClick={() => send(card.prompt)}
-                              className="ks-chat-card text-left p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/60 dark:bg-[#132238] hover:bg-teal-50/70 dark:hover:bg-[#1A2E4C] hover:border-teal-300 dark:hover:border-teal-400 transition-all group flex flex-col justify-between cursor-pointer shadow-2xs"
+                              className="ks-chat-card text-left p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/60 dark:bg-[#112D4E] hover:bg-teal-50/70 dark:hover:bg-[#183B6B] hover:border-teal-300 dark:hover:border-teal-400 transition-all group flex flex-col justify-between cursor-pointer shadow-2xs"
                             >
                               <div className="ks-chat-card-title flex items-center gap-1.5 text-teal-700 dark:text-teal-300 font-bold text-[11.5px] group-hover:text-teal-900 dark:group-hover:text-teal-200">
                                 <span className="ks-chat-card-icon p-1 rounded-md bg-white dark:bg-teal-950/80 border border-slate-200/70 dark:border-teal-700/60 text-teal-600 dark:text-teal-300 shadow-2xs">
@@ -821,7 +821,7 @@ export default function Chatbot() {
                       }}
                     />
                   </div>
-                  <div className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#0F1A2E] border border-slate-200 dark:border-slate-800 rounded-tl-xs flex items-center gap-1.5 shadow-xs">
+                  <div className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-[#112D4E] border border-slate-200 dark:border-slate-700 rounded-tl-xs flex items-center gap-1.5 shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce" />
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.2s]" />
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-bounce [animation-delay:0.4s]" />
@@ -833,7 +833,7 @@ export default function Chatbot() {
 
             {/* Suggestion Chips */}
             {currentSuggestions.length > 0 && !typing && (
-              <div className="px-3 py-2 bg-white dark:bg-[#0B1322] border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto scrollbar-none flex-shrink-0">
+              <div className="px-3 py-2 bg-white dark:bg-[#07192F] border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto scrollbar-none flex-shrink-0">
                 {currentSuggestions.map(s => (
                   <button
                     key={s}
@@ -847,7 +847,7 @@ export default function Chatbot() {
             )}
 
             {/* Input Bar with Voice Microphone */}
-            <div className="p-2.5 bg-white dark:bg-[#0B1322] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2 flex-shrink-0">
+            <div className="p-2.5 bg-white dark:bg-[#07192F] border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2 flex-shrink-0">
               {/* ChatGPT-style Live Audio Waveform & Status when Listening */}
               {isListening && (
                 <div className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-emerald-500/10 via-teal-500/15 to-emerald-500/10 dark:from-emerald-950/70 dark:via-teal-950/80 dark:to-emerald-950/70 border border-emerald-400/50 dark:border-emerald-600/60 rounded-xl text-xs shadow-xs">
@@ -930,7 +930,7 @@ export default function Chatbot() {
                 </div>
               </div>
 
-              <div className="ks-chat-input-bar flex items-center gap-1.5 bg-slate-50 dark:bg-[#101A2C] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
+              <div className="ks-chat-input-bar flex items-center gap-1.5 bg-slate-50 dark:bg-[#112D4E] border border-slate-200 dark:border-slate-600/70 rounded-xl px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-teal-500/30 focus-within:border-teal-500 transition-all">
                 {/* Voice Microphone Dictation Button */}
                 <button
                   type="button"

@@ -171,7 +171,7 @@ export default function PortfolioLiveDemoModal({
         </div>
 
         {/* ── Modal Body (Scrollable) ─────────────────────────── */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-slate-50/60 dark:bg-[#07101E]">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-slate-50/60 dark:bg-[#0B2545]">
           {/* =======================================================
               VIEW TAB 1: DETAILED VERIFIED CASE STUDY OVERVIEW
              ======================================================= */}

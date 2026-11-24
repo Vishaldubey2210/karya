@@ -71,7 +71,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
       >
         {/* ── Front Face ────────────────────────────────────────────── */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#0A1120] shadow-sm group-hover:shadow-xl border border-slate-200/90 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between p-6 text-center h-full"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-white dark:bg-[#112D4E] shadow-sm group-hover:shadow-xl border border-slate-200/90 dark:border-slate-500/30 transition-all duration-300 flex flex-col justify-between p-6 text-center h-full"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -125,7 +125,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
               )}
             </div>
 
-            <h3 className="font-extrabold text-[#172B45] dark:text-white text-lg leading-tight min-h-[26px] flex items-center justify-center text-center">
+            <h3 className="font-extrabold text-[#172B45] dark:text-[#E2E8F0] text-lg leading-tight min-h-[26px] flex items-center justify-center text-center">
               {member.name}
             </h3>
             <p className="text-[#159B83] dark:text-teal-400 font-bold text-xs mt-1 leading-snug min-h-[38px] flex items-center justify-center text-center">
@@ -149,7 +149,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
 
         {/* ── Back Face (Matches Front Aesthetic & Strict Equal Height) ─ */}
         <div
-          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/20 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] shadow-md group-hover:shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-slate-200/90 dark:border-slate-800 transition-all duration-300 relative h-full"
+          className="absolute inset-0 backface-hidden rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/20 dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] shadow-md group-hover:shadow-xl rotate-y-180 p-6 flex flex-col justify-between text-center border border-slate-200/90 dark:border-slate-500/30 transition-all duration-300 relative h-full"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -195,7 +195,7 @@ function TeamCard({ member }: { member: typeof teamMembers[0] }) {
 
           {/* Center: Leader Name, Standardized Role Height & Vertically Centered Bio Quote */}
           <div className="my-auto relative z-10 w-full px-1 flex flex-col items-center justify-center">
-            <h3 className="font-extrabold text-lg text-[#172B45] dark:text-white leading-tight mb-1 text-center min-h-[26px] flex items-center justify-center">
+            <h3 className="font-extrabold text-lg text-[#172B45] dark:text-[#E2E8F0] leading-tight mb-1 text-center min-h-[26px] flex items-center justify-center">
               {member.name}
             </h3>
             <p className="text-xs font-bold text-[#159B83] dark:text-teal-400 mb-3 min-h-[38px] flex items-center justify-center text-center leading-snug">
@@ -234,7 +234,7 @@ export default function TeamSection() {
     <section
       id="team"
       aria-label="Core Leadership Team"
-      className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-[#050D1A] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
+      className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-[#0B2545] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
     >
       <div className="max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -248,7 +248,7 @@ export default function TeamSection() {
             <span>Human Touch &amp; Dedicated Specialists</span>
           </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-white mt-5 mb-3.5 tracking-tight leading-[1.15]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-[#E2E8F0] mt-5 mb-3.5 tracking-tight leading-[1.15]">
             Meet the{' '}
             <span className="text-[#159B83]">
               Core Team

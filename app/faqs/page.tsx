@@ -13,7 +13,7 @@ export default function FAQsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-slate-50 dark:bg-[#07101E] pt-24 sm:pt-28">
+      <main className="min-h-screen bg-slate-50 dark:bg-[#0B2545] pt-24 sm:pt-28">
         <FAQSection />
       </main>
       <Footer />

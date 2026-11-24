@@ -70,7 +70,7 @@ export default function HowItWorksWorkflow() {
     <section
       id="workflow"
       aria-label="How Karya Saarthi Works"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#07101E] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
     >
       <div id="how-it-works" className="scroll-mt-44 md:scroll-mt-52" />
 
@@ -81,7 +81,7 @@ export default function HowItWorksWorkflow() {
             <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
             <span>Clear, Predictable Workflow</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight font-heading mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#E2E8F0] leading-tight font-heading mb-4">
             How Karya Saarthi Works
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
@@ -98,15 +98,15 @@ export default function HowItWorksWorkflow() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="group relative flex flex-col justify-between rounded-3xl bg-slate-50/70 dark:bg-[#0B1528] border border-slate-200/90 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/50 p-6 sm:p-7 shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out text-left"
+              className="group relative flex flex-col justify-between rounded-3xl bg-slate-50/70 dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 hover:border-teal-400 dark:hover:border-teal-500/50 p-6 sm:p-7 shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out text-left"
             >
               <div>
                 {/* Step Top Row with Icon & Number */}
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-700 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#183B6B] border border-teal-100 dark:border-slate-500/40 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                     {s.icon}
                   </div>
-                  <span className="text-2xl font-black text-slate-300 dark:text-slate-700 font-mono">
+                  <span className="text-2xl font-black text-slate-300 dark:text-slate-600 font-mono">
                     {s.step}
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export default function HowItWorksWorkflow() {
                   {s.badge}
                 </span>
 
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0D9488] transition-colors mb-2.5 font-heading">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-[#E2E8F0] group-hover:text-[#0D9488] transition-colors mb-2.5 font-heading">
                   {s.title}
                 </h3>
 
@@ -133,9 +133,9 @@ export default function HowItWorksWorkflow() {
         </div>
 
         {/* Action Callout Banner */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-teal-50 via-white to-emerald-50 dark:from-[#0B1528] dark:via-[#0E1B33] dark:to-[#07101E] border border-teal-200/80 dark:border-teal-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-teal-50 via-white to-emerald-50 dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] border border-teal-200/80 dark:border-slate-500/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-heading">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#E2E8F0] font-heading">
               Ready to start your project with verified specialists?
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">

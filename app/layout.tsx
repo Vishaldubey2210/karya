@@ -197,7 +197,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="antialiased bg-white dark:bg-[#050d1a] text-slate-900 dark:text-slate-100 overflow-x-hidden w-full max-w-full min-h-screen"
+        className="antialiased bg-white dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] overflow-x-hidden w-full max-w-full min-h-screen"
         style={{
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
         }}

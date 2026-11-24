@@ -244,12 +244,12 @@ export default function AboutPage() {
 
   // Minor update for PR sync.
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050D1A] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] transition-colors duration-200">
       <Navbar />
 
       <main className="pt-56 sm:pt-48 md:pt-52 lg:pt-56 pb-20" style={{ paddingTop: 'calc(var(--navbar-height, 195px) + 24px)' }}>
         {/* ── 1. Hero Header: Rich, Full & Authoritative ───────── */}
-        <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#050D1A] transition-colors duration-200">
+        <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 text-center border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B2545] transition-colors duration-200">
           {/* Signature Home Dot-Dot Background Pattern */}
           <div
             aria-hidden="true"
@@ -611,7 +611,7 @@ export default function AboutPage() {
 
         {/* ── 9. Official Registered Credentials ──────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 py-14 w-full max-w-[1280px] xl:max-w-[1360px] mx-auto text-center">
-          <div className="relative overflow-hidden p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#ECFDF5]/60 dark:from-[#0A1120] dark:via-slate-900 dark:to-[#050D1A] border border-[#286A9B]/20 dark:border-slate-800 shadow-md shadow-[#172B45]/5 max-w-4xl mx-auto space-y-4">
+          <div className="relative overflow-hidden p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#ECFDF5]/60 dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] border border-[#286A9B]/20 dark:border-slate-500/30 shadow-md shadow-[#172B45]/5 max-w-4xl mx-auto space-y-4">
             {/* Subtle Brand Top Accent Strip */}
             <div
               aria-hidden="true"

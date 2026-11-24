@@ -19,9 +19,9 @@ export default function PortfolioPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white dark:bg-[#07101E] pt-24 sm:pt-28 md:pt-32">
+      <main className="min-h-screen bg-white dark:bg-[#0B2545] pt-24 sm:pt-28 md:pt-32">
         {/* ── Portfolio Hero Header ── */}
-        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-14 sm:pb-18 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#07101E]">
+        <section className="relative overflow-hidden pt-10 sm:pt-14 pb-14 sm:pb-18 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B2545]">
           {/* Signature Home Dot-Dot Background Pattern */}
           <div
             aria-hidden="true"

@@ -135,7 +135,7 @@ export default function EnterpriseClient() {
   ]
 
   return (
-    <div className="bg-white dark:bg-[#07101E] text-slate-900 dark:text-slate-100 min-h-screen">
+    <div className="bg-white dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] min-h-screen">
       {/* ── Hero Section ────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-24 border-b border-slate-200 dark:border-slate-800">
         {/* Subtle dot-dot matrix background */}
@@ -237,7 +237,7 @@ export default function EnterpriseClient() {
       </section>
 
       {/* ── Core Enterprise Offerings ─────────────────────────── */}
-      <section className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800">
+      <section className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800">
         <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-3.5 py-1.5 rounded-full mb-3 shadow-2xs">
@@ -310,7 +310,7 @@ export default function EnterpriseClient() {
       </section>
 
       {/* ── Enterprise Governance & Compliance Strip ──────────── */}
-      <section className="py-16 sm:py-20 bg-white dark:bg-[#07101E] border-b border-slate-200 dark:border-slate-800">
+      <section className="py-16 sm:py-20 bg-white dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800">
         <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -343,7 +343,7 @@ export default function EnterpriseClient() {
       {/* ── Enterprise Inquiry Form ───────────────────────────── */}
       <section
         id="enterprise-form"
-        className="scroll-mt-28 py-20 md:py-28 bg-slate-50/70 dark:bg-[#050D1A]"
+        className="scroll-mt-28 py-20 md:py-28 bg-slate-50/70 dark:bg-[#0B2545]"
       >
         <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">

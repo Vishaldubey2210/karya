@@ -233,7 +233,7 @@ export default function Navbar() {
         <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
 
         {/* ── Tier 2: Contact Information & Utility Bar ─────────── */}
-        <div className="bg-[#050C18] text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-slate-800/80 transition-colors">
+        <div className="bg-[#050C18] dark:bg-[#07192F] text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-slate-800/80 dark:border-slate-700/60 transition-colors">
           <div className="w-full max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-4 min-w-0">
             {/* Left: Clickable Contact Phone & Email */}
             <div className="flex items-center gap-3 sm:gap-6 min-w-0 shrink">
@@ -298,10 +298,10 @@ export default function Navbar() {
         <nav
           className={`w-full transition-all duration-200 border-b backdrop-blur-md ${
             scrolled
-              ? 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/90 dark:border-slate-800 shadow-sm'
-              : 'bg-white/95 dark:bg-[#071324]/95 border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
+              ? 'bg-white/95 dark:bg-[#0B2545]/95 border-slate-200/90 dark:border-white/10 shadow-sm'
+              : 'bg-white/95 dark:bg-[#0B2545]/95 border-slate-200/80 dark:border-white/10 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]'
           }`}
-          style={theme === 'dark' ? { backgroundColor: 'rgba(7, 19, 36, 0.98)', borderColor: '#1e293b' } : undefined}
+          style={theme === 'dark' ? { backgroundColor: 'rgba(11, 37, 69, 0.95)', borderColor: 'rgba(255, 255, 255, 0.08)' } : undefined}
           aria-label="Main navigation"
         >
           <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-4 lg:px-5 xl:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 lg:gap-3">
@@ -445,7 +445,7 @@ export default function Navbar() {
 
                 {resourcesOpen && (
                   <div
-                    className="absolute top-full left-0 mt-2 w-80 bg-white/98 dark:bg-[#0A1628] backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="absolute top-full left-0 mt-2 w-80 bg-white/98 dark:bg-[#112D4E] backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-500/40 p-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     style={{
                       boxShadow: '0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
                     }}
@@ -855,7 +855,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] bg-white dark:bg-[#071324] text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] bg-white dark:bg-[#0B2545] text-slate-900 dark:text-slate-100 border-l border-slate-200 dark:border-slate-700/60 p-5 sm:p-6 shadow-2xl flex flex-col overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
             {/* Drawer Header with Logo and Close Button */}

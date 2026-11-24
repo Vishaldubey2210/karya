@@ -62,7 +62,7 @@ export default function CompanyVideoSection() {
     <section
       ref={sectionRef}
       aria-label="Company Overview Video"
-      className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#050D1A] border-y border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
+      className="py-20 md:py-28 bg-slate-50/60 dark:bg-[#0B2545] border-y border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-colors duration-200"
     >
       {/* Ambient background glow */}
       <div

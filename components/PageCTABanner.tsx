@@ -84,7 +84,7 @@ export default function PageCTABanner({
     : primaryLabel
 
   return (
-    <div className="w-full bg-[#F8FAFC] dark:bg-[#07101E] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="w-full bg-[#F8FAFC] dark:bg-[#0B2545] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <section
         aria-label="Call to action"
         className="w-full max-w-[1280px] mx-auto rounded-3xl relative overflow-hidden border border-white/15 dark:border-slate-800 shadow-xl shadow-[#172B45]/15 px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center"

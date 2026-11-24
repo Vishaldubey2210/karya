@@ -57,7 +57,7 @@ export default function BlogSection() {
   return (
     <section
       aria-label="Latest Insights, Articles and Podcasts"
-      className="py-20 md:py-28 bg-white dark:bg-[#050D1A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
+      className="py-20 md:py-28 bg-white dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -67,7 +67,7 @@ export default function BlogSection() {
               <span>Editorial Insights &amp; Podcasts</span>
             </span>
             <h2
-              className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 tracking-tight"
+              className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#E2E8F0] mt-3 tracking-tight"
             >
               Insights &amp; Podcasts
             </h2>
@@ -102,12 +102,12 @@ export default function BlogSection() {
             <div className="w-full lg:w-[58%] flex">
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#0A1120] dark:via-[#0E1626] dark:to-[#0A1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 sm:p-8 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+                className="group relative w-full bg-gradient-to-br from-slate-50/90 via-white to-teal-50/30 hover:to-teal-50/50 dark:from-[#112D4E] dark:via-[#163864] dark:to-[#112D4E] rounded-2xl border border-slate-200/90 dark:border-slate-500/30 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-6 sm:p-8 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* Main Featured Article Poster Image with Official Logo */}
                   {featured.featured_image && (
-                    <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-slate-200/90 dark:border-slate-800 shadow-sm bg-slate-950">
+                    <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-slate-200/90 dark:border-slate-700/60 shadow-sm bg-slate-950">
                       <Image
                         src={featured.featured_image}
                         alt={featured.title}
@@ -129,7 +129,7 @@ export default function BlogSection() {
                   </div>
 
                   <h3
-                    className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 leading-snug"
+                    className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#E2E8F0] mb-4 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 leading-snug"
                   >
                     {featured.title}
                   </h3>
@@ -178,10 +178,10 @@ export default function BlogSection() {
                 <Link
                   key={post.id}
                   href={targetHref}
-                  className="group w-full bg-white dark:bg-[#0A1120] hover:bg-slate-50/90 dark:hover:bg-[#0E1626] rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-4 sm:p-5 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col sm:flex-row gap-4 justify-between flex-1 items-stretch"
+                  className="group w-full bg-white dark:bg-[#112D4E] hover:bg-slate-50/90 dark:hover:bg-[#183B6B] rounded-2xl border border-slate-200/90 dark:border-slate-500/30 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-4 sm:p-5 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col sm:flex-row gap-4 justify-between flex-1 items-stretch"
                 >
                   {/* Article Thumbnail with Brand Logo */}
-                  <div className="relative w-full sm:w-36 md:w-44 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border border-slate-200/90 dark:border-slate-800 bg-slate-950">
+                  <div className="relative w-full sm:w-36 md:w-44 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border border-slate-200/90 dark:border-slate-700/60 bg-slate-950">
                     <Image
                       src={postImage}
                       alt={post.title}
@@ -211,7 +211,7 @@ export default function BlogSection() {
                       </div>
 
                       <h4
-                        className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-1.5"
+                        className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#E2E8F0] group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-1.5"
                       >
                         {isPodcast ? 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress' : post.title}
                       </h4>

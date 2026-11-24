@@ -77,7 +77,7 @@ export default function FAQSection() {
     <section
       id="faqs"
       aria-label="Frequently Asked Questions"
-      className="relative overflow-hidden scroll-mt-44 md:scroll-mt-52 py-20 sm:py-24 md:py-28 bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#050D1A] dark:via-[#0A1120] dark:to-[#050D1A] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
+      className="relative overflow-hidden scroll-mt-44 md:scroll-mt-52 py-20 sm:py-24 md:py-28 bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#0B2545] dark:via-[#112D4E] dark:to-[#0B2545] border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200"
       style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
     >
       <div id="faq" className="scroll-mt-44 md:scroll-mt-52" />
@@ -106,7 +106,7 @@ export default function FAQSection() {
           </span>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-white mt-5 mb-3.5 tracking-tight leading-[1.15]"
+            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-[#E2E8F0] mt-5 mb-3.5 tracking-tight leading-[1.15]"
           >
             Frequently Asked{' '}
             <span className="text-[#159B83]">
@@ -130,8 +130,8 @@ export default function FAQSection() {
                 key={idx}
                 className={`rounded-2xl transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-white dark:bg-[#0E1626] border border-[#159B83] ring-2 ring-[#159B83]/12 shadow-md shadow-[#172B45]/[0.05]'
-                    : 'bg-white dark:bg-[#0A1120] border border-slate-200/90 dark:border-slate-800 hover:border-[#159B83]/45 shadow-2xs hover:shadow-sm'
+                    ? 'bg-white dark:bg-[#183B6B] border border-[#159B83] ring-2 ring-[#159B83]/12 shadow-md shadow-[#172B45]/[0.05]'
+                    : 'bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 hover:border-[#159B83]/45 shadow-2xs hover:shadow-sm'
                 }`}
               >
                 <button

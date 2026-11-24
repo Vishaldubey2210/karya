@@ -211,7 +211,7 @@ export default function ServicesBentoGrid() {
     <section
       id="services"
       aria-label="Services Built for Real Outcomes"
-      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#07101E] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
+      className="scroll-mt-44 md:scroll-mt-52 py-20 md:py-28 bg-white dark:bg-[#0B2545] border-b border-slate-200 dark:border-slate-800 relative overflow-hidden"
     >
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -221,7 +221,7 @@ export default function ServicesBentoGrid() {
             STRUCTURED SOLUTIONS
           </span>
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight font-heading mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#E2E8F0] leading-tight font-heading mb-4"
           >
             Services Built for Real Outcomes
           </h2>
@@ -260,14 +260,14 @@ export default function ServicesBentoGrid() {
           {servicesData.map((card) => (
             <div
               key={card.id}
-              className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
+              className="relative rounded-2xl bg-white dark:bg-[#112D4E] border border-slate-200/90 dark:border-slate-500/30 p-6 sm:p-7 flex flex-col justify-between shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out group"
             >
               <div>
                 {/* Visual Header / Mockup Preview (Requirement 4) */}
                 {card.visualMockup}
 
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 inline-block shadow-2xs">
+                  <span className="text-2xl p-2 rounded-xl bg-slate-50 dark:bg-[#183B6B] border border-slate-200/80 dark:border-slate-500/40 inline-block shadow-2xs">
                     {card.icon}
                   </span>
                   {card.tag && (
@@ -278,10 +278,10 @@ export default function ServicesBentoGrid() {
                   )}
                 </div>
 
-                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-semibold text-slate-400 dark:text-slate-400 uppercase tracking-wider block mb-1">
                   {card.category}
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-[#0D9488] transition-colors duration-200 font-heading">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#E2E8F0] mb-2 group-hover:text-[#0D9488] transition-colors duration-200 font-heading">
                   {card.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 font-normal">
