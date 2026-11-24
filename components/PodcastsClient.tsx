@@ -231,8 +231,8 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto lg:mx-0 mb-8">
                 {[
                   { n: totalEpisodes, label: 'Total Episodes', accent: '#172B45' },
-                  { n: upcomingCount, label: 'Upcoming', accent: '#286A9B' },
-                  { n: liveCount, label: 'Live Now', accent: '#159B83' },
+                  { n: '2', label: 'YouTube Series', accent: '#286A9B' },
+                  { n: '100%', label: 'Free Access', accent: '#159B83' },
                 ].map(s => (
                   <div
                     key={s.label}
@@ -253,7 +253,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 shadow-2xs">
                 <SoundWave active={liveCount > 0 || isFeaturedPlaying} color="#159B83" />
                 <span className="text-[#172B45] dark:text-slate-200 text-xs font-semibold">
-                  {liveCount > 0 ? '🔴 Live right now!' : 'Stay tuned for upcoming live sessions'}
+                  {liveCount > 0 ? '🔴 Live right now!' : '🎧 Watch complete official episodes on YouTube'}
                 </span>
               </div>
             </motion.div>

@@ -233,24 +233,17 @@ async function generatePodcastImage(art) {
   <!-- 5. CENTER THEMATIC ARTWORK (Thematic Visuals) -->
   ${art.renderCenterVisual}
 
-  <!-- 6. BOTTOM SAFE TITLE PLATE -->
-  <g transform="translate(600, 520)">
-    <rect x="-480" y="-45" width="960" height="120" rx="20" fill="#07192F" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="2" filter="drop-shadow(0 15px 35px rgba(0,0,0,0.7))"/>
-    <rect x="-480" y="-45" width="8" height="120" rx="4" fill="${art.accentColor}"/>
+  <!-- 6. BOTTOM SAFE TITLE PLATE (Clean Centered, Zero Overlap) -->
+  <g transform="translate(600, 525)">
+    <rect x="-460" y="-42" width="920" height="110" rx="20" fill="#07192F" fill-opacity="0.94" stroke="${art.accentColor}" stroke-width="2" filter="drop-shadow(0 15px 35px rgba(0,0,0,0.75))"/>
 
-    <text x="-450" y="2" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF" letter-spacing="-0.01em">
       ${escapeXml(art.title)}
     </text>
 
-    <text x="-450" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500" fill="#94A3B8">
+    <text x="0" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="500" fill="#94A3B8">
       ${escapeXml(art.subtitle)}
     </text>
-
-    <!-- Watch on YouTube Badge -->
-    <g transform="translate(370, 5)">
-      <rect x="-65" y="-20" width="130" height="34" rx="10" fill="#CC0000" stroke="#FF4D4D" stroke-width="1.2"/>
-      <text x="0" y="2" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">▶ WATCH VIDEO</text>
-    </g>
   </g>
 </svg>
 `;

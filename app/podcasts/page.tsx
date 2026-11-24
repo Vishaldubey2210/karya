@@ -21,7 +21,7 @@ const OFFICIAL_PODCASTS = [
     registration_fee: 0,
     status: 'completed',
     tags: ['Confidence', 'StudentSuccess', 'CareerMentorship', 'Podcast'],
-    meeting_link: 'https://youtu.be/jt0AVX1SAkE?si=a1apbVPdt5OtRuqf',
+    meeting_link: 'https://youtu.be/jt0AVX1SAkE?si=MEaxCiTiZNKsHedu',
     guest_name: 'Huma Sheikh (The Sheikh Consulting Group)',
     image: '/images/podcasts/from-fear-to-confidence-huma-sheikh.jpg',
     audio_url: null,
@@ -34,74 +34,9 @@ const OFFICIAL_PODCASTS = [
     registration_fee: 0,
     status: 'completed',
     tags: ['ResearchPaper', 'SPSS', 'DataAnalysis', 'PhDGuidance'],
-    meeting_link: 'https://youtu.be/fA2QhBUMwFU?si=Yi_avjWvlouJoerD',
+    meeting_link: 'https://youtu.be/fA2QhBUMwFU?si=aa6fbeAlz-GIToLg',
     guest_name: 'Prof. (Dr.) Monika Gulati (Senior Academician & Research Mentor)',
     image: '/images/podcasts/understanding-research-papers-spss-monika-gulati.jpg',
-    audio_url: null,
-  },
-  {
-    id: 103,
-    title: 'Live Q&A: Preparing for Viva Voce & Technical Code Defense Presentations',
-    short_description: 'An interactive session walking through live code defense tactics, handling tough committee questions, and presenting deliverables with authority.',
-    event_date: new Date(Date.now() + 3 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'upcoming',
-    tags: ['VivaDefense', 'CodeReview', 'Mentorship'],
-    meeting_link: 'https://meet.google.com/karyasaarthi',
-    guest_name: 'Kavya Raman (Graduate Scholar, Sydney)',
-    image: '/images/articles/academic-research-paper-guide.jpg',
-    audio_url: null,
-  },
-  {
-    id: 104,
-    title: 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress',
-    short_description: 'Inside the fast-track delivery engine: how our specialists evaluate feasibility within hours and build production deliverables under tight deadlines.',
-    event_date: new Date(Date.now() + 7 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'upcoming',
-    tags: ['SaarthiXpress', 'Sprint', 'Architecture'],
-    meeting_link: 'https://wa.me/918595025753',
-    guest_name: 'Karya Saarthi Core Engineering Team',
-    image: '/images/articles/saarthi-xpress-podcast-banner.jpg',
-    audio_url: null,
-  },
-  {
-    id: 105,
-    title: 'Modern Full-Stack Engineering: Next.js 16, Supabase & Scalable Cloud Architecture',
-    short_description: 'Deep dive into server components, edge database replication, and taking enterprise products from prototype to production with zero downtime.',
-    event_date: new Date(Date.now() - 7 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'completed',
-    tags: ['NextJS', 'Engineering', 'Cloud'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Alex Chen (CTO, Nexus AI Systems)',
-    image: '/images/articles/modern-fullstack-architecture.jpg',
-    audio_url: null,
-  },
-  {
-    id: 106,
-    title: 'Technical SEO Architecture & Core Web Vitals at Global Scale',
-    short_description: 'Actionable techniques for multi-region schema markup, sub-second LCP optimization, and dominating search rankings for technical platforms.',
-    event_date: new Date(Date.now() - 12 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'completed',
-    tags: ['SEO', 'Performance', 'Growth'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Marcus Vance (Growth Director, Berlin)',
-    image: '/images/articles/international-technical-seo.jpg',
-    audio_url: null,
-  },
-  {
-    id: 107,
-    title: 'Academic Integrity, Turnitin Standards & AI Research Ethics',
-    short_description: 'Understanding institutional fair-use standards, verifiable citation matrices, and preserving originality when leveraging modern research tooling.',
-    event_date: new Date(Date.now() - 20 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'completed',
-    tags: ['Ethics', 'AcademicIntegrity', 'Research'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Dr. S. Mukherjee (Academic Advisory Board)',
-    image: '/images/articles/agile-project-scoping-milestones.jpg',
     audio_url: null,
   },
 ]
@@ -123,15 +58,16 @@ async function getPodcasts() {
       .limit(100)
 
     if (!error && data && data.length > 0) {
-      // Merge official episodes so YouTube podcasts are always accessible
-      const existingIds = new Set(data.map(d => d.id))
-      const combined = [...data]
+      // Exclude any old placeholder episodes and ensure official 2 are present
+      const valid = data.filter(d => !d.title?.includes('Live Q&A') && !d.title?.includes('Behind Saarthi') && !d.title?.includes('Modern Full-Stack Engineering') && !d.title?.includes('Technical SEO Architecture') && !d.title?.includes('Academic Integrity'))
+      const existingIds = new Set(valid.map(d => d.id))
+      const combined = [...valid]
       for (const off of OFFICIAL_PODCASTS) {
         if (!existingIds.has(off.id)) {
           combined.unshift(off)
         }
       }
-      return combined
+      return combined.length > 0 ? combined : OFFICIAL_PODCASTS
     }
   } catch {
     // Silent catch, fallback safely

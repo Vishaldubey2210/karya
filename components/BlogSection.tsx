@@ -167,11 +167,11 @@ export default function BlogSection() {
             {recentPosts.map((post, idx) => {
               const isPodcast = idx === 2 || (post.category && post.category.name.toLowerCase().includes('podcast'))
               const targetHref = isPodcast ? '/podcasts' : `/blogs/${post.slug}`
-              const displayCategory = isPodcast ? '🎙️ PODCAST • 18 min listen' : post.category.name
-              const ctaText = isPodcast ? 'Listen' : 'Read'
-              const authorText = isPodcast ? 'Karya Saarthi Audio Series' : post.author.fullname
+              const displayCategory = isPodcast ? '🎙️ PODCAST • YouTube Series' : post.category.name
+              const ctaText = isPodcast ? 'Watch' : 'Read'
+              const authorText = isPodcast ? 'Huma Sheikh (The Sheikh Consulting)' : post.author.fullname
               const postImage = isPodcast
-                ? '/images/articles/saarthi-xpress-podcast-banner.jpg'
+                ? '/images/podcasts/from-fear-to-confidence-huma-sheikh.jpg'
                 : (post.featured_image || (idx === 0 ? '/images/articles/modern-fullstack-architecture.jpg' : '/images/articles/international-technical-seo.jpg'))
 
               return (
@@ -213,14 +213,14 @@ export default function BlogSection() {
                       <h4
                         className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#E2E8F0] group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors duration-200 line-clamp-2 leading-snug mb-1.5"
                       >
-                        {isPodcast ? 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress' : post.title}
+                        {isPodcast ? 'From Fear to Confidence: What Students Really Need to Succeed' : post.title}
                       </h4>
 
                       <p
                         className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed font-normal"
                       >
                         {isPodcast
-                          ? 'Inside our fast-track delivery engine: how specialists evaluate technical feasibility within hours and build verified deliverables.'
+                          ? 'Empowering dialogue on overcoming viva anxiety, building self-belief, and campus-to-career breakthroughs.'
                           : post.excerpt}
                       </p>
                     </div>
