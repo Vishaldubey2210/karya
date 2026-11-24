@@ -2,10 +2,11 @@
 
 // Feature #4: Unified 4-Column Apple-Style Enterprise Footer, Governance Links & Compliance Bar - Damini Yadav
 
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
-import { ShieldCheck, Scale, Lock } from 'lucide-react'
+import { ShieldCheck, Scale, Lock, X, MessageCircle, ExternalLink, Users, Sparkles } from 'lucide-react'
 
 /* ── Consistent Minimal Outline Icons ─────────────────────────── */
 function LinkedInOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -165,6 +166,7 @@ const SOCIAL_MEDIA_ITEMS = [
 
 export default function Footer() {
   const { country, setIsCountryModalOpen } = useLanguage()
+  const [isCommunityModalOpen, setIsCommunityModalOpen] = useState(false)
   const currentYear = new Date().getFullYear()
 
   return (
@@ -248,20 +250,19 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Join our Discord Community Button (Requirement 8) */}
+            {/* Join our Discord / Official Community Button */}
             <div className="pt-2">
-              <a
-                href="https://discord.gg/karyasaarthi"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => setIsCommunityModalOpen(true)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group cursor-pointer"
-                title="Join our Discord Community"
+                title="Join our Community"
               >
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
                 </svg>
                 <span>Join our Discord Community</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -569,6 +570,108 @@ export default function Footer() {
         </div>
 
       </div>
+
+      {/* ── Official Community Access Modal ── */}
+      {isCommunityModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+          onClick={() => setIsCommunityModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-md bg-white dark:bg-[#0B1E38] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-7 overflow-hidden text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setIsCommunityModalOpen(false)}
+              className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {/* Header */}
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5865F2] to-[#159B83] text-white flex items-center justify-center shadow-sm">
+                <Users className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  Join Karya Saarthi Community
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Connect with 2,000+ researchers, engineers &amp; students
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3.5 my-5">
+              {/* 1. Official WhatsApp Community (Active & Instant) */}
+              <a
+                href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20join%20the%20Karya%20Saarthi%20Official%20Community%20Group."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-3.5 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/60 dark:bg-emerald-950/40 hover:bg-emerald-100/60 dark:hover:bg-emerald-950/70 transition-all cursor-pointer"
+              >
+                <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                  <MessageCircle className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs sm:text-sm font-bold text-emerald-950 dark:text-emerald-200">
+                      Official WhatsApp Community
+                    </h4>
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-full shadow-2xs">
+                      Instant Access
+                    </span>
+                  </div>
+                  <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-1 leading-relaxed">
+                    Instant project assistance, hackathon alerts &amp; peer academic discussions directly on WhatsApp.
+                  </p>
+                </div>
+              </a>
+
+              {/* 2. Discord Developer Server */}
+              <a
+                href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20please%20send%20me%20the%20direct%20invite%20link%20for%20the%20Karya%20Saarthi%20Discord%20Server."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-3.5 p-3.5 rounded-xl border border-[#5865F2]/30 dark:border-[#5865F2]/40 bg-[#5865F2]/5 dark:bg-[#5865F2]/10 hover:bg-[#5865F2]/10 dark:hover:bg-[#5865F2]/20 transition-all cursor-pointer"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[#5865F2] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                  </svg>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                      Discord Developer Server
+                    </h4>
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#5865F2] text-white px-2 py-0.5 rounded-full shadow-2xs">
+                      Server Invite
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                    Connect with tech specialists and request a verified invite link to our developer server.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div className="pt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+              Have a project inquiry?{' '}
+              <a
+                href="tel:+918595025753"
+                className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              >
+                Call +91 85950 25753
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   )
 }
