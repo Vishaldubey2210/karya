@@ -181,12 +181,12 @@ export default function BlogSection() {
                   className="group w-full bg-white dark:bg-[#112D4E] hover:bg-slate-50/90 dark:hover:bg-[#183B6B] rounded-2xl border border-slate-200/90 dark:border-slate-500/30 hover:border-emerald-500/50 dark:hover:border-emerald-400/50 p-4 sm:p-5 transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex flex-col sm:flex-row gap-4 justify-between flex-1 items-stretch"
                 >
                   {/* Article Thumbnail with Brand Logo */}
-                  <div className="relative w-full sm:w-40 md:w-48 aspect-[16/9] rounded-xl overflow-hidden shrink-0 border border-slate-200/90 dark:border-slate-700/60 bg-slate-950">
+                  <div className="relative w-full sm:w-44 md:w-52 aspect-[16/9] rounded-xl overflow-hidden shrink-0 border border-slate-200/90 dark:border-slate-700/60 bg-slate-950">
                     <Image
                       src={postImage}
                       alt={post.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, 192px"
+                      sizes="(max-width: 640px) 100vw, 208px"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
