@@ -23,7 +23,7 @@ const OFFICIAL_PODCASTS = [
     tags: ['Confidence', 'StudentSuccess', 'CareerMentorship', 'Podcast'],
     meeting_link: 'https://youtu.be/jt0AVX1SAkE?si=MEaxCiTiZNKsHedu',
     guest_name: 'Huma Sheikh (The Sheikh Consulting Group)',
-    image: '/images/podcasts/from-fear-to-confidence-huma-sheikh.jpg',
+    image: '/images/podcasts/from-fear-to-confidence-huma-sheikh-v2.jpg',
     audio_url: null,
   },
   {
@@ -36,7 +36,7 @@ const OFFICIAL_PODCASTS = [
     tags: ['ResearchPaper', 'SPSS', 'DataAnalysis', 'PhDGuidance'],
     meeting_link: 'https://youtu.be/fA2QhBUMwFU?si=aa6fbeAlz-GIToLg',
     guest_name: 'Prof. (Dr.) Monika Gulati (Senior Academician & Research Mentor)',
-    image: '/images/podcasts/understanding-research-papers-spss-monika-gulati.jpg',
+    image: '/images/podcasts/understanding-research-papers-spss-monika-gulati-v2.jpg',
     audio_url: null,
   },
 ]

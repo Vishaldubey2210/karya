@@ -35,7 +35,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
       <h2>4. Formatting and Defense Preparation</h2>
       <p>Adhere strictly to target citation styles (IEEE, APA 7th edition, Harvard, or Chicago) and prepare an executive summary of key contributions to defend confidently during viva voce examinations.</p>
     `,
-    featured_image: '/images/articles/academic-research-paper-guide.jpg',
+    featured_image: '/images/articles/academic-research-paper-guide-v2.jpg',
     is_featured: true,
     views: 342,
     created_at: '2026-03-15T10:00:00Z',
@@ -60,7 +60,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
       <h2>3. Core Web Vitals & Performance Engineering</h2>
       <p>Minimize Layout Shifts (CLS) and maximize Largest Contentful Paint (LCP) by utilizing modern font display swap rules, image dimension attributes, and sensible edge caching headers.</p>
     `,
-    featured_image: '/images/articles/modern-fullstack-architecture.jpg',
+    featured_image: '/images/articles/modern-fullstack-architecture-v2.jpg',
     is_featured: false,
     views: 520,
     created_at: '2026-03-18T14:30:00Z',
@@ -85,7 +85,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
       <h2>3. Accessible International UX</h2>
       <p>Do not force disruptive IP redirects on international visitors. Allow users to freely toggle currencies, languages, and regional settings through clear UI controls.</p>
     `,
-    featured_image: '/images/articles/international-technical-seo.jpg',
+    featured_image: '/images/articles/international-technical-seo-v2.jpg',
     is_featured: false,
     views: 289,
     created_at: '2026-03-22T09:15:00Z',
@@ -107,7 +107,7 @@ export const FALLBACK_BLOGS: BlogPost[] = [
       <h2>2. Saarthi Xpress Feasibility Rules</h2>
       <p>For accelerated delivery requirements, feasibility analysis must precede commitment. If a deliverable cannot be completed with verifiable quality in the available timeframe, scope must be responsibly calibrated.</p>
     `,
-    featured_image: '/images/articles/agile-project-scoping-milestones.jpg',
+    featured_image: '/images/articles/agile-project-scoping-milestones-v2.jpg',
     is_featured: false,
     views: 195,
     created_at: '2026-03-25T11:45:00Z',

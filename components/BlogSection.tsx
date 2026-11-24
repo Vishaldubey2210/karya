@@ -23,7 +23,7 @@ export default function BlogSection() {
             title: b.title,
             slug: b.slug,
             excerpt: b.excerpt || b.meta_description || 'Explore our comprehensive technical analysis and strategic roadmap.',
-            featured_image: b.featured_image || FALLBACK_BLOGS[idx]?.featured_image || '/images/articles/academic-research-paper-guide.jpg',
+            featured_image: b.featured_image || FALLBACK_BLOGS[idx]?.featured_image || '/images/articles/academic-research-paper-guide-v2.jpg',
             content: b.content || '',
             views: b.views || 0,
             tags: b.tags || [],
@@ -171,8 +171,10 @@ export default function BlogSection() {
               const ctaText = isPodcast ? 'Watch' : 'Read'
               const authorText = isPodcast ? 'Huma Sheikh (The Sheikh Consulting)' : post.author.fullname
               const postImage = isPodcast
-                ? '/images/podcasts/from-fear-to-confidence-huma-sheikh.jpg'
-                : (post.featured_image || (idx === 0 ? '/images/articles/modern-fullstack-architecture.jpg' : '/images/articles/international-technical-seo.jpg'))
+                ? '/images/podcasts/from-fear-to-confidence-huma-sheikh-v2.jpg'
+                : (post.featured_image
+                    ? (post.featured_image.includes('-v2') ? post.featured_image : post.featured_image.replace('.jpg', '-v2.jpg'))
+                    : (idx === 0 ? '/images/articles/modern-fullstack-architecture-v2.jpg' : '/images/articles/international-technical-seo-v2.jpg'))
 
               return (
                 <Link
