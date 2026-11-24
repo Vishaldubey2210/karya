@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 
 interface PodcastEvent {
   id: number
@@ -15,6 +16,7 @@ interface PodcastEvent {
   meeting_link: string | null
   guest_name: string | null
   audio_url: string | null
+  image?: string | null
 }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
@@ -162,6 +164,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
   const featured = useMemo(
     () =>
       initialPodcasts.find(ep => ep.status === 'live') ||
+      initialPodcasts.find(ep => ep.id === 101) ||
       initialPodcasts.find(ep => ep.status === 'upcoming') ||
       initialPodcasts[0],
     [initialPodcasts]
@@ -288,6 +291,20 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                     )}
                   </div>
 
+                  {/* Featured Episode Cover Poster Image */}
+                  {featured.image && (
+                    <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-4 border border-slate-200/90 dark:border-slate-800 shadow-sm bg-slate-950">
+                      <Image
+                        src={featured.image}
+                        alt={featured.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 500px"
+                        className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+
                   {/* Episode Title & Description */}
                   <h2 className="font-extrabold text-[#172B45] dark:text-white text-lg sm:text-xl mb-2.5 line-clamp-2 leading-snug">
                     {featured.title}
@@ -344,10 +361,12 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                         href={featured.meeting_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#159B83] hover:bg-[#117F6B] shadow-xs transition-colors cursor-pointer"
+                        className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white ${
+                          featured.meeting_link.includes('youtu') ? 'bg-red-600 hover:bg-red-700' : 'bg-[#159B83] hover:bg-[#117F6B]'
+                        } shadow-xs transition-colors cursor-pointer`}
                       >
-                        <span>🎧</span>
-                        <span>{featured.status === 'live' ? 'Join Live' : 'Listen Now'}</span>
+                        <span>{featured.meeting_link.includes('youtu') ? '▶' : '🎧'}</span>
+                        <span>{featured.meeting_link.includes('youtu') ? 'Watch on YouTube' : featured.status === 'live' ? 'Join Live' : 'Listen Now'}</span>
                       </a>
                     ) : null}
                     <Link
@@ -463,120 +482,193 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                     transition={{ delay: i * 0.04 }}
                     className="group rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 hover:border-[#159B83]/50 dark:hover:border-emerald-500/50 shadow-xs hover:shadow-lg hover:shadow-[#172B45]/[0.06] dark:hover:shadow-emerald-950/20 hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden text-left"
                   >
-                    {/* Brand Corporate Audio Header with Animated Audio Equalizer */}
-                    <div
-                      className="relative h-44 flex flex-col items-center justify-center overflow-hidden dark:bg-gradient-to-br dark:from-slate-900 dark:via-emerald-950/70 dark:to-teal-900/50"
-                      style={{
-                        background: 'linear-gradient(135deg, #172B45 0%, #1E446D 55%, #286A9B 100%)',
-                      }}
-                    >
-                      {/* Subtle dot pattern */}
-                      <div
-                        className="absolute inset-0 opacity-15"
-                        style={{
-                          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-                          backgroundSize: '20px 20px',
-                        }}
-                      />
+                    {/* Episode Visual / Corporate Audio Header */}
+                    {ep.image ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+                        <Image
+                          src={ep.image}
+                          alt={ep.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
-                      {/* Ambient Headphone/Mic Vector Backdrop (Glow) */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 flex items-center justify-center opacity-10 dark:opacity-20 pointer-events-none"
-                      >
-                        <svg
-                          className="w-32 h-32 text-white dark:text-emerald-400"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.2"
-                        >
-                          <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
-                        </svg>
-                      </div>
-
-                      {/* Floating Glass Pill: EPISODE • AUDIO */}
-                      <div className="relative z-10 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 dark:bg-white/5 border border-white/20 dark:border-emerald-500/30 text-teal-200 dark:text-emerald-300 backdrop-blur-md shadow-xs">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>Episode • Audio</span>
-                        </span>
-                      </div>
-
-                      {/* 7-Bar Animated CSS Audio Equalizer Waveform */}
-                      <div
-                        className={`relative z-10 flex items-end justify-center gap-1.5 h-9 px-4 py-1.5 rounded-xl bg-black/20 dark:bg-black/40 backdrop-blur-md border border-white/10 dark:border-white/5 transition-transform duration-300 group-hover:scale-105 ${
-                          isPlaying ? 'opacity-100' : 'opacity-90'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {[35, 70, 95, 55, 90, 45, 75].map((h, barIdx) => (
-                          <motion.span
-                            key={barIdx}
-                            className="w-1.5 rounded-full bg-teal-300 dark:bg-emerald-400"
-                            animate={{
-                              height: isPlaying || isLive
-                                ? ['25%', `${h}%`, '15%', `${Math.min(100, h * 1.2)}%`, '25%']
-                                : [`${h * 0.4}%`, `${h}%`, `${h * 0.6}%`, `${h}%`],
-                            }}
-                            transition={{
-                              duration: isPlaying ? 0.9 : 1.6,
-                              repeat: Infinity,
-                              ease: 'easeInOut',
-                              delay: barIdx * 0.12,
-                            }}
-                            style={{ height: `${h}%` }}
-                          />
-                        ))}
-                      </div>
-
-                      {/* Play/Pause Interactive Overlay */}
-                      <div
-                        className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-200 ${
-                          isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                        } bg-[#172B45]/55 dark:bg-[#07101E]/75 backdrop-blur-[2px]`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setPlayingId(isPlaying ? null : ep.id)}
-                          className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] dark:bg-emerald-500 hover:bg-[#117F6B] dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold"
-                          aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
-                        >
-                          {isPlaying ? (
-                            <span className="text-white dark:text-slate-950 text-base">⏸</span>
-                          ) : (
-                            <span className="text-white dark:text-slate-950 text-lg ml-0.5">▶</span>
-                          )}
-                        </button>
-                      </div>
-
-                      {/* Top-left Status Badge */}
-                      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
-                        <span
-                          className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs dark:bg-slate-900/90 dark:border-slate-700 dark:text-slate-200"
-                          style={{ background: sc.bg, color: sc.color, border: `1px solid ${sc.border}` }}
-                        >
-                          {sc.label}
-                        </span>
-                      </div>
-
-                      {/* Top-right Badges */}
-                      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5 items-end">
-                        {ep.registration_fee === 0 && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] dark:bg-emerald-500 text-white dark:text-slate-950 shadow-2xs">
-                            FREE
+                        {/* Top-left Status Badge */}
+                        <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
+                          <span
+                            className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs backdrop-blur-md"
+                            style={{ background: sc.bg, color: sc.color, border: `1px solid ${sc.border}` }}
+                          >
+                            {sc.label}
                           </span>
-                        )}
-                        {isUpcoming && <CountdownBadge date={ep.event_date} />}
-                      </div>
-
-                      {/* Episode code tag bottom-left */}
-                      {ep.title.match(/^EP\d+/i) && (
-                        <div className="absolute bottom-2.5 left-3 text-white/60 dark:text-slate-400 text-[11px] font-mono font-bold tracking-wider z-10">
-                          {ep.title.match(/^(EP\d+)/i)?.[1]}
                         </div>
-                      )}
-                    </div>
+
+                        {/* Top-right Badges */}
+                        <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5 items-end">
+                          {ep.meeting_link && (ep.meeting_link.includes('youtu.be') || ep.meeting_link.includes('youtube.com')) && (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-600 text-white shadow-2xs flex items-center gap-1">
+                              <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                              YouTube
+                            </span>
+                          )}
+                          {ep.registration_fee === 0 && (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] text-white shadow-2xs">
+                              FREE
+                            </span>
+                          )}
+                          {isUpcoming && <CountdownBadge date={ep.event_date} />}
+                        </div>
+
+                        {/* Play/Watch Interactive Overlay */}
+                        <div
+                          className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-200 ${
+                            isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                          } bg-black/40 backdrop-blur-[2px]`}
+                        >
+                          {ep.audio_url ? (
+                            <button
+                              type="button"
+                              onClick={() => setPlayingId(isPlaying ? null : ep.id)}
+                              className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] text-white font-bold"
+                              aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
+                            >
+                              {isPlaying ? (
+                                <span className="text-white text-base">⏸</span>
+                              ) : (
+                                <span className="text-white text-lg ml-0.5">▶</span>
+                              )}
+                            </button>
+                          ) : ep.meeting_link ? (
+                            <a
+                              href={ep.meeting_link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`w-13 h-13 rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 ${
+                                ep.meeting_link.includes('youtu') ? 'bg-red-600 hover:bg-red-700' : 'bg-[#159B83] hover:bg-[#117F6B]'
+                              } text-white font-bold`}
+                              aria-label={`Open ${ep.title}`}
+                            >
+                              <span className="text-xl ml-0.5">▶</span>
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        className="relative h-44 flex flex-col items-center justify-center overflow-hidden dark:bg-gradient-to-br dark:from-slate-900 dark:via-emerald-950/70 dark:to-teal-900/50"
+                        style={{
+                          background: 'linear-gradient(135deg, #172B45 0%, #1E446D 55%, #286A9B 100%)',
+                        }}
+                      >
+                        {/* Subtle dot pattern */}
+                        <div
+                          className="absolute inset-0 opacity-15"
+                          style={{
+                            backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
+                            backgroundSize: '20px 20px',
+                          }}
+                        />
+
+                        {/* Ambient Headphone/Mic Vector Backdrop (Glow) */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 flex items-center justify-center opacity-10 dark:opacity-20 pointer-events-none"
+                        >
+                          <svg
+                            className="w-32 h-32 text-white dark:text-emerald-400"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                          >
+                            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+                          </svg>
+                        </div>
+
+                        {/* Floating Glass Pill: EPISODE • AUDIO */}
+                        <div className="relative z-10 mb-3">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 dark:bg-white/5 border border-white/20 dark:border-emerald-500/30 text-teal-200 dark:text-emerald-300 backdrop-blur-md shadow-xs">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>Episode • Audio</span>
+                          </span>
+                        </div>
+
+                        {/* 7-Bar Animated CSS Audio Equalizer Waveform */}
+                        <div
+                          className={`relative z-10 flex items-end justify-center gap-1.5 h-9 px-4 py-1.5 rounded-xl bg-black/20 dark:bg-black/40 backdrop-blur-md border border-white/10 dark:border-white/5 transition-transform duration-300 group-hover:scale-105 ${
+                            isPlaying ? 'opacity-100' : 'opacity-90'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {[35, 70, 95, 55, 90, 45, 75].map((h, barIdx) => (
+                            <motion.span
+                              key={barIdx}
+                              className="w-1.5 rounded-full bg-teal-300 dark:bg-emerald-400"
+                              animate={{
+                                height: isPlaying || isLive
+                                  ? ['25%', `${h}%`, '15%', `${Math.min(100, h * 1.2)}%`, '25%']
+                                  : [`${h * 0.4}%`, `${h}%`, `${h * 0.6}%`, `${h}%`],
+                              }}
+                              transition={{
+                                duration: isPlaying ? 0.9 : 1.6,
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                                delay: barIdx * 0.12,
+                              }}
+                              style={{ height: `${h}%` }}
+                            />
+                          ))}
+                        </div>
+
+                        {/* Play/Pause Interactive Overlay */}
+                        <div
+                          className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-200 ${
+                            isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                          } bg-[#172B45]/55 dark:bg-[#07101E]/75 backdrop-blur-[2px]`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setPlayingId(isPlaying ? null : ep.id)}
+                            className="w-13 h-13 rounded-full flex items-center justify-center shadow-xl cursor-pointer transition-transform hover:scale-110 bg-[#159B83] dark:bg-emerald-500 hover:bg-[#117F6B] dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold"
+                            aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
+                          >
+                            {isPlaying ? (
+                              <span className="text-white dark:text-slate-950 text-base">⏸</span>
+                            ) : (
+                              <span className="text-white dark:text-slate-950 text-lg ml-0.5">▶</span>
+                            )}
+                          </button>
+                        </div>
+
+                        {/* Top-left Status Badge */}
+                        <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
+                          <span
+                            className="px-2.5 py-1 rounded-full text-[10px] font-bold shadow-2xs dark:bg-slate-900/90 dark:border-slate-700 dark:text-slate-200"
+                            style={{ background: sc.bg, color: sc.color, border: `1px solid ${sc.border}` }}
+                          >
+                            {sc.label}
+                          </span>
+                        </div>
+
+                        {/* Top-right Badges */}
+                        <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5 items-end">
+                          {ep.registration_fee === 0 && (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#159B83] dark:bg-emerald-500 text-white dark:text-slate-950 shadow-2xs">
+                              FREE
+                            </span>
+                          )}
+                          {isUpcoming && <CountdownBadge date={ep.event_date} />}
+                        </div>
+
+                        {/* Episode code tag bottom-left */}
+                        {ep.title.match(/^EP\d+/i) && (
+                          <div className="absolute bottom-2.5 left-3 text-white/60 dark:text-slate-400 text-[11px] font-mono font-bold tracking-wider z-10">
+                            {ep.title.match(/^(EP\d+)/i)?.[1]}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {/* Card Body */}
                     <div className="p-6 flex flex-col flex-1">
@@ -642,10 +734,14 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                             href={ep.meeting_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#159B83] hover:bg-[#117F6B] shadow-xs transition-colors cursor-pointer"
+                            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white ${
+                              ep.meeting_link.includes('youtu')
+                                ? 'bg-red-600 hover:bg-red-700'
+                                : 'bg-[#159B83] hover:bg-[#117F6B]'
+                            } shadow-xs transition-colors cursor-pointer`}
                           >
-                            <span>🎧</span>
-                            <span>{isLive ? 'Join Live' : 'Listen'}</span>
+                            <span>{ep.meeting_link.includes('youtu') ? '▶' : '🎧'}</span>
+                            <span>{ep.meeting_link.includes('youtu') ? 'Watch on YouTube' : isLive ? 'Join Live' : 'Listen'}</span>
                           </a>
                         ) : ep.audio_url ? (
                           <button

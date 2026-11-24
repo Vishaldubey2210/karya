@@ -403,6 +403,9 @@ export default function MarketingPage() {
       })
       if (res.ok) {
         setEvents(p => p.filter(x => x.id !== id))
+        setPodcasts(p => p.filter(x => x.id !== id))
+        setHackathons(p => p.filter(x => x.id !== id))
+        setSchedEvents(p => p.filter(x => x.id !== id))
       }
       return
     }
@@ -719,12 +722,24 @@ export default function MarketingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {podcasts.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🎙️</span><p>No podcast episodes yet</p></div> :
               podcasts.map((ep, i) => (
-                <motion.div key={ep.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="bg-white rounded-2xl p-5 shadow-sm border border-purple-100">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl">🎙️</div>
-                    <div className="flex-1 min-w-0"><p className="font-bold text-navy truncate text-sm">{ep.title}</p><p className="text-[10px] text-slate-400">{new Date(ep.event_date).toLocaleDateString('en-IN')}</p></div>
+                <motion.div key={ep.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="bg-white rounded-2xl p-5 shadow-sm border border-purple-100 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl shrink-0">🎙️</div>
+                        <div className="flex-1 min-w-0"><p className="font-bold text-navy truncate text-sm">{ep.title}</p><p className="text-[10px] text-slate-400">{new Date(ep.event_date).toLocaleDateString('en-IN')}</p></div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => deleteItem('events', ep.id)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                        title="Delete episode"
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                    <p className="text-xs text-slate-500 line-clamp-2">{ep.short_description}</p>
                   </div>
-                  <p className="text-xs text-slate-500 line-clamp-2">{ep.short_description}</p>
                 </motion.div>
               ))}
           </div>
@@ -759,8 +774,18 @@ export default function MarketingPage() {
               hackathons.map((h, i) => (
                 <motion.div key={h.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="bg-white rounded-2xl p-5 shadow-sm border border-orange-100">
                   <div className="flex items-start justify-between mb-3">
-                    <h3 className="font-bold text-navy">{h.title}</h3>
-                    <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold">💻 Hackathon</span>
+                    <h3 className="font-bold text-navy truncate flex-1 mr-2">{h.title}</h3>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold">💻 Hackathon</span>
+                      <button
+                        type="button"
+                        onClick={() => deleteItem('events', h.id)}
+                        className="p-1 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                        title="Delete hackathon"
+                      >
+                        🗑️
+                      </button>
+                    </div>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-xs font-bold text-orange-500">{h.prize_pool || '-'}</p><p className="text-[10px] text-slate-400">Prize</p></div>

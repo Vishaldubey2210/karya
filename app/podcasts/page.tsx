@@ -12,33 +12,35 @@ export const metadata = {
   description: 'Expert conversations, industry insights, and inspiring stories - curated by Karya Saarthi for ambitious professionals.',
 }
 
-const FALLBACK_PODCASTS = [
+const OFFICIAL_PODCASTS = [
   {
-    id: 1,
-    title: 'From Thesis to Publication: A Practical Guide to High-Impact Research',
-    short_description: 'Key insights on structuring literature reviews, statistical significance testing, and defending technical methodology before university panels.',
-    event_date: new Date(Date.now() - 5 * 86400000).toISOString(),
+    id: 101,
+    title: 'From Fear to Confidence: What Students Really Need to Succeed',
+    short_description: 'An empowering conversation on overcoming student self-doubt, viva & interview anxiety, and mastering essential communication skills for academic and career breakthrough.',
+    event_date: new Date('2026-11-20T10:00:00Z').toISOString(),
     registration_fee: 0,
     status: 'completed',
-    tags: ['Research', 'PhD', 'Thesis'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Dr. Priya Sharma (Imperial College London)',
+    tags: ['Confidence', 'StudentSuccess', 'CareerMentorship', 'Podcast'],
+    meeting_link: 'https://youtu.be/jt0AVX1SAkE?si=a1apbVPdt5OtRuqf',
+    guest_name: 'Huma Sheikh (The Sheikh Consulting Group)',
+    image: '/images/podcasts/from-fear-to-confidence-huma-sheikh.jpg',
     audio_url: null,
   },
   {
-    id: 2,
-    title: 'Modern Full-Stack Engineering: Next.js 16, Supabase & Scalable Cloud Architecture',
-    short_description: 'Deep dive into server components, edge database replication, and taking enterprise products from prototype to production with zero downtime.',
-    event_date: new Date(Date.now() - 2 * 86400000).toISOString(),
+    id: 102,
+    title: 'Understanding Research Papers & Statistical Modeling with SPSS',
+    short_description: 'A masterclass on deconstructing complex Scopus & UGC research papers, formulating hypotheses, running SPSS statistical models, and defending research methodologies with authority.',
+    event_date: new Date('2026-11-22T14:00:00Z').toISOString(),
     registration_fee: 0,
     status: 'completed',
-    tags: ['NextJS', 'Engineering', 'Cloud'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Alex Chen (CTO, Nexus AI Systems)',
+    tags: ['ResearchPaper', 'SPSS', 'DataAnalysis', 'PhDGuidance'],
+    meeting_link: 'https://youtu.be/fA2QhBUMwFU?si=Yi_avjWvlouJoerD',
+    guest_name: 'Prof. (Dr.) Monika Gulati (Senior Academician & Research Mentor)',
+    image: '/images/podcasts/understanding-research-papers-spss-monika-gulati.jpg',
     audio_url: null,
   },
   {
-    id: 3,
+    id: 103,
     title: 'Live Q&A: Preparing for Viva Voce & Technical Code Defense Presentations',
     short_description: 'An interactive session walking through live code defense tactics, handling tough committee questions, and presenting deliverables with authority.',
     event_date: new Date(Date.now() + 3 * 86400000).toISOString(),
@@ -47,22 +49,11 @@ const FALLBACK_PODCASTS = [
     tags: ['VivaDefense', 'CodeReview', 'Mentorship'],
     meeting_link: 'https://meet.google.com/karyasaarthi',
     guest_name: 'Kavya Raman (Graduate Scholar, Sydney)',
+    image: '/images/articles/academic-research-paper-guide.jpg',
     audio_url: null,
   },
   {
-    id: 4,
-    title: 'Technical SEO Architecture & Core Web Vitals at Global Scale',
-    short_description: 'Actionable techniques for multi-region schema markup, sub-second LCP optimization, and dominating search rankings for technical platforms.',
-    event_date: new Date(Date.now() - 12 * 86400000).toISOString(),
-    registration_fee: 0,
-    status: 'completed',
-    tags: ['SEO', 'Performance', 'Growth'],
-    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
-    guest_name: 'Marcus Vance (Growth Director, Berlin)',
-    audio_url: null,
-  },
-  {
-    id: 5,
+    id: 104,
     title: 'Sprint Engineering & Rapid Delivery: Behind Saarthi Xpress',
     short_description: 'Inside the fast-track delivery engine: how our specialists evaluate feasibility within hours and build production deliverables under tight deadlines.',
     event_date: new Date(Date.now() + 7 * 86400000).toISOString(),
@@ -71,10 +62,37 @@ const FALLBACK_PODCASTS = [
     tags: ['SaarthiXpress', 'Sprint', 'Architecture'],
     meeting_link: 'https://wa.me/918595025753',
     guest_name: 'Karya Saarthi Core Engineering Team',
+    image: '/images/articles/saarthi-xpress-podcast-banner.jpg',
     audio_url: null,
   },
   {
-    id: 6,
+    id: 105,
+    title: 'Modern Full-Stack Engineering: Next.js 16, Supabase & Scalable Cloud Architecture',
+    short_description: 'Deep dive into server components, edge database replication, and taking enterprise products from prototype to production with zero downtime.',
+    event_date: new Date(Date.now() - 7 * 86400000).toISOString(),
+    registration_fee: 0,
+    status: 'completed',
+    tags: ['NextJS', 'Engineering', 'Cloud'],
+    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
+    guest_name: 'Alex Chen (CTO, Nexus AI Systems)',
+    image: '/images/articles/modern-fullstack-architecture.jpg',
+    audio_url: null,
+  },
+  {
+    id: 106,
+    title: 'Technical SEO Architecture & Core Web Vitals at Global Scale',
+    short_description: 'Actionable techniques for multi-region schema markup, sub-second LCP optimization, and dominating search rankings for technical platforms.',
+    event_date: new Date(Date.now() - 12 * 86400000).toISOString(),
+    registration_fee: 0,
+    status: 'completed',
+    tags: ['SEO', 'Performance', 'Growth'],
+    meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
+    guest_name: 'Marcus Vance (Growth Director, Berlin)',
+    image: '/images/articles/international-technical-seo.jpg',
+    audio_url: null,
+  },
+  {
+    id: 107,
     title: 'Academic Integrity, Turnitin Standards & AI Research Ethics',
     short_description: 'Understanding institutional fair-use standards, verifiable citation matrices, and preserving originality when leveraging modern research tooling.',
     event_date: new Date(Date.now() - 20 * 86400000).toISOString(),
@@ -83,6 +101,7 @@ const FALLBACK_PODCASTS = [
     tags: ['Ethics', 'AcademicIntegrity', 'Research'],
     meeting_link: 'https://www.youtube.com/@KaryaSaarthi',
     guest_name: 'Dr. S. Mukherjee (Academic Advisory Board)',
+    image: '/images/articles/agile-project-scoping-milestones.jpg',
     audio_url: null,
   },
 ]
@@ -90,40 +109,35 @@ const FALLBACK_PODCASTS = [
 async function getPodcasts() {
   try {
     const supabase = await createClient()
-    if (!supabase) return FALLBACK_PODCASTS
+    if (!supabase) return OFFICIAL_PODCASTS
 
     const baseSelect = 'id, title, short_description, event_date, registration_fee, status, tags, meeting_link'
-    const extendedSelect = `${baseSelect}, guest_name, audio_url`
+    const extendedSelect = `${baseSelect}, guest_name, audio_url, image`
 
     const { data, error } = await supabase
       .from('events')
       .select(extendedSelect)
       .eq('type', 'podcast')
       .neq('status', 'draft')
-      .order('event_date', { ascending: true })
+      .order('event_date', { ascending: false })
       .limit(100)
 
     if (!error && data && data.length > 0) {
-      return data
-    }
-
-    if (error && (error.code === '42703' || error.message?.includes('column'))) {
-      const fallback = await supabase
-        .from('events')
-        .select(baseSelect)
-        .eq('type', 'podcast')
-        .neq('status', 'draft')
-        .order('event_date', { ascending: true })
-        .limit(100)
-      if (fallback.data && fallback.data.length > 0) {
-        return fallback.data
+      // Merge official episodes so YouTube podcasts are always accessible
+      const existingIds = new Set(data.map(d => d.id))
+      const combined = [...data]
+      for (const off of OFFICIAL_PODCASTS) {
+        if (!existingIds.has(off.id)) {
+          combined.unshift(off)
+        }
       }
+      return combined
     }
   } catch {
     // Silent catch, fallback safely
   }
 
-  return FALLBACK_PODCASTS
+  return OFFICIAL_PODCASTS
 }
 
 export default async function PodcastsPage() {
