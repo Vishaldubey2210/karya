@@ -51,7 +51,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top of page"
       title="Back to top"
-      className={`fixed bottom-[96px] sm:bottom-[108px] right-5 sm:right-7 z-40 w-9 h-9 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 group shadow-lg ${
+      className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-[108px] right-4 sm:right-7 z-40 w-9 h-9 sm:w-9 sm:h-9 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 group shadow-lg ${
         shouldShow
           ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto hover:scale-110 hover:-translate-y-1'
           : 'opacity-0 scale-75 translate-y-4 pointer-events-none'

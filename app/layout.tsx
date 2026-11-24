@@ -143,7 +143,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans", geist.variable)}
+      className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans overflow-x-hidden", geist.variable)}
     >
       <head>
         {/* Favicons */}

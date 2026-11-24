@@ -512,7 +512,7 @@ export default function Chatbot() {
       {/* ────────────────────────────────────────────────────────
           Floating Launcher Button – Saarthi 2.0 Official Emblem & Pill
           ──────────────────────────────────────────────────────── */}
-      <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 group">
+      <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-6 right-3 sm:right-6 z-40 group scale-90 sm:scale-100 origin-bottom-right">
         {/* Tooltip Aligned Inside Container (Never Clips on Viewport Right Edge) */}
         {!open && (
           <div
@@ -615,7 +615,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 22, scale: 0.94 }}
             transition={{ type: 'spring', damping: 26, stiffness: 360 }}
-            className="ks-chat-window fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white dark:bg-[#0B2545] text-slate-800 dark:text-[#E2E8F0] rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-200 dark:border-slate-700/80"
+            className="ks-chat-window fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-20 right-2 sm:right-6 z-50 w-[calc(100vw-16px)] max-w-[390px] sm:w-[410px] overflow-hidden flex flex-col bg-white dark:bg-[#0B2545] text-slate-800 dark:text-[#E2E8F0] rounded-2xl shadow-[0_20px_60px_rgba(15,23,42,0.22),0_0_0_1px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-200 dark:border-slate-700/80"
             style={{ maxHeight: 'calc(84vh - 20px)', height: '620px' }}
           >
             {/* Header Lockup */}

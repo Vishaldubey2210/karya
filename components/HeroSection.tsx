@@ -40,17 +40,17 @@ export default function HeroSection() {
           className="absolute top-1/3 -right-20 w-[450px] h-[450px] bg-gradient-to-bl from-teal-100/30 via-sky-100/20 to-transparent dark:from-teal-400/12 dark:to-transparent rounded-full blur-3xl pointer-events-none"
         />
 
-        <div className="relative w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
             {/* ── Left Column: Headlines, Trust, and 2 Primary CTAs ── */}
-            <div className="lg:col-span-7 text-left">
+            <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
               {/* Eyebrow Pill with live pulse beacon */}
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 dark:bg-[#112D4E] border border-teal-200/80 dark:border-teal-500/40 text-[11px] sm:text-xs font-semibold text-teal-800 dark:text-teal-300 mb-5 shadow-2xs backdrop-blur-md"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 dark:bg-[#112D4E] border border-teal-200/80 dark:border-teal-500/40 text-[11px] sm:text-xs font-semibold text-teal-800 dark:text-teal-300 mb-5 shadow-2xs backdrop-blur-md mx-auto lg:mx-0"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
@@ -66,7 +66,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 dark:text-[#E2E8F0] leading-[1.12] mb-3 font-heading break-words"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 dark:text-[#E2E8F0] leading-[1.12] mb-3 font-heading break-words text-center lg:text-left"
               >
                 Your Vision. Our Expertise.{' '}
                 <span className="text-[#0D9488] dark:text-[#13C6A4] dark:drop-shadow-[0_0_15px_rgba(19,198,164,0.35)] block sm:inline mt-1">
@@ -79,7 +79,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.14, ease: 'easeOut' }}
-                className="text-base sm:text-xl font-bold text-[#0B2545] dark:text-teal-200 mb-4 tracking-tight"
+                className="text-base sm:text-xl font-bold text-[#0B2545] dark:text-teal-200 mb-4 tracking-tight text-center lg:text-left"
               >
                 {t('hero.slogan', 'Hum Hai Aapke Saarthi — Your Trusted Partner.')}
               </motion.h2>
@@ -89,7 +89,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.2, ease: 'easeOut' }}
-                className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-200 leading-relaxed font-normal max-w-2xl mb-7"
+                className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-200 leading-relaxed font-normal max-w-2xl mb-7 text-center lg:text-left mx-auto lg:mx-0"
               >
                 {t('hero.desc1', 'Have an idea to build, a thesis to complete, or software to engineer? Karya Saarthi combines vetted domain expertise with 1-on-1 walkthrough guidance so you master your work with confidence and complete IP ownership.')}
               </motion.p>
@@ -99,7 +99,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25, ease: 'easeOut' }}
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 font-semibold mb-8"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 font-semibold mb-8 mx-auto lg:mx-0"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-teal-100 dark:bg-[#112D4E] border dark:border-teal-500/40 text-teal-700 dark:text-teal-300 flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
@@ -120,13 +120,13 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.3, ease: 'easeOut' }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10 w-full max-w-md lg:max-w-none mx-auto lg:mx-0"
               >
                 {/* 1. Primary Solid Teal Button: Start Your Project */}
                 <button
                   type="button"
                   onClick={() => setEstimateOpen(true)}
-                  className="px-7 py-3.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white dark:bg-[#13C6A4] dark:hover:bg-[#10B981] dark:text-[#0B2545] font-bold dark:font-extrabold text-sm shadow-md hover:shadow-teal-600/30 dark:shadow-[0_4px_20px_rgba(19,198,164,0.35)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-full sm:rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white dark:bg-[#13C6A4] dark:hover:bg-[#10B981] dark:text-[#0B2545] font-bold dark:font-extrabold text-sm shadow-md hover:shadow-teal-600/30 dark:shadow-[0_4px_20px_rgba(19,198,164,0.35)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group"
                 >
                   <span>⚡</span>
                   <span>Start Your Project</span>
@@ -136,7 +136,7 @@ export default function HeroSection() {
                 {/* 2. Secondary Outlined Button: Explore Services */}
                 <Link
                   href="/services"
-                  className="px-6 py-3.5 rounded-xl bg-white dark:bg-[#112D4E] hover:bg-slate-50 dark:hover:bg-[#183B6B] text-slate-800 dark:text-[#E2E8F0] font-semibold text-sm border border-slate-300 dark:border-slate-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-1.5 shadow-2xs"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full sm:rounded-xl bg-white dark:bg-[#112D4E] hover:bg-slate-50 dark:hover:bg-[#183B6B] text-slate-800 dark:text-[#E2E8F0] font-semibold text-sm border border-slate-300 dark:border-slate-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-1.5 shadow-2xs"
                 >
                   <span>Explore Services</span>
                   <span>↓</span>
@@ -148,7 +148,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-slate-200/80 dark:border-slate-500/30"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-slate-200/80 dark:border-slate-500/30 w-full"
               >
                 <div className="p-2.5 rounded-xl bg-white/70 dark:bg-[#112D4E]/80 border border-slate-200/70 dark:border-slate-500/30 text-center">
                   <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#E2E8F0]">500+</p>
@@ -215,10 +215,24 @@ export default function HeroSection() {
                         100% Deployed
                       </span>
                     </div>
-                    {/* Terminal/Code Editor Box */}
-                    <div className="bg-slate-950 dark:bg-[#020617] rounded-xl p-3 font-mono text-[11px] border border-slate-800 dark:border-slate-900/90 shadow-inner leading-relaxed">
-                      <p className="text-slate-400 dark:text-slate-400 font-medium">// Production-ready Next.js &amp; Cloud Architecture</p>
-                      <p><span className="text-purple-400 dark:text-[#C084FC] font-semibold">const</span> app = <span className="text-yellow-400 dark:text-[#FDE047]">buildProject</span>(&#123; <span className="text-emerald-400 dark:text-[#34D399]">nda</span>: <span className="text-rose-400 dark:text-[#FB7185]">true</span>, <span className="text-emerald-400 dark:text-[#34D399]">cleanCode</span>: <span className="text-rose-400 dark:text-[#FB7185]">true</span> &#125;);</p>
+                    {/* Terminal/Code Editor Box with High-Contrast Syntax Highlighted Tokens */}
+                    <div className="bg-slate-950 dark:bg-[#020617] rounded-xl p-3 font-mono text-[11px] border border-slate-800 dark:border-slate-900/90 shadow-inner leading-relaxed text-slate-200">
+                      <p className="text-slate-400 font-medium">// Production-ready Next.js &amp; Cloud Architecture</p>
+                      <p className="text-slate-200">
+                        <span className="text-purple-400 dark:text-[#C084FC] font-semibold">const</span>{' '}
+                        <span className="text-sky-300 dark:text-[#7DD3FC] font-semibold">app</span>
+                        <span className="text-slate-300"> = </span>
+                        <span className="text-yellow-400 dark:text-[#FDE047] font-semibold">buildProject</span>
+                        <span className="text-slate-300">(&#123; </span>
+                        <span className="text-emerald-400 dark:text-[#34D399] font-medium">nda</span>
+                        <span className="text-slate-300">: </span>
+                        <span className="text-rose-400 dark:text-[#FB7185] font-semibold">true</span>
+                        <span className="text-slate-300">, </span>
+                        <span className="text-emerald-400 dark:text-[#34D399] font-medium">cleanCode</span>
+                        <span className="text-slate-300">: </span>
+                        <span className="text-rose-400 dark:text-[#FB7185] font-semibold">true</span>
+                        <span className="text-slate-300"> &#125;);</span>
+                      </p>
                     </div>
                   </div>
 

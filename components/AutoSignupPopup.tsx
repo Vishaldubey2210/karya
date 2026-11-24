@@ -347,37 +347,45 @@ export default function AutoSignupPopup() {
       }}
     >
       <div
-        className="relative w-full max-w-5xl bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] border border-slate-200/90 overflow-hidden flex flex-col my-auto max-h-[90dvh] sm:max-h-[92vh] animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg lg:max-w-5xl bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.35)] border border-slate-200/90 overflow-hidden flex flex-col my-auto max-h-[90dvh] animate-in zoom-in-95 duration-200"
         style={{ fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)` }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* ── Premium Circular Close Button (Top-Right) ───────────────── */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close Create Account popup"
-          className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 lg:top-5 lg:right-5 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#172B45] text-[#172B45] hover:text-white border-2 border-slate-200/90 hover:border-[#172B45] shadow-md hover:shadow-xl transition-all duration-300 ease-out flex items-center justify-center cursor-pointer backdrop-blur-md group active:scale-95 shrink-0"
-          title="Close (Esc)"
-        >
-          <svg
-            className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:rotate-90"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        {/* ── Sticky Modal Header with Brand Logo & Close Button (Never Overlaps Form Fields) ── */}
+        <div className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3 bg-white/95 backdrop-blur-md border-b border-slate-100 shrink-0">
+          <div className="flex items-center gap-2">
+            <FestiveLogo size={28} showBadge={false} />
+            <span className="text-[10.5px] font-bold text-[#159B83] bg-teal-50 px-2.5 py-0.5 rounded-full border border-[#159B83]/20">
+              Official Portal
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close Create Account popup"
+            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#172B45] text-slate-700 hover:text-white border border-slate-200 hover:border-[#172B45] shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+            title="Close (Esc)"
           >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
 
-        {/* ── Modal Content: 2 Columns on Desktop / Tablet (Exact Match to Signup Page) ── */}
+        {/* ── Modal Content: Clean Responsive Layout with Internal Scrolling ── */}
         <div className="flex-1 flex flex-col lg:flex-row items-stretch overflow-y-auto overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
-          {/* ── Left Showcase Panel ─────────────────────────────────── */}
-          <div className="order-2 lg:order-1 lg:w-[48%] xl:w-[50%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex flex-col justify-between p-5 sm:p-7 lg:p-8 xl:p-9 border-t lg:border-t-0 lg:border-r border-slate-200/90">
+          {/* ── Left Showcase Panel: Hidden on compact mobile to prevent cut-off, visible on lg+ ── */}
+          <div className="hidden lg:flex lg:w-[48%] xl:w-[50%] bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F9F7] relative overflow-hidden flex-col justify-between p-6 lg:p-8 xl:p-9 border-r border-slate-200/90 shrink-0">
             {/* Signature Subtle Brand Dot-Dot Pattern */}
             <div
               aria-hidden="true"
@@ -474,23 +482,13 @@ export default function AutoSignupPopup() {
             </div>
           </div>
 
-          {/* ── Right Panel: Centered Signup Form ───────────────────── */}
-          <div className="order-1 lg:order-2 flex-1 flex flex-col justify-center px-4 sm:px-7 md:px-8 lg:px-9 py-5 sm:py-7 lg:py-8 bg-white">
+          {/* ── Right Panel: Form Body with Clean Top Alignment (No Safe-Centering Cutoff) ── */}
+          <div className="flex-1 flex flex-col justify-start px-4 sm:px-7 md:px-8 lg:px-9 py-5 sm:py-7 lg:py-8 bg-white overflow-y-auto pb-8">
             <div className="max-w-[440px] w-full mx-auto">
-              {/* Mobile-Only Top Brand Header (Clean spacing clear of top-right close button) */}
-              <div className="lg:hidden flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100 pr-12 sm:pr-14">
-                <div className="flex items-center gap-2">
-                  <FestiveLogo size={28} showBadge={false} />
-                  <span className="text-[10.5px] font-bold text-[#159B83] bg-teal-50 px-2.5 py-0.5 rounded-full border border-[#159B83]/20">
-                    Official Portal
-                  </span>
-                </div>
-              </div>
-
               {step === 'form' && (
                 <>
-                  {/* Form Header with safe right padding to never overlap close button */}
-                  <div className="mb-3.5 sm:mb-4 pr-12 sm:pr-14 lg:pr-10">
+                  {/* Form Header */}
+                  <div className="mb-3.5 sm:mb-4">
                     <h3
                       id="auto-signup-title"
                       className="group/acctitle text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-tight mb-1 select-none cursor-pointer"
@@ -743,11 +741,18 @@ export default function AutoSignupPopup() {
                     <ShieldCheckIcon className="w-3.5 h-3.5 text-[#159B83] shrink-0" />
                     <span>Protected under Karya Saarthi Non-Disclosure &amp; Security Protocols.</span>
                   </div>
+
+                  {/* Clean Bottom Brand & Entity Attribution with ample padding */}
+                  <div className="mt-3 pt-2 pb-4 text-center text-[10px] text-[#64748B] flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                    <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
+                    <span>•</span>
+                    <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
+                  </div>
                 </>
               )}
 
               {step === 'otp' && (
-                <div className="pr-12 sm:pr-14 lg:pr-0">
+                <div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-[#159B83]/25 text-[#159B83] text-[11px] font-bold uppercase tracking-wider mb-2.5 sm:mb-3">
                     <span>Step 2 of 2 • Email Verification</span>
                   </div>
@@ -831,6 +836,13 @@ export default function AutoSignupPopup() {
                       ← Back to form
                     </button>
                   </form>
+
+                  {/* Clean Bottom Brand & Entity Attribution */}
+                  <div className="mt-6 pt-3 text-center text-[10px] text-[#64748B] flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-slate-100">
+                    <span>Entity: <strong className="text-[#172B45] font-semibold">Karyanex Private Limited</strong></span>
+                    <span>•</span>
+                    <span>CIN: <strong className="font-mono text-[#172B45] font-semibold">U85500BR2026PTC085054</strong></span>
+                  </div>
                 </div>
               )}
             </div>

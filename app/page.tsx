@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-white dark:bg-[#0B2545] transition-colors duration-200">
+      <main id="main-content" className="min-h-screen bg-white dark:bg-[#0B2545] transition-colors duration-200 pb-20 sm:pb-24">
         {/* Section 1: Hero */}
         <HeroSection />
 

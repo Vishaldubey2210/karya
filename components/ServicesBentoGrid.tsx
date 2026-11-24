@@ -33,21 +33,38 @@ export default function ServicesBentoGrid() {
       href: '/services#academic',
       icon: '📚',
       visualMockup: (
-        <div className="w-full h-32 mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-left flex flex-col justify-between">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800 text-[10.5px]">
-            <span className="font-mono text-slate-700 dark:text-slate-300 font-semibold truncate mr-2">📄 thesis_methodology_v3.pdf</span>
-            <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold shrink-0 text-[10px]">
+        <div className="w-full h-32 mb-4 p-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-left flex flex-col justify-between shadow-2xs">
+          <div className="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-200 dark:border-slate-800 text-[11px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="shrink-0 text-xs">📄</span>
+              <span className="font-mono text-slate-800 dark:text-slate-100 font-bold truncate">thesis_methodology.pdf</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-800/80 shrink-0 text-[10px]">
               Turnitin &lt; 5% Verified
             </span>
           </div>
           <div className="space-y-2 py-1">
-            <div className="h-2 w-3/4 bg-slate-200 dark:bg-slate-700 rounded-full" />
-            <div className="h-2 w-full bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
-            <div className="h-2 w-4/5 bg-slate-200/70 dark:bg-slate-700/60 rounded-full" />
+            <div className="flex items-center gap-2">
+              <div className="h-1.5 w-1.5 rounded-full bg-teal-500 dark:bg-teal-400 shrink-0" />
+              <div className="h-2 w-3/4 bg-slate-300 dark:bg-slate-700 rounded-full" />
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-sky-400 shrink-0" />
+              <div className="h-2 w-full bg-slate-300/80 dark:bg-slate-700/80 rounded-full" />
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 shrink-0" />
+              <div className="h-2 w-4/5 bg-slate-300/80 dark:bg-slate-700/80 rounded-full" />
+            </div>
           </div>
-          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/60">
-            <span>Quantitative Synthesis</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-medium">100% Original</span>
+          <div className="flex items-center justify-between text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 pt-1.5 border-t border-slate-200 dark:border-slate-800">
+            <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
+              Quantitative Synthesis
+            </span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/50">
+              100% Original
+            </span>
           </div>
         </div>
       ),

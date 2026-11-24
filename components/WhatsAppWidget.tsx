@@ -16,7 +16,7 @@ export default function WhatsAppWidget() {
   if (!visible) return null
 
   return (
-    <div className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-40 flex flex-col items-start gap-2 select-none">
+    <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-6 left-3 sm:left-6 z-40 flex flex-col items-start gap-2 select-none scale-90 sm:scale-100 origin-bottom-left">
       {/* Tooltip Popup on Hover */}
       {showTooltip && (
         <div className="relative bg-white rounded-2xl shadow-xl p-3.5 max-w-[240px] border border-slate-200 text-left mb-1">
