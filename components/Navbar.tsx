@@ -233,38 +233,38 @@ export default function Navbar() {
         <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
 
         {/* ── Tier 2: Contact Information & Utility Bar ─────────── */}
-        <div className="bg-[#050C18] dark:bg-[#07192F] text-slate-300 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-slate-800/80 dark:border-slate-700/60 transition-colors">
-          <div className="w-full max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-4 min-w-0">
-            {/* Left: Clickable Contact Phone & Email */}
-            <div className="flex items-center gap-3 sm:gap-6 min-w-0 shrink">
+        <div className="bg-[#050C18] dark:bg-[#07192F] text-slate-300 text-[10px] sm:text-xs py-1 sm:py-1.5 px-2.5 sm:px-6 border-b border-slate-800/80 dark:border-slate-700/60 transition-colors">
+          <div className="w-full max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 min-w-0">
+            {/* Left: Clickable Contact Phone & Email (Always 100% visible across ALL mobile screens, tablets & desktops) */}
+            <div className="flex items-center gap-2.5 sm:gap-5 min-w-0 flex-wrap sm:flex-nowrap">
               {/* Phone / Call */}
               <a
                 href="tel:+918595025753"
-                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors group cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 text-slate-200 hover:text-white transition-colors group cursor-pointer shrink-0"
                 title="Call official support (+91-8595025753)"
               >
-                <span className="w-5 h-5 rounded-full bg-slate-900 border border-slate-700/80 flex items-center justify-center text-emerald-400 group-hover:text-emerald-300 transition-colors shrink-0">
-                  <svg className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-slate-900 border border-slate-700/80 flex items-center justify-center text-emerald-400 group-hover:text-emerald-300 transition-colors shrink-0">
+                  <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-current" viewBox="0 0 24 24">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </span>
-                <span className="font-semibold tracking-tight">
+                <span className="font-semibold tracking-tight whitespace-nowrap text-[10px] sm:text-xs">
                   +91-8595025753
                 </span>
               </a>
 
-              {/* Email (hidden on extra small screens; fully visible on sm+) */}
+              {/* Email (Always 100% visible on every mobile device, no hiding) */}
               <a
                 href="mailto:support@karyasaarthi.com"
-                className="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors group cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 text-slate-300 hover:text-white transition-colors group cursor-pointer shrink-0"
                 title="Send an email to support@karyasaarthi.com"
               >
-                <span className="w-5 h-5 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 group-hover:text-teal-200 transition-colors shrink-0">
-                  <svg className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 group-hover:text-teal-200 transition-colors shrink-0">
+                  <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-current" viewBox="0 0 24 24">
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
                 </span>
-                <span className="font-medium tracking-tight">
+                <span className="font-medium tracking-tight whitespace-nowrap text-[10px] sm:text-xs">
                   support@karyasaarthi.com
                 </span>
               </a>
@@ -273,12 +273,12 @@ export default function Navbar() {
             {/* Right: 195 Sovereign Countries & Currency Selector + Language Selector */}
             <div className="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
               {/* Multi-Language Selector Dropdown */}
-              <div className="hidden xs:flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-0.5 text-[11px] text-slate-300">
+              <div className="hidden xs:flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-0.5 text-[10px] sm:text-[11px] text-slate-300">
                 <span className="text-xs">🌐</span>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as any)}
-                  className="bg-transparent text-slate-200 border-none outline-none font-semibold cursor-pointer text-[11px] pr-1"
+                  className="bg-transparent text-slate-200 border-none outline-none font-semibold cursor-pointer text-[10px] sm:text-[11px] pr-1"
                   aria-label="Select Website Language"
                 >
                   {availableLanguages.map((l) => (
