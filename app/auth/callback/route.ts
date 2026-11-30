@@ -12,22 +12,32 @@ export async function GET(request: Request) {
   const type = searchParams.get('type')
   const next = searchParams.get('next') ?? '/dashboard'
 
-  // Resolve base URL safely (prefer forwarded headers from Vercel/proxies over env/origin)
+  // Resolve base URL safely from request headers
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
   const proto = request.headers.get('x-forwarded-proto') || 'https'
   let siteUrl = host ? `${proto}://${host}` : origin
 
-  // If in production or host is karyasaarthi.com, ensure HTTPS production domain
+  // In production, fallback to karyasaarthi.com if localhost detected
   if (!siteUrl || (siteUrl.includes('localhost') && process.env.NODE_ENV === 'production')) {
-    siteUrl = 'https://www.karyasaarthi.com'
+    siteUrl = 'https://karyasaarthi.com'
   }
+
+  // Cross-subdomain cookie domain so auth works on both karyasaarthi.com and www.karyasaarthi.com
+  const cookieDomain = host.includes('karyasaarthi.com') ? '.karyasaarthi.com' : undefined
+  const isProduction = process.env.NODE_ENV === 'production'
 
   const supabase = await createClient()
 
   // 1. Handle OAuth code exchange
   if (code) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error && data?.user) {
+
+    if (error) {
+      console.error('[auth/callback] exchangeCodeForSession failed:', error)
+      return NextResponse.redirect(new URL(`/login?error=${encodeURIComponent(error.message)}`, siteUrl))
+    }
+
+    if (data?.user) {
       const authUser = data.user
       const email = authUser.email?.trim().toLowerCase()
 
@@ -88,6 +98,8 @@ export async function GET(request: Request) {
                   created_at: new Date().toISOString(),
                 })
                 .catch(() => null)
+            } else if (createErr) {
+              console.error('[auth/callback] User creation error in public.users:', createErr)
             }
           } else {
             // Update last login & google_id if missing
@@ -127,13 +139,14 @@ export async function GET(request: Request) {
               })
               .catch(() => null)
 
-            const response = NextResponse.redirect(new URL(next, siteUrl))
-            const isProduction = process.env.NODE_ENV === 'production'
+            const destination = next.startsWith('/') ? next : `/${next}`
+            const response = NextResponse.redirect(new URL(destination, siteUrl))
 
             response.cookies.set('access_token', accessToken, {
               httpOnly: true,
               secure: isProduction,
               sameSite: 'lax',
+              domain: cookieDomain,
               maxAge: 60 * 60, // 1 hour
               path: '/',
             })
@@ -142,6 +155,7 @@ export async function GET(request: Request) {
               httpOnly: true,
               secure: isProduction,
               sameSite: 'lax',
+              domain: cookieDomain,
               maxAge: 7 * 24 * 60 * 60, // 7 days
               path: '/',
             })
@@ -153,7 +167,8 @@ export async function GET(request: Request) {
         }
       }
 
-      return NextResponse.redirect(new URL(next, siteUrl))
+      const destination = next.startsWith('/') ? next : `/${next}`
+      return NextResponse.redirect(new URL(destination, siteUrl))
     }
   }
 
@@ -164,7 +179,8 @@ export async function GET(request: Request) {
       token_hash,
     })
     if (!error) {
-      return NextResponse.redirect(new URL(next, siteUrl))
+      const destination = next.startsWith('/') ? next : `/${next}`
+      return NextResponse.redirect(new URL(destination, siteUrl))
     }
   }
 

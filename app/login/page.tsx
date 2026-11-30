@@ -118,6 +118,7 @@ function LoginContent() {
   }
 
   const cfg = pillar ? PILLAR_CONFIG[pillar] : null
+  const urlError = searchParams.get('error')
 
   const handleWaPhoneSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -452,10 +453,10 @@ function LoginContent() {
             </div>
 
             {/* Error Banner */}
-            {error && (
+            {(error || urlError) && (
               <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5 animate-shake">
                 <span className="text-rose-600 font-bold text-sm">⚠</span>
-                <p className="text-xs font-medium text-rose-700">{error}</p>
+                <p className="text-xs font-medium text-rose-700">{error || urlError}</p>
               </div>
             )}
 
