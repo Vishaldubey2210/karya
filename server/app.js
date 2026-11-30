@@ -48,6 +48,17 @@ export const createApp = (options = {}) => {
   app.use(express.json({ limit: '64kb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
 
+  if (typeof options.onRequest === 'function') {
+    app.use(async (req, res, next) => {
+      try {
+        await options.onRequest(req, res);
+        return next();
+      } catch (err) {
+        return next(err);
+      }
+    });
+  }
+
   app.use('/', seoRoutes);
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', createAuthRouter(options));
