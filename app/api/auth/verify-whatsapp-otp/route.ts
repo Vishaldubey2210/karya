@@ -9,7 +9,7 @@
  * Returns tempToken for password-reset flows.
  */
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import bcrypt from 'bcryptjs'
 import { SignJWT } from 'jose'
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     }
 
     const normalizedPhone = normalizeIndianPhone(rawPhone)
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     // ── Fetch latest unused OTP ────────────────────────────────────────────
     const { data: otpRecord, error: fetchErr } = await supabase

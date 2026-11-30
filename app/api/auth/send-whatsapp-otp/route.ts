@@ -9,7 +9,7 @@
  * OTP expiry: 10 minutes
  */
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { sendWhatsAppOtp } from '@/lib/whatsapp-otp'
 import crypto from 'crypto'
 import bcrypt from 'bcryptjs'
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
     const normalizedPhone = normalizeIndianPhone(rawPhone)
 
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     // ── Rate Limiting: max 3 per 15 min per phone ──────────────────────────
     const fifteenMinAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString()

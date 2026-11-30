@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import bcrypt from 'bcryptjs'
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
       }, { status: 201 })
     }
 
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     // ── Duplicate check ───────────────────────────────────────────────────────
     const { data: existing } = await supabase

@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { cookies } from 'next/headers'
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     }
 
     // ── Database lookup ─────────────────────────────────────────────────────
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     const { data: user, error: dbErr } = await supabase
       .from('users')

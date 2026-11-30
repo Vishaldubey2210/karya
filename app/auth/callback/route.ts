@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { NextResponse } from 'next/server'
 import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
 import crypto from 'crypto'
@@ -32,8 +33,10 @@ export async function GET(request: Request) {
 
       if (email) {
         try {
+          const adminDb = getSupabaseAdmin()
+
           // Check if user already exists in public.users table
-          const { data: existingUser } = await supabase
+          const { data: existingUser } = await adminDb
             .from('users')
             .select('id, email, fullname, role, department, pillar_role, is_approved, status')
             .eq('email', email)
@@ -52,7 +55,7 @@ export async function GET(request: Request) {
             const randomPw = crypto.randomBytes(32).toString('hex')
             const hashedPassword = await bcrypt.hash(randomPw, 10)
 
-            const { data: newUser, error: createErr } = await supabase
+            const { data: newUser, error: createErr } = await adminDb
               .from('users')
               .insert({
                 email,
@@ -74,7 +77,7 @@ export async function GET(request: Request) {
               dbUser = newUser
 
               // Grant welcome bonus
-              await supabase
+              await adminDb
                 .from('wallet_transactions')
                 .insert({
                   user_id: newUser.id,
@@ -88,7 +91,7 @@ export async function GET(request: Request) {
             }
           } else {
             // Update last login & google_id if missing
-            await supabase
+            await adminDb
               .from('users')
               .update({
                 google_id: authUser.id,
@@ -115,7 +118,7 @@ export async function GET(request: Request) {
 
             // Save refresh token
             const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
-            await supabase
+            await adminDb
               .from('refresh_tokens')
               .insert({
                 user_id: dbUser.id,

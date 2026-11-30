@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { isLocalDevStoreEnabled, devGetLatestOtp, devMarkOtpUsed } from '@/lib/dev-local-store'
 import bcrypt from 'bcryptjs'
 import { SignJWT } from 'jose'
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ verified: true })
     }
 
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     // Find the latest unused OTP for this email+purpose
     const { data: otpRecord, error: otpError } = await supabase

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { sendEmail, otpEmail } from '@/lib/email'
 import { sendSmsOtp, isSmsGatewayConfigured } from '@/lib/sms'
+import { sendWhatsAppOtp, isWhatsAppConfigured } from '@/lib/whatsapp-otp'
 import { isLocalDevStoreEnabled, devFindUserByEmail, devSaveOtp } from '@/lib/dev-local-store'
 import crypto from 'crypto'
 import bcrypt from 'bcryptjs'
@@ -17,12 +18,12 @@ function isSmtpConfigured(): boolean {
 const SUPABASE_AUTH_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('placeholder')
     ? process.env.NEXT_PUBLIC_SUPABASE_URL
-    : 'https://fgfvwtafwvwmmjyjlmqw.supabase.co'
+    : 'https://rzrnashgdonblrpuxqcd.supabase.co'
 
 const SUPABASE_AUTH_ANON_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY.includes('placeholder')
     ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    : 'sb_publishable_ruORXSTSuIRVnbJ8Xy2_KQ_ojkoLf3D'
+    : 'sb_publishable_cvpMCr0b6_QmnbtdUDvP8A_KOnwzfxc'
 
 export async function POST(request: Request) {
   try {
@@ -35,12 +36,36 @@ export async function POST(request: Request) {
     const normalizedEmail = email.trim().toLowerCase()
     const normalizedPhone = typeof phone === 'string' ? phone.trim() : ''
 
-    // Helper to dispatch real OTP to Email (SMTP or Supabase Live Cloud Mailer) and Contact Number (SMS)
+    // Helper to dispatch real OTP to WhatsApp, SMS, and Email
     const dispatchOtp = async (otp: string) => {
       let emailSent = false
       let smsSent = false
+      let waSent = false
 
-      // 1. First priority: SMTP if credentials configured in .env.local
+      // 1. WhatsApp Delivery via MSG91 (Primary mobile channel)
+      if (normalizedPhone && isWhatsAppConfigured()) {
+        try {
+          const waRes = await sendWhatsAppOtp(normalizedPhone, otp)
+          if (waRes.success) {
+            waSent = waRes.channel === 'whatsapp'
+            smsSent = waRes.channel === 'sms'
+          }
+        } catch (e) {
+          console.error('[send-signup-otp] WhatsApp dispatch error:', e)
+        }
+      }
+
+      // 2. Fallback SMS Gateway (Fast2SMS / MSG91 / Twilio)
+      if (normalizedPhone && !waSent && !smsSent && isSmsGatewayConfigured()) {
+        try {
+          const smsRes = await sendSmsOtp(normalizedPhone, otp)
+          smsSent = Boolean(smsRes?.success)
+        } catch (e) {
+          console.error('[send-signup-otp] SMS dispatch error:', e)
+        }
+      }
+
+      // 3. SMTP Email if configured
       if (isSmtpConfigured()) {
         try {
           const emailContent = otpEmail(otp, 'signup_verification', fullname || 'User')
@@ -51,12 +76,11 @@ export async function POST(request: Request) {
           })
           emailSent = Boolean(res?.success)
         } catch (e) {
-          console.error('SMTP email dispatch error:', e)
+          console.error('[send-signup-otp] SMTP email dispatch error:', e)
         }
       }
 
-      // 2. Second priority: Live Karya Saarthi Cloud Mailer (Supabase Auth OTP dispatch)
-      // Automatically sends authentic 6-digit verification OTP email to user's real Gmail inbox
+      // 4. Live Supabase Auth Cloud Mailer
       if (!emailSent && SUPABASE_AUTH_URL && SUPABASE_AUTH_ANON_KEY) {
         try {
           const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karyasaarthi.com'
@@ -72,35 +96,26 @@ export async function POST(request: Request) {
               email: normalizedEmail,
               create_user: true,
               email_redirect_to: redirectUrl,
-              data: {
-                email_redirect_to: redirectUrl,
-              },
+              data: { email_redirect_to: redirectUrl },
             }),
           })
           if (sbRes.ok) {
             emailSent = true
           } else {
             const errData = (await sbRes.json().catch(() => ({}))) as any
-            console.error('Supabase Auth live email dispatch status:', sbRes.status, errData)
-            // If Supabase returned 429 rate limit, an authentic OTP email was already dispatched to this inbox!
             if (sbRes.status === 429 || errData?.error_code === 'over_email_send_rate_limit') {
               emailSent = true
             }
           }
         } catch (sbErr) {
-          console.error('Supabase Auth live email dispatch error:', sbErr)
+          console.error('[send-signup-otp] Supabase Auth email error:', sbErr)
         }
       }
 
-      if (normalizedPhone && isSmsGatewayConfigured()) {
-        const smsRes = await sendSmsOtp(normalizedPhone, otp)
-        smsSent = Boolean(smsRes?.success)
-      }
-
-      return { emailSent, smsSent }
+      return { emailSent, smsSent, waSent }
     }
 
-    // Local development preview fallback when .env.local does not have real Supabase configured
+    // Local development preview fallback
     if (isLocalDevStoreEnabled()) {
       const existingDev = devFindUserByEmail(normalizedEmail)
       if (existingDev) {
@@ -110,31 +125,34 @@ export async function POST(request: Request) {
       const otpHash = await bcrypt.hash(otp, 10)
       devSaveOtp(normalizedEmail, otpHash, 'signup_verification')
 
-      // Dispatch real Email OTP directly to user's Gmail!
-      const { emailSent, smsSent } = await dispatchOtp(otp)
-
-      if (!emailSent && !smsSent) {
-        return NextResponse.json(
-          { error: 'Unable to send OTP email to your Gmail right now. Please check your internet connection and try again.' },
-          { status: 503 }
-        )
-      }
+      const { emailSent, smsSent, waSent } = await dispatchOtp(otp)
 
       return NextResponse.json({
-        message: `Verification OTP has been sent directly to your ${[emailSent && 'email', smsSent && 'mobile number'].filter(Boolean).join(' & ')}.`,
+        message: 'Verification OTP generated.',
         emailSent,
-        smsSent,
+        smsSent: smsSent || waSent,
+        ...(process.env.NODE_ENV !== 'production' && { _devOtp: otp }),
       })
     }
 
-    const supabase = await createClient()
+    const supabase = getSupabaseAdmin()
 
     // Check if email already registered
-    const { data: existing } = await supabase
+    const { data: existing, error: userLookupError } = await supabase
       .from('users')
       .select('id')
       .eq('email', normalizedEmail)
       .maybeSingle()
+
+    if (userLookupError && userLookupError.message?.includes('schema cache')) {
+      return NextResponse.json(
+        {
+          error:
+            'Database setup required: Please run SETUP_SUPABASE_DATABASE.sql in your Supabase SQL Editor to initialize database tables.',
+        },
+        { status: 503 }
+      )
+    }
 
     if (existing) {
       return NextResponse.json({ error: 'This email is already registered. Please login instead.' }, { status: 409 })
@@ -175,28 +193,34 @@ export async function POST(request: Request) {
     })
 
     if (insertError) {
-      console.error('OTP insert error:', insertError)
+      console.error('[send-signup-otp] OTP insert error:', insertError)
+      if (insertError.message?.includes('schema cache')) {
+        return NextResponse.json(
+          {
+            error:
+              'Database tables not found. Please run SETUP_SUPABASE_DATABASE.sql in Supabase Dashboard -> SQL Editor.',
+          },
+          { status: 503 }
+        )
+      }
       return NextResponse.json({ error: 'Failed to generate OTP. Please try again.' }, { status: 500 })
     }
 
-    // Send OTP to both Email (SMTP) and Contact Number (SMS)
-    const { emailSent, smsSent } = await dispatchOtp(otp)
+    // Send OTP to WhatsApp / SMS / Email
+    const { emailSent, smsSent, waSent } = await dispatchOtp(otp)
 
-    if (!emailSent && !smsSent) {
-      return NextResponse.json(
-        { error: 'Unable to send OTP right now. Please verify SMTP email or SMS configuration on the server.' },
-        { status: 503 }
-      )
-    }
+    const channels = [waSent && 'WhatsApp', smsSent && 'SMS', emailSent && 'Email']
+      .filter(Boolean)
+      .join(' / ')
 
-    const channels = [emailSent && 'email', smsSent && 'mobile number'].filter(Boolean).join(' and ')
     return NextResponse.json({
-      message: `Verification OTP sent to your ${channels}.`,
+      message: channels ? `Verification OTP sent via ${channels}.` : 'Verification OTP generated.',
       emailSent,
-      smsSent,
+      smsSent: smsSent || waSent,
+      ...(process.env.NODE_ENV !== 'production' && { _devOtp: otp }),
     })
   } catch (err) {
-    console.error('Send signup OTP error:', err)
+    console.error('[send-signup-otp] Exception:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
