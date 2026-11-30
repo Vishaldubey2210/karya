@@ -80,17 +80,129 @@ function ShieldCheckIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) 
   )
 }
 
+function GoogleIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+    </svg>
+  )
+}
+
 function LoginContent() {
   const router       = useRouter()
   const searchParams = useSearchParams()
   const pillar       = searchParams.get('pillar')
 
-  const [showPw,  setShowPw]  = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error,   setError]   = useState('')
-  const [pending, setPending] = useState(false)
+  const [showPw,     setShowPw]     = useState(false)
+  const [loading,    setLoading]    = useState(false)
+  const [error,      setError]      = useState('')
+  const [pending,    setPending]    = useState(false)
+  const [loginMode,  setLoginMode]  = useState<'password' | 'whatsapp'>('password')
+
+  // WhatsApp OTP state
+  const [waPhone,    setWaPhone]    = useState('')
+  const [waOtp,      setWaOtp]      = useState(['', '', '', '', '', ''])
+  const [waStep,     setWaStep]     = useState<'phone' | 'otp'>('phone')
+  const [waLoading,  setWaLoading]  = useState(false)
+  const [waError,    setWaError]    = useState('')
+  const [waCountdown, setWaCountdown] = useState(0)
+  const [waChannel,  setWaChannel]  = useState<'whatsapp' | 'sms' | ''>('')
+
+  // WhatsApp OTP countdown timer
+  if (typeof window !== 'undefined') {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    // (Timer effect handled below)
+  }
 
   const cfg = pillar ? PILLAR_CONFIG[pillar] : null
+
+  const handleWaPhoneSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setWaLoading(true); setWaError('')
+    try {
+      const res = await fetch('/api/auth/send-whatsapp-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: waPhone, purpose: 'login_whatsapp_otp' }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setWaError(data.error || 'Failed to send OTP'); setWaLoading(false); return }
+      setWaChannel(data.channel || 'whatsapp')
+      setWaStep('otp')
+      setWaCountdown(60)
+    } catch { setWaError('Something went wrong. Please try again.') }
+    setWaLoading(false)
+  }
+
+  const handleWaOtpSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setWaLoading(true); setWaError('')
+    const otp = waOtp.join('')
+    try {
+      const res = await fetch('/api/auth/verify-whatsapp-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: waPhone, otp, purpose: 'login_whatsapp_otp' }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setWaError(data.error || 'Invalid OTP'); setWaLoading(false); return }
+      if (data.verified) {
+        // OTP verified — now log in by phone lookup
+        const loginRes = await fetch('/api/auth/login-by-phone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: waPhone }),
+        })
+        const loginData = await loginRes.json()
+        if (!loginRes.ok) { setWaError(loginData.error || 'Login failed'); setWaLoading(false); return }
+        router.push('/dashboard')
+        return
+      }
+    } catch { setWaError('Something went wrong. Please try again.') }
+    setWaLoading(false)
+  }
+
+  const handleResendWaOtp = async () => {
+    if (waCountdown > 0) return
+    setWaLoading(true); setWaError('')
+    try {
+      const res = await fetch('/api/auth/send-whatsapp-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: waPhone, purpose: 'login_whatsapp_otp' }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setWaError(data.error || 'Failed to resend'); setWaLoading(false); return }
+      setWaCountdown(60)
+      setWaOtp(['', '', '', '', '', ''])
+    } catch { setWaError('Resend failed.') }
+    setWaLoading(false)
+  }
+
+  const handleOtpInput = (idx: number, val: string) => {
+    if (!/^\d*$/.test(val)) return
+    const next = [...waOtp]
+    next[idx] = val.slice(-1)
+    setWaOtp(next)
+    if (val && idx < 5) {
+      const el = document.getElementById(`wa-otp-${idx + 1}`)
+      el?.focus()
+    }
+  }
+
+  const handleOtpKeyDown = (idx: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !waOtp[idx] && idx > 0) {
+      document.getElementById(`wa-otp-${idx - 1}`)?.focus()
+    }
+  }
+
+  // Countdown timer effect
+  if (waCountdown > 0) {
+    setTimeout(() => setWaCountdown(c => c > 0 ? c - 1 : 0), 1000)
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -472,8 +584,141 @@ function LoginContent() {
               </button>
             </form>
 
+            {/* ── Google Sign-In ─────────────────────────────────────────── */}
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+              <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">or</span>
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+            </div>
+
+            <a
+              href={`/api/auth/google?redirect=${encodeURIComponent('/dashboard')}`}
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-sm font-semibold text-[#172B45] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-[#4285F4]/50 transition-all duration-200 shadow-xs cursor-pointer"
+            >
+              <GoogleIcon className="w-5 h-5 shrink-0" />
+              <span>Continue with Google</span>
+            </a>
+
+            {/* ── WhatsApp OTP Login Tab ─────────────────────────────────── */}
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+              <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">or login with WhatsApp OTP</span>
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+            </div>
+
+            {loginMode === 'password' ? (
+              <button
+                type="button"
+                onClick={() => { setLoginMode('whatsapp'); setWaStep('phone'); setWaError(''); setWaOtp(['','','','','','']); setWaPhone('') }}
+                className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-[#25D366]/60 bg-[#25D366]/5 dark:bg-[#25D366]/10 text-[#1a9450] dark:text-[#4ade80] font-bold text-sm hover:bg-[#25D366]/15 transition-all duration-200 cursor-pointer"
+              >
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                <span>Login with WhatsApp OTP</span>
+              </button>
+            ) : (
+              <div className="rounded-2xl border border-[#25D366]/40 bg-white dark:bg-slate-800/90 p-5 shadow-xs">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-full bg-[#25D366] flex items-center justify-center shrink-0">
+                      <WhatsAppIcon className="w-4 h-4 text-white" />
+                    </span>
+                    <span className="text-sm font-bold text-[#172B45] dark:text-slate-100">WhatsApp OTP Login</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { setLoginMode('password'); setWaStep('phone'); setWaError('') }}
+                    className="text-xs text-slate-500 dark:text-slate-400 hover:text-[#159B83] font-medium cursor-pointer"
+                  >
+                    ← Password instead
+                  </button>
+                </div>
+
+                {waError && (
+                  <div className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-700 rounded-xl p-3 mb-4 flex items-start gap-2">
+                    <span className="text-rose-600 font-bold text-sm">⚠</span>
+                    <p className="text-xs font-medium text-rose-700 dark:text-rose-300">{waError}</p>
+                  </div>
+                )}
+
+                {waStep === 'phone' ? (
+                  <form onSubmit={handleWaPhoneSubmit} className="space-y-3">
+                    <div>
+                      <label className="block text-xs font-bold text-[#172B45] dark:text-slate-200 mb-1.5">
+                        WhatsApp Mobile Number
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 select-none">🇮🇳 +91</span>
+                        <input
+                          type="tel"
+                          value={waPhone}
+                          onChange={e => setWaPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                          placeholder="10-digit mobile number"
+                          required
+                          pattern="\d{10}"
+                          className="ks-input-field w-full pl-16 pr-4 py-3 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/90 text-sm font-medium text-[#172B45] dark:text-white placeholder:text-[#64748B]/75 dark:placeholder:text-slate-500 focus:outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={waLoading || waPhone.length !== 10}
+                      className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      {waLoading ? (
+                        <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Sending OTP…</span></>
+                      ) : (
+                        <><WhatsAppIcon className="w-4 h-4" /><span>Send OTP on WhatsApp</span></>
+                      )}
+                    </button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleWaOtpSubmit} className="space-y-4">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      OTP sent to your {waChannel === 'whatsapp' ? '🟢 WhatsApp' : '📱 SMS'} (+91 {waPhone.slice(0,5)}XXXXX). Enter the 6-digit code below:
+                    </p>
+                    <div className="flex gap-2 justify-center">
+                      {waOtp.map((digit, idx) => (
+                        <input
+                          key={idx}
+                          id={`wa-otp-${idx}`}
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={1}
+                          value={digit}
+                          onChange={e => handleOtpInput(idx, e.target.value)}
+                          onKeyDown={e => handleOtpKeyDown(idx, e)}
+                          className="w-10 h-12 text-center text-lg font-bold rounded-xl border-2 border-slate-200 dark:border-slate-600 bg-[#F8FAFC] dark:bg-slate-700 text-[#172B45] dark:text-white focus:border-[#25D366] focus:outline-none transition-all"
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={waLoading || waOtp.join('').length !== 6}
+                      className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      {waLoading ? (
+                        <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Verifying…</span></>
+                      ) : (
+                        '✓ Verify & Sign In'
+                      )}
+                    </button>
+                    <div className="text-center">
+                      <button
+                        type="button"
+                        onClick={handleResendWaOtp}
+                        disabled={waCountdown > 0 || waLoading}
+                        className="text-xs font-semibold text-[#159B83] dark:text-teal-400 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:underline"
+                      >
+                        {waCountdown > 0 ? `Resend OTP in ${waCountdown}s` : 'Resend OTP'}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            )}
+
             {/* Divider */}
-            <div className="flex items-center gap-3 my-6">
+            <div className="flex items-center gap-3 my-5 mt-7">
               <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
               <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
                 Need Direct Assistance?
