@@ -63,13 +63,13 @@ export default function CategoriesSection({ onSelectCategory }) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3.5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
           {CATEGORY_TILES.map(({ name, label, description, image }) => (
             <button
               key={name}
               type="button"
               onClick={() => handlePick(name)}
-              className="group relative flex h-64 flex-col justify-end overflow-hidden bg-[#111827] p-6 text-left transition-all duration-300"
+              className="group relative flex h-44 flex-col justify-end overflow-hidden bg-[#111827] p-4 text-left transition-all duration-300 sm:h-64 sm:p-6"
             >
               <img
                 src={image}
@@ -85,10 +85,10 @@ export default function CategoriesSection({ onSelectCategory }) {
               />
               <div className="relative z-10 flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="font-editorial text-xl font-semibold text-white">
+                  <h3 className="font-editorial text-base font-semibold text-white sm:text-xl">
                     {label || name}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-200 line-clamp-2">
+                  <p className="mt-1 hidden text-xs leading-relaxed text-slate-200 line-clamp-2 sm:block">
                     {description}
                   </p>
                 </div>

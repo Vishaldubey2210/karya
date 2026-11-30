@@ -47,35 +47,35 @@ export default function HeroSection() {
     setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
 
   return (
-    <section id="home" className="bg-white pt-4 pb-14 sm:pt-6 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Framed Editorial Studio Canvas (Inspired by TARĒSSO reference) */}
-        <div className="relative overflow-hidden bg-[#F6F6F4] px-6 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: High-Contrast Serif Headline & Sharp Rectangular CTA */}
+    <section id="home" className="bg-white pt-2 pb-12 sm:pt-6 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        {/* Framed Editorial Studio Canvas */}
+        <div className="relative overflow-hidden bg-[#F6F6F4] px-5 py-9 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column */}
             <div className="animate-fade-in-up lg:col-span-6">
-              <h1 className="font-editorial text-4xl font-bold leading-[1.08] tracking-tight text-[#111827] sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="font-editorial text-[2rem] font-bold leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[3.5rem]">
                 {current.headline}
               </h1>
 
-              <p className="mt-5 text-[11px] font-medium tracking-[0.2em] text-[#4B5563] uppercase">
+              <p className="mt-4 text-[10px] font-medium tracking-[0.18em] text-[#4B5563] uppercase sm:mt-5 sm:text-[11px]">
                 {current.eyebrow}
               </p>
 
-              <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#6B7280] sm:text-base">
+              <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-[#6B7280] sm:mt-4 sm:text-base">
                 {current.description}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href={current.ctaHref}
-                  className="inline-flex items-center justify-center bg-[#16386D] px-8 py-3.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16386D] focus-visible:ring-offset-2"
+                  className="inline-flex w-full items-center justify-center bg-[#16386D] px-8 py-3.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#111827] sm:w-auto"
                 >
                   {current.ctaLabel}
                 </a>
                 <a
                   href="#categories"
-                  className="inline-flex items-center justify-center border border-[#D1D5DB] bg-transparent px-6 py-3.5 text-[11px] font-semibold tracking-[0.14em] text-[#111827] uppercase transition-colors hover:border-[#111827]"
+                  className="inline-flex w-full items-center justify-center border border-[#D1D5DB] bg-transparent px-6 py-3.5 text-[11px] font-semibold tracking-[0.14em] text-[#111827] uppercase transition-colors hover:border-[#111827] sm:w-auto"
                 >
                   Browse Categories
                 </a>

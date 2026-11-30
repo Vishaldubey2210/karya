@@ -72,17 +72,17 @@ export default function Navbar() {
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto grid h-16 max-w-7xl grid-cols-3 items-center px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
+          className="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:h-[4.5rem] lg:grid-cols-3 lg:px-8"
         >
           {/* Left: Minimal Navigation Links (Desktop) / Menu Toggle (Mobile) */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 lg:gap-6">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-9 w-9 items-center justify-center text-[#111827] lg:hidden"
+              className="-ml-2 inline-flex h-10 w-10 items-center justify-center text-[#111827] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -116,14 +116,14 @@ export default function Navbar() {
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="font-editorial text-2xl font-bold tracking-[0.06em] text-[#111827] sm:text-[1.7rem]"
+              className="font-editorial text-xl font-bold tracking-[0.06em] text-[#111827] sm:text-2xl lg:text-[1.7rem]"
             >
               NEXORA
             </Link>
           </div>
 
           {/* Right: Region, Search, Account, Bag */}
-          <div className="flex items-center justify-end gap-3 sm:gap-5">
+          <div className="flex items-center justify-end gap-2 sm:gap-4 lg:gap-5">
             <span className="hidden items-center gap-1.5 text-[11px] font-medium tracking-[0.08em] text-[#6B7280] md:inline-flex">
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               IN / INR

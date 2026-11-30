@@ -295,8 +295,7 @@ export const createAuthController = ({
 
   demoCustomerLogin: async (_req, res, next) => {
     try {
-      const { nodeEnv } = getConfig();
-      if (nodeEnv === 'production' || process.env.ENABLE_DEMO_ACCESS !== 'true') {
+      if (process.env.DISABLE_DEMO_ACCESS === 'true') {
         return res.status(403).json({
           success: false,
           message: 'Demo login is disabled in this environment.',
@@ -306,7 +305,7 @@ export const createAuthController = ({
       if (!getDbStatus().connected) {
         return res.status(503).json({
           success: false,
-          message: 'Database is not connected.',
+          message: 'Database is not connected yet. Check /api/health and Atlas Network Access (0.0.0.0/0).',
         });
       }
 

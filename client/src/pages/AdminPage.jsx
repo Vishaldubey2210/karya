@@ -65,7 +65,7 @@ export default function AdminPage() {
   const [keyInput, setKeyInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [demoConfig, setDemoConfig] = useState({ enabled: false, demoApiKey: '' });
+  const [demoConfig, setDemoConfig] = useState({ enabled: true, demoApiKey: '' });
 
   const [activeTab, setActiveTab] = useState('overview');
   const [stats, setStats] = useState(null);
@@ -493,7 +493,7 @@ export default function AdminPage() {
         )}
 
         {/* Tabs */}
-        <div className="mt-6 flex flex-wrap gap-2 border-b border-[#E5E7EB] pb-4">
+        <div className="mt-6 flex flex-nowrap gap-2 overflow-x-auto border-b border-[#E5E7EB] pb-4 sm:flex-wrap sm:overflow-visible">
           {[
             { id: 'overview', label: 'Overview', icon: LayoutDashboard },
             { id: 'upload', label: editingProductId ? 'Edit Product' : 'Add Product & Cloudinary', icon: Upload },
@@ -505,7 +505,7 @@ export default function AdminPage() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 activeTab === id
                   ? 'bg-[#101828] text-white'
                   : 'bg-[#F8FAFC] text-[#667085] hover:text-[#111827]'

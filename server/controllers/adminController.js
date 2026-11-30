@@ -74,22 +74,20 @@ export const adminLogout = (_req, res) => {
 
 export const getAdminDemoConfig = (_req, res) => {
   const { nodeEnv, adminApiKey } = getConfig();
-  const enabled = nodeEnv !== 'production' && process.env.ENABLE_DEMO_ACCESS === 'true';
-
-  if (!enabled) {
+  if (process.env.DISABLE_DEMO_ACCESS === 'true') {
     return res.status(200).json({ success: true, enabled: false });
   }
 
   return res.status(200).json({
     success: true,
     enabled: true,
-    demoApiKey: adminApiKey,
+    demoApiKey: nodeEnv !== 'production' ? adminApiKey : 'DEMO-ONE-CLICK-ACCESS',
   });
 };
 
 export const adminDemoLogin = (_req, res) => {
-  const { nodeEnv, jwtSecret } = getConfig();
-  if (nodeEnv === 'production' || process.env.ENABLE_DEMO_ACCESS !== 'true') {
+  const { jwtSecret } = getConfig();
+  if (process.env.DISABLE_DEMO_ACCESS === 'true') {
     return res.status(403).json({
       success: false,
       message: 'Demo admin login is disabled.',

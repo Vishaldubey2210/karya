@@ -166,7 +166,7 @@ export default function ShopSection({
             filtersOpen ? 'block' : 'flex'
           }`}
         >
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="-mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {CATEGORIES.map((cat) => {
               const active = !wishlistOnly && selectedCategory === cat;
               return (
@@ -177,7 +177,7 @@ export default function ShopSection({
                     setWishlistOnly(false);
                     onSelectCategory?.(cat);
                   }}
-                  className={`px-3.5 py-1.5 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors ${
+                  className={`shrink-0 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors ${
                     active
                       ? 'bg-[#111827] text-white'
                       : 'border border-[#E5E5E0] bg-white text-[#4B5563] hover:border-[#111827] hover:text-[#111827]'
@@ -191,7 +191,7 @@ export default function ShopSection({
             <button
               type="button"
               onClick={() => setWishlistOnly((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors ${
                 wishlistOnly
                   ? 'bg-[#16386D] text-white'
                   : 'border border-[#E5E5E0] bg-white text-[#4B5563] hover:border-[#111827] hover:text-[#111827]'
@@ -234,7 +234,7 @@ export default function ShopSection({
 
         {/* Loading Skeletons */}
         {loading ? (
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="space-y-3">
                 <div className="aspect-[3/4] animate-pulse bg-[#F3F3F0]" />
@@ -277,8 +277,8 @@ export default function ShopSection({
           </div>
         ) : (
           <>
-            {/* Olivienne-Inspired Clean Gallery Grid */}
-            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Olivienne-Inspired Clean Gallery Grid (2-col on mobile, 4-col on desktop) */}
+            <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
               {products.map((product) => {
                 const wishlisted = isWishlisted(product._id);
                 const inStock = product.stock > 0;
@@ -457,7 +457,7 @@ export default function ShopSection({
           aria-modal="true"
           aria-label={`Quick view for ${quickViewProduct.name}`}
         >
-          <div className="animate-fade-in-up relative grid w-full max-w-2xl grid-cols-1 overflow-hidden border border-[#E5E5E0] bg-white shadow-2xl sm:grid-cols-12">
+          <div className="animate-fade-in-up relative grid max-h-[90dvh] w-full max-w-2xl grid-cols-1 overflow-y-auto border border-[#E5E5E0] bg-white shadow-2xl sm:grid-cols-12">
             <button
               type="button"
               onClick={() => setQuickViewProduct(null)}

@@ -70,7 +70,7 @@ export default function CartDrawer() {
       aria-modal="true"
       aria-label="Shopping cart"
     >
-      <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <div className="flex h-[100dvh] w-full max-w-full flex-col bg-white shadow-2xl sm:max-w-md">
         {/* Header (nodusworks minimal style) */}
         <div className="flex items-center justify-between border-b border-[#E5E5E0] px-6 py-5">
           <h2 className="font-display text-lg font-semibold text-[#111827]">Your Cart</h2>
