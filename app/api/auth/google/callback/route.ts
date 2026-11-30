@@ -1,14 +1,11 @@
 /**
  * GET /api/auth/google/callback
  * ──────────────────────────────
- * Pure server-side Google OAuth2 callback handler.
- * - Exchanges `code` for user profile via Google APIs directly
- * - Upserts user in public.users via getSupabaseAdmin()
- * - Issues JWT cookies and returns HTML meta-refresh page (guarantees cookie persistence)
- *
- * Required env:
- *   GOOGLE_CLIENT_ID
- *   GOOGLE_CLIENT_SECRET
+ * Pure server-side Google OAuth2 callback.
+ * - Origin derived from request headers (reliable in Vercel)
+ * - State = simple redirect path string
+ * - Uses getSupabaseAdmin() for all DB ops (bypasses RLS)
+ * - Returns HTML meta-refresh page so cookies are set before navigation
  */
 import { NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
@@ -26,38 +23,37 @@ function getSiteOrigin(request: Request): string {
     }
     return origin
   }
-  return process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karyasaarthi.com'
+  return 'https://www.karyasaarthi.com'
 }
 
-/** Returns an HTML page that sets cookies then immediately navigates — guarantees cookie flush */
 function htmlRedirectWithCookies(
   destination: string,
-  cookieList: { name: string; value: string; maxAge: number; httpOnly: boolean; secure: boolean; sameSite: 'lax' | 'strict' | 'none'; domain?: string }[]
+  cookieList: { name: string; value: string; maxAge: number; httpOnly: boolean; secure: boolean; sameSite: 'lax'; domain?: string }[]
 ): NextResponse {
+  const escaped = destination.replace(/"/g, '&quot;')
   const html = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0;url=${destination}" />
+  <meta http-equiv="refresh" content="0;url=${escaped}" />
   <title>Signing in to Karya Saarthi…</title>
   <style>
     body{background:#0a0a1a;color:#fff;display:flex;align-items:center;
          justify-content:center;min-height:100vh;font-family:sans-serif;margin:0}
     .dot{width:8px;height:8px;border-radius:50%;background:#3B82F6;
-         animation:blink 1.2s infinite ease-in-out;margin:3px}
-    .dot:nth-child(2){animation-delay:.2s}
-    .dot:nth-child(3){animation-delay:.4s}
+         animation:blink 1.2s infinite ease-in-out;margin:3px;display:inline-block}
+    .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
     @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
   </style>
 </head>
 <body>
   <div style="text-align:center">
     <div style="display:flex;gap:4px;justify-content:center;margin-bottom:16px">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
     </div>
     <p style="color:#94a3b8;font-size:14px">Signing you in, please wait…</p>
   </div>
-  <script>setTimeout(()=>window.location.replace(${JSON.stringify(destination)}),100)</script>
+  <script>setTimeout(function(){window.location.replace(${JSON.stringify(destination)})},100)</script>
 </body>
 </html>`
 
@@ -83,7 +79,7 @@ function htmlRedirectWithCookies(
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const code = searchParams.get('code')
-  const stateRaw = searchParams.get('state')
+  const stateRaw = searchParams.get('state')   // simple redirect path e.g. '/dashboard'
   const errorParam = searchParams.get('error')
 
   const origin = getSiteOrigin(request)
@@ -91,22 +87,11 @@ export async function GET(request: Request) {
   const cookieDomain = host.includes('karyasaarthi.com') ? '.karyasaarthi.com' : undefined
   const isProduction = process.env.NODE_ENV === 'production'
 
-  // Parse state (may contain { redirect, origin } or just a path string)
-  let redirectAfter = '/dashboard'
-  let callbackOrigin = origin
-  if (stateRaw) {
-    try {
-      const parsed = JSON.parse(decodeURIComponent(stateRaw)) as { redirect?: string; origin?: string }
-      redirectAfter = parsed.redirect || '/dashboard'
-      callbackOrigin = parsed.origin || origin
-    } catch {
-      redirectAfter = decodeURIComponent(stateRaw)
-    }
-  }
-
+  const redirectAfter = stateRaw && stateRaw.startsWith('/') ? stateRaw : '/dashboard'
   const loginUrl = `${origin}/login`
 
   if (errorParam) {
+    console.error('[Google OAuth] Error from Google:', errorParam)
     return NextResponse.redirect(`${loginUrl}?error=google_oauth_cancelled`)
   }
 
@@ -118,14 +103,15 @@ export async function GET(request: Request) {
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET
 
   if (!clientId || !clientSecret) {
-    console.error('[Google OAuth] Missing GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET')
+    console.error('[Google OAuth Callback] MISSING ENV VARS — GOOGLE_CLIENT_ID:', !!clientId, 'GOOGLE_CLIENT_SECRET:', !!clientSecret)
     return NextResponse.redirect(`${loginUrl}?error=google_not_configured`)
   }
 
-  try {
-    // ── 1. Exchange authorization code for tokens ───────────────────────────
-    const redirectUri = `${callbackOrigin}/api/auth/google/callback`
+  // redirect_uri must exactly match what was sent in the initiation request
+  const redirectUri = `${origin}/api/auth/google/callback`
 
+  try {
+    // ── 1. Exchange code for Google tokens ─────────────────────────────────
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -139,28 +125,25 @@ export async function GET(request: Request) {
     })
 
     if (!tokenRes.ok) {
-      const err = await tokenRes.json().catch(() => ({})) as Record<string, unknown>
-      console.error('[Google OAuth] Token exchange failed:', err)
+      const err = await tokenRes.text()
+      console.error('[Google OAuth] Token exchange failed:', tokenRes.status, err)
       return NextResponse.redirect(`${loginUrl}?error=google_token_failed`)
     }
 
-    const tokenData = await tokenRes.json() as { access_token: string; id_token?: string }
+    const tokenData = await tokenRes.json() as { access_token: string }
 
-    // ── 2. Fetch user profile from Google ───────────────────────────────────
+    // ── 2. Get user profile ────────────────────────────────────────────────
     const profileRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
     })
 
     if (!profileRes.ok) {
+      console.error('[Google OAuth] Profile fetch failed:', profileRes.status)
       return NextResponse.redirect(`${loginUrl}?error=google_profile_failed`)
     }
 
     const profile = await profileRes.json() as {
-      id: string
-      email: string
-      name: string
-      picture?: string
-      verified_email?: boolean
+      id: string; email: string; name: string; picture?: string; verified_email?: boolean
     }
 
     if (!profile.email) {
@@ -170,14 +153,19 @@ export async function GET(request: Request) {
     const email = profile.email.trim().toLowerCase()
     const fullname = profile.name || email.split('@')[0]
 
-    // ── 3. Upsert user via admin client (bypasses RLS) ──────────────────────
+    // ── 3. Upsert user via admin client ────────────────────────────────────
     const adminDb = getSupabaseAdmin()
 
-    const { data: existingUser } = await adminDb
+    const { data: existingUser, error: lookupErr } = await adminDb
       .from('users')
       .select('id, email, fullname, role, department, pillar_role, is_approved, status')
       .eq('email', email)
       .maybeSingle()
+
+    if (lookupErr) {
+      console.error('[Google OAuth] User lookup error:', lookupErr)
+      return NextResponse.redirect(`${loginUrl}?error=google_db_error`)
+    }
 
     let user = existingUser
 
@@ -210,8 +198,8 @@ export async function GET(request: Request) {
       }
       user = newUser
 
-      // Welcome wallet bonus (non-blocking)
-      await adminDb.from('wallet_transactions').insert({
+      // Welcome bonus (non-blocking)
+      adminDb.from('wallet_transactions').insert({
         user_id: newUser.id,
         type: 'credit',
         amount: 500,
@@ -221,23 +209,19 @@ export async function GET(request: Request) {
       }).catch(() => null)
 
     } else {
-      await adminDb
-        .from('users')
-        .update({
-          google_id: profile.id,
-          avatar_url: profile.picture || undefined,
-          email_verified: true,
-          last_login: new Date().toISOString(),
-        })
-        .eq('id', user.id)
-        .catch(() => null)
+      adminDb.from('users').update({
+        google_id: profile.id,
+        avatar_url: profile.picture || undefined,
+        email_verified: true,
+        last_login: new Date().toISOString(),
+      }).eq('id', user.id).catch(() => null)
     }
 
     if (user.status !== 'active') {
       return NextResponse.redirect(`${loginUrl}?error=account_inactive`)
     }
 
-    // ── 4. Issue JWT tokens ─────────────────────────────────────────────────
+    // ── 4. Issue JWT tokens ────────────────────────────────────────────────
     const tokenPayload = {
       userId: user.id,
       email: user.email,
@@ -251,13 +235,13 @@ export async function GET(request: Request) {
     const refreshToken = await signRefreshToken(tokenPayload)
 
     const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
-    await adminDb.from('refresh_tokens').insert({
+    adminDb.from('refresh_tokens').insert({
       user_id: user.id,
       token_hash: tokenHash,
       expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
     }).catch(() => null)
 
-    // ── 5. Role-aware redirect ──────────────────────────────────────────────
+    // ── 5. Role-aware redirect ─────────────────────────────────────────────
     let destination = `${origin}${redirectAfter}`
     if (user.role === 'super_admin' || (user.role === 'admin' && user.is_approved)) {
       destination = `${origin}/admin`
@@ -265,30 +249,15 @@ export async function GET(request: Request) {
       destination = `${origin}/vendor`
     }
 
-    // ── 6. Return HTML page with cookies (guarantees flush before navigation) ─
+    // ── 6. HTML meta-refresh response with cookies ─────────────────────────
+    const cookieBase = { httpOnly: true, secure: isProduction, sameSite: 'lax' as const, ...(cookieDomain ? { domain: cookieDomain } : {}) }
     return htmlRedirectWithCookies(destination, [
-      {
-        name: 'access_token',
-        value: accessToken,
-        maxAge: 60 * 60,
-        httpOnly: true,
-        secure: isProduction,
-        sameSite: 'lax',
-        ...(cookieDomain ? { domain: cookieDomain } : {}),
-      },
-      {
-        name: 'refresh_token',
-        value: refreshToken,
-        maxAge: 7 * 24 * 60 * 60,
-        httpOnly: true,
-        secure: isProduction,
-        sameSite: 'lax',
-        ...(cookieDomain ? { domain: cookieDomain } : {}),
-      },
+      { name: 'access_token', value: accessToken, maxAge: 60 * 60, ...cookieBase },
+      { name: 'refresh_token', value: refreshToken, maxAge: 7 * 24 * 60 * 60, ...cookieBase },
     ])
 
   } catch (err) {
-    console.error('[Google OAuth Callback] Unexpected error:', err)
-    return NextResponse.redirect(`${loginUrl}?error=google_internal_error`)
+    console.error('[Google OAuth Callback] UNEXPECTED ERROR:', err)
+    return NextResponse.redirect(`${loginUrl}?error=google_internal_error&detail=${encodeURIComponent(String(err))}`)
   }
 }
