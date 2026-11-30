@@ -331,18 +331,8 @@ function SignupContent() {
               <button
                 type="button"
                 onClick={async () => {
-                  try {
-                    const { createClient } = await import('@/lib/supabase/client')
-                    const supabase = createClient()
-                    await supabase.auth.signInWithOAuth({
-                      provider: 'google',
-                      options: {
-                        redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
-                      },
-                    })
-                  } catch {
-                    window.location.href = '/login'
-                  }
+                  // Use our pure server-side OAuth route — no Supabase PKCE needed
+                  window.location.href = '/api/auth/google?redirect=/dashboard'
                 }}
                 className="w-full h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-[#112D4E] hover:bg-slate-50 dark:hover:bg-[#183B6B] text-[#172B45] dark:text-[#E2E8F0] font-bold text-xs sm:text-sm shadow-2xs hover:shadow-xs transition-all duration-200 hover:-translate-y-0.5 inline-flex items-center justify-center gap-2.5 cursor-pointer mb-3.5"
               >

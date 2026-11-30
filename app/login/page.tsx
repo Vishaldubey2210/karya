@@ -595,18 +595,8 @@ function LoginContent() {
             <button
               type="button"
               onClick={async () => {
-                try {
-                  const { createClient } = await import('@/lib/supabase/client')
-                  const supabase = createClient()
-                  await supabase.auth.signInWithOAuth({
-                    provider: 'google',
-                    options: {
-                      redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
-                    },
-                  })
-                } catch (err) {
-                  console.error('Google sign in error:', err)
-                }
+                // Use our pure server-side OAuth route — no Supabase PKCE needed
+                window.location.href = '/api/auth/google?redirect=/dashboard'
               }}
               className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-sm font-semibold text-[#172B45] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-[#4285F4]/50 transition-all duration-200 shadow-xs cursor-pointer"
             >
