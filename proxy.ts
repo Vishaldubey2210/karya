@@ -88,6 +88,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // ─── Forward OAuth code from root "/" to "/auth/callback" ──────────────
+  // If Supabase redirects to root URL with OAuth code, route to callback
+  if (pathname === '/' && request.nextUrl.searchParams.has('code')) {
+    const callbackUrl = new URL('/auth/callback', request.url)
+    callbackUrl.search = request.nextUrl.search
+    return NextResponse.redirect(callbackUrl)
+  }
+
   // ─── Block suspicious/scanner requests ─────────────────────────────────
   if (isSuspicious(pathname, request)) {
     return new NextResponse(null, { status: 404 })
