@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { getConfig } from './env.js';
 
 const READY_STATES = {
   0: 'disconnected',
@@ -7,25 +8,39 @@ const READY_STATES = {
   3: 'disconnecting',
 };
 
+let lastDbError = null;
+
 export const connectDB = async (uri) => {
   if (!uri) {
-    throw new Error('MONGODB_URI environment variable is not defined.');
+    lastDbError = 'MONGODB_URI environment variable is not set.';
+    throw new Error(lastDbError);
   }
 
   mongoose.set('strictQuery', true);
-  const conn = await mongoose.connect(uri, {
-    serverSelectionTimeoutMS: 8000,
-    dbName: process.env.MONGODB_DB_NAME || 'nexora_store',
-  });
-
-  return conn;
+  try {
+    const conn = await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 5,
+      dbName: process.env.MONGODB_DB_NAME || 'nexora_store',
+    });
+    lastDbError = null;
+    return conn;
+  } catch (err) {
+    // Store safe error summary without ever exposing connection URI
+    lastDbError = err.message || 'MongoDB connection failed.';
+    throw err;
+  }
 };
 
 export const getDbStatus = () => {
   const stateCode = mongoose.connection.readyState;
+  const { mongodbUri } = getConfig();
+  const hasUri = Boolean(mongodbUri && !mongodbUri.includes('<YOUR_CLUSTER_HOST>'));
+
   return {
     connected: stateCode === 1,
     state: READY_STATES[stateCode] || 'unknown',
+    uriConfigured: hasUri,
+    lastError: stateCode === 1 ? null : lastDbError,
   };
 };
-

@@ -7,10 +7,13 @@ const parseBoolean = (val, fallback = false) => {
   return String(val).toLowerCase() === 'true';
 };
 
+const cleanEnv = (val = '') =>
+  String(val).trim().replace(/^["']|["']$/g, '');
+
 export const getConfig = () => ({
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  mongodbUri: process.env.MONGODB_URI || '',
+  mongodbUri: cleanEnv(process.env.MONGODB_URI || ''),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   adminApiKey: process.env.ADMIN_API_KEY || '',
   jwtSecret: process.env.JWT_SECRET || 'dev-jwt-secret-change-in-production',
