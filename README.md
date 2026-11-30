@@ -89,14 +89,18 @@ cd client && npm run build
 
 ## Deployment
 
-### Backend → Render
-1. Create a Web Service connected to this GitHub repository with Root Directory `server`.
-2. Build Command: `npm install` | Start Command: `npm start`.
-3. Add all environment variables from `server/.env.example` (set `NODE_ENV=production`, `ENABLE_DEMO_ACCESS=false`, and `CLIENT_URL` to your Vercel URL).
+### Option A: All-in-One on Vercel (Frontend + Backend Serverless)
+1. Import `https://github.com/Vishaldubey2210/karya` in Vercel (keep Root Directory as `.` repo root).
+2. Root [vercel.json](vercel.json) automatically installs both `client` and `server`, builds `client/dist`, and routes `/api/*`, `/sitemap.xml`, `/llms.txt`, and `/robots.txt` to [api/index.js](api/index.js).
+3. Add these **Environment Variables** in Vercel Project Settings:
+   - `MONGODB_URI`, `MONGODB_DB_NAME=nexora_store`
+   - `JWT_SECRET`, `ADMIN_API_KEY`
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+   - `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_SECURE=false`, `SMTP_USER`, `SMTP_PASS`, `ADMIN_EMAIL`
+   - `NODE_ENV=production`, `ENABLE_DEMO_ACCESS=false`
+   - `SITE_URL=https://your-project.vercel.app` (and optional `VITE_SITE_URL`)
+   *(No `VITE_API_URL` needed — frontend uses same-origin `/api/*` automatically in production!)*
 
-### Frontend → Vercel
-1. Import `https://github.com/Vishaldubey2210/karya` in Vercel.
-2. Root `vercel.json` (and `client/vercel.json`) automatically configures Vite build + SPA routing.
-3. Add Environment Variables in Vercel:
-   - `VITE_API_URL` = Your deployed Render backend URL (e.g. `https://nexora-api.onrender.com`)
-   - `VITE_SITE_URL` = Your Vercel domain (e.g. `https://karya.vercel.app`)
+### Option B: Split Hosting (Backend on Render + Frontend on Vercel)
+1. **Render**: Root Directory `server`, Build `npm install`, Start `npm start`, set all variables from `server/.env.example`.
+2. **Vercel**: Root Directory `client`, set `VITE_API_URL` to your Render URL and `VITE_SITE_URL` to your Vercel URL.

@@ -29,7 +29,11 @@ export const createApp = (options = {}) => {
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('.vercel.app')
+        ) {
           return callback(null, true);
         }
         const corsErr = new Error('Origin not allowed by CORS');
