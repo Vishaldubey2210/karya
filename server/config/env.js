@@ -1,0 +1,30 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const parseBoolean = (val, fallback = false) => {
+  if (val === undefined || val === null || val === '') return fallback;
+  return String(val).toLowerCase() === 'true';
+};
+
+export const getConfig = () => ({
+  port: Number(process.env.PORT) || 5000,
+  nodeEnv: process.env.NODE_ENV || 'development',
+  mongodbUri: process.env.MONGODB_URI || '',
+  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  adminApiKey: process.env.ADMIN_API_KEY || '',
+  jwtSecret: process.env.JWT_SECRET || 'dev-jwt-secret-change-in-production',
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+    apiKey: process.env.CLOUDINARY_API_KEY || '',
+    apiSecret: process.env.CLOUDINARY_API_SECRET || '',
+  },
+  smtp: {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: parseBoolean(process.env.SMTP_SECURE, false),
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    adminEmail: process.env.ADMIN_EMAIL || process.env.SMTP_USER || '',
+  },
+});

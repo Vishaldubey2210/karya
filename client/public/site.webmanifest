@@ -1,0 +1,17 @@
+{
+  "name": "Nexora Store",
+  "short_name": "Nexora",
+  "description": "Curated electronics, fashion, home essentials and accessories in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#101828",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+

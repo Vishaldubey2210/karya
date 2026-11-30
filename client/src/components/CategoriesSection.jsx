@@ -1,0 +1,105 @@
+import { ArrowUpRight } from 'lucide-react';
+
+const CATEGORY_TILES = [
+  {
+    name: 'Electronics',
+    description: 'Wireless audio, mechanical keyboards, and smart tech gear.',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    name: 'Fashion',
+    description: 'Heavyweight organic apparel and structured carry essentials.',
+    image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    name: 'Home & Living',
+    description: 'Architectural lighting and refined ceramic workspace pieces.',
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    name: 'Accessories',
+    description: 'Sapphire timepieces, eyewear, and everyday carry companions.',
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    name: 'Digital Products',
+    description: 'Production-ready UI kits, design systems, and templates.',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    name: 'All',
+    label: 'View All Products',
+    description: 'Explore every curated piece across the entire Nexora catalog.',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80',
+  },
+];
+
+export default function CategoriesSection({ onSelectCategory }) {
+  const handlePick = (categoryName) => {
+    if (onSelectCategory) {
+      onSelectCategory(categoryName);
+    }
+    const el = document.getElementById('shop');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section
+      id="categories"
+      className="border-t border-[#E5E5E0] bg-[#F6F6F4] py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#6B7280] uppercase">
+            Departments
+          </p>
+          <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#111827] sm:text-4xl">
+            Shop by Category
+          </h2>
+          <p className="mt-3 max-w-xl text-sm text-[#6B7280]">
+            Select a curated department to filter the catalogue.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORY_TILES.map(({ name, label, description, image }) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => handlePick(name)}
+              className="group relative flex h-64 flex-col justify-end overflow-hidden bg-[#111827] p-6 text-left transition-all duration-300"
+            >
+              <img
+                src={image}
+                alt={label || name}
+                width="700"
+                height="480"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#111827]/90 via-[#111827]/35 to-transparent"
+              />
+              <div className="relative z-10 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="font-editorial text-xl font-semibold text-white">
+                    {label || name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200 line-clamp-2">
+                    {description}
+                  </p>
+                </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-[#111827]">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

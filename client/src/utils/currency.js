@@ -1,0 +1,9 @@
+const inrFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+export const formatINR = (amount) => inrFormatter.format(Number(amount) || 0);
+

@@ -1,0 +1,22 @@
+# Nexora Store
+
+> Curated electronics, fashion, home essentials, accessories, and digital products crafted for everyday living across India.
+
+## Store Details
+- Brand: Nexora Store
+- Location: 24, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038, India
+- Currency: Indian Rupee (INR / ₹)
+- Support Email: support@nexorastore.example.com
+- Helpline: +91 80 4123 9876
+
+## Categories
+- Electronics
+- Fashion
+- Home & Living
+- Accessories
+- Digital Products
+
+## Policies
+- Dispatch: Orders packed and dispatched within 24 hours across India.
+- Returns: 30-day return policy on eligible items.
+
