@@ -129,31 +129,37 @@ export async function GET(request: Request) {
             if (!createErr && newUser) {
               dbUser = newUser
               // Welcome bonus
-              await adminDb
-                .from('wallet_transactions')
-                .insert({
-                  user_id: newUser.id,
-                  type: 'credit',
-                  amount: 500,
-                  description: 'Welcome Bonus — Google Sign-In',
-                  status: 'completed',
-                  created_at: new Date().toISOString(),
-                })
-                .catch(() => null)
+              try {
+                await adminDb
+                  .from('wallet_transactions')
+                  .insert({
+                    user_id: newUser.id,
+                    type: 'credit',
+                    amount: 500,
+                    description: 'Welcome Bonus — Google Sign-In',
+                    status: 'completed',
+                    created_at: new Date().toISOString(),
+                  })
+              } catch (bonusErr) {
+                console.warn('[auth/callback] Bonus error:', bonusErr)
+              }
             } else if (createErr) {
               console.error('[auth/callback] User insert error:', createErr)
             }
           } else {
             // Update google_id and last login
-            await adminDb
-              .from('users')
-              .update({
-                google_id: authUser.id,
-                email_verified: true,
-                last_login: new Date().toISOString(),
-              })
-              .eq('id', dbUser.id)
-              .catch(() => null)
+            try {
+              await adminDb
+                .from('users')
+                .update({
+                  google_id: authUser.id,
+                  email_verified: true,
+                  last_login: new Date().toISOString(),
+                })
+                .eq('id', dbUser.id)
+            } catch (updErr) {
+              console.warn('[auth/callback] User update error:', updErr)
+            }
           }
 
           if (dbUser && dbUser.status === 'active') {
@@ -171,14 +177,17 @@ export async function GET(request: Request) {
 
             // Store hashed refresh token
             const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
-            await adminDb
-              .from('refresh_tokens')
-              .insert({
-                user_id: dbUser.id,
-                token_hash: tokenHash,
-                expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-              })
-              .catch(() => null)
+            try {
+              await adminDb
+                .from('refresh_tokens')
+                .insert({
+                  user_id: dbUser.id,
+                  token_hash: tokenHash,
+                  expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                })
+            } catch (tokenErr) {
+              console.warn('[auth/callback] Refresh token error:', tokenErr)
+            }
 
             const cookieOpts = {
               httpOnly: true,
