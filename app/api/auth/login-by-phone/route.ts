@@ -79,14 +79,22 @@ export async function POST(request: Request) {
 
     // Store hashed refresh token
     const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
-    await supabase.from('refresh_tokens').insert({
-      user_id: user.id,
-      token_hash: tokenHash,
-      expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-    }).catch(() => null)
+    try {
+      await supabase.from('refresh_tokens').insert({
+        user_id: user.id,
+        token_hash: tokenHash,
+        expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      })
+    } catch {
+      // non-critical
+    }
 
     // Update last login
-    supabase.from('users').update({ last_login: new Date().toISOString() }).eq('id', user.id).catch(() => null)
+    try {
+      await supabase.from('users').update({ last_login: new Date().toISOString() }).eq('id', user.id)
+    } catch {
+      // non-critical
+    }
 
     const cookieStore = await cookies()
     const isProduction = process.env.NODE_ENV === 'production'

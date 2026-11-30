@@ -199,22 +199,30 @@ export async function GET(request: Request) {
       user = newUser
 
       // Welcome bonus (non-blocking)
-      adminDb.from('wallet_transactions').insert({
-        user_id: newUser.id,
-        type: 'credit',
-        amount: 500,
-        description: 'Welcome Bonus — Google Sign-In',
-        status: 'completed',
-        created_at: new Date().toISOString(),
-      }).catch(() => null)
+      try {
+        await adminDb.from('wallet_transactions').insert({
+          user_id: newUser.id,
+          type: 'credit',
+          amount: 500,
+          description: 'Welcome Bonus — Google Sign-In',
+          status: 'completed',
+          created_at: new Date().toISOString(),
+        })
+      } catch (bonusErr) {
+        console.warn('[Google OAuth] Welcome bonus insert failed:', bonusErr)
+      }
 
     } else {
-      adminDb.from('users').update({
-        google_id: profile.id,
-        avatar_url: profile.picture || undefined,
-        email_verified: true,
-        last_login: new Date().toISOString(),
-      }).eq('id', user.id).catch(() => null)
+      try {
+        await adminDb.from('users').update({
+          google_id: profile.id,
+          avatar_url: profile.picture || undefined,
+          email_verified: true,
+          last_login: new Date().toISOString(),
+        }).eq('id', user.id)
+      } catch (updErr) {
+        console.warn('[Google OAuth] User update failed:', updErr)
+      }
     }
 
     if (user.status !== 'active') {
@@ -235,11 +243,15 @@ export async function GET(request: Request) {
     const refreshToken = await signRefreshToken(tokenPayload)
 
     const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
-    adminDb.from('refresh_tokens').insert({
-      user_id: user.id,
-      token_hash: tokenHash,
-      expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-    }).catch(() => null)
+    try {
+      await adminDb.from('refresh_tokens').insert({
+        user_id: user.id,
+        token_hash: tokenHash,
+        expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      })
+    } catch (tokenErr) {
+      console.warn('[Google OAuth] Refresh token store failed:', tokenErr)
+    }
 
     // ── 5. Role-aware redirect ─────────────────────────────────────────────
     let destination = `${origin}${redirectAfter}`
