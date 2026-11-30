@@ -5,36 +5,80 @@ import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
 import crypto from 'crypto'
 import bcrypt from 'bcryptjs'
 
+function buildSiteUrl(request: Request): string {
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
+  const proto = request.headers.get('x-forwarded-proto') || 'https'
+  const { origin } = new URL(request.url)
+  let siteUrl = host ? `${proto}://${host}` : origin
+  // In production, never use localhost
+  if (siteUrl.includes('localhost') && process.env.NODE_ENV === 'production') {
+    siteUrl = 'https://www.karyasaarthi.com'
+  }
+  return siteUrl
+}
+
+/** 
+ * Returns an HTML page that:
+ * 1. Sets cookies in the response headers (reliable across all browsers)
+ * 2. Meta-refreshes to the destination so cookies are flushed before navigation
+ */
+function htmlRedirectWithCookies(
+  destination: string,
+  cookies: { name: string; value: string; options: Record<string, unknown> }[],
+  cookieStrings: string[]
+): NextResponse {
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0;url=${destination}" />
+  <title>Signing in...</title>
+  <style>
+    body { background: #0a0a0a; color: #fff; display: flex; align-items: center;
+           justify-content: center; min-height: 100vh; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <p>Signing you in, please wait…</p>
+  <script>window.location.replace(${JSON.stringify(destination)})</script>
+</body>
+</html>`
+
+  const response = new NextResponse(html, {
+    status: 200,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  })
+
+  for (const c of cookies) {
+    response.cookies.set(c.name, c.value, c.options as any)
+  }
+
+  return response
+}
+
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url)
+  const { searchParams } = new URL(request.url)
   const code = searchParams.get('code')
   const token_hash = searchParams.get('token_hash')
   const type = searchParams.get('type')
   const next = searchParams.get('next') ?? '/dashboard'
 
-  // Resolve base URL safely from request headers
+  const siteUrl = buildSiteUrl(request)
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
-  const proto = request.headers.get('x-forwarded-proto') || 'https'
-  let siteUrl = host ? `${proto}://${host}` : origin
-
-  // In production, fallback to karyasaarthi.com if localhost detected
-  if (!siteUrl || (siteUrl.includes('localhost') && process.env.NODE_ENV === 'production')) {
-    siteUrl = 'https://karyasaarthi.com'
-  }
-
-  // Cross-subdomain cookie domain so auth works on both karyasaarthi.com and www.karyasaarthi.com
   const cookieDomain = host.includes('karyasaarthi.com') ? '.karyasaarthi.com' : undefined
   const isProduction = process.env.NODE_ENV === 'production'
 
-  const supabase = await createClient()
+  const destination = next.startsWith('/') ? `${siteUrl}${next}` : `${siteUrl}/${next}`
+  const loginUrl = `${siteUrl}/login`
 
-  // 1. Handle OAuth code exchange
+  // ── 1. Handle OAuth code exchange ──────────────────────────────────────────
   if (code) {
+    const supabase = await createClient()
     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
     if (error) {
-      console.error('[auth/callback] exchangeCodeForSession failed:', error)
-      return NextResponse.redirect(new URL(`/login?error=${encodeURIComponent(error.message)}`, siteUrl))
+      console.error('[auth/callback] exchangeCodeForSession failed:', error.message)
+      return NextResponse.redirect(`${loginUrl}?error=${encodeURIComponent(error.message)}`)
     }
 
     if (data?.user) {
@@ -45,7 +89,7 @@ export async function GET(request: Request) {
         try {
           const adminDb = getSupabaseAdmin()
 
-          // Check if user already exists in public.users table
+          // Upsert user in public.users
           const { data: existingUser } = await adminDb
             .from('users')
             .select('id, email, fullname, role, department, pillar_role, is_approved, status')
@@ -55,7 +99,6 @@ export async function GET(request: Request) {
           let dbUser = existingUser
 
           if (!dbUser) {
-            // Create user record in public.users
             const fullName =
               authUser.user_metadata?.full_name ||
               authUser.user_metadata?.name ||
@@ -85,8 +128,7 @@ export async function GET(request: Request) {
 
             if (!createErr && newUser) {
               dbUser = newUser
-
-              // Grant welcome bonus
+              // Welcome bonus
               await adminDb
                 .from('wallet_transactions')
                 .insert({
@@ -99,10 +141,10 @@ export async function GET(request: Request) {
                 })
                 .catch(() => null)
             } else if (createErr) {
-              console.error('[auth/callback] User creation error in public.users:', createErr)
+              console.error('[auth/callback] User insert error:', createErr)
             }
           } else {
-            // Update last login & google_id if missing
+            // Update google_id and last login
             await adminDb
               .from('users')
               .update({
@@ -115,7 +157,6 @@ export async function GET(request: Request) {
           }
 
           if (dbUser && dbUser.status === 'active') {
-            // Issue JWT session tokens
             const tokenPayload = {
               userId: dbUser.id,
               email: dbUser.email,
@@ -128,7 +169,7 @@ export async function GET(request: Request) {
             const accessToken = await signAccessToken(tokenPayload)
             const refreshToken = await signRefreshToken(tokenPayload)
 
-            // Save refresh token
+            // Store hashed refresh token
             const tokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex')
             await adminDb
               .from('refresh_tokens')
@@ -139,50 +180,57 @@ export async function GET(request: Request) {
               })
               .catch(() => null)
 
-            const destination = next.startsWith('/') ? next : `/${next}`
-            const response = NextResponse.redirect(new URL(destination, siteUrl))
-
-            response.cookies.set('access_token', accessToken, {
+            const cookieOpts = {
               httpOnly: true,
               secure: isProduction,
-              sameSite: 'lax',
-              domain: cookieDomain,
-              maxAge: 60 * 60, // 1 hour
+              sameSite: 'lax' as const,
+              ...(cookieDomain ? { domain: cookieDomain } : {}),
               path: '/',
-            })
+            }
 
-            response.cookies.set('refresh_token', refreshToken, {
-              httpOnly: true,
-              secure: isProduction,
-              sameSite: 'lax',
-              domain: cookieDomain,
-              maxAge: 7 * 24 * 60 * 60, // 7 days
-              path: '/',
-            })
+            // Determine redirect target based on role
+            let redirectDest = destination
+            if (dbUser.role === 'super_admin' || (dbUser.role === 'admin' && dbUser.is_approved)) {
+              redirectDest = `${siteUrl}/admin`
+            } else if (dbUser.role === 'vendor') {
+              redirectDest = `${siteUrl}/vendor`
+            }
 
-            return response
+            // Use HTML meta-refresh so cookies are guaranteed to be set before browser navigates
+            return htmlRedirectWithCookies(redirectDest, [
+              {
+                name: 'access_token',
+                value: accessToken,
+                options: { ...cookieOpts, maxAge: 60 * 60 },
+              },
+              {
+                name: 'refresh_token',
+                value: refreshToken,
+                options: { ...cookieOpts, maxAge: 7 * 24 * 60 * 60 },
+              },
+            ], [])
           }
         } catch (dbError) {
-          console.error('[auth/callback] Error syncing Google user with DB:', dbError)
+          console.error('[auth/callback] DB sync error:', dbError)
         }
       }
 
-      const destination = next.startsWith('/') ? next : `/${next}`
-      return NextResponse.redirect(new URL(destination, siteUrl))
+      // If dbUser not found or status not active, still redirect to dashboard
+      return NextResponse.redirect(destination)
     }
   }
 
-  // 2. Handle OTP email verification tokens
+  // ── 2. Handle magic-link / email OTP verification ──────────────────────────
   if (token_hash && type) {
+    const supabase = await createClient()
     const { error } = await supabase.auth.verifyOtp({
       type: type as any,
       token_hash,
     })
     if (!error) {
-      const destination = next.startsWith('/') ? next : `/${next}`
-      return NextResponse.redirect(new URL(destination, siteUrl))
+      return NextResponse.redirect(destination)
     }
   }
 
-  return NextResponse.redirect(new URL('/login?verified=true', siteUrl))
+  return NextResponse.redirect(`${loginUrl}?verified=true`)
 }
