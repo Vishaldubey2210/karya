@@ -1,36 +1,37 @@
 import { ArrowUpRight } from 'lucide-react';
+import { getOptimizedImageUrl, getResponsiveSrcSet } from '../utils/imageOptimizer.js';
 
 const CATEGORY_TILES = [
   {
     name: 'Electronics',
     description: 'Wireless audio, mechanical keyboards, and smart tech gear.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/nexora-pro-wireless-headphones',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/nexora-pro-wireless-headphones',
   },
   {
     name: 'Fashion',
     description: 'Heavyweight organic apparel and structured carry essentials.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/classic-everyday-cotton-hoodie',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/classic-everyday-cotton-hoodie',
   },
   {
     name: 'Home & Living',
     description: 'Architectural lighting and refined ceramic workspace pieces.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/ergonomic-studio-desk-lamp',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/ergonomic-studio-desk-lamp',
   },
   {
     name: 'Accessories',
     description: 'Sapphire timepieces, eyewear, and everyday carry companions.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/minimalist-smart-watch-series-x',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/minimalist-smart-watch-series-x',
   },
   {
     name: 'Digital Products',
     description: 'Production-ready UI kits, design systems, and templates.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/mern-saas-storefront-starter-kit',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/mern-saas-storefront-starter-kit',
   },
   {
     name: 'All',
     label: 'View All Products',
     description: 'Explore every curated piece across the entire Nexora catalog.',
-    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/banners/boutique-showcase',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/banners/boutique-showcase',
   },
 ];
 
@@ -52,13 +53,13 @@ export default function CategoriesSection({ onSelectCategory }) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          <p className="text-[11px] font-medium tracking-[0.18em] text-[#6B7280] uppercase">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#4B5563] uppercase">
             Departments
           </p>
           <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#111827] sm:text-4xl">
             Shop by Category
           </h2>
-          <p className="mt-3 max-w-xl text-sm text-[#6B7280]">
+          <p className="mt-3 max-w-xl text-sm text-[#4B5563]">
             Select a curated department to filter the catalogue.
           </p>
         </div>
@@ -72,11 +73,14 @@ export default function CategoriesSection({ onSelectCategory }) {
               className="group relative flex h-44 flex-col justify-end overflow-hidden bg-[#111827] p-4 text-left transition-all duration-300 sm:h-64 sm:p-6"
             >
               <img
-                src={image}
+                src={getOptimizedImageUrl(image, 440, 320)}
+                srcSet={getResponsiveSrcSet(image, [280, 440, 640], 0.72)}
+                sizes="(max-width: 640px) 45vw, 31vw"
                 alt={label || name}
-                width="700"
-                height="480"
+                width="440"
+                height="320"
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
               />
               <div

@@ -78,7 +78,7 @@ export default function AboutSection() {
                   <h4 className="mt-5 text-base font-semibold text-[#111827]">
                     {title}
                   </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#6B7280] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                     {description}
                   </p>
                 </div>

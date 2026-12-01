@@ -167,13 +167,13 @@ export default function ContactSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-medium tracking-[0.18em] text-[#6B7280] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#4B5563] uppercase">
               Client Care
             </p>
             <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
               Customer Support
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#6B7280] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#4B5563] sm:text-base">
               Have a question about a product, bulk order, or delivery status? Send us a message and our Bengaluru support team will respond promptly.
             </p>
 
@@ -186,7 +186,7 @@ export default function ContactSection() {
                   <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
                     Support Email
                   </h3>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">support@nexorastore.example.com</p>
+                  <p className="mt-0.5 text-sm text-[#4B5563]">support@nexorastore.example.com</p>
                 </div>
               </div>
 
@@ -198,7 +198,7 @@ export default function ContactSection() {
                   <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
                     Store Helpline
                   </h3>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">+91 80 4123 9876</p>
+                  <p className="mt-0.5 text-sm text-[#4B5563]">+91 80 4123 9876</p>
                 </div>
               </div>
 
@@ -210,7 +210,7 @@ export default function ContactSection() {
                   <h3 className="text-xs font-semibold tracking-wider text-[#111827] uppercase">
                     Support Hours
                   </h3>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">Mon–Sat, 9:00 AM – 7:00 PM IST</p>
+                  <p className="mt-0.5 text-sm text-[#4B5563]">Mon–Sat, 9:00 AM – 7:00 PM IST</p>
                 </div>
               </div>
             </div>

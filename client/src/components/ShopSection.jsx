@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -118,11 +118,32 @@ export default function ShopSection({
     };
   }, [selectedCategory, searchQuery, sortBy, page, reloadTick, wishlistOnly, wishlistIds]);
 
+  const galleryRef = useRef(null);
+  const [galleryRequested, setGalleryRequested] = useState(false);
+
   useEffect(() => {
+    const node = galleryRef.current;
+    if (!node || galleryRequested) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setGalleryRequested(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [galleryRequested]);
+
+  useEffect(() => {
+    if (!galleryRequested) return;
     fetchMediaGallery()
       .then((res) => setCloudMedia(res.data || []))
       .catch(() => setCloudMedia([]));
-  }, []);
+  }, [galleryRequested]);
 
   const handleAddToCart = (product, qty = 1) => {
     const added = addToCart(product, qty);
@@ -307,12 +328,12 @@ export default function ShopSection({
                         className="block h-full w-full"
                       >
                         <img
-                          src={getOptimizedImageUrl(product.imageUrl, 520)}
-                          srcSet={getResponsiveSrcSet(product.imageUrl, [320, 520, 800])}
-                          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 24vw"
+                          src={getOptimizedImageUrl(product.imageUrl, 380, 507)}
+                          srcSet={getResponsiveSrcSet(product.imageUrl, [240, 380, 540], 4 / 3)}
+                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 44vw, 23vw"
                           alt={product.name}
-                          width="420"
-                          height="560"
+                          width="380"
+                          height="507"
                           loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -382,7 +403,7 @@ export default function ShopSection({
                           {formatINR(product.price)}
                         </span>
                         {product.compareAtPrice && product.compareAtPrice > product.price && (
-                          <span className="text-[#9CA3AF] line-through">
+                          <span className="text-[#525866] line-through">
                             {formatINR(product.compareAtPrice)}
                           </span>
                         )}
@@ -431,34 +452,39 @@ export default function ShopSection({
           </>
         )}
 
-        {/* Live Cloudinary Media Showcase */}
-        {cloudMedia.length > 0 && (
-          <div className="mt-16 border border-[#E5E5E0] bg-[#F6F6F4] p-6 sm:p-8">
-            <div className="flex items-center gap-2">
-              <ImageIcon className="h-4 w-4 text-[#16386D]" aria-hidden="true" />
-              <h3 className="font-editorial text-xl font-semibold text-[#111827]">
-                Studio Media Archive (Cloudinary)
-              </h3>
+        {/* Live Cloudinary Media Showcase (Deferred until near viewport) */}
+        <div ref={galleryRef}>
+          {cloudMedia.length > 0 && (
+            <div className="mt-16 border border-[#E5E5E0] bg-[#F6F6F4] p-6 sm:p-8">
+              <div className="flex items-center gap-2">
+                <ImageIcon className="h-4 w-4 text-[#16386D]" aria-hidden="true" />
+                <h3 className="font-editorial text-xl font-semibold text-[#111827]">
+                  Studio Media Archive (Cloudinary)
+                </h3>
+              </div>
+              <p className="mt-1 text-xs text-[#4B5563]">
+                Live photos uploaded from the Admin Portal and fetched directly from Cloudinary CDN.
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {cloudMedia.map((img) => (
+                  <div key={img.publicId} className="overflow-hidden border border-[#E5E5E0] bg-white">
+                    <img
+                      src={getOptimizedImageUrl(img.url, 260, 260)}
+                      srcSet={getResponsiveSrcSet(img.url, [180, 260, 360], 1)}
+                      sizes="(max-width: 640px) 44vw, 15vw"
+                      alt={`Product archive photo: ${img.publicId.split('/').pop()}`}
+                      width="260"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-square h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-            <p className="mt-1 text-xs text-[#6B7280]">
-              Live photos uploaded from the Admin Portal and fetched directly from Cloudinary CDN.
-            </p>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {cloudMedia.map((img) => (
-                <div key={img.publicId} className="overflow-hidden bg-white border border-[#E5E5E0]">
-                  <img
-                    src={img.url}
-                    alt={img.publicId}
-                    width={img.width || 300}
-                    height={img.height || 300}
-                    loading="lazy"
-                    className="aspect-square h-full w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Quick View Modal */}
@@ -502,7 +528,7 @@ export default function ShopSection({
                   </span>
                   {quickViewProduct.compareAtPrice &&
                     quickViewProduct.compareAtPrice > quickViewProduct.price && (
-                      <span className="text-xs text-[#9CA3AF] line-through">
+                      <span className="text-xs text-[#525866] line-through">
                         {formatINR(quickViewProduct.compareAtPrice)}
                       </span>
                     )}

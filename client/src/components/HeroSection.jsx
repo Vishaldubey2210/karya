@@ -63,7 +63,7 @@ export default function HeroSection() {
                 {current.eyebrow}
               </p>
 
-              <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-[#6B7280] sm:mt-4 sm:text-base">
+              <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-[#4B5563] sm:mt-4 sm:text-base">
                 {current.description}
               </p>
 
@@ -88,12 +88,12 @@ export default function HeroSection() {
               <div className="relative mx-auto max-w-lg overflow-hidden bg-[#ECECE8]">
                 <img
                   key={current.image}
-                  src={getOptimizedImageUrl(current.image, 900)}
+                  src={getOptimizedImageUrl(current.image, 800)}
                   srcSet={getResponsiveSrcSet(current.image, [480, 800, 1100])}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 92vw, 50vw"
                   alt={current.imageAlt}
-                  width="1100"
-                  height="825"
+                  width="800"
+                  height="600"
                   fetchPriority="high"
                   decoding="sync"
                   className="animate-fade-in aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
@@ -104,7 +104,7 @@ export default function HeroSection() {
 
           {/* Minimalist Bottom-Right Pagination Control (← 1 / 3 →) */}
           <div className="mt-10 flex items-center justify-between border-t border-[#E5E5E0] pt-5 sm:mt-12">
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-medium tracking-[0.08em] text-[#6B7280] uppercase">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-medium tracking-[0.08em] text-[#4B5563] uppercase">
               <span>Express Dispatch Across India</span>
               <span>·</span>
               <span>INR Transparent Pricing</span>
