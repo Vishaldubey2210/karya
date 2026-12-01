@@ -145,10 +145,27 @@ export const createAdminAuthHandlers = ({
       emailAlertSent,
     });
   },
+
+  notifyPortalOpen: async (req, res) => {
+    const hasSession = Boolean(req.body?.hasSession);
+    const emailAlertSent = await notifyAdminLogin({
+      req,
+      loginMethod: hasSession
+        ? 'Admin Panel Opened (Active Session)'
+        : 'Admin Panel Opened (Login Gate)',
+      adminEmail: hasSession ? 'Saved Admin Session' : 'Admin Portal Visitor',
+      sender: adminLoginEmailSender,
+    });
+
+    return res.status(200).json({
+      success: true,
+      emailAlertSent,
+    });
+  },
 });
 
 const defaultAdminHandlers = createAdminAuthHandlers();
-export const { adminLogin, adminDemoLogin, verifyAdminApiKey } = defaultAdminHandlers;
+export const { adminLogin, adminDemoLogin, verifyAdminApiKey, notifyPortalOpen } = defaultAdminHandlers;
 
 export const adminLogout = (_req, res) => {
   return res.status(200).json({

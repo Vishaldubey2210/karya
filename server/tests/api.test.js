@@ -468,10 +468,21 @@ describe('Nexora Digital API & Store', () => {
     assert.equal(keyLogin.status, 200);
     assert.equal(keyLogin.body.emailAlertSent, true);
 
-    assert.equal(sentAlerts.length, 3);
+    const openGuest = await request(app)
+      .post('/api/admin/portal-open')
+      .send({ hasSession: false });
+    assert.equal(openGuest.status, 200);
+    assert.equal(openGuest.body.emailAlertSent, true);
+
+    assert.equal(sentAlerts.length, 4);
     assert.deepEqual(
       sentAlerts.map((a) => a.loginMethod),
-      ['Email & Password', 'Demo Admin Access', 'Admin API Key']
+      [
+        'Email & Password',
+        'Demo Admin Access',
+        'Admin API Key',
+        'Admin Panel Opened (Login Gate)',
+      ]
     );
     for (const alert of sentAlerts) {
       assert.equal(alert.to, 'vishaldubey2210@gmail.com');

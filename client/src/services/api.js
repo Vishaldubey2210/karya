@@ -104,6 +104,11 @@ export const adminDemoLoginRequest = async () => {
   return response.data;
 };
 
+export const notifyAdminPortalOpen = async (hasSession = false) => {
+  const response = await apiClient.post('/api/admin/portal-open', { hasSession });
+  return response.data;
+};
+
 export const adminVerifyKeyRequest = async (adminCredential) => {
   const response = await apiClient.post(
     '/api/admin/verify-key',

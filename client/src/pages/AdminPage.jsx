@@ -25,6 +25,7 @@ import {
   fetchAdminDemoConfig,
   adminDemoLoginRequest,
   adminVerifyKeyRequest,
+  notifyAdminPortalOpen,
   fetchAdminDashboard,
   migrateCloudinaryAssets,
   fetchMediaGallery,
@@ -85,6 +86,7 @@ export default function AdminPage() {
   const [uploadingProductImage, setUploadingProductImage] = useState(false);
   const [showManualImageUrl, setShowManualImageUrl] = useState(false);
   const productFileInputRef = useRef(null);
+  const portalOpenNotifiedRef = useRef(false);
   const [editingProductId, setEditingProductId] = useState(null);
   const [savingProduct, setSavingProduct] = useState(false);
   const [banner, setBanner] = useState(null);
@@ -104,6 +106,12 @@ export default function AdminPage() {
     if (orderRes.status === 'fulfilled') setOrders(orderRes.value.data || []);
     if (inqRes.status === 'fulfilled') setInquiries(inqRes.value.data || []);
   };
+
+  useEffect(() => {
+    if (portalOpenNotifiedRef.current) return;
+    portalOpenNotifiedRef.current = true;
+    notifyAdminPortalOpen(Boolean(adminToken)).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (isAuthenticated) return;
