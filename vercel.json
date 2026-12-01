@@ -25,7 +25,22 @@
       "destination": { "service": "server" }
     },
     {
+      "source": "/llms-full.txt",
+      "destination": { "service": "server" }
+    },
+    {
       "source": "/robots.txt",
+      "destination": { "service": "server" }
+    },
+    {
+      "source": "/product/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|Bingbot|PerplexityBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|anthropic-ai|Google-Extended|Applebot|WhatsApp|Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
       "destination": { "service": "server" }
     },
     {

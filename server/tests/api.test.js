@@ -403,6 +403,17 @@ describe('Nexora Digital API & Store', () => {
     assert.equal(sitemapRes.status, 200);
     assert.match(sitemapRes.headers['content-type'], /application\/xml/);
     assert.ok(sitemapRes.text.includes('/product/seo-test-headphones'));
+    assert.ok(sitemapRes.text.includes('<image:image>'));
+
+    const feedRes = await request(app).get('/api/products/feed.xml');
+    assert.equal(feedRes.status, 200);
+    assert.ok(feedRes.text.includes('<g:price>4999.00 INR</g:price>'));
+
+    const botHtmlRes = await request(app).get('/product/seo-test-headphones');
+    assert.equal(botHtmlRes.status, 200);
+    assert.match(botHtmlRes.headers['content-type'], /text\/html/);
+    assert.ok(botHtmlRes.text.includes('SEO Test Headphones'));
+    assert.ok(botHtmlRes.text.includes('"@type":"Product"'));
 
     const llmsRes = await request(app).get('/llms.txt');
     assert.equal(llmsRes.status, 200);

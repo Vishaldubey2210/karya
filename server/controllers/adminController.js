@@ -7,6 +7,7 @@ import Contact from '../models/Contact.js';
 import Order from '../models/Order.js';
 import { getConfig } from '../config/env.js';
 import { getDbStatus } from '../config/db.js';
+import { migrateAllImagesToCloudinary } from '../scripts/migrateImagesToCloudinary.js';
 
 export const adminLogin = async (req, res, next) => {
   try {
@@ -197,6 +198,22 @@ export const updateInquiryStatus = async (req, res, next) => {
       success: true,
       message: 'Inquiry status updated.',
       data: inquiry,
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
+export const runCloudinaryMigration = async (_req, res, next) => {
+  try {
+    if (!getDbStatus().connected) {
+      return res.status(503).json({ success: false, message: 'Database is not connected.' });
+    }
+    const result = await migrateAllImagesToCloudinary();
+    return res.status(200).json({
+      success: true,
+      message: `Migrated ${result.migratedProducts} products to Cloudinary (${result.cloudName}).`,
+      data: result,
     });
   } catch (err) {
     return next(err);

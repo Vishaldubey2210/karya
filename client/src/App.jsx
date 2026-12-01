@@ -29,9 +29,15 @@ export default function App() {
               <CartProvider>
                 <BrowserRouter>
                   <div className="flex min-h-screen flex-col overflow-x-hidden bg-white text-[#111827]">
+                    <a
+                      href="#main-content"
+                      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#111827] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+                    >
+                      Skip to main content
+                    </a>
                     <Navbar />
                     <CartDrawer />
-                    <main className="flex-1">
+                    <main id="main-content" className="flex-1">
                       <Suspense
                         fallback={
                           <div className="flex min-h-[50vh] items-center justify-center text-sm text-[#667085]">

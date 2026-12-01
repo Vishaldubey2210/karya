@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { getOptimizedImageUrl, getResponsiveSrcSet } from '../utils/imageOptimizer.js';
 
 const HERO_SLIDES = [
   {
@@ -87,10 +88,14 @@ export default function HeroSection() {
               <div className="relative mx-auto max-w-lg overflow-hidden bg-[#ECECE8]">
                 <img
                   key={current.image}
-                  src={current.image}
+                  src={getOptimizedImageUrl(current.image, 900)}
+                  srcSet={getResponsiveSrcSet(current.image, [480, 800, 1100])}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   alt={current.imageAlt}
                   width="1100"
                   height="825"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="animate-fade-in aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
                 />
               </div>

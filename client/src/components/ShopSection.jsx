@@ -18,6 +18,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { formatINR } from '../utils/currency.js';
+import { getOptimizedImageUrl, getResponsiveSrcSet } from '../utils/imageOptimizer.js';
 
 const CATEGORIES = [
   'All',
@@ -306,11 +307,14 @@ export default function ShopSection({
                         className="block h-full w-full"
                       >
                         <img
-                          src={product.imageUrl}
+                          src={getOptimizedImageUrl(product.imageUrl, 520)}
+                          srcSet={getResponsiveSrcSet(product.imageUrl, [320, 520, 800])}
+                          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 24vw"
                           alt={product.name}
                           width="420"
                           height="560"
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         />
                       </Link>

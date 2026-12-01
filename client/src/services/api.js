@@ -116,6 +116,15 @@ export const fetchAdminDashboard = async (adminCredential) => {
   return response.data;
 };
 
+export const migrateCloudinaryAssets = async (adminCredential) => {
+  const response = await apiClient.post(
+    '/api/admin/migrate-cloudinary',
+    {},
+    { headers: getAdminHeaders(adminCredential) }
+  );
+  return response.data;
+};
+
 export const createProduct = async (formData, adminCredential) => {
   const response = await apiClient.post('/api/admin/products', formData, {
     headers: {

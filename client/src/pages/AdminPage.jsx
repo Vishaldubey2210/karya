@@ -25,6 +25,7 @@ import {
   fetchAdminDemoConfig,
   adminDemoLoginRequest,
   fetchAdminDashboard,
+  migrateCloudinaryAssets,
   fetchMediaGallery,
   uploadMediaToCloudinary,
   fetchProducts,
@@ -76,6 +77,7 @@ export default function AdminPage() {
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [migratingCloud, setMigratingCloud] = useState(false);
 
   const [productForm, setProductForm] = useState(EMPTY_PRODUCT);
   const [productFile, setProductFile] = useState(null);
@@ -296,6 +298,26 @@ export default function AdminPage() {
         type: 'error',
         message: err.response?.data?.message || 'Could not update inquiry status.',
       });
+    }
+  };
+
+  const handleMigrateToCloudinary = async () => {
+    if (migratingCloud) return;
+    setBanner(null);
+    setMigratingCloud(true);
+    try {
+      const res = await migrateCloudinaryAssets(adminToken);
+      setBanner({ type: 'success', message: res.message });
+      await loadDashboardData(adminToken);
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        message:
+          err.response?.data?.message ||
+          'Migration failed. Ensure CLOUDINARY_CLOUD_NAME, API_KEY, and API_SECRET match in server env.',
+      });
+    } finally {
+      setMigratingCloud(false);
     }
   };
 
@@ -575,6 +597,18 @@ export default function AdminPage() {
                     )}
                   </button>
                 </form>
+
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    onClick={handleMigrateToCloudinary}
+                    disabled={migratingCloud}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#101828] bg-white px-4 py-2 text-xs font-semibold text-[#101828] hover:bg-[#101828] hover:text-white disabled:opacity-60"
+                  >
+                    {migratingCloud && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
+                    Sync All Store Images to My Cloudinary
+                  </button>
+                </div>
 
                 <div className="mt-6 border-t border-[#E5E7EB] pt-5">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-[#667085]">

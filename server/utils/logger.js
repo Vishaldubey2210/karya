@@ -47,3 +47,4 @@ export const logger = {
   warn: (event, meta) => emit('warn', event, meta),
   error: (event, meta) => emit('error', event, meta),
 };
+

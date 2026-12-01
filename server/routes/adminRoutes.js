@@ -7,6 +7,7 @@ import {
   getDashboardStats,
   getAdminInquiries,
   updateInquiryStatus,
+  runCloudinaryMigration,
 } from '../controllers/adminController.js';
 import { createProductController } from '../controllers/productController.js';
 import { requireAdminApiKey } from '../middleware/adminAuth.js';
@@ -38,6 +39,7 @@ export const createAdminRouter = (deps = {}) => {
 
   router.get('/inquiries', requireAdminApiKey, getAdminInquiries);
   router.patch('/inquiries/:id', requireAdminApiKey, updateInquiryStatus);
+  router.post('/migrate-cloudinary', requireAdminApiKey, runCloudinaryMigration);
 
   return router;
 };
