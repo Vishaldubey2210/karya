@@ -9,6 +9,7 @@ import {
   sendPasswordResetEmail,
   sendWelcomeEmail,
 } from '../services/emailService.js';
+import { logger } from '../utils/logger.js';
 
 const signToken = (user) => {
   const { jwtSecret } = getConfig();
@@ -108,7 +109,11 @@ export const createAuthController = ({
       try {
         await signupOtpEmailSender({ name: user.name, email: user.email, otp });
       } catch (mailErr) {
-        console.error(`[SignupOtpEmailError] Email=${user.email} Error=${mailErr.message}`);
+        logger.error('SIGNUP_OTP_EMAIL_FAILED', {
+          email: user.email,
+          code: mailErr.code || 'SMTP_ERROR',
+          message: mailErr.message,
+        });
         return res.status(502).json({
           success: false,
           message:
@@ -360,6 +365,7 @@ export const createAuthController = ({
 
       const user = await User.findOne({ email }).select('+resetCodeHash +resetCodeExpiresAt');
       if (!user) {
+        logger.warn('FORGOT_PASSWORD_NO_USER', { email });
         return res.status(200).json({
           success: true,
           message: 'If an account exists for that email, a 6-digit reset code has been sent.',
@@ -373,8 +379,13 @@ export const createAuthController = ({
 
       try {
         await resetEmailSender({ name: user.name, email: user.email, otp });
+        logger.info('FORGOT_PASSWORD_EMAIL_SENT', { email: user.email });
       } catch (mailErr) {
-        console.error(`[ForgotPasswordEmailError] Email=${user.email} Error=${mailErr.message}`);
+        logger.error('FORGOT_PASSWORD_EMAIL_FAILED', {
+          email: user.email,
+          code: mailErr.code || 'SMTP_ERROR',
+          message: mailErr.message,
+        });
         return res.status(502).json({
           success: false,
           message: 'Could not send password reset code via SMTP. Please check SMTP configuration.',

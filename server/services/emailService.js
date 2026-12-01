@@ -10,13 +10,9 @@ const escapeHtml = (value = '') =>
     .replace(/'/g, '&#39;');
 
 export const isSmtpConfigured = (smtp) => {
-  if (!smtp?.user || !smtp?.pass || !smtp?.adminEmail) return false;
+  if (!smtp?.user || !smtp?.pass) return false;
   const placeholders = ['your_email@gmail.com', 'your_gmail_app_password'];
-  return (
-    !placeholders.includes(smtp.user) &&
-    !placeholders.includes(smtp.pass) &&
-    !placeholders.includes(smtp.adminEmail)
-  );
+  return !placeholders.includes(smtp.user) && !placeholders.includes(smtp.pass);
 };
 
 export const buildAdminEmailHtml = (contact) => {
@@ -152,6 +148,9 @@ export const createTransporter = (smtpConfig) =>
     host: smtpConfig.host,
     port: smtpConfig.port,
     secure: smtpConfig.secure,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     auth: {
       user: smtpConfig.user,
       pass: smtpConfig.pass,
@@ -332,5 +331,103 @@ export const sendWelcomeEmail = async ({ name, email }, transporterOverride = nu
   } catch {
     // Best-effort welcome email
   }
+};
+
+export const buildAdminLoginAlertHtml = ({
+  loginMethod = 'Admin Portal',
+  adminEmail = 'Admin User',
+  ipAddress = 'Unknown',
+  userAgent = 'Unknown',
+  loginAt = new Date().toISOString(),
+}) => {
+  const safeMethod = escapeHtml(loginMethod);
+  const safeAdmin = escapeHtml(adminEmail);
+  const safeIp = escapeHtml(ipAddress);
+  const safeUa = escapeHtml(userAgent);
+  const safeTime = escapeHtml(new Date(loginAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal Login Alert - Nexora Store</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F6F6F4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background-color:#FFFFFF;border:1px solid #E5E5E0;">
+          <tr>
+            <td style="background-color:#111827;padding:22px 28px;">
+              <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#93C5FD;">Security Alert</p>
+              <h1 style="margin:0;font-size:19px;color:#FFFFFF;font-weight:700;">Nexora Admin Portal Login</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 28px;">
+              <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#4B5563;">
+                A login event was just recorded on the Nexora Store Admin Portal.
+              </p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #E5E5E0;font-size:13px;">
+                <tr>
+                  <td style="padding:10px 14px;background-color:#F6F6F4;border-bottom:1px solid #E5E5E0;width:140px;font-weight:600;color:#4B5563;">Method</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #E5E5E0;color:#111827;">${safeMethod}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#F6F6F4;border-bottom:1px solid #E5E5E0;font-weight:600;color:#4B5563;">Account</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #E5E5E0;color:#111827;">${safeAdmin}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#F6F6F4;border-bottom:1px solid #E5E5E0;font-weight:600;color:#4B5563;">Time (IST)</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #E5E5E0;color:#111827;">${safeTime}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#F6F6F4;border-bottom:1px solid #E5E5E0;font-weight:600;color:#4B5563;">IP Address</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #E5E5E0;color:#111827;">${safeIp}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#F6F6F4;font-weight:600;color:#4B5563;">Device / Browser</td>
+                  <td style="padding:10px 14px;color:#4B5563;word-break:break-word;">${safeUa}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+};
+
+export const sendAdminLoginAlertEmail = async (
+  { loginMethod, adminEmail, ipAddress, userAgent, recipientEmail },
+  transporterOverride = null
+) => {
+  const { smtp } = getConfig();
+
+  if (!transporterOverride && !isSmtpConfigured(smtp)) {
+    const error = new Error('SMTP credentials are not configured.');
+    error.code = 'SMTP_NOT_CONFIGURED';
+    throw error;
+  }
+
+  const targetEmail = recipientEmail || smtp.adminAlertEmail || 'vishaldubey2210@gmail.com';
+  const transporter = transporterOverride || createTransporter(smtp);
+
+  await transporter.sendMail({
+    from: `"Nexora Security" <${smtp.user || 'noreply@nexorastore.example.com'}>`,
+    to: targetEmail,
+    subject: `Nexora Admin Portal Login Alert (${loginMethod})`,
+    html: buildAdminLoginAlertHtml({
+      loginMethod,
+      adminEmail,
+      ipAddress,
+      userAgent,
+      loginAt: new Date().toISOString(),
+    }),
+  });
 };
 

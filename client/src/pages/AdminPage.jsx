@@ -24,6 +24,7 @@ import {
   adminLogoutRequest,
   fetchAdminDemoConfig,
   adminDemoLoginRequest,
+  adminVerifyKeyRequest,
   fetchAdminDashboard,
   migrateCloudinaryAssets,
   fetchMediaGallery,
@@ -155,7 +156,7 @@ export default function AdminPage() {
         setIsAuthenticated(true);
       } else {
         const trimmed = keyInput.trim();
-        await fetchAdminDashboard(trimmed);
+        await adminVerifyKeyRequest(trimmed);
         sessionStorage.setItem('nexora_admin_token', trimmed);
         setAdminToken(trimmed);
         setIsAuthenticated(true);

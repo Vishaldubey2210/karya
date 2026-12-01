@@ -104,6 +104,15 @@ export const adminDemoLoginRequest = async () => {
   return response.data;
 };
 
+export const adminVerifyKeyRequest = async (adminCredential) => {
+  const response = await apiClient.post(
+    '/api/admin/verify-key',
+    {},
+    { headers: getAdminHeaders(adminCredential) }
+  );
+  return response.data;
+};
+
 export const adminLogoutRequest = async () => {
   const response = await apiClient.post('/api/admin/logout');
   return response.data;

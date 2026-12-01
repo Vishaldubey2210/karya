@@ -1,9 +1,8 @@
 import { Router } from 'express';
 import {
-  adminLogin,
+  createAdminAuthHandlers,
   adminLogout,
   getAdminDemoConfig,
-  adminDemoLogin,
   getDashboardStats,
   getAdminInquiries,
   updateInquiryStatus,
@@ -16,11 +15,13 @@ import { uploadImageMiddleware } from '../middleware/uploadMiddleware.js';
 export const createAdminRouter = (deps = {}) => {
   const router = Router();
   const productController = createProductController(deps);
+  const { adminLogin, adminDemoLogin, verifyAdminApiKey } = createAdminAuthHandlers(deps);
 
   router.post('/login', adminLogin);
   router.post('/logout', adminLogout);
   router.get('/demo-config', getAdminDemoConfig);
   router.post('/demo-login', adminDemoLogin);
+  router.post('/verify-key', requireAdminApiKey, verifyAdminApiKey);
 
   router.get('/dashboard', requireAdminApiKey, getDashboardStats);
   router.post(

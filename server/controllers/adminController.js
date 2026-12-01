@@ -8,63 +8,147 @@ import Order from '../models/Order.js';
 import { getConfig } from '../config/env.js';
 import { getDbStatus } from '../config/db.js';
 import { migrateAllImagesToCloudinary } from '../scripts/migrateImagesToCloudinary.js';
+import { sendAdminLoginAlertEmail } from '../services/emailService.js';
+import { logger } from '../utils/logger.js';
 
-export const adminLogin = async (req, res, next) => {
+const notifyAdminLogin = async ({ req, loginMethod, adminEmail, sender }) => {
   try {
-    if (!getDbStatus().connected) {
-      return res.status(503).json({
-        success: false,
-        message: 'Database is not connected.',
+    await sender({
+      loginMethod,
+      adminEmail,
+      ipAddress: req.ip || req.get('x-forwarded-for') || 'unknown',
+      userAgent: req.get('user-agent') || 'unknown',
+    });
+    logger.info('ADMIN_LOGIN_ALERT_SENT', { loginMethod, adminEmail });
+    return true;
+  } catch (err) {
+    logger.error('ADMIN_LOGIN_ALERT_FAILED', {
+      loginMethod,
+      adminEmail,
+      code: err.code || 'SMTP_ERROR',
+      message: err.message,
+    });
+    return false;
+  }
+};
+
+export const createAdminAuthHandlers = ({
+  adminLoginEmailSender = sendAdminLoginAlertEmail,
+} = {}) => ({
+  adminLogin: async (req, res, next) => {
+    try {
+      if (!getDbStatus().connected) {
+        return res.status(503).json({
+          success: false,
+          message: 'Database is not connected.',
+        });
+      }
+
+      const email = String(req.body.email || '').trim().toLowerCase();
+      const password = String(req.body.password || '');
+
+      if (!email || !password) {
+        return res.status(400).json({
+          success: false,
+          message: 'Email and password are required.',
+        });
+      }
+
+      const admin = await Admin.findOne({ email }).select('+passwordHash');
+      if (!admin) {
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid admin credentials.',
+        });
+      }
+
+      const valid = await bcrypt.compare(password, admin.passwordHash);
+      if (!valid) {
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid admin credentials.',
+        });
+      }
+
+      const { jwtSecret } = getConfig();
+      const token = jwt.sign(
+        { sub: admin._id.toString(), email: admin.email, role: admin.role },
+        jwtSecret,
+        { expiresIn: '1d' }
+      );
+
+      const emailAlertSent = await notifyAdminLogin({
+        req,
+        loginMethod: 'Email & Password',
+        adminEmail: admin.email,
+        sender: adminLoginEmailSender,
       });
-    }
 
-    const email = String(req.body.email || '').trim().toLowerCase();
-    const password = String(req.body.password || '');
-
-    if (!email || !password) {
-      return res.status(400).json({
-        success: false,
-        message: 'Email and password are required.',
+      return res.status(200).json({
+        success: true,
+        message: 'Admin login successful.',
+        token,
+        emailAlertSent,
+        admin: {
+          id: admin._id,
+          email: admin.email,
+          role: admin.role,
+        },
       });
+    } catch (err) {
+      return next(err);
     }
+  },
 
-    const admin = await Admin.findOne({ email }).select('+passwordHash');
-    if (!admin) {
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid admin credentials.',
-      });
-    }
-
-    const valid = await bcrypt.compare(password, admin.passwordHash);
-    if (!valid) {
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid admin credentials.',
-      });
-    }
-
+  adminDemoLogin: async (req, res) => {
     const { jwtSecret } = getConfig();
+    if (process.env.DISABLE_DEMO_ACCESS === 'true') {
+      return res.status(403).json({
+        success: false,
+        message: 'Demo admin login is disabled.',
+      });
+    }
+
+    const demoEmail = 'demo-admin@nexorastore.example.com';
     const token = jwt.sign(
-      { sub: admin._id.toString(), email: admin.email, role: admin.role },
+      { sub: 'demo-admin', email: demoEmail, role: 'admin' },
       jwtSecret,
       { expiresIn: '1d' }
     );
 
+    const emailAlertSent = await notifyAdminLogin({
+      req,
+      loginMethod: 'Demo Admin Access',
+      adminEmail: demoEmail,
+      sender: adminLoginEmailSender,
+    });
+
     return res.status(200).json({
       success: true,
-      message: 'Admin login successful.',
+      message: 'Signed in via Demo Admin Access.',
       token,
-      admin: {
-        id: admin._id,
-        email: admin.email,
-        role: admin.role,
-      },
+      emailAlertSent,
     });
-  } catch (err) {
-    return next(err);
-  }
-};
+  },
+
+  verifyAdminApiKey: async (req, res) => {
+    const emailAlertSent = await notifyAdminLogin({
+      req,
+      loginMethod: 'Admin API Key',
+      adminEmail: req.admin?.email || 'Admin API Key',
+      sender: adminLoginEmailSender,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Admin API key verified.',
+      emailAlertSent,
+    });
+  },
+});
+
+const defaultAdminHandlers = createAdminAuthHandlers();
+export const { adminLogin, adminDemoLogin, verifyAdminApiKey } = defaultAdminHandlers;
 
 export const adminLogout = (_req, res) => {
   return res.status(200).json({
@@ -83,28 +167,6 @@ export const getAdminDemoConfig = (_req, res) => {
     success: true,
     enabled: true,
     demoApiKey: nodeEnv !== 'production' ? adminApiKey : 'DEMO-ONE-CLICK-ACCESS',
-  });
-};
-
-export const adminDemoLogin = (_req, res) => {
-  const { jwtSecret } = getConfig();
-  if (process.env.DISABLE_DEMO_ACCESS === 'true') {
-    return res.status(403).json({
-      success: false,
-      message: 'Demo admin login is disabled.',
-    });
-  }
-
-  const token = jwt.sign(
-    { sub: 'demo-admin', email: 'demo-admin@nexorastore.example.com', role: 'admin' },
-    jwtSecret,
-    { expiresIn: '1d' }
-  );
-
-  return res.status(200).json({
-    success: true,
-    message: 'Signed in via Demo Admin Access.',
-    token,
   });
 };
 

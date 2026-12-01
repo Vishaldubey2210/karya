@@ -12,7 +12,7 @@ import Order from '../models/Order.js';
 import User from '../models/User.js';
 import bcrypt from 'bcryptjs';
 import { createContactRateLimiter } from '../middleware/rateLimiter.js';
-import { buildAdminEmailHtml } from '../services/emailService.js';
+import { buildAdminEmailHtml, sendAdminLoginAlertEmail } from '../services/emailService.js';
 
 let mongoServer;
 
@@ -335,7 +335,10 @@ describe('Nexora Digital API & Store', () => {
       message: 'Checking delivery timeline for my order.',
     });
 
-    const app = createApp({ rateLimiter: createContactRateLimiter({ max: 100 }) });
+    const app = createApp({
+      rateLimiter: createContactRateLimiter({ max: 100 }),
+      adminLoginEmailSender: async () => {},
+    });
 
     const loginRes = await request(app).post('/api/admin/login').send({
       email: 'admin@nexora.test',
@@ -397,7 +400,10 @@ describe('Nexora Digital API & Store', () => {
       stock: 5,
     });
 
-    const app = createApp({ rateLimiter: createContactRateLimiter({ max: 100 }) });
+    const app = createApp({
+      rateLimiter: createContactRateLimiter({ max: 100 }),
+      adminLoginEmailSender: async () => {},
+    });
 
     const sitemapRes = await request(app).get('/sitemap.xml');
     assert.equal(sitemapRes.status, 200);
@@ -424,5 +430,53 @@ describe('Nexora Digital API & Store', () => {
     assert.equal(robotsRes.status, 200);
     assert.ok(robotsRes.text.includes('OAI-SearchBot'));
     assert.ok(robotsRes.text.includes('PerplexityBot'));
+  });
+
+  it('Admin login, demo login, and API key login trigger login alert emails to vishaldubey2210@gmail.com', async () => {
+    const passwordHash = await bcrypt.hash('AdminSecret99', 10);
+    await Admin.create({ email: 'admin@nexora.test', passwordHash, role: 'admin' });
+
+    const sentAlerts = [];
+    const app = createApp({
+      rateLimiter: createContactRateLimiter({ max: 100 }),
+      adminLoginEmailSender: async (details) => {
+        sentAlerts.push(details);
+        await sendAdminLoginAlertEmail(details, {
+          sendMail: async (mail) => {
+            sentAlerts[sentAlerts.length - 1].to = mail.to;
+            sentAlerts[sentAlerts.length - 1].subject = mail.subject;
+            sentAlerts[sentAlerts.length - 1].html = mail.html;
+          },
+        });
+      },
+    });
+
+    const jwtLogin = await request(app).post('/api/admin/login').send({
+      email: 'admin@nexora.test',
+      password: 'AdminSecret99',
+    });
+    assert.equal(jwtLogin.status, 200);
+    assert.equal(jwtLogin.body.emailAlertSent, true);
+
+    const demoLogin = await request(app).post('/api/admin/demo-login');
+    assert.equal(demoLogin.status, 200);
+    assert.equal(demoLogin.body.emailAlertSent, true);
+
+    const keyLogin = await request(app)
+      .post('/api/admin/verify-key')
+      .set('x-api-key', 'test-secret-admin-key-12345');
+    assert.equal(keyLogin.status, 200);
+    assert.equal(keyLogin.body.emailAlertSent, true);
+
+    assert.equal(sentAlerts.length, 3);
+    assert.deepEqual(
+      sentAlerts.map((a) => a.loginMethod),
+      ['Email & Password', 'Demo Admin Access', 'Admin API Key']
+    );
+    for (const alert of sentAlerts) {
+      assert.equal(alert.to, 'vishaldubey2210@gmail.com');
+      assert.ok(alert.subject.includes('Nexora Admin Portal Login Alert'));
+      assert.ok(alert.html.includes('Nexora Admin Portal Login'));
+    }
   });
 });

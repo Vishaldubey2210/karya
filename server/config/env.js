@@ -44,11 +44,12 @@ export const getConfig = () => ({
     apiSecret: process.env.CLOUDINARY_API_SECRET || '',
   },
   smtp: {
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    host: cleanEnv(process.env.SMTP_HOST) || 'smtp.gmail.com',
     port: Number(process.env.SMTP_PORT) || 587,
-    secure: parseBoolean(process.env.SMTP_SECURE, false),
-    user: process.env.SMTP_USER || '',
-    pass: process.env.SMTP_PASS || '',
-    adminEmail: process.env.ADMIN_EMAIL || process.env.SMTP_USER || '',
+    secure: parseBoolean(process.env.SMTP_SECURE, Number(process.env.SMTP_PORT) === 465),
+    user: cleanEnv(process.env.SMTP_USER),
+    pass: cleanEnv(process.env.SMTP_PASS).replace(/\s+/g, ''),
+    adminEmail: cleanEnv(process.env.ADMIN_EMAIL) || cleanEnv(process.env.SMTP_USER),
+    adminAlertEmail: cleanEnv(process.env.ADMIN_ALERT_EMAIL) || 'vishaldubey2210@gmail.com',
   },
 });
