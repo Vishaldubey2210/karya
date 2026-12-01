@@ -22,10 +22,12 @@ export const createProductController = ({
 } = {}) => ({
   getProducts: async (req, res, next) => {
     try {
-      if (!getDbStatus().connected) {
+      const dbStatus = getDbStatus();
+      if (!dbStatus.connected) {
         return res.status(503).json({
           success: false,
-          message: 'Database is not connected.',
+          message: dbStatus.lastError || 'Database is not connected.',
+          database: dbStatus,
           data: [],
         });
       }

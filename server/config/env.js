@@ -10,10 +10,31 @@ const parseBoolean = (val, fallback = false) => {
 const cleanEnv = (val = '') =>
   String(val).trim().replace(/^["']|["']$/g, '');
 
+const resolveMongoUri = () => {
+  const direct =
+    process.env.MONGODB_URI ||
+    process.env.MONGO_URL ||
+    process.env.DATABASE_URL ||
+    '';
+  if (direct) return cleanEnv(direct);
+
+  // Also check prefixed Vercel Storage env vars like MY_PREFIX_MONGODB_URI or *_URL containing mongodb+srv
+  for (const [key, val] of Object.entries(process.env)) {
+    if (
+      val &&
+      (key.endsWith('_MONGODB_URI') || key.endsWith('_URL')) &&
+      String(val).includes('mongodb')
+    ) {
+      return cleanEnv(val);
+    }
+  }
+  return '';
+};
+
 export const getConfig = () => ({
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  mongodbUri: cleanEnv(process.env.MONGODB_URI || ''),
+  mongodbUri: resolveMongoUri(),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   adminApiKey: process.env.ADMIN_API_KEY || '',
   jwtSecret: process.env.JWT_SECRET || 'dev-jwt-secret-change-in-production',

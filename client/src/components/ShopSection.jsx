@@ -92,9 +92,16 @@ export default function ShopSection({
       } catch (err) {
         if (active) {
           setProducts([]);
+          const status = err.response?.status;
+          const serverMsg = err.response?.data?.message;
+          const dbInfo = err.response?.data?.database;
+          const detail = dbInfo
+            ? ` (uriConfigured: ${dbInfo.uriConfigured}, state: ${dbInfo.state}${dbInfo.lastError ? `, reason: ${dbInfo.lastError}` : ''})`
+            : '';
           setErrorMsg(
-            err.response?.data?.message ||
-              'Unable to load products. Ensure MongoDB is connected in server/.env.'
+            serverMsg
+              ? `${serverMsg}${detail}`
+              : `Unable to load products (${status ? `HTTP ${status}` : err.message}). Check /api/health.`
           );
         }
       } finally {

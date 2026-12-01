@@ -1,6 +1,8 @@
 import { getConfig } from '../config/env.js';
+import { logger } from '../utils/logger.js';
 
 export const notFoundHandler = (req, res) => {
+  logger.warn('ROUTE_NOT_FOUND', { method: req.method, path: req.originalUrl });
   res.status(404).json({
     success: false,
     message: `Route not found: ${req.method} ${req.originalUrl}`,
@@ -43,7 +45,12 @@ export const errorHandler = (err, req, res, _next) => {
       : 'An unexpected server error occurred. Please try again later.';
 
   if (nodeEnv !== 'test') {
-    console.error(`[Error ${statusCode}] ${req.method} ${req.originalUrl}: ${err.message}`);
+    logger.error('UNHANDLED_ERROR', {
+      statusCode,
+      method: req.method,
+      path: req.originalUrl,
+      message: err.message,
+    });
   }
 
   return res.status(statusCode).json({

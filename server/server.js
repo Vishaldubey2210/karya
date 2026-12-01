@@ -2,6 +2,7 @@ import { getConfig } from './config/env.js';
 import { connectDB, getDbStatus } from './config/db.js';
 import { createApp } from './app.js';
 import { seedDemoData } from './utils/seedDemoData.js';
+import { logger } from './utils/logger.js';
 
 let dbInitPromise = null;
 
@@ -10,6 +11,7 @@ const ensureDatabaseReady = async () => {
 
   const { mongodbUri } = getConfig();
   if (!mongodbUri || mongodbUri.includes('<YOUR_CLUSTER_HOST>')) {
+    logger.warn('DB_SKIP_INIT', { reason: 'MONGODB_URI not configured' });
     return;
   }
 
@@ -17,12 +19,11 @@ const ensureDatabaseReady = async () => {
     dbInitPromise = (async () => {
       try {
         await connectDB(mongodbUri);
-        console.log('MongoDB connected successfully.');
         await seedDemoData();
-        console.log('Demo catalog and categories verified.');
+        logger.info('DB_SEED_VERIFIED', { status: 'ready' });
       } catch (err) {
         dbInitPromise = null;
-        console.error(`MongoDB connection error: ${err.message}`);
+        logger.error('DB_INIT_FAILED', { message: err.message });
       }
     })();
   }
@@ -36,7 +37,7 @@ if (!process.env.VERCEL) {
   const config = getConfig();
   ensureDatabaseReady().then(() => {
     app.listen(config.port, () => {
-      console.log(`Nexora Store API listening on port ${config.port} (${config.nodeEnv})`);
+      logger.info('SERVER_LISTENING', { port: config.port, env: config.nodeEnv });
     });
   });
 }

@@ -11,6 +11,7 @@ import { createAuthRouter } from './routes/authRoutes.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import seoRoutes from './routes/seoRoutes.js';
+import { requestLogger } from './middleware/requestLogger.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
 export const createApp = (options = {}) => {
@@ -47,6 +48,7 @@ export const createApp = (options = {}) => {
 
   app.use(express.json({ limit: '64kb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
+  app.use(requestLogger);
 
   if (typeof options.onRequest === 'function') {
     app.use(async (req, res, next) => {

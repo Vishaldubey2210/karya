@@ -13,6 +13,24 @@ const apiClient = axios.create({
   },
 });
 
+apiClient.interceptors.request.use((config) => {
+  console.info(`[API] ${String(config.method || 'GET').toUpperCase()} ${config.baseURL || ''}${config.url}`);
+  return config;
+});
+
+apiClient.interceptors.response.use(
+  (response) => {
+    console.info(`[API OK] ${response.status} ${response.config.url}`);
+    return response;
+  },
+  (error) => {
+    const status = error.response?.status || 'NETWORK_ERR';
+    const msg = error.response?.data?.message || error.message;
+    console.error(`[API ERR] ${status} ${error.config?.url || ''}: ${msg}`, error.response?.data || '');
+    return Promise.reject(error);
+  }
+);
+
 const getAdminHeaders = (credential) => {
   if (!credential) return {};
   if (credential.split('.').length === 3) {
