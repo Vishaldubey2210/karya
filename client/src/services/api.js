@@ -1,8 +1,11 @@
 import axios from 'axios';
 
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+const isLocalhostUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawApiUrl);
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? '' : 'http://localhost:5001')
+  import.meta.env.PROD && (!rawApiUrl || isLocalhostUrl)
+    ? ''
+    : rawApiUrl || 'http://localhost:5001'
 ).replace(/\/$/, '');
 
 const apiClient = axios.create({

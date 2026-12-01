@@ -95,13 +95,14 @@ export default function ShopSection({
           const status = err.response?.status;
           const serverMsg = err.response?.data?.message;
           const dbInfo = err.response?.data?.database;
+          const target = `${err.config?.baseURL || ''}${err.config?.url || '/api/products'}`;
           const detail = dbInfo
             ? ` (uriConfigured: ${dbInfo.uriConfigured}, state: ${dbInfo.state}${dbInfo.lastError ? `, reason: ${dbInfo.lastError}` : ''})`
             : '';
           setErrorMsg(
             serverMsg
               ? `${serverMsg}${detail}`
-              : `Unable to load products (${status ? `HTTP ${status}` : err.message}). Check /api/health.`
+              : `Unable to load products (${status ? `HTTP ${status}` : err.message} on ${target}).`
           );
         }
       } finally {
