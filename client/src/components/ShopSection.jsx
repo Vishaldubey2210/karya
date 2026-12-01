@@ -159,7 +159,7 @@ export default function ShopSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Catalogue Header */}
         <div className="text-center">
-          <p className="text-[11px] font-medium tracking-[0.18em] text-[#6B7280] uppercase">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#4B5563] uppercase">
             Curated Catalogue
           </p>
           <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#111827] sm:text-4xl">
@@ -168,7 +168,7 @@ export default function ShopSection({
         </div>
 
         {/* Minimalist Olivienne-Style Filter Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E0] pb-4 text-xs text-[#6B7280]">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E0] pb-4 text-xs text-[#4B5563]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium text-[#111827]">Shop</span>
             <span>·</span>
@@ -235,7 +235,7 @@ export default function ShopSection({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative w-full sm:w-56">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4B5563]"
                 aria-hidden="true"
               />
               <input
@@ -245,7 +245,7 @@ export default function ShopSection({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search items..."
                 aria-label="Search products"
-                className="w-full border border-[#E5E5E0] bg-[#F6F6F4] py-1.5 pl-8 pr-3 text-xs text-[#111827] placeholder:text-[#6B7280] focus:border-[#111827] focus:bg-white focus:outline-none"
+                className="w-full border border-[#E5E5E0] bg-[#F6F6F4] py-1.5 pl-8 pr-3 text-xs text-[#111827] placeholder:text-[#4B5563] focus:border-[#111827] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -290,7 +290,7 @@ export default function ShopSection({
             <p className="font-editorial text-xl font-semibold text-[#111827]">
               No products matched your selection.
             </p>
-            <p className="mt-1.5 text-xs text-[#6B7280]">
+            <p className="mt-1.5 text-xs text-[#4B5563]">
               Try clearing your search or switching back to all categories.
             </p>
             <button
@@ -358,7 +358,7 @@ export default function ShopSection({
                             : `Add ${product.name} to wishlist`
                         }
                         className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 transition-all hover:scale-105 ${
-                          wishlisted ? 'text-red-600' : 'text-[#6B7280] hover:text-[#111827]'
+                          wishlisted ? 'text-red-600' : 'text-[#4B5563] hover:text-[#111827]'
                         }`}
                       >
                         <Heart className={`h-3.5 w-3.5 ${wishlisted ? 'fill-current' : ''}`} aria-hidden="true" />
@@ -435,7 +435,7 @@ export default function ShopSection({
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   Prev
                 </button>
-                <span className="text-xs font-medium text-[#6B7280] tabular-nums">
+                <span className="text-xs font-medium text-[#4B5563] tabular-nums">
                   {pagination.page} / {pagination.pages}
                 </span>
                 <button
@@ -469,12 +469,12 @@ export default function ShopSection({
                 {cloudMedia.map((img) => (
                   <div key={img.publicId} className="overflow-hidden border border-[#E5E5E0] bg-white">
                     <img
-                      src={getOptimizedImageUrl(img.url, 260, 260)}
-                      srcSet={getResponsiveSrcSet(img.url, [180, 260, 360], 1)}
-                      sizes="(max-width: 640px) 44vw, 15vw"
+                      src={getOptimizedImageUrl(img.url, 200, 200)}
+                      srcSet={getResponsiveSrcSet(img.url, [160, 200, 320], 1)}
+                      sizes="(max-width: 640px) 44vw, 190px"
                       alt={`Product archive photo: ${img.publicId.split('/').pop()}`}
-                      width="260"
-                      height="260"
+                      width="200"
+                      height="200"
                       loading="lazy"
                       decoding="async"
                       className="aspect-square h-full w-full object-cover"
@@ -507,15 +507,20 @@ export default function ShopSection({
 
             <div className="bg-[#F3F3F0] sm:col-span-6">
               <img
-                src={quickViewProduct.imageUrl}
+                src={getOptimizedImageUrl(quickViewProduct.imageUrl, 640, 640)}
+                srcSet={getResponsiveSrcSet(quickViewProduct.imageUrl, [400, 640, 840], 1)}
+                sizes="(max-width: 640px) 92vw, 340px"
                 alt={quickViewProduct.name}
+                width="640"
+                height="640"
+                decoding="async"
                 className="h-72 w-full object-cover sm:h-full"
               />
             </div>
 
             <div className="flex flex-col justify-between p-6 sm:col-span-6 sm:p-8">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.14em] text-[#6B7280] uppercase">
+                <p className="text-[11px] font-medium tracking-[0.14em] text-[#4B5563] uppercase">
                   {quickViewProduct.category}
                 </p>
                 <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#111827]">
@@ -534,7 +539,7 @@ export default function ShopSection({
                     )}
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-[#6B7280]">
+                <p className="mt-4 text-xs leading-relaxed text-[#4B5563]">
                   {quickViewProduct.description}
                 </p>
 

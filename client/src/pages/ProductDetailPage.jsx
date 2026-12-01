@@ -7,6 +7,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { formatINR } from '../utils/currency.js';
+import { getOptimizedImageUrl, getResponsiveSrcSet } from '../utils/imageOptimizer.js';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://nexorastore.example.com').replace(/\/$/, '');
 
@@ -166,10 +167,13 @@ export default function ProductDetailPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC]">
               <img
-                src={product.imageUrl}
+                src={getOptimizedImageUrl(product.imageUrl, 800, 600)}
+                srcSet={getResponsiveSrcSet(product.imageUrl, [480, 800, 1100], 0.75)}
+                sizes="(max-width: 1024px) 92vw, 46vw"
                 alt={product.name}
                 width="800"
                 height="600"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>

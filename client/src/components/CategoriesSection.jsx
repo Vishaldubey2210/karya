@@ -73,12 +73,12 @@ export default function CategoriesSection({ onSelectCategory }) {
               className="group relative flex h-44 flex-col justify-end overflow-hidden bg-[#111827] p-4 text-left transition-all duration-300 sm:h-64 sm:p-6"
             >
               <img
-                src={getOptimizedImageUrl(image, 440, 320)}
-                srcSet={getResponsiveSrcSet(image, [280, 440, 640], 0.72)}
-                sizes="(max-width: 640px) 45vw, 31vw"
+                src={getOptimizedImageUrl(image, 400, 260)}
+                srcSet={getResponsiveSrcSet(image, [280, 400, 560], 0.65)}
+                sizes="(max-width: 640px) 46vw, 31vw"
                 alt={label || name}
-                width="440"
-                height="320"
+                width="400"
+                height="260"
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"

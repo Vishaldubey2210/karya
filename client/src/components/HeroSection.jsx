@@ -117,7 +117,7 @@ export default function HeroSection() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous showcase slide"
-                className="p-1 text-[#6B7280] transition-colors hover:text-[#111827]"
+                className="p-1 text-[#4B5563] transition-colors hover:text-[#111827]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -128,7 +128,7 @@ export default function HeroSection() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next showcase slide"
-                className="p-1 text-[#6B7280] transition-colors hover:text-[#111827]"
+                className="p-1 text-[#4B5563] transition-colors hover:text-[#111827]"
               >
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

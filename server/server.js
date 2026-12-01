@@ -5,6 +5,7 @@ import { seedDemoData } from './utils/seedDemoData.js';
 import { logger } from './utils/logger.js';
 
 let dbInitPromise = null;
+let demoSeeded = false;
 
 const ensureDatabaseReady = async () => {
   if (getDbStatus().connected) return;
@@ -18,12 +19,21 @@ const ensureDatabaseReady = async () => {
   if (!dbInitPromise) {
     dbInitPromise = (async () => {
       try {
-        await connectDB(mongodbUri);
-        await seedDemoData();
-        logger.info('DB_SEED_VERIFIED', { status: 'ready' });
+        try {
+          await connectDB(mongodbUri);
+        } catch (firstErr) {
+          logger.warn('DB_CONNECT_RETRY', { message: firstErr.message });
+          await connectDB(mongodbUri);
+        }
+        if (!demoSeeded) {
+          await seedDemoData();
+          demoSeeded = true;
+          logger.info('DB_SEED_VERIFIED', { status: 'ready' });
+        }
       } catch (err) {
-        dbInitPromise = null;
         logger.error('DB_INIT_FAILED', { message: err.message });
+      } finally {
+        dbInitPromise = null;
       }
     })();
   }

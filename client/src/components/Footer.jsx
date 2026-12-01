@@ -113,13 +113,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>&copy; {currentYear} Nexora Store. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="transition-colors hover:text-slate-300">
+            <Link to="/privacy" className="transition-colors hover:text-white">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="transition-colors hover:text-slate-300">
+            <Link to="/terms" className="transition-colors hover:text-white">
               Terms of Service
             </Link>
           </div>
