@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Upload,
   Image as ImageIcon,
@@ -82,6 +82,9 @@ export default function AdminPage() {
 
   const [productForm, setProductForm] = useState(EMPTY_PRODUCT);
   const [productFile, setProductFile] = useState(null);
+  const [uploadingProductImage, setUploadingProductImage] = useState(false);
+  const [showManualImageUrl, setShowManualImageUrl] = useState(false);
+  const productFileInputRef = useRef(null);
   const [editingProductId, setEditingProductId] = useState(null);
   const [savingProduct, setSavingProduct] = useState(false);
   const [banner, setBanner] = useState(null);
@@ -191,9 +194,15 @@ export default function AdminPage() {
     setUploadingMedia(true);
     try {
       const res = await uploadMediaToCloudinary(selectedFile, adminToken);
+      setProductForm((prev) => ({
+        ...prev,
+        imageUrl: res.data.url,
+        imagePublicId: res.data.publicId || '',
+      }));
+      setProductFile(null);
       setBanner({
         type: 'success',
-        message: `Uploaded to Cloudinary: ${res.data.url}`,
+        message: 'Uploaded to Cloudinary and attached to your product form!',
       });
       setSelectedFile(null);
       const updated = await fetchMediaGallery();
@@ -210,9 +219,41 @@ export default function AdminPage() {
     }
   };
 
+  const handleProductFileSelect = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setBanner(null);
+    setProductFile(file);
+    setUploadingProductImage(true);
+    try {
+      const res = await uploadMediaToCloudinary(file, adminToken);
+      setProductForm((prev) => ({
+        ...prev,
+        imageUrl: res.data.url,
+        imagePublicId: res.data.publicId || '',
+      }));
+      setProductFile(null);
+      setMedia((prev) => [res.data, ...prev.filter((item) => item.publicId !== res.data.publicId)]);
+      setBanner({
+        type: 'success',
+        message: 'Image uploaded directly to Cloudinary and ready to publish!',
+      });
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        message:
+          err.response?.data?.message ||
+          'Direct Cloudinary upload failed. Verify Cloudinary credentials in environment variables.',
+      });
+    } finally {
+      setUploadingProductImage(false);
+    }
+  };
+
   const handleSaveProduct = async (e) => {
     e.preventDefault();
-    if (savingProduct) return;
+    if (savingProduct || uploadingProductImage) return;
     setBanner(null);
     setSavingProduct(true);
 
@@ -244,6 +285,8 @@ export default function AdminPage() {
 
       setProductForm(EMPTY_PRODUCT);
       setProductFile(null);
+      setShowManualImageUrl(false);
+      if (productFileInputRef.current) productFileInputRef.current.value = '';
       setEditingProductId(null);
       await loadDashboardData(adminToken);
     } catch (err) {
@@ -749,32 +792,103 @@ export default function AdminPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
+                  <div className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="block text-xs font-semibold text-[#111827]">
-                        Upload Image (Cloudinary)
+                        Product Image (Uploads directly to Cloudinary) *
                       </label>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/avif"
-                        onChange={(e) => setProductFile(e.target.files?.[0] || null)}
-                        className="mt-1 block w-full text-xs text-[#667085]"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowManualImageUrl((prev) => !prev)}
+                        className="text-[11px] font-medium text-[#3867F5] hover:underline"
+                      >
+                        {showManualImageUrl ? 'Hide URL input' : 'Or paste URL manually'}
+                      </button>
                     </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111827]">
-                        Image URL
-                      </label>
-                      <input
-                        type="url"
-                        value={productForm.imageUrl}
-                        onChange={(e) =>
-                          setProductForm({ ...productForm, imageUrl: e.target.value })
-                        }
-                        placeholder="https://res.cloudinary.com/..."
-                        className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm"
-                      />
+
+                    <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
+                      {productForm.imageUrl ? (
+                        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+                          <img
+                            src={productForm.imageUrl}
+                            alt={productForm.name || 'Uploaded product preview'}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-lg border border-dashed border-[#CBD5E1] bg-white text-[#667085]">
+                          {uploadingProductImage ? (
+                            <Loader2 className="h-5 w-5 animate-spin text-[#3867F5]" aria-hidden="true" />
+                          ) : (
+                            <ImageIcon className="h-5 w-5" aria-hidden="true" />
+                          )}
+                          <span className="mt-1 text-[10px] font-medium">
+                            {uploadingProductImage ? 'Uploading...' : 'No photo'}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <input
+                          ref={productFileInputRef}
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/avif"
+                          disabled={uploadingProductImage}
+                          onChange={handleProductFileSelect}
+                          className="block w-full text-xs text-[#667085] file:mr-3 file:rounded-lg file:border-0 file:bg-[#101828] file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#3867F5] disabled:opacity-60"
+                        />
+
+                        {uploadingProductImage ? (
+                          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3867F5]">
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                            Uploading image to Cloudinary...
+                          </p>
+                        ) : productForm.imageUrl ? (
+                          <div className="flex flex-wrap items-center gap-3 text-xs">
+                            <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              Ready on Cloudinary
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setProductForm((prev) => ({
+                                  ...prev,
+                                  imageUrl: '',
+                                  imagePublicId: '',
+                                }));
+                                setProductFile(null);
+                                if (productFileInputRef.current) productFileInputRef.current.value = '';
+                              }}
+                              className="font-medium text-red-600 hover:underline"
+                            >
+                              Remove photo
+                            </button>
+                          </div>
+                        ) : (
+                          <p className="text-[11px] text-[#667085]">
+                            Select a PNG/JPG/WebP file above or tap any photo in Cloudinary Media on the left.
+                          </p>
+                        )}
+                      </div>
                     </div>
+
+                    {showManualImageUrl && (
+                      <div className="mt-3 border-t border-[#E5E7EB] pt-3">
+                        <label className="block text-[11px] font-semibold text-[#475467]">
+                          Manual Image URL (optional)
+                        </label>
+                        <input
+                          type="url"
+                          value={productForm.imageUrl}
+                          onChange={(e) =>
+                            setProductForm({ ...productForm, imageUrl: e.target.value })
+                          }
+                          placeholder="https://res.cloudinary.com/..."
+                          className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-6">
@@ -798,11 +912,17 @@ export default function AdminPage() {
 
                   <button
                     type="submit"
-                    disabled={savingProduct}
+                    disabled={savingProduct || uploadingProductImage}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#101828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3867F5] disabled:opacity-60"
                   >
-                    {savingProduct && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                    {editingProductId ? 'Save Changes' : 'Publish Product'}
+                    {(savingProduct || uploadingProductImage) && (
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    )}
+                    {uploadingProductImage
+                      ? 'Uploading Image...'
+                      : editingProductId
+                        ? 'Save Changes'
+                        : 'Publish Product'}
                   </button>
                 </form>
               </div>
