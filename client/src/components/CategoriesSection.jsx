@@ -4,33 +4,33 @@ const CATEGORY_TILES = [
   {
     name: 'Electronics',
     description: 'Wireless audio, mechanical keyboards, and smart tech gear.',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/nexora-pro-wireless-headphones',
   },
   {
     name: 'Fashion',
     description: 'Heavyweight organic apparel and structured carry essentials.',
-    image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/classic-everyday-cotton-hoodie',
   },
   {
     name: 'Home & Living',
     description: 'Architectural lighting and refined ceramic workspace pieces.',
-    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/ergonomic-studio-desk-lamp',
   },
   {
     name: 'Accessories',
     description: 'Sapphire timepieces, eyewear, and everyday carry companions.',
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/minimalist-smart-watch-series-x',
   },
   {
     name: 'Digital Products',
     description: 'Production-ready UI kits, design systems, and templates.',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/products/mern-saas-storefront-starter-kit',
   },
   {
     name: 'All',
     label: 'View All Products',
     description: 'Explore every curated piece across the entire Nexora catalog.',
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80',
+    image: 'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto,w_700/nexora-store/banners/boutique-showcase',
   },
 ];
 

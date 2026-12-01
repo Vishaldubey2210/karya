@@ -11,7 +11,7 @@ const HERO_SLIDES = [
     ctaLabel: 'SHOP NOW',
     ctaHref: '#shop',
     image:
-      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1100&q=85',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/products/nexora-pro-wireless-headphones',
     imageAlt: 'Studio wireless headphones featured in Nexora Store editorial collection',
   },
   {
@@ -22,7 +22,7 @@ const HERO_SLIDES = [
     ctaLabel: 'EXPLORE COLLECTION',
     ctaHref: '#shop',
     image:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1100&q=85',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/products/minimalist-smart-watch-series-x',
     imageAlt: 'Minimalist smart watch featured in Nexora Store collection',
   },
   {
@@ -33,7 +33,7 @@ const HERO_SLIDES = [
     ctaLabel: 'BROWSE CATEGORIES',
     ctaHref: '#categories',
     image:
-      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/banners/boutique-showcase',
     imageAlt: 'Curated Nexora Store boutique apparel and living showcase',
   },
 ];
