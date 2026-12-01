@@ -11,7 +11,7 @@ const HERO_SLIDES = [
     ctaLabel: 'SHOP NOW',
     ctaHref: '#shop',
     image:
-      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/products/nexora-pro-wireless-headphones',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/nexora-pro-wireless-headphones',
     imageAlt: 'Studio wireless headphones featured in Nexora Store editorial collection',
   },
   {
@@ -22,7 +22,7 @@ const HERO_SLIDES = [
     ctaLabel: 'EXPLORE COLLECTION',
     ctaHref: '#shop',
     image:
-      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/products/minimalist-smart-watch-series-x',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/products/minimalist-smart-watch-series-x',
     imageAlt: 'Minimalist smart watch featured in Nexora Store collection',
   },
   {
@@ -33,7 +33,7 @@ const HERO_SLIDES = [
     ctaLabel: 'BROWSE CATEGORIES',
     ctaHref: '#categories',
     image:
-      'https://res.cloudinary.com/dwuoqlv4c/image/upload/f_auto,q_auto/nexora-store/banners/boutique-showcase',
+      'https://res.cloudinary.com/dwuoqlv4c/image/upload/nexora-store/banners/boutique-showcase',
     imageAlt: 'Curated Nexora Store boutique apparel and living showcase',
   },
 ];
@@ -54,7 +54,7 @@ export default function HeroSection() {
         <div className="relative overflow-hidden bg-[#F6F6F4] px-5 py-9 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Column */}
-            <div className="animate-fade-in-up lg:col-span-6">
+            <div className="lg:col-span-6">
               <h1 className="font-editorial text-[2rem] font-bold leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[3.5rem]">
                 {current.headline}
               </h1>
@@ -89,14 +89,14 @@ export default function HeroSection() {
                 <img
                   key={current.image}
                   src={getOptimizedImageUrl(current.image, 800)}
-                  srcSet={getResponsiveSrcSet(current.image, [480, 800, 1100])}
+                  srcSet={getResponsiveSrcSet(current.image, [400, 640, 800, 1100])}
                   sizes="(max-width: 1024px) 92vw, 50vw"
                   alt={current.imageAlt}
                   width="800"
                   height="600"
                   fetchPriority="high"
                   decoding="sync"
-                  className="animate-fade-in aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
                 />
               </div>
             </div>

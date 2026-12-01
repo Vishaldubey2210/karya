@@ -328,12 +328,12 @@ export default function ShopSection({
                         className="block h-full w-full"
                       >
                         <img
-                          src={getOptimizedImageUrl(product.imageUrl, 380, 507)}
-                          srcSet={getResponsiveSrcSet(product.imageUrl, [240, 380, 540], 4 / 3)}
+                          src={getOptimizedImageUrl(product.imageUrl, 320, 427)}
+                          srcSet={getResponsiveSrcSet(product.imageUrl, [200, 320, 480], 4 / 3)}
                           sizes="(max-width: 640px) 45vw, (max-width: 1024px) 44vw, 23vw"
                           alt={product.name}
-                          width="380"
-                          height="507"
+                          width="320"
+                          height="427"
                           loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
