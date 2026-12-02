@@ -592,24 +592,6 @@ export default function Navbar() {
                         </div>
                       </Link>
 
-                      <Link
-                        href="/influencer"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
-                        onClick={() => setResourcesOpen(false)}
-                      >
-                        <span className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-100/80 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          🌟
-                        </span>
-                        <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
-                            Influencer Partner Program
-                          </span>
-                          <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">
-                            Creator commissions &amp; perks
-                          </span>
-                        </div>
-                      </Link>
-
                       <div className="pt-1.5 mt-1 border-t border-slate-100 dark:border-slate-800">
                         <Link
                           href="/#faqs"
@@ -1149,13 +1131,6 @@ export default function Navbar() {
                       className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
                       🎁 Refer &amp; Earn Rewards
-                    </Link>
-                    <Link
-                      href="/influencer"
-                      onClick={() => setMobileOpen(false)}
-                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
-                    >
-                      🌟 Influencer Partner Program
                     </Link>
                     <Link
                       href="/#faqs"
