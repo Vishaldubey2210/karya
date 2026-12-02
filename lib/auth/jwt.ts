@@ -9,6 +9,15 @@ export interface TokenPayload extends JWTPayload {
   pillarRole?: string | null
 }
 
+export const SESSION_INACTIVITY_LIMIT_MS = 60 * 60 * 1000
+
+export function isSessionInactive(lastActivity: string | undefined, issuedAt: number | undefined, now = Date.now()): boolean {
+  const activityTime = lastActivity === undefined ? (issuedAt ? issuedAt * 1000 : NaN) : Number(lastActivity)
+  return !Number.isFinite(activityTime)
+    || activityTime > now + 60_000
+    || now - activityTime >= SESSION_INACTIVITY_LIMIT_MS
+}
+
 const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET || 'karyasaarthi-access-secret-change-me')
 const REFRESH_SECRET = new TextEncoder().encode(process.env.JWT_REFRESH_SECRET || 'karyasaarthi-refresh-secret-change-me')
 

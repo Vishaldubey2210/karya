@@ -162,6 +162,42 @@ export default function Navbar() {
     checkAuth()
   }, [pathname])
 
+  useEffect(() => {
+    const clearAuth = () => {
+      setUser(null)
+      setAuthChecked(true)
+    }
+
+    const syncAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/me', { cache: 'no-store' })
+        if (!response.ok) {
+          clearAuth()
+          return
+        }
+        const data = await response.json()
+        setUser(data?.id ? { id: data.id, fullname: data.fullname, role: data.role } : null)
+        setAuthChecked(true)
+      } catch (error) {
+        console.error('Unable to synchronize navigation authentication state:', error)
+        clearAuth()
+      }
+    }
+
+    const handleAuthState = (event: StorageEvent) => {
+      if (event.key !== 'ks_auth_state') return
+      if (event.newValue === 'authenticated') void syncAuth()
+      else clearAuth()
+    }
+
+    window.addEventListener('ks:session-ended', clearAuth)
+    window.addEventListener('storage', handleAuthState)
+    return () => {
+      window.removeEventListener('ks:session-ended', clearAuth)
+      window.removeEventListener('storage', handleAuthState)
+    }
+  }, [])
+
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [logoutNotice, setLogoutNotice] = useState<string | null>(null)
 
@@ -179,11 +215,13 @@ export default function Navbar() {
     try {
       localStorage.clear()
       sessionStorage.clear()
+      localStorage.setItem('ks_auth_state', 'logged_out')
       document.cookie = 'access_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
       document.cookie = 'refresh_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
     } catch {}
 
     setUser(null)
+    window.dispatchEvent(new Event('ks:session-ended'))
     setLogoutNotice('You have been logged out successfully!')
 
     // Hard redirect to login page with parameter
@@ -317,11 +355,11 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links (UX Ordered: Home, About Us, Services, How It Works, Portfolio, Enterprise, Resources) */}
-            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2 whitespace-nowrap shrink-0">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-2 whitespace-nowrap shrink-0">
               {/* 1. Home */}
               <Link
                 href="/"
-                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/') && pathname === '/'
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -338,7 +376,7 @@ export default function Navbar() {
               {/* 2. About Us */}
               <Link
                 href="/about"
-                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/about')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -355,7 +393,7 @@ export default function Navbar() {
               {/* 3. Services */}
               <Link
                 href="/services"
-                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/services')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -372,7 +410,7 @@ export default function Navbar() {
               {/* 4. How It Works */}
               <Link
                 href="/#workflow"
-                className="desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
+                className="desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
               >
                 <span>{t('nav.howItWorks', 'How It Works')}</span>
                 <span className="absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
@@ -381,7 +419,7 @@ export default function Navbar() {
               {/* 5. Portfolio */}
               <Link
                 href="/portfolio"
-                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
                   isActive('/portfolio')
                     ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -398,7 +436,7 @@ export default function Navbar() {
               {/* 6. Enterprise */}
               <Link
                 href="/enterprise"
-                className={`desktop-nav-link relative px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
+                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
                   isActive('/enterprise')
                     ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-teal-950/70 font-semibold'
                     : 'text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
@@ -613,13 +651,13 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Actions & CTAs (Far Right) */}
-            <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0 whitespace-nowrap ml-auto pl-3 xl:pl-6">
+            <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0 whitespace-nowrap ml-auto pl-2 xl:pl-3 2xl:pl-4">
               {/* Saarthi Xpress High-Priority CTA Pill */}
               <Link
                 href="/saarthi-xpress"
                 prefetch={false}
                 onClick={handleDirectNav('/saarthi-xpress')}
-                className="h-8 xl:h-9 px-2.5 xl:px-3.5 rounded-full text-[11px] xl:text-[13px] font-extrabold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 border border-amber-400/80 shadow-xs hover:shadow-lg hover:shadow-amber-500/35 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-300 ease-out inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="hidden 2xl:inline-flex h-8 xl:h-9 px-2.5 xl:px-3.5 rounded-full text-[11px] xl:text-[13px] font-extrabold bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 border border-amber-400/80 shadow-xs hover:shadow-lg hover:shadow-amber-500/35 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 transition-all duration-300 ease-out items-center gap-1.5 shrink-0 cursor-pointer"
                 title="Saarthi Xpress - 24h to 72h Fast-Track Specialist Delivery"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-950 animate-ping shrink-0" />
@@ -631,7 +669,7 @@ export default function Navbar() {
                 href="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden xl:flex w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white items-center justify-center shadow-xs hover:shadow-md hover:shadow-emerald-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
+                className="hidden 2xl:flex w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white items-center justify-center shadow-xs hover:shadow-md hover:shadow-emerald-500/30 hover:-translate-y-0.5 hover:scale-110 active:scale-95 transition-all duration-300 ease-out shrink-0 cursor-pointer"
                 title="Chat with specialist on WhatsApp (+91-8595025753)"
                 aria-label="WhatsApp Support (+91-8595025753)"
               >
@@ -653,7 +691,7 @@ export default function Navbar() {
               </a>
 
               {/* ── Conditional Authentication-Based Action Buttons ── */}
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
                 {user && pathname !== '/login' && pathname !== '/signup' && pathname !== '/staff-login' ? (
                   /* ── When User IS LOGGED IN: Dashboard, Account/Profile Badge, Logout ── */
                   <>
@@ -679,7 +717,7 @@ export default function Navbar() {
                       href={getDashboardLink()}
                       prefetch={false}
                       onClick={handleDirectNav(getDashboardLink())}
-                      className="h-9 px-3.5 xl:px-4 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0B2545] text-white border border-[#0B2545] shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:border-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                      className="h-9 px-3 xl:px-3.5 text-xs xl:text-[13px] font-bold rounded-xl bg-[#0B2545] text-white border border-[#0B2545] shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-teal-600 hover:to-emerald-500 hover:border-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 active:scale-95 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                       title="Open Workspace Dashboard"
                     >
                       <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
@@ -693,7 +731,7 @@ export default function Navbar() {
                       type="button"
                       onClick={handleLogout}
                       disabled={isLoggingOut}
-                      className="group/logout h-9 px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl border border-rose-200 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-rose-600 hover:to-red-600 hover:text-white hover:border-transparent shadow-2xs hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-not-allowed"
+                      className="group/logout h-9 px-3 text-xs xl:text-[13px] font-semibold rounded-xl border border-rose-200 bg-rose-50/90 text-rose-700 hover:bg-gradient-to-r hover:from-rose-600 hover:to-red-600 hover:text-white hover:border-transparent shadow-2xs hover:shadow-lg hover:shadow-rose-500/30 transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-not-allowed"
                       title="Sign out of your account"
                     >
                       {isLoggingOut ? (

@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AdminSidebar from '@/components/admin/AdminSidebar'
-import SessionInactivityGuard from '@/components/SessionInactivityGuard'
 
 interface UserData {
   id: number; fullname: string; email: string; role: string
@@ -127,7 +126,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-canvas)' }}>
-      <SessionInactivityGuard redirectTo="/login?timeout=1" />
       <AdminSidebar user={user} />
       <main style={{ marginLeft: 232 /* matches AdminSidebar width */, minHeight: '100vh' }} className="admin-main">
         <TopBar user={user} />

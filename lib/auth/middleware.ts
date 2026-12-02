@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers'
-import { verifyAccessToken, verifyRefreshToken, type TokenPayload } from './jwt'
+import { isSessionInactive, verifyAccessToken, verifyRefreshToken, type TokenPayload } from './jwt'
 
 export type Role = 'super_admin' | 'admin' | 'vendor' | 'customer' | 'pending_admin' | 'pillar_member' | 'board_member'
 export type Department = 'hr' | 'finance' | 'operations' | 'marketing' | 'digital' | 'campus' | 'calling' | 'government' | 'management' | 'legal' | 'analytics' | 'tech' | 'customer_service' | 'rnd' | null
@@ -10,15 +10,18 @@ export type Department = 'hr' | 'finance' | 'operations' | 'marketing' | 'digita
  */
 export async function getCurrentUser(): Promise<TokenPayload | null> {
   const cookieStore = await cookies()
+  const lastActivity = cookieStore.get('ks_last_activity')?.value
   const token = cookieStore.get('access_token')?.value
   if (token) {
     const accessPayload = await verifyAccessToken(token)
-    if (accessPayload) return accessPayload
+    if (accessPayload) return isSessionInactive(lastActivity, accessPayload.iat) ? null : accessPayload
   }
 
   const refreshToken = cookieStore.get('refresh_token')?.value
   if (!refreshToken) return null
-  return verifyRefreshToken(refreshToken)
+  const refreshPayload = await verifyRefreshToken(refreshToken)
+  if (!refreshPayload || isSessionInactive(lastActivity, refreshPayload.iat)) return null
+  return refreshPayload
 }
 
 /**

@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import SessionInactivityGuard from '@/components/SessionInactivityGuard'
 import DashboardSidebar from '@/components/DashboardSidebar'
 import DirectChatPanel from '@/components/admin/DirectChatPanel'
 
@@ -41,8 +40,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC', color: '#172B45' }}>
-      <SessionInactivityGuard redirectTo="/login?timeout=1" />
-
       {/* Desktop Sidebar */}
       <div className="dash-sidebar-desk">
         <DashboardSidebar user={user} onChatSupportClick={() => setShowDMPanel(v => !v)} />

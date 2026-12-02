@@ -119,6 +119,7 @@ function LoginContent() {
 
   const cfg = pillar ? PILLAR_CONFIG[pillar] : null
   const urlError = searchParams.get('error')
+  const sessionExpired = searchParams.get('reason') === 'session_expired'
 
   const handleWaPhoneSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -457,6 +458,14 @@ function LoginContent() {
               <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5 animate-shake">
                 <span className="text-rose-600 font-bold text-sm">⚠</span>
                 <p className="text-xs font-medium text-rose-700">{error || urlError}</p>
+              </div>
+            )}
+
+            {sessionExpired && (
+              <div role="status" aria-live="polite" className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5">
+                <p className="text-xs font-medium text-amber-900">
+                  Your session expired after 1 hour of inactivity. Please sign in again.
+                </p>
               </div>
             )}
 

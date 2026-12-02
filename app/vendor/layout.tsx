@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import SessionInactivityGuard from '@/components/SessionInactivityGuard'
 
 interface UserData { id: number; fullname: string; email: string; role: string }
 
@@ -95,7 +94,6 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
 
   return (
     <div style={{ minHeight:'100vh', background:'#090909' }}>
-      <SessionInactivityGuard redirectTo="/login?timeout=1" />
 
       {/* Desktop sidebar */}
       <aside style={{ width:232, height:'100vh', position:'fixed', top:0, left:0, zIndex:30 }} className="vendor-sidebar-desk">

@@ -13,6 +13,7 @@ import { ThemeProvider } from '@/context/ThemeContext'
 import ReferralTracker from '@/components/ReferralTracker'
 import AutoSignupPopup from '@/components/AutoSignupPopup'
 import CookieConsentBanner from '@/components/CookieConsentBanner'
+import SessionInactivityGuard from '@/components/SessionInactivityGuard'
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -220,6 +221,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <LanguageProvider>
             <CurrencyProvider>
+                <SessionInactivityGuard />
                 <ReferralTracker />
                 {children}
                 <AutoSignupPopup />

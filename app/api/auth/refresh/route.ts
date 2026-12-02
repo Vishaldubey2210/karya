@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
-import { verifyRefreshToken, signAccessToken } from '@/lib/auth/jwt'
+import { isSessionInactive, verifyRefreshToken, signAccessToken } from '@/lib/auth/jwt'
 import { createClient } from '@/lib/supabase/server'
+import { getAuthCookieDomain } from '@/lib/auth/cookies'
 import crypto from 'crypto'
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     const cookieStore = await cookies()
     const refreshToken = cookieStore.get('refresh_token')?.value
@@ -17,6 +18,23 @@ export async function POST() {
     const payload = await verifyRefreshToken(refreshToken)
     if (!payload) {
       return NextResponse.json({ error: 'Invalid or expired refresh token' }, { status: 401 })
+    }
+
+    if (isSessionInactive(cookieStore.get('ks_last_activity')?.value, payload.iat)) {
+      const response = NextResponse.json({ error: 'Session expired' }, { status: 401 })
+      const domain = getAuthCookieDomain(request.headers.get('x-forwarded-host') || request.headers.get('host'))
+      for (const name of ['access_token', 'refresh_token', 'ks_last_activity']) {
+        response.cookies.set(name, '', { maxAge: 0, path: '/', expires: new Date(0) })
+        if (domain) {
+          response.cookies.set(name, '', {
+            maxAge: 0,
+            path: '/',
+            expires: new Date(0),
+            domain,
+          })
+        }
+      }
+      return response
     }
 
     // Check if refresh token exists and not revoked in DB
