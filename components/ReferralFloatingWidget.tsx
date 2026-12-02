@@ -12,8 +12,8 @@ export default function ReferralFloatingWidget() {
   const rewardText = isINR ? '₹500' : '$10'
   const discountText = isINR ? '₹200' : '$5'
 
-  // Do not show floating widget on the referral or influencer pages themselves
-  if (pathname === '/referral' || pathname === '/influencer') {
+  // Do not show floating widget on the referral page itself
+  if (pathname === '/referral') {
     return null
   }
 
@@ -197,7 +197,6 @@ export default function ReferralFloatingWidget() {
                 </button>
               </div>
 
-              {/* Footer Links */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
                 <Link
                   href="/referral"
@@ -205,13 +204,6 @@ export default function ReferralFloatingWidget() {
                   className="text-teal-600 hover:underline font-bold"
                 >
                   Get Personal Code &amp; Payout Setup →
-                </Link>
-                <Link
-                  href="/influencer"
-                  onClick={() => setIsOpen(false)}
-                  className="text-teal-600 hover:underline font-bold"
-                >
-                  Influencer (10-20%) →
                 </Link>
               </div>
             </div>
