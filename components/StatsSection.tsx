@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export interface StatItem {
   icon: string
@@ -38,10 +39,10 @@ function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
 }
 
 const DEFAULT_STATS: StatItem[] = [
-  { icon: '🏆', value: 500,  suffix: '+', label: 'Projects Completed' },
-  { icon: '⭐', value: 98,   suffix: '%', label: 'Client Satisfaction' },
-  { icon: '👥', value: 2000, suffix: '+', label: 'Happy Clients'      },
-  { icon: '🎓', value: 50,   suffix: '+', label: 'Service Categories'  },
+  { icon: 'trophy', value: 500,  suffix: '+', label: 'Projects Completed' },
+  { icon: 'star', value: 98,   suffix: '%', label: 'Client Satisfaction' },
+  { icon: 'users', value: 2000, suffix: '+', label: 'Happy Clients'      },
+  { icon: 'graduation', value: 50,   suffix: '+', label: 'Service Categories'  },
 ]
 
 interface StatsSectionProps {
@@ -92,7 +93,7 @@ export default function StatsSection({ stats = DEFAULT_STATS }: StatsSectionProp
               }}
               className="stat-card-item"
             >
-              <div style={{ fontSize: 32, marginBottom: 10 }}>{s.icon}</div>
+              <div style={{ fontSize: 32, marginBottom: 10 }}><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></div>
               <div className="stat-value" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 800, color: 'var(--color-ink)', letterSpacing: '-2px', lineHeight: 1 }}>
                 <Counter target={s.value} suffix={s.suffix} />
               </div>

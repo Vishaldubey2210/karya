@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface PendingUser {
   id: number
@@ -98,7 +99,7 @@ export default function StaffRequestsPage() {
       })
       const d = await res.json()
       if (res.ok) {
-        showToast(action === 'approve' ? '✅ Staff member approved! Email sent.' : '❌ Registration rejected. Email sent.', 'success')
+        showToast(action === 'approve' ? 'Staff member approved! Email sent.' : 'Registration rejected. Email sent.', 'success')
         load()
       } else {
         showToast(d.error || 'Action failed', 'error')
@@ -127,21 +128,21 @@ export default function StaffRequestsPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">🔐 Staff Registration Queue</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Staff Registration Queue</h1>
           <p className="text-slate-500 text-sm mt-0.5">Review and approve pending staff & admin registrations</p>
         </div>
-        <button onClick={load} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-500 text-sm hover:bg-slate-50 cursor-pointer">🔄 Refresh</button>
+        <button onClick={load} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-500 text-sm hover:bg-slate-50 cursor-pointer"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Refresh</button>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { icon: '⏳', label: 'Pending Admins', v: data.pendingAdmins.length, color: '#F59E0B' },
-          { icon: '🌟', label: 'Pending Pillar Members', v: data.pendingPillar.length, color: '#8B5CF6' },
-          { icon: '📋', label: 'Total Pending', v: totalPending, color: '#EF4444' },
+          { icon: 'clock', label: 'Pending Admins', v: data.pendingAdmins.length, color: '#F59E0B' },
+          { icon: 'star', label: 'Pending Pillar Members', v: data.pendingPillar.length, color: '#8B5CF6' },
+          { icon: 'clipboard', label: 'Total Pending', v: totalPending, color: '#EF4444' },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-2xl block mb-2">{s.icon}</span>
+            <span className="text-2xl block mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold" style={{ color: s.color }}>{s.v}</p>
             <p className="text-xs text-slate-400">{s.label}</p>
           </div>
@@ -152,7 +153,7 @@ export default function StaffRequestsPage() {
         <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 bg-white rounded-2xl animate-pulse border border-slate-100" />)}</div>
       ) : totalPending === 0 ? (
         <div className="bg-white rounded-2xl p-16 text-center border border-slate-100 shadow-sm">
-          <span className="text-5xl block mb-4">🎉</span>
+          <span className="text-5xl block mb-4"><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
           <h3 className="text-xl font-bold text-navy font-heading">All Clear!</h3>
           <p className="text-slate-400 mt-2 text-sm">No pending staff registration requests.</p>
         </div>
@@ -181,9 +182,9 @@ export default function StaffRequestsPage() {
                           <div>
                             <p className="font-bold text-navy">{u.fullname}</p>
                             <p className="text-xs text-slate-400">{u.email}</p>
-                            {u.phone && <p className="text-xs text-slate-400">📞 {u.phone}</p>}
+                            {u.phone && <p className="text-xs text-slate-400">{u.phone}</p>}
                             <span className="mt-1 inline-block text-[10px] px-2 py-0.5 rounded-full font-bold" style={{ background: deptCfg.bg, color: deptCfg.color }}>
-                              🏷️ {getDesignation(u)}
+                              {getDesignation(u)}
                             </span>
                           </div>
                         </div>
@@ -195,10 +196,10 @@ export default function StaffRequestsPage() {
                               onChange={e => setDeptOverride(p => ({ ...p, [u.id]: e.target.value }))}
                               className="px-2 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold cursor-pointer focus:outline-none">
                               <option value="">Select role…</option>
-                              <option value="digital_marketing_head">💻 Digital Marketing Head</option>
-                              <option value="marketing_head">📢 Marketing Head</option>
-                              <option value="operation_head">⚙️ Operation Head</option>
-                              <option value="project_manager">📋 Project Manager</option>
+                              <option value="digital_marketing_head">Digital Marketing Head</option>
+                              <option value="marketing_head">Marketing Head</option>
+                              <option value="operation_head">Operation Head</option>
+                              <option value="project_manager">Project Manager</option>
                             </select>
                           </div>
 
@@ -220,12 +221,12 @@ export default function StaffRequestsPage() {
                             }}
                               disabled={!!actionState}
                               className="px-4 py-2 rounded-xl bg-green-500 text-white text-xs font-bold cursor-pointer hover:bg-green-600 transition-colors disabled:opacity-60 flex items-center gap-1.5">
-                              {actionState === 'approving' ? '⏳' : '✅'} Approve
+                              {actionState === 'approving' ? '' : ''} Approve
                             </button>
                             <button onClick={() => handleAction(u.id, 'reject')}
                               disabled={!!actionState}
                               className="px-4 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-bold cursor-pointer hover:bg-red-100 transition-colors disabled:opacity-60">
-                              {actionState === 'rejecting' ? '⏳' : '✕'} Reject
+                              {actionState === 'rejecting' ? '' : ''} Reject
                             </button>
                           </div>
                         </div>
@@ -267,7 +268,7 @@ export default function StaffRequestsPage() {
                             <p className="text-xs text-slate-400">{u.email}</p>
                             {u.pillar_role && (
                               <span className="text-[10px] px-2 py-0.5 rounded-full font-bold capitalize" style={{ background: deptCfg.bg, color: deptCfg.color }}>
-                                🌟 {u.pillar_role} Saarthi
+                                {u.pillar_role} Saarthi
                               </span>
                             )}
                           </div>
@@ -277,12 +278,12 @@ export default function StaffRequestsPage() {
                           <button onClick={() => handleAction(u.id, 'approve', undefined, 'pillar_member')}
                             disabled={!!actionState}
                             className="px-4 py-2 rounded-xl bg-green-500 text-white text-xs font-bold cursor-pointer hover:bg-green-600 disabled:opacity-60">
-                            {actionState === 'approving' ? '⏳' : '✅'} Approve
+                            {actionState === 'approving' ? '' : ''} Approve
                           </button>
                           <button onClick={() => handleAction(u.id, 'reject')}
                             disabled={!!actionState}
                             className="px-4 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-bold cursor-pointer hover:bg-red-100 disabled:opacity-60">
-                            {actionState === 'rejecting' ? '⏳' : '✕'} Reject
+                            {actionState === 'rejecting' ? '' : ''} Reject
                           </button>
                         </div>
                       </div>
@@ -301,7 +302,7 @@ export default function StaffRequestsPage() {
 
       {/* Info box */}
       <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4 text-xs text-blue-700">
-        <p className="font-bold mb-1">📧 Email Notifications</p>
+        <p className="font-bold mb-1"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Email Notifications</p>
         <p>Approving or rejecting a staff member automatically sends them a branded email notification from Karya Saarthi.</p>
         <p className="mt-1">Approved staff can log in immediately at <code className="bg-blue-100 px-1 rounded">admin.karyasaarthi.com/login</code></p>
       </div>

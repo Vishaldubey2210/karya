@@ -74,7 +74,7 @@ export default function ReferralWalletSection({
       const data = await res.json()
       if (data.success) {
         setActionMessage({
-          text: `🎉 ₹500 reward credited! Valid for 1 year until next year 11:59:59 PM.`,
+          text: `₹500 reward credited! Valid for 1 year until next year 11:59:59 PM.`,
           type: 'success',
         })
         setSummary(data.summary)
@@ -105,7 +105,7 @@ export default function ReferralWalletSection({
       const data = await res.json()
       if (data.success) {
         setActionMessage({
-          text: `✓ ₹${data.deductedAmount} redeemed using FIFO! Oldest expiring reward was deducted first.`,
+          text: `₹${data.deductedAmount} redeemed using FIFO! Oldest expiring reward was deducted first.`,
           type: 'success',
         })
         setSummary(data.summary)

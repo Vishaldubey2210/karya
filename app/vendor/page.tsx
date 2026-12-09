@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import DirectChatPanel from '@/components/admin/DirectChatPanel'
 import ProjectGroupChat from '@/components/ProjectGroupChat'
 import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Project { id: number; service_type: string; description: string; status: string; progress: number; budget: number | null; created_at: string; client: { id: number; fullname: string; email: string } | null }
 interface Message { id: number; content: string; attachment_url: string | null; file_type: string | null; created_at: string; sender: { id: number; fullname: string; role: string } | null }
@@ -256,7 +257,7 @@ export default function VendorDashboard() {
     const fd = new FormData(); fd.append('file', file)
     try {
       const r = await fetch('/api/upload', { method: 'POST', body: fd }); const d = await r.json()
-      if (d.url) { await fetch(`/api/projects/${projectId}/messages`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `📎 File uploaded: ${file.name}`, attachment_url: d.url, file_type: d.file_type }) }) }
+      if (d.url) { await fetch(`/api/projects/${projectId}/messages`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `File uploaded: ${file.name}`, attachment_url: d.url, file_type: d.file_type }) }) }
     } catch {}
     setUploadingProject(null); if (projectFileRef.current) projectFileRef.current.value = ''
   }
@@ -287,7 +288,7 @@ export default function VendorDashboard() {
           <div style={{ display:'flex', alignItems:'center', gap:8 }}>
             <div style={{ position:'relative' }}>
               <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} style={{ width:38, height:38, borderRadius:'50%', border:'none', background:'rgba(255,255,255,0.12)', cursor:'pointer', fontSize:16, position:'relative' }}>
-                🔔{unreadCount>0&&<span style={{ position:'absolute', top:-2, right:-2, width:14, height:14, borderRadius:'50%', background:'#ef4444', color:'#fff', fontSize:9, display:'flex', alignItems:'center', justifyContent:'center' }}>{unreadCount}</span>}
+                {unreadCount>0&&<span style={{ position:'absolute', top:-2, right:-2, width:14, height:14, borderRadius:'50%', background:'#ef4444', color:'#fff', fontSize:9, display:'flex', alignItems:'center', justifyContent:'center' }}>{unreadCount}</span>}
               </button>
               {showNotifs&&(
                 <div className="notif-dropdown" style={{ position:'absolute', top:46, width:300, background:'#1c1c1c', border:'1px solid rgba(255,255,255,0.1)', borderRadius:16, zIndex:50, overflow:'hidden' }}>
@@ -303,7 +304,7 @@ export default function VendorDashboard() {
                 </div>
               )}
             </div>
-            <button onClick={()=>setShowDMPanel(v=>!v)} style={{ background:showDMPanel?'#fff':'rgba(255,255,255,0.15)', color:showDMPanel?'#000':'#fff', border:'none', borderRadius:100, padding:'10px 18px', fontSize:13, fontWeight:600, cursor:'pointer' }}>💬 Chat Support</button>
+            <button onClick={()=>setShowDMPanel(v=>!v)} style={{ background:showDMPanel?'#fff':'rgba(255,255,255,0.15)', color:showDMPanel?'#000':'#fff', border:'none', borderRadius:100, padding:'10px 18px', fontSize:13, fontWeight:600, cursor:'pointer' }}><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Chat Support</button>
           </div>
         </div>
         <div style={{ display:'flex', gap:24, marginTop:24, flexWrap:'wrap' }}>
@@ -317,7 +318,7 @@ export default function VendorDashboard() {
       <div style={{ display:'flex', borderBottom:'1px solid rgba(255,255,255,0.07)', overflowX:'auto' }} className="scrollbar-none">
         {(['projects','earnings','reviews'] as const).map(tab=>(
           <button key={tab} onClick={()=>setActiveTab(tab)} style={{ padding:'11px 22px', fontSize:13, fontWeight:600, textTransform:'capitalize', cursor:'pointer', border:'none', background:'none', whiteSpace:'nowrap', borderBottom:activeTab===tab?'2px solid var(--color-accent-blue)':'2px solid transparent', color:activeTab===tab?'var(--color-accent-blue)':'rgba(255,255,255,0.35)', transition:'all 140ms ease' }}>
-            {tab==='projects'?'📋':tab==='earnings'?'💰':'⭐'} {tab}
+            {tab==='projects'?'':tab==='earnings'?'':''} {tab}
           </button>
         ))}
       </div>
@@ -333,7 +334,7 @@ export default function VendorDashboard() {
           </div>
           {loading?(<div style={{ display:'flex', flexDirection:'column', gap:12 }}>{[0,1,2].map(i=><div key={i} className="skeleton" style={{ height:140, borderRadius:14 }} />)}</div>
           ):filtered.length===0?(
-            <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'48px 24px', textAlign:'center' }}><p style={{ fontSize:32, marginBottom:10 }}>📋</p><p style={{ fontSize:14, color:'rgba(255,255,255,0.4)' }}>No projects found</p></div>
+            <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'48px 24px', textAlign:'center' }}><p style={{ fontSize:32, marginBottom:10 }}><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></p><p style={{ fontSize:14, color:'rgba(255,255,255,0.4)' }}>No projects found</p></div>
           ):(
             <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
               {filtered.map(p=>{
@@ -350,12 +351,12 @@ export default function VendorDashboard() {
                       <input type="range" min="0" max="100" value={progressVal} disabled={p.status === 'completed'} onChange={e=>updateProject(p.id,{progress:Number(e.target.value)})} style={{ width:'100%', height:4, appearance:'none', background:`linear-gradient(90deg,#d44df0 ${progressVal}%,rgba(255,255,255,0.08) ${progressVal}%)`, borderRadius:2, cursor:p.status === 'completed' ? 'not-allowed' : 'pointer', outline:'none', opacity:p.status === 'completed' ? 0.6 : 1 }} />
                     </div>
                     <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-                      {p.status==='assigned'&&<button onClick={()=>updateProject(p.id,{status:'in_progress',progress:10})} disabled={actionId===p.id} style={{ background:'rgba(59,130,246,0.1)', border:'1px solid rgba(59,130,246,0.25)', color:'#3B82F6', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>🚀 Start</button>}
-                      {p.status==='in_progress'&&<button onClick={()=>updateProject(p.id,{status:'review'})} disabled={actionId===p.id} style={{ background:'rgba(168,85,247,0.1)', border:'1px solid rgba(168,85,247,0.25)', color:'#A855F7', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>🔍 Submit Review</button>}
-                      {p.status==='review'&&<button onClick={()=>updateProject(p.id,{status:'delivered',progress:100})} disabled={actionId===p.id} style={{ background:'rgba(20,184,166,0.1)', border:'1px solid rgba(20,184,166,0.25)', color:'#14B8A6', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>📦 Mark Delivered</button>}
+                      {p.status==='assigned'&&<button onClick={()=>updateProject(p.id,{status:'in_progress',progress:10})} disabled={actionId===p.id} style={{ background:'rgba(59,130,246,0.1)', border:'1px solid rgba(59,130,246,0.25)', color:'#3B82F6', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}><UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /> Start</button>}
+                      {p.status==='in_progress'&&<button onClick={()=>updateProject(p.id,{status:'review'})} disabled={actionId===p.id} style={{ background:'rgba(168,85,247,0.1)', border:'1px solid rgba(168,85,247,0.25)', color:'#A855F7', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /> Submit Review</button>}
+                      {p.status==='review'&&<button onClick={()=>updateProject(p.id,{status:'delivered',progress:100})} disabled={actionId===p.id} style={{ background:'rgba(20,184,166,0.1)', border:'1px solid rgba(20,184,166,0.25)', color:'#14B8A6', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}><UiIcon name="archive" className="w-4 h-4 inline-block shrink-0" /> Mark Delivered</button>}
                       <input type="file" ref={projectFileRef} onChange={e=>handleProjectFile(e,p.id)} style={{ display:'none' }} accept="image/*,.pdf,.doc,.docx,.txt,.xls,.xlsx,.zip,.rar" />
-                      <button onClick={()=>projectFileRef.current?.click()} disabled={uploadingProject===p.id} style={{ background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.25)', color:'#F59E0B', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>{uploadingProject===p.id?'⏳ Uploading…':'📁 Upload File'}</button>
-                      <button onClick={()=>openChat(p.id)} style={{ background:chatProject===p.id?'rgba(0,153,255,0.12)':'rgba(255,255,255,0.06)', border:`1px solid ${chatProject===p.id?'rgba(0,153,255,0.3)':'rgba(255,255,255,0.08)'}`, color:chatProject===p.id?'var(--color-accent-blue)':'rgba(255,255,255,0.45)', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>{chatProject===p.id?'▲ Close':'💬 Team Chat'}</button>
+                      <button onClick={()=>projectFileRef.current?.click()} disabled={uploadingProject===p.id} style={{ background:'rgba(245,158,11,0.1)', border:'1px solid rgba(245,158,11,0.25)', color:'#F59E0B', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>{uploadingProject===p.id?'Uploading…':'Upload File'}</button>
+                      <button onClick={()=>openChat(p.id)} style={{ background:chatProject===p.id?'rgba(0,153,255,0.12)':'rgba(255,255,255,0.06)', border:`1px solid ${chatProject===p.id?'rgba(0,153,255,0.3)':'rgba(255,255,255,0.08)'}`, color:chatProject===p.id?'var(--color-accent-blue)':'rgba(255,255,255,0.45)', borderRadius:100, padding:'7px 14px', fontSize:12, fontWeight:600, cursor:'pointer' }}>{chatProject===p.id?'▲ Close':'Team Chat'}</button>
                     </div>
                   </div>
                 )
@@ -409,18 +410,18 @@ export default function VendorDashboard() {
       {activeTab==='reviews'&&(
         <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
           {ratings.length===0?(
-            <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'48px 24px', textAlign:'center' }}><p style={{ fontSize:32, marginBottom:10 }}>⭐</p><p style={{ fontSize:14, color:'rgba(255,255,255,0.4)' }}>No reviews yet</p></div>
+            <div style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'48px 24px', textAlign:'center' }}><p style={{ fontSize:32, marginBottom:10 }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></p><p style={{ fontSize:14, color:'rgba(255,255,255,0.4)' }}>No reviews yet</p></div>
           ):ratings.map(r=>(
             <div key={r.id} style={{ background:'#141414', border:'1px solid rgba(255,255,255,0.07)', borderRadius:14, padding:'18px 20px' }}>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:8 }}>
                 <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                  <span>{Array.from({length:5},(_,i)=><span key={i} style={{ opacity:i<r.rating?1:0.2, fontSize:14 }}>⭐</span>)}</span>
+                  <span>{Array.from({length:5},(_,i)=><span key={i} style={{ opacity:i<r.rating?1:0.2, fontSize:14 }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></span>)}</span>
                   <span style={{ fontSize:12, color:'rgba(255,255,255,0.4)' }}>by {r.customer?.fullname||'Customer'}</span>
                 </div>
                 <span style={{ fontSize:11, color:'rgba(255,255,255,0.25)' }}>{new Date(r.created_at).toLocaleDateString('en-IN')}</span>
               </div>
               {r.review&&<p style={{ fontSize:13, color:'rgba(255,255,255,0.7)', lineHeight:1.5 }}>{r.review}</p>}
-              <p style={{ fontSize:11, color:'rgba(255,255,255,0.25)', marginTop:8 }}>📋 {r.project?.service_type||'Project'}</p>
+              <p style={{ fontSize:11, color:'rgba(255,255,255,0.25)', marginTop:8 }}>{r.project?.service_type||'Project'}</p>
             </div>
           ))}
         </div>

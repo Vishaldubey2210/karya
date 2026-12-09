@@ -2,14 +2,16 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
 import { createCrmLead } from '@/lib/crm-bridge'
+import { ApiError, withApiErrorHandler } from '@/lib/api-error'
+import { logger } from '@/lib/logger'
 
 // POST /api/leads/consultation - book a free consultation slot
-export async function POST(request: Request) {
+export const POST = withApiErrorHandler('api/leads/consultation:POST', async (request: Request) => {
   const body = await request.json()
   const { name, email, phone, service_interest, preferred_date, preferred_time, message } = body
 
   if (!name || !email) {
-    return NextResponse.json({ error: 'Name and email are required' }, { status: 400 })
+    throw new ApiError('Name and email are required', 400, 'VALIDATION_ERROR')
   }
 
   // 1. Sync directly into Karya Saarthi Unified CRM backend
@@ -23,7 +25,7 @@ export async function POST(request: Request) {
     priority: 'high',
     notes: `Consultation Booked for ${preferred_date || 'TBD'} at ${preferred_time || 'TBD'}. ${message || ''}`,
     next_followup: preferred_date ? new Date(`${preferred_date}T10:00:00Z`).toISOString() : undefined,
-  }).catch(err => console.warn('[CRM Bridge] Consultation lead sync failed:', err.message))
+  }).catch((err) => logger.warn('api/leads/consultation:POST', 'CRM sync failed', undefined, err))
 
   const supabase = await createClient()
   const { data, error } = await supabase
@@ -36,7 +38,7 @@ export async function POST(request: Request) {
     .select('id')
     .single()
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) throw new ApiError(error.message, 500, 'CONSULTATION_CREATE_FAILED')
 
   // Also create a CRM lead record
   await supabase.from('leads').insert({
@@ -50,13 +52,14 @@ export async function POST(request: Request) {
     preferred_time,
   })
 
+  logger.info('api/leads/consultation:POST', 'Consultation booked', { id: data.id })
   return NextResponse.json({ success: true, id: data.id }, { status: 201 })
-}
+})
 
 // GET /api/leads/consultation - admin: list all bookings
-export async function GET(request: Request) {
+export const GET = withApiErrorHandler('api/leads/consultation:GET', async (request: Request) => {
   const user = await getCurrentUser()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!user) throw new ApiError('Unauthorized', 401, 'UNAUTHORIZED')
 
   const { searchParams } = new URL(request.url)
   const status = searchParams.get('status')
@@ -70,17 +73,17 @@ export async function GET(request: Request) {
   if (status) query = query.eq('status', status)
 
   const { data, error } = await query
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) throw new ApiError(error.message, 500, 'CONSULTATION_QUERY_FAILED')
   return NextResponse.json({ bookings: data || [] })
-}
+})
 
 // PATCH /api/leads/consultation - update booking status
-export async function PATCH(request: Request) {
+export const PATCH = withApiErrorHandler('api/leads/consultation:PATCH', async (request: Request) => {
   const user = await getCurrentUser()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!user) throw new ApiError('Unauthorized', 401, 'UNAUTHORIZED')
 
   const { id, status, zoom_link, notes, assigned_to } = await request.json()
-  if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 })
+  if (!id) throw new ApiError('id required', 400, 'VALIDATION_ERROR')
 
   const supabase = await createClient()
   const { error } = await supabase
@@ -88,6 +91,7 @@ export async function PATCH(request: Request) {
     .update({ status, zoom_link, notes, assigned_to })
     .eq('id', id)
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) throw new ApiError(error.message, 500, 'CONSULTATION_UPDATE_FAILED')
+  logger.info('api/leads/consultation:PATCH', 'Consultation updated', { id, status })
   return NextResponse.json({ success: true })
-}
+})

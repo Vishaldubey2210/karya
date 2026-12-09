@@ -10,7 +10,8 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import { MessageSquare, Sparkles, X } from 'lucide-react'
+import { MessageSquare, X } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Message {
   role: 'bot' | 'user'
@@ -32,147 +33,147 @@ const FAQ_DB: FaqEntry[] = [
   {
     keywords: ['browse services', 'what services does karya saarthi offer', 'what services', 'solutions we offer', 'all services'],
     response:
-      '🏛️ Karya Saarthi offers comprehensive, end-to-end execution across 4 core domains:\n\n1️⃣ Academic & Research Support: Master’s/PhD Thesis, Scopus/UGC research papers, plagiarism reduction (<5%), and 1-on-1 viva defense guidance.\n2️⃣ Software & Web Development: Full-stack responsive web apps, cloud architecture, AI integrations, mobile apps & API systems.\n3️⃣ Digital Growth & Marketing: Data-driven SEO architecture, technical content marketing, funnel optimization & global client acquisition.\n4️⃣ Saarthi Craft & Exhibition: 500+ handcrafted academic models, B.Ed TLM aids, 3D anatomical charts, and exhibition kits.\n\nAll solutions include milestone escrow protection and comprehensive walkthrough sessions!',
+      'Karya Saarthi offers comprehensive, end-to-end execution across 4 core domains:\n\n1⃣ Academic & Research Support: Master’s/PhD Thesis, Scopus/UGC research papers, plagiarism reduction (<5%), and 1-on-1 viva defense guidance.\n2⃣ Software & Web Development: Full-stack responsive web apps, cloud architecture, AI integrations, mobile apps & API systems.\n3⃣ Digital Growth & Marketing: Data-driven SEO architecture, technical content marketing, funnel optimization & global client acquisition.\n4⃣ Saarthi Craft & Exhibition: 500+ handcrafted academic models, B.Ed TLM aids, 3D anatomical charts, and exhibition kits.\n\nAll solutions include milestone escrow protection and comprehensive walkthrough sessions!',
     suggestions: ['Project Consultation', 'Pricing & Documentation', 'How to start?'],
   },
   // 2. Project Consultation (Prompt Card 2 from screenshot_1340)
   {
     keywords: ['project consultation', 'i want to start a custom application project', 'consultation', 'scope assessment', 'timeline estimate'],
     response:
-      '⚡ Direct Specialist Consultation:\n\nOur domain leads conduct an immediate feasibility assessment for your scope:\n\n✅ 100% Strict NDA & Confidentiality protection before work starts.\n✅ Milestone-based delivery timeline (Standard 4–5 days or Saarthi Xpress 1–24h rush delivery).\n✅ Direct technical coordination with senior engineers & subject specialists.\n✅ Complete code walkthrough & video presentation defense preparation.\n\nWould you like a tailored quote or instant phone callback?',
+      'Direct Specialist Consultation:\n\nOur domain leads conduct an immediate feasibility assessment for your scope:\n\n100% Strict NDA & Confidentiality protection before work starts.\nMilestone-based delivery timeline (Standard 4–5 days or Saarthi Xpress 1–24h rush delivery).\nDirect technical coordination with senior engineers & subject specialists.\nComplete code walkthrough & video presentation defense preparation.\n\nWould you like a tailored quote or instant phone callback?',
     suggestions: ['Talk to support', 'Browse Services', 'Pricing & Documentation'],
   },
   // 3. Pricing & Documentation (Prompt Card 3 from screenshot_1340)
   {
     keywords: ['pricing & documentation', 'summarize our company brochure and pricing tiers', 'brochure', 'service tiers', 'pricing tiers'],
     response:
-      '📄 Transparent Engagement Models & Pricing Overview:\n\n• Saarthi Xpress (Fast 1–24h): ₹300 – ₹800 (Formatting, Plagiarism removal, Urgent debugging)\n• Master’s Thesis & Dissertation: ₹15,000 – ₹25,000 (Includes research, writing, revisions & viva teaching)\n• Research Paper (Scopus/UGC CARE ready): ₹5,000 – ₹8,000\n• Full-Stack Website & Web App: ₹10,000 – ₹30,000\n• College Assignments & Reports: ₹500 – ₹3,000\n\nAll tiers feature: Milestone Escrow, Turnitin verified plagiarism report, and unlimited revisions until 100% satisfied!',
+      'Transparent Engagement Models & Pricing Overview:\n\n• Saarthi Xpress (Fast 1–24h): ₹300 – ₹800 (Formatting, Plagiarism removal, Urgent debugging)\n• Master’s Thesis & Dissertation: ₹15,000 – ₹25,000 (Includes research, writing, revisions & viva teaching)\n• Research Paper (Scopus/UGC CARE ready): ₹5,000 – ₹8,000\n• Full-Stack Website & Web App: ₹10,000 – ₹30,000\n• College Assignments & Reports: ₹500 – ₹3,000\n\nAll tiers feature: Milestone Escrow, Turnitin verified plagiarism report, and unlimited revisions until 100% satisfied!',
     suggestions: ['How to start?', 'Browse Services', 'Project Consultation'],
   },
   // 4. Sales Proposals (Prompt Card 4 from screenshot_1340)
   {
     keywords: ['sales proposals', 'generate a tailored sales pitch for enterprise clients', 'sales pitch', 'enterprise proposal', 'quote proposal'],
     response:
-      '👥 Tailored Proposals for Client Scopes:\n\nWe structure corporate and academic statements of work (SOW) designed for real outcomes:\n\n📌 Detailed Work Breakdown Structure (WBS) with delivery sprints.\n📌 Fixed-price milestone escrow — funds released only after your verification.\n📌 Complete IP transfer, NDA documentation, and source code ownership.\n📌 Post-launch warranty, ongoing support & live training sessions.\n\nShare your project brief, and we will prepare your official proposal within 2 hours!',
+      'Tailored Proposals for Client Scopes:\n\nWe structure corporate and academic statements of work (SOW) designed for real outcomes:\n\nDetailed Work Breakdown Structure (WBS) with delivery sprints.\nFixed-price milestone escrow — funds released only after your verification.\nComplete IP transfer, NDA documentation, and source code ownership.\nPost-launch warranty, ongoing support & live training sessions.\n\nShare your project brief, and we will prepare your official proposal within 2 hours!',
     suggestions: ['Talk to support', 'Project Consultation', 'Browse Services'],
   },
   // Greetings & What is KS
   {
     keywords: ['hi', 'hello', 'hey', 'what is karya', 'what is ks', 'about karya', 'karya saarthi'],
     response:
-      'Hey! 👋 Karya Saarthi is your academic and technical project partner. We complete thesis, websites, assignments AND teach you everything. So you understand your own work! 🎓\n\nWhat can I help you with today?',
+      'Hey! Karya Saarthi is your academic and technical project partner. We complete thesis, websites, assignments AND teach you everything. So you understand your own work! \n\nWhat can I help you with today?',
     suggestions: ['Services we offer', 'How much does it cost?', 'How to start?', 'Talk to support'],
   },
   // How is KS different
   {
     keywords: ['different', 'why karya', 'why you', 'unique', 'better', 'special', 'comparison'],
     response:
-      'Great question! Here\'s the difference:\n\n❌ Traditional services = Write project, hand it over, goodbye.\n\n✅ Karya Saarthi = Write project + 6-8 teaching sessions + free revisions + lifetime support.\n\nYour professor will ask questions in viva. With us, you UNDERSTAND everything. Plus 100% original work with plagiarism report! 📄',
+      'Great question! Here\'s the difference:\n\nTraditional services = Write project, hand it over, goodbye.\n\nKarya Saarthi = Write project + 6-8 teaching sessions + free revisions + lifetime support.\n\nYour professor will ask questions in viva. With us, you UNDERSTAND everything. Plus 100% original work with plagiarism report!',
     suggestions: ['How much does it cost?', 'Is it plagiarism-free?', 'How to start?'],
   },
   // Pricing
   {
     keywords: ['price', 'cost', 'charge', 'fee', 'budget', 'how much', 'pricing', 'rate', 'expensive', 'cheap', 'affordable'],
     response:
-      'Great question! Here\'s our pricing:\n\n📚 Master\'s Thesis: ₹15,000 - ₹25,000\n📝 Research Paper (20 pages): ₹5,000 - ₹8,000\n💻 Website (5 pages): ₹10,000 - ₹30,000\n📄 Assignment: ₹500 - ₹3,000\n\nAll prices include: Project work + Teaching sessions + Plagiarism report + Free revisions + Support.\n\nWant an exact quote? Tell me:\n1️⃣ Your topic\n2️⃣ Number of pages\n3️⃣ Deadline',
+      'Great question! Here\'s our pricing:\n\nMaster\'s Thesis: ₹15,000 - ₹25,000\nResearch Paper (20 pages): ₹5,000 - ₹8,000\nWebsite (5 pages): ₹10,000 - ₹30,000\nAssignment: ₹500 - ₹3,000\n\nAll prices include: Project work + Teaching sessions + Plagiarism report + Free revisions + Support.\n\nWant an exact quote? Tell me:\n1⃣ Your topic\n2⃣ Number of pages\n3⃣ Deadline',
     suggestions: ['I need thesis help', 'Website development', 'Can you do it fast?', 'Talk to support'],
   },
   // Thesis pricing specifically
   {
     keywords: ['thesis cost', 'thesis price', 'thesis fee', 'thesis budget'],
     response:
-      'Master\'s thesis (80-100 pages): ₹15,000 - ₹25,000 depending on complexity.\nPhD thesis (150-200 pages): Custom quote based on research depth.\n\nThis includes:\n✅ Complete writing\n✅ 6-8 teaching sessions\n✅ Turnitin plagiarism report\n✅ Unlimited free revisions\n\nWant exact quote? Share your topic and deadline!',
+      'Master\'s thesis (80-100 pages): ₹15,000 - ₹25,000 depending on complexity.\nPhD thesis (150-200 pages): Custom quote based on research depth.\n\nThis includes:\nComplete writing\n6-8 teaching sessions\nTurnitin plagiarism report\nUnlimited free revisions\n\nWant exact quote? Share your topic and deadline!',
     suggestions: ['How long does it take?', 'Is it plagiarism-free?', 'How to start?'],
   },
   // Timeline / Speed
   {
     keywords: ['time', 'how long', 'deadline', 'fast', 'urgent', 'rush', 'quick', 'days', '3 days', 'delivery', 'duration', 'speed'],
     response:
-      'Yes! We can deliver fast! ⚡\n\n📚 Master\'s thesis: 4-5 days\n🎓 PhD thesis: 2-3 weeks\n📝 Research paper: 2-3 days\n📄 Assignment: 1-2 days\n\nRush delivery available too! Timeline affects pricing (rush charge may apply).\n\nWhen\'s your deadline exactly? 📅',
+      'Yes! We can deliver fast! \n\nMaster\'s thesis: 4-5 days\nPhD thesis: 2-3 weeks\nResearch paper: 2-3 days\nAssignment: 1-2 days\n\nRush delivery available too! Timeline affects pricing (rush charge may apply).\n\nWhen\'s your deadline exactly?',
     suggestions: ['How much does it cost?', 'How to start?', 'Talk to support'],
   },
   // Plagiarism
   {
     keywords: ['plagiarism', 'copy', 'original', 'turnitin', 'unique', 'copied', 'authentic'],
     response:
-      '100% original! We provide Turnitin plagiarism report as proof. <5% plagiarism guaranteed. ✅\n\nWe do original research and write from scratch. No copy-paste. If somehow plagiarism is found, we revise FREE until it\'s completely original!\n\nThis is why 2000+ students trust us. 🎓',
+      '100% original! We provide Turnitin plagiarism report as proof. <5% plagiarism guaranteed. \n\nWe do original research and write from scratch. No copy-paste. If somehow plagiarism is found, we revise FREE until it\'s completely original!\n\nThis is why 2000+ students trust us.',
     suggestions: ['How much does it cost?', 'What about teaching?', 'How to start?'],
   },
   // Teaching / Understanding
   {
     keywords: ['teach', 'understand', 'learn', 'explain', 'viva', 'presentation', 'doubt', 'session', 'teaching'],
     response:
-      'Don\'t worry! We teach until you understand. 📚\n\n✅ Unlimited teaching sessions included\n✅ We adapt to YOUR learning style - diagrams, examples, videos\n✅ After completion, reach out anytime with doubts\n✅ Lifetime support!\n\nSo when you present, you explain everything confidently! 💪\n\nReady to start?',
+      'Don\'t worry! We teach until you understand. \n\nUnlimited teaching sessions included\nWe adapt to YOUR learning style - diagrams, examples, videos\nAfter completion, reach out anytime with doubts\nLifetime support!\n\nSo when you present, you explain everything confidently! \n\nReady to start?',
     suggestions: ['How to start?', 'How much does it cost?', 'Talk to support'],
   },
   // Professor suspicion
   {
     keywords: ['professor', 'suspect', 'caught', 'viva', 'defend', 'presentation worry'],
     response:
-      'Smart question! Here\'s why they won\'t suspect:\n\n1️⃣ You\'ll understand EVERYTHING (teaching sessions!)\n2️⃣ You can explain every concept & data point\n3️⃣ In viva, you\'ll answer confidently\n4️⃣ Writing style matches your level\n\nProfessors suspect when students CAN\'T explain. Since you CAN - no suspicion! 💯',
+      'Smart question! Here\'s why they won\'t suspect:\n\n1⃣ You\'ll understand EVERYTHING (teaching sessions!)\n2⃣ You can explain every concept & data point\n3⃣ In viva, you\'ll answer confidently\n4⃣ Writing style matches your level\n\nProfessors suspect when students CAN\'T explain. Since you CAN - no suspicion!',
     suggestions: ['How does teaching work?', 'Is it plagiarism-free?', 'How to start?'],
   },
   // Revision
   {
     keywords: ['revision', 'change', 'not happy', 'not satisfied', 'modify', 'edit', 'redo', 'refund', 'guarantee'],
     response:
-      'Unlimited free revisions! ♻️\n\n❌ Not satisfied? We revise.\n📝 Professor asked changes? We do it FREE.\n🔄 Want different approach? We rewrite.\n\nThis continues until you\'re 100% happy. We get paid when YOU\'RE satisfied. Not before!\n\nThat\'s our confidence in quality. 💪',
+      'Unlimited free revisions! \n\nNot satisfied? We revise.\nProfessor asked changes? We do it FREE.\nWant different approach? We rewrite.\n\nThis continues until you\'re 100% happy. We get paid when YOU\'RE satisfied. Not before!\n\nThat\'s our confidence in quality.',
     suggestions: ['How much does it cost?', 'How to start?', 'Talk to support'],
   },
   // How to start / Process
   {
     keywords: ['start', 'begin', 'process', 'how to', 'step', 'order', 'book', 'get started', 'procedure'],
     response:
-      'Super simple! 🚀\n\n1️⃣ Message us your topic, deadline & pages\n2️⃣ Get FREE quote within 1 hour\n3️⃣ Pay (multiple options available)\n4️⃣ We start immediately - daily updates\n5️⃣ Deliver 2-3 days before deadline\n6️⃣ Teaching sessions begin\n7️⃣ Submit with confidence! 🎉\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com',
+      'Super simple! \n\n1⃣ Message us your topic, deadline & pages\n2⃣ Get FREE quote within 1 hour\n3⃣ Pay (multiple options available)\n4⃣ We start immediately - daily updates\n5⃣ Deliver 2-3 days before deadline\n6⃣ Teaching sessions begin\n7⃣ Submit with confidence! \n\nWhatsApp: +91 8595025753\nEmail: support@karyasaarthi.com',
     suggestions: ['How much does it cost?', 'Services we offer', 'Talk to support'],
   },
   // Services
   {
     keywords: ['service', 'offer', 'what do you do', 'help with', 'work', 'category', 'provide'],
     response:
-      'We offer a wide range of services! 🛠️\n\n🎓 Academic - Thesis, Research Papers, Assignments, Data Analysis\n💻 Technical - Website Dev, App Dev, UI/UX Design\n📊 Business - Business Plans, Digital Marketing, Consulting\n✍️ Writing - Content Writing, Translation, Documentation\n\nAll services include teaching sessions so you understand everything!',
+      'We offer a wide range of services! \n\nAcademic - Thesis, Research Papers, Assignments, Data Analysis\nTechnical - Website Dev, App Dev, UI/UX Design\nBusiness - Business Plans, Digital Marketing, Consulting\nWriting - Content Writing, Translation, Documentation\n\nAll services include teaching sessions so you understand everything!',
     suggestions: ['I need thesis help', 'Website development', 'How much does it cost?', 'How to start?'],
   },
   // Thesis help
   {
     keywords: ['thesis', 'dissertation', 'research paper', 'phd', 'masters', 'mba project'],
     response:
-      '📚 We\'re thesis experts!\n\nWe handle:\n• Master\'s / PhD Thesis (any subject)\n• Research Papers & Journals\n• MBA Project Reports\n• Data Analysis (SPSS, Python, Excel)\n\n✅ 100% Original + Turnitin Report\n✅ Teaching sessions included\n✅ Delivery in 4-5 days\n\nShare your topic and we\'ll send a free quote! 📩',
+      'We\'re thesis experts!\n\nWe handle:\n• Master\'s / PhD Thesis (any subject)\n• Research Papers & Journals\n• MBA Project Reports\n• Data Analysis (SPSS, Python, Excel)\n\n100% Original + Turnitin Report\nTeaching sessions included\nDelivery in 4-5 days\n\nShare your topic and we\'ll send a free quote!',
     suggestions: ['How much does it cost?', 'How long does it take?', 'How to start?'],
   },
   // Website
   {
     keywords: ['website', 'web dev', 'web development', 'app', 'software', 'coding', 'programming'],
     response:
-      '💻 We build amazing websites!\n\n• Business Websites\n• E-commerce Stores\n• Portfolio Sites\n• Web Applications\n• Mobile Apps\n\nStarting from ₹10,000. Full-stack development with modern tech.\n\n✅ Responsive design\n✅ SEO optimized\n✅ Free hosting support\n\nTell me about your project!',
+      'We build amazing websites!\n\n• Business Websites\n• E-commerce Stores\n• Portfolio Sites\n• Web Applications\n• Mobile Apps\n\nStarting from ₹10,000. Full-stack development with modern tech.\n\nResponsive design\nSEO optimized\nFree hosting support\n\nTell me about your project!',
     suggestions: ['How much does it cost?', 'How long does it take?', 'How to start?'],
   },
   // Assignment
   {
     keywords: ['assignment', 'homework', 'project report', 'ppt', 'presentation'],
     response:
-      '📝 We handle all types of assignments!\n\n• Written Assignments\n• Project Reports\n• Presentations (PPT)\n• Case Studies\n• Lab Reports\n\nStarting from just ₹500!\n✅ Delivery in 1-2 days\n✅ Teaching included\n\nShare your requirements!',
+      'We handle all types of assignments!\n\n• Written Assignments\n• Project Reports\n• Presentations (PPT)\n• Case Studies\n• Lab Reports\n\nStarting from just ₹500!\nDelivery in 1-2 days\nTeaching included\n\nShare your requirements!',
     suggestions: ['How much does it cost?', 'How to start?', 'Talk to support'],
   },
   // Samples / Portfolio
   {
     keywords: ['sample', 'portfolio', 'previous work', 'example', 'show me', 'proof'],
     response:
-      'Yes! We have anonymized samples available. 📂\n\nWe maintain client confidentiality, but we can share:\n• Sample theses (names removed)\n• Website portfolio\n• Research paper examples\n\nAsk our team on WhatsApp for samples!\n📱 +91 8595025753',
+      'Yes! We have anonymized samples available. \n\nWe maintain client confidentiality, but we can share:\n• Sample theses (names removed)\n• Website portfolio\n• Research paper examples\n\nAsk our team on WhatsApp for samples!\n+91 8595025753',
     suggestions: ['How to start?', 'How much does it cost?', 'Talk to support'],
   },
   // Payment
   {
     keywords: ['payment', 'pay', 'upi', 'razorpay', 'card', 'emi', 'bank'],
     response:
-      '💳 We accept multiple payment options via Razorpay:\n\n• UPI (GPay, PhonePe, Paytm)\n• Credit/Debit Cards\n• Net Banking\n• EMI options available\n\n100% secure payments! 🔒',
+      'We accept multiple payment options via Razorpay:\n\n• UPI (GPay, PhonePe, Paytm)\n• Credit/Debit Cards\n• Net Banking\n• EMI options available\n\n100% secure payments!',
     suggestions: ['How much does it cost?', 'How to start?', 'Talk to support'],
   },
   // Contact / Support
   {
     keywords: ['contact', 'support', 'talk', 'human', 'agent', 'call', 'whatsapp', 'phone', 'email', 'reach'],
     response:
-      '📞 Connect with our team directly!\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com\n🌐 Website: karyasaarthi.com/contact\n\n⏰ Available Mon-Sat, 9 AM - 9 PM IST\nWe respond within 15 minutes! 💬',
+      'Connect with our team directly!\n\nWhatsApp: +91 8595025753\nEmail: support@karyasaarthi.com\nWebsite: karyasaarthi.com/contact\n\nAvailable Mon-Sat, 9 AM - 9 PM IST\nWe respond within 15 minutes!',
     suggestions: ['How to start?', 'Services we offer', 'How much does it cost?'],
   },
 ]
@@ -200,7 +201,7 @@ function findFaqResponse(input: string): FaqEntry | null {
 
 const FALLBACK_RESPONSE: Message = {
   role: 'bot',
-  text: '🤔 I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\n📱 WhatsApp: +91 8595025753\n📧 Email: support@karyasaarthi.com\n\nOr tell me more about what you need — I can provide custom quotes and scope breakdowns!',
+  text: 'I\'m not sure about that, but our team can help!\n\nLet me connect you:\n\nWhatsApp: +91 8595025753\nEmail: support@karyasaarthi.com\n\nOr tell me more about what you need — I can provide custom quotes and scope breakdowns!',
   suggestions: ['Services we offer', 'How much does it cost?', 'How to start?', 'Talk to support'],
 }
 
@@ -256,35 +257,35 @@ const PROMPT_CARDS = [
 
 const VOICE_LANGUAGES = [
   // India & Regional Languages
-  { code: 'en-IN', label: 'English (India)', flag: '🇮🇳' },
-  { code: 'hi-IN', label: 'हिन्दी (Hindi)', flag: '🇮🇳' },
-  { code: 'bn-IN', label: 'বাংলা (Bengali)', flag: '🇮🇳' },
-  { code: 'mr-IN', label: 'मराठी (Marathi)', flag: '🇮🇳' },
-  { code: 'te-IN', label: 'తెలుగు (Telugu)', flag: '🇮🇳' },
-  { code: 'ta-IN', label: 'தமிழ் (Tamil)', flag: '🇮🇳' },
-  { code: 'gu-IN', label: 'ગુજરાતી (Gujarati)', flag: '🇮🇳' },
-  { code: 'kn-IN', label: 'ಕನ್ನಡ (Kannada)', flag: '🇮🇳' },
-  { code: 'ml-IN', label: 'മലയാളം (Malayalam)', flag: '🇮🇳' },
-  { code: 'pa-IN', label: 'ਪੰਜਾਬੀ (Punjabi)', flag: '🇮🇳' },
-  { code: 'ur-IN', label: 'اردو (Urdu)', flag: '🇮🇳' },
+  { code: 'en-IN', label: 'English (India)', flag: 'IN' },
+  { code: 'hi-IN', label: 'हिन्दी (Hindi)', flag: 'IN' },
+  { code: 'bn-IN', label: 'বাংলা (Bengali)', flag: 'IN' },
+  { code: 'mr-IN', label: 'मराठी (Marathi)', flag: 'IN' },
+  { code: 'te-IN', label: 'తెలుగు (Telugu)', flag: 'IN' },
+  { code: 'ta-IN', label: 'தமிழ் (Tamil)', flag: 'IN' },
+  { code: 'gu-IN', label: 'ગુજરાતી (Gujarati)', flag: 'IN' },
+  { code: 'kn-IN', label: 'ಕನ್ನಡ (Kannada)', flag: 'IN' },
+  { code: 'ml-IN', label: 'മലയാളം (Malayalam)', flag: 'IN' },
+  { code: 'pa-IN', label: 'ਪੰਜਾਬੀ (Punjabi)', flag: 'IN' },
+  { code: 'ur-IN', label: 'اردو (Urdu)', flag: 'IN' },
   // Global Countries
-  { code: 'en-US', label: 'English (United States)', flag: '🇺🇸' },
-  { code: 'en-GB', label: 'English (United Kingdom)', flag: '🇬🇧' },
-  { code: 'en-AU', label: 'English (Australia)', flag: '🇦🇺' },
-  { code: 'en-CA', label: 'English (Canada)', flag: '🇨🇦' },
-  { code: 'en-SG', label: 'English (Singapore)', flag: '🇸🇬' },
-  { code: 'en-AE', label: 'English (UAE / Dubai)', flag: '🇦🇪' },
-  { code: 'ar-SA', label: 'العربية (Arabic - Saudi)', flag: '🇸🇦' },
-  { code: 'es-ES', label: 'Español (Spain)', flag: '🇪🇸' },
-  { code: 'fr-FR', label: 'Français (France)', flag: '🇫🇷' },
-  { code: 'de-DE', label: 'Deutsch (Germany)', flag: '🇩🇪' },
-  { code: 'it-IT', label: 'Italiano (Italy)', flag: '🇮🇹' },
-  { code: 'pt-BR', label: 'Português (Brazil)', flag: '🇧🇷' },
-  { code: 'ru-RU', label: 'Русский (Russia)', flag: '🇷🇺' },
-  { code: 'ja-JP', label: '日本語 (Japanese)', flag: '🇯🇵' },
-  { code: 'zh-CN', label: '中文 (Mandarin)', flag: '🇨🇳' },
-  { code: 'ko-KR', label: '한국어 (Korean)', flag: '🇰🇷' },
-  { code: 'tr-TR', label: 'Türkçe (Turkey)', flag: '🇹🇷' },
+  { code: 'en-US', label: 'English (United States)', flag: 'US' },
+  { code: 'en-GB', label: 'English (United Kingdom)', flag: 'GB' },
+  { code: 'en-AU', label: 'English (Australia)', flag: 'AU' },
+  { code: 'en-CA', label: 'English (Canada)', flag: 'CA' },
+  { code: 'en-SG', label: 'English (Singapore)', flag: 'SG' },
+  { code: 'en-AE', label: 'English (UAE / Dubai)', flag: 'AE' },
+  { code: 'ar-SA', label: 'العربية (Arabic - Saudi)', flag: 'SA' },
+  { code: 'es-ES', label: 'Español (Spain)', flag: 'ES' },
+  { code: 'fr-FR', label: 'Français (France)', flag: 'FR' },
+  { code: 'de-DE', label: 'Deutsch (Germany)', flag: 'DE' },
+  { code: 'it-IT', label: 'Italiano (Italy)', flag: 'IT' },
+  { code: 'pt-BR', label: 'Português (Brazil)', flag: 'BR' },
+  { code: 'ru-RU', label: 'Русский (Russia)', flag: 'RU' },
+  { code: 'ja-JP', label: '日本語 (Japanese)', flag: 'JP' },
+  { code: 'zh-CN', label: '中文 (Mandarin)', flag: 'CN' },
+  { code: 'ko-KR', label: '한국어 (Korean)', flag: 'KR' },
+  { code: 'tr-TR', label: 'Türkçe (Turkey)', flag: 'TR' },
 ]
 
 export default function Chatbot() {
@@ -292,7 +293,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'bot',
-      text: "Hey! 👋 I'm Saarthi 2.0, your AI assistant.\n\nI can help you with services, pricing, timelines, and more. Type or tap the mic to speak. What can I help you with today?",
+      text: "Hey! I'm Saarthi 2.0, your AI assistant.\n\nI can help you with services, pricing, timelines, and more. Type or tap the mic to speak. What can I help you with today?",
       suggestions: ['What is Karya Saarthi?', 'Services we offer', 'How much does it cost?', 'How to start?'],
     },
   ])
@@ -497,7 +498,7 @@ export default function Chatbot() {
         ...prev,
         {
           role: 'bot',
-          text: `📞 Callback Request Received!\n\nThank you ${userName}. Our senior project advisor will call you at +91 ${userPhone} within 15 minutes.\n\nIn the meantime, feel free to ask me any questions about our scopes, pricing, or deliverables!`,
+          text: `Callback Request Received!\n\nThank you ${userName}. Our senior project advisor will call you at +91 ${userPhone} within 15 minutes.\n\nIn the meantime, feel free to ask me any questions about our scopes, pricing, or deliverables!`,
           suggestions: ['Browse Services', 'Pricing & Documentation', 'How to start?'],
         },
       ])
@@ -531,13 +532,13 @@ export default function Chatbot() {
         )}
 
         <motion.button
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
           onClick={() => setOpen(!open)}
-          className={`flex items-center cursor-pointer transition-all duration-300 border-0 outline-none select-none ${
+          className={`flex items-center justify-center cursor-pointer transition-all duration-300 border-0 outline-none select-none rounded-full bg-[#0A1120] text-white ${
             open
-              ? 'w-12 h-12 sm:w-13 sm:h-13 rounded-full justify-center bg-[#0A1120] text-white ring-2 ring-teal-500 shadow-[0_8px_25px_rgba(13,148,136,0.35)] hover:bg-slate-900'
-              : 'rounded-full bg-[#0A1120] text-white ring-2 ring-[#0D9488]/80 hover:ring-[#14B8A6] shadow-[0_8px_30px_rgba(13,148,136,0.4)] hover:shadow-[0_12px_35px_rgba(13,148,136,0.55)] p-1 sm:pl-1.5 sm:pr-4 sm:py-1.5'
+              ? 'w-12 h-12 sm:w-13 sm:h-13 ring-2 ring-teal-500 shadow-[0_8px_25px_rgba(13,148,136,0.35)] hover:bg-slate-900'
+              : 'w-14 h-14 sm:w-15 sm:h-15 p-1 ring-2 ring-[#0D9488]/80 hover:ring-[#14B8A6] shadow-[0_8px_30px_rgba(13,148,136,0.4)] hover:shadow-[0_12px_35px_rgba(13,148,136,0.55)]'
           }`}
           aria-label={open ? 'Close Saarthi 2.0 chat' : 'Open Saarthi 2.0 AI Advisor'}
         >
@@ -560,45 +561,30 @@ export default function Chatbot() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.15 }}
-                className="flex items-center gap-2.5"
+                className="relative w-full h-full rounded-full flex items-center justify-center"
               >
-                {/* Circular Saarthi 2.0 Avatar Badge with Dual Indicators */}
-                <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0">
-                  <div className="w-full h-full rounded-full ring-2 ring-teal-400/90 overflow-hidden bg-slate-900 shadow-inner">
-                    <img
-                      src="/images/saarthi-2-logo.jpg"
-                      alt="Saarthi 2.0"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
-                      }}
-                    />
-                  </div>
-
-                  {/* Pulsing Green Online Status Dot (Top-Right) */}
-                  <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#0A1120]"></span>
-                  </span>
-
-                  {/* MessageSquare Chat Icon Badge (Bottom-Left) */}
-                  <span className="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-[#0E9E83] text-white flex items-center justify-center border-2 border-[#0A1120] shadow-sm group-hover:scale-110 transition-transform">
-                    <MessageSquare className="w-2.5 h-2.5 fill-current" />
-                  </span>
+                {/* Circular Saarthi 2.0 Avatar Icon with Status Indicators */}
+                <div className="w-full h-full rounded-full ring-2 ring-teal-400/90 overflow-hidden bg-slate-900 shadow-inner">
+                  <img
+                    src="/images/saarthi-2-logo.jpg"
+                    alt="Saarthi 2.0"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      ;(e.target as HTMLImageElement).src = '/saarthi-2-logo.jpg'
+                    }}
+                  />
                 </div>
 
-                {/* Attached Pill Text Label (Desktop) */}
-                <div className="hidden sm:flex flex-col items-start text-left leading-tight pr-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition-colors">
-                      Ask Saarthi 2.0
-                    </span>
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse shrink-0" />
-                  </div>
-                  <span className="text-[10px] text-teal-300/80 font-medium tracking-normal mt-0.5">
-                    AI Project Advisor
-                  </span>
-                </div>
+                {/* Pulsing Green Online Status Dot (Top-Right) */}
+                <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#0A1120]"></span>
+                </span>
+
+                {/* MessageSquare Chat Icon Badge (Bottom-Left) */}
+                <span className="absolute -bottom-0.5 -left-0.5 w-5 h-5 rounded-full bg-[#0E9E83] text-white flex items-center justify-center border-2 border-[#0A1120] shadow-sm group-hover:scale-110 transition-transform">
+                  <MessageSquare className="w-2.5 h-2.5 fill-current" />
+                </span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -651,13 +637,13 @@ export default function Chatbot() {
 
               {/* Header Right Actions */}
               <div className="flex items-center gap-1.5 flex-shrink-0">
-                {/* 📞 Callback Button */}
+                {/* Callback Button */}
                 <button
                   onClick={() => setShowCallbackModal(true)}
                   className="px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/80 hover:bg-amber-100 dark:hover:bg-amber-900/90 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-700/60 transition-colors flex items-center gap-1 shadow-sm cursor-pointer"
                   title="Request Instant Callback"
                 >
-                  <span>📞</span>
+                  <span><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /></span>
                   <span>Callback</span>
                 </button>
 
@@ -681,7 +667,7 @@ export default function Chatbot() {
                   className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors ml-0.5 text-base font-bold cursor-pointer"
                   aria-label="Close chat"
                 >
-                  ✕
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             </div>
@@ -697,18 +683,18 @@ export default function Chatbot() {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
-                      <span>📞</span> Request 15-Min Specialist Callback
+                      <span><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /></span> Request 15-Min Specialist Callback
                     </span>
                     <button
                       onClick={() => setShowCallbackModal(false)}
                       className="text-xs text-amber-700 dark:text-slate-400 hover:text-amber-950 dark:hover:text-white font-bold cursor-pointer"
                     >
-                      ✕
+                      <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                     </button>
                   </div>
                   {callbackSubmitted ? (
                     <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 py-2">
-                      ✅ Request submitted! An advisor will call you shortly.
+                      <UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Request submitted! An advisor will call you shortly.
                     </div>
                   ) : (
                     <form onSubmit={handleCallbackSubmit} className="space-y-2">
@@ -896,35 +882,35 @@ export default function Chatbot() {
                     title="Select Voice Language (Default: English - 195 Countries Supported)"
                     aria-label="195 Countries Voice Language Selection"
                   >
-                    <option value="en-IN">🌐 195 Countries (English)</option>
+                    <option value="en-IN">195 Countries (English)</option>
                     <optgroup label="Global Countries & Languages">
-                      <option value="en-US">🇺🇸 United States (English)</option>
-                      <option value="en-GB">🇬🇧 United Kingdom (English)</option>
-                      <option value="en-AU">🇦🇺 Australia (English)</option>
-                      <option value="en-CA">🇨🇦 Canada (English)</option>
-                      <option value="en-SG">🇸🇬 Singapore (English)</option>
-                      <option value="en-AE">🇦🇪 UAE / Gulf (English)</option>
-                      <option value="hi-IN">🇮🇳 India (हिन्दी - Hindi)</option>
-                      <option value="bn-IN">🇮🇳 India (বাংলা - Bengali)</option>
-                      <option value="mr-IN">🇮🇳 India (मराठी - Marathi)</option>
-                      <option value="te-IN">🇮🇳 India (తెలుగు - Telugu)</option>
-                      <option value="ta-IN">🇮🇳 India (தமிழ் - Tamil)</option>
-                      <option value="gu-IN">🇮🇳 India (ગુજરાતી - Gujarati)</option>
-                      <option value="kn-IN">🇮🇳 India (ಕನ್ನಡ - Kannada)</option>
-                      <option value="ml-IN">🇮🇳 India (മലയാളം - Malayalam)</option>
-                      <option value="pa-IN">🇮🇳 India (ਪੰਜਾਬੀ - Punjabi)</option>
-                      <option value="ur-IN">🇮🇳 India / PK (اردو - Urdu)</option>
-                      <option value="ar-SA">🇸🇦 Saudi Arabia (العربية)</option>
-                      <option value="es-ES">🇪🇸 Spain (Español)</option>
-                      <option value="fr-FR">🇫🇷 France (Français)</option>
-                      <option value="de-DE">🇩🇪 Germany (Deutsch)</option>
-                      <option value="it-IT">🇮🇹 Italy (Italiano)</option>
-                      <option value="pt-BR">🇧🇷 Brazil (Português)</option>
-                      <option value="ru-RU">🇷🇺 Russia (Русский)</option>
-                      <option value="ja-JP">🇯🇵 Japan (日本語)</option>
-                      <option value="zh-CN">🇨🇳 China (中文)</option>
-                      <option value="ko-KR">🇰🇷 South Korea (한국어)</option>
-                      <option value="tr-TR">🇹🇷 Turkey (Türkçe)</option>
+                      <option value="en-US">US United States (English)</option>
+                      <option value="en-GB">GB United Kingdom (English)</option>
+                      <option value="en-AU">AU Australia (English)</option>
+                      <option value="en-CA">CA Canada (English)</option>
+                      <option value="en-SG">SG Singapore (English)</option>
+                      <option value="en-AE">AE UAE / Gulf (English)</option>
+                      <option value="hi-IN">IN India (हिन्दी - Hindi)</option>
+                      <option value="bn-IN">IN India (বাংলা - Bengali)</option>
+                      <option value="mr-IN">IN India (मराठी - Marathi)</option>
+                      <option value="te-IN">IN India (తెలుగు - Telugu)</option>
+                      <option value="ta-IN">IN India (தமிழ் - Tamil)</option>
+                      <option value="gu-IN">IN India (ગુજરાતી - Gujarati)</option>
+                      <option value="kn-IN">IN India (ಕನ್ನಡ - Kannada)</option>
+                      <option value="ml-IN">IN India (മലയാളം - Malayalam)</option>
+                      <option value="pa-IN">IN India (ਪੰਜਾਬੀ - Punjabi)</option>
+                      <option value="ur-IN">IN India / PK (اردو - Urdu)</option>
+                      <option value="ar-SA">SA Saudi Arabia (العربية)</option>
+                      <option value="es-ES">ES Spain (Español)</option>
+                      <option value="fr-FR">FR France (Français)</option>
+                      <option value="de-DE">DE Germany (Deutsch)</option>
+                      <option value="it-IT">IT Italy (Italiano)</option>
+                      <option value="pt-BR">BR Brazil (Português)</option>
+                      <option value="ru-RU">RU Russia (Русский)</option>
+                      <option value="ja-JP">JP Japan (日本語)</option>
+                      <option value="zh-CN">CN China (中文)</option>
+                      <option value="ko-KR">KR South Korea (한국어)</option>
+                      <option value="tr-TR">TR Turkey (Türkçe)</option>
                     </optgroup>
                   </select>
                 </div>
@@ -959,7 +945,7 @@ export default function Chatbot() {
                   onKeyDown={e => e.key === 'Enter' && send(input)}
                   placeholder={
                     isListening
-                      ? `Listening in ${selectedVoiceLang === 'hi-IN' ? 'Hindi' : 'English'}... Speak now 🎙️`
+                      ? `Listening in ${selectedVoiceLang === 'hi-IN' ? 'Hindi' : 'English'}... Speak now`
                       : 'Type a message or tap mic...'
                   }
                   className="flex-1 bg-transparent border-0 text-slate-800 dark:text-white text-[13px] placeholder-slate-400 dark:placeholder-slate-500 outline-none"

@@ -5,6 +5,7 @@ import { motion } from '@/lib/motion'
 import CustomerProfileModal from '@/components/admin/CustomerProfileModal'
 import VendorProfileModal from '@/components/admin/VendorProfileModal'
 import { STAFF_ROLE_CONFIGS, formatDepartmentLabel } from '@/lib/org'
+import { UiIcon } from '@/components/UiIcon'
 
 interface User {
   id: number
@@ -124,7 +125,7 @@ export default function UsersPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}>
-            {isSuperAdmin ? '👥 User Management' : '👤 Clients & Vendors'}
+            {isSuperAdmin ? 'User Management' : 'Clients & Vendors'}
           </h1>
           <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', marginTop: 4 }}>
             {isSuperAdmin
@@ -248,7 +249,7 @@ export default function UsersPage() {
                         {roleLabel(user)}
                       </span>
                       {user.role === 'pending_admin' && (
-                        <span style={{ marginLeft: 6, fontSize: 10, color: '#F59E0B', fontWeight: 700 }}>⏳ Pending</span>
+                        <span style={{ marginLeft: 6, fontSize: 10, color: '#F59E0B', fontWeight: 700 }}><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> Pending</span>
                       )}
                     </td>
                     <td style={{ padding: 16 }}>
@@ -281,7 +282,7 @@ export default function UsersPage() {
                             disabled={actionLoading === user.id}
                             style={{ padding: '6px 12px', borderRadius: 'var(--radius-md)', fontSize: 11, fontWeight: 600, cursor: 'pointer', border: 'none', transition: 'background-color var(--dur-fast)', backgroundColor: '#EF4444', color: '#fff' }}
                           >
-                            {actionLoading === user.id ? '...' : '🗑 Delete'}
+                            {actionLoading === user.id ? '...' : 'Delete'}
                           </button>
                         )}
                         {/* Role change - super admin ONLY */}
@@ -315,7 +316,7 @@ export default function UsersPage() {
                           >
                             <option value="customer">Customer</option>
                             <option value="vendor">Vendor</option>
-                            <option value="board_member">👔 Board Member</option>
+                            <option value="board_member">Board Member</option>
                             <option disabled>── Staff Roles ──</option>
                             <option value="admin">Global Admin</option>
                             <option value="digital_head">Digital Marketing Head</option>
@@ -343,7 +344,7 @@ export default function UsersPage() {
                             }}
                             className="btn-secondary" style={{ padding: '6px 12px', fontSize: 11 }}
                           >
-                            👁 View
+                            <UiIcon name="eye" className="w-4 h-4 inline-block shrink-0" /> View
                           </button>
                         )}
                       </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface VendorData {
   id: number
@@ -46,10 +47,10 @@ interface VendorApplication {
 }
 
 const PIPELINE_STEPS = [
-  { key: 'step_1_done', label: 'Application Reviewed', icon: '📄', desc: 'Admin has reviewed basic info, skills & resume' },
-  { key: 'step_2_done', label: 'Resume & Work Samples Checked', icon: '🔍', desc: 'Portfolio & samples verified' },
-  { key: 'step_3_done', label: 'HR Call Completed', icon: '📞', desc: 'HR spoke with the candidate' },
-  { key: 'step_4_done', label: 'Interview Completed', icon: '🎙️', desc: 'Interview / assessment done' },
+  { key: 'step_1_done', label: 'Application Reviewed', icon: 'file', desc: 'Admin has reviewed basic info, skills & resume' },
+  { key: 'step_2_done', label: 'Resume & Work Samples Checked', icon: 'search', desc: 'Portfolio & samples verified' },
+  { key: 'step_3_done', label: 'HR Call Completed', icon: 'phone', desc: 'HR spoke with the candidate' },
+  { key: 'step_4_done', label: 'Interview Completed', icon: 'mic', desc: 'Interview / assessment done' },
 ]
 
 const STATUS_COLORS: Record<string, string> = {
@@ -118,7 +119,7 @@ export default function VendorsPage() {
       if (!res.ok) throw new Error(data.error)
       setApps(prev => prev.map(a => a.id === app.id ? { ...a, status: 'approved', pipeline_step: 'approved' } : a))
       if (selectedApp?.id === app.id) setSelectedApp(prev => prev ? { ...prev, status: 'approved', pipeline_step: 'approved' } : null)
-      showToast(`✅ ${app.fullname} approved! Vendor account created.`)
+      showToast(`${app.fullname} approved! Vendor account created.`)
     } catch (e: unknown) {
       showToast(e instanceof Error ? e.message : 'Failed to approve', 'error')
     } finally { setSaving(false) }
@@ -139,7 +140,7 @@ export default function VendorsPage() {
       setSelectedApp(null)
       setShowRejectModal(false)
       setRejectReason('')
-      showToast('❌ Application rejected. Data erased.')
+      showToast('Application rejected. Data erased.')
     } catch (e: unknown) {
       showToast(e instanceof Error ? e.message : 'Failed to reject', 'error')
     } finally { setSaving(false) }
@@ -157,11 +158,11 @@ export default function VendorsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">🏪 Vendor Management</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /> Vendor Management</h1>
           <p className="text-slate-500 text-sm mt-1">Manage approved vendors & review new applications</p>
         </div>
         <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
-          {[{ key: 'applications', label: '📋 Applications' }, { key: 'vendors', label: '✅ Active Vendors' }].map(t => (
+          {[{ key: 'applications', label: 'Applications' }, { key: 'vendors', label: 'Active Vendors' }].map(t => (
             <button key={t.key} onClick={() => setTab(t.key as any)}
               className={`px-4 py-2 rounded-lg text-sm font-bold cursor-pointer transition-all ${tab === t.key ? 'bg-white text-navy shadow-sm' : 'text-slate-500 hover:text-navy'}`}>
               {t.label}
@@ -189,7 +190,7 @@ export default function VendorsPage() {
               Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-20 bg-white rounded-2xl animate-pulse border border-slate-100" />)
             ) : apps.length === 0 ? (
               <div className="bg-white rounded-2xl p-10 text-center border border-slate-100">
-                <span className="text-4xl block mb-2">📋</span>
+                <span className="text-4xl block mb-2"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-slate-400 text-sm">No applications found</p>
               </div>
             ) : apps.map(app => (
@@ -226,7 +227,7 @@ export default function VendorsPage() {
           <div className="col-span-12 lg:col-span-8">
             {!selectedApp ? (
               <div className="bg-white rounded-2xl p-16 text-center border border-slate-100">
-                <span className="text-5xl block mb-4">👈</span>
+                <span className="text-5xl block mb-4"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-slate-400 font-medium">Select an application to review</p>
               </div>
             ) : (
@@ -256,11 +257,11 @@ export default function VendorsPage() {
                         <>
                           <button onClick={() => handleApprove(selectedApp)} disabled={saving}
                             className="px-4 py-2 rounded-xl bg-green-500 text-white text-sm font-bold cursor-pointer hover:bg-green-600 disabled:opacity-60">
-                            ✅ Approve
+                            <UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Approve
                           </button>
                           <button onClick={() => setShowRejectModal(true)} disabled={saving}
                             className="px-4 py-2 rounded-xl bg-red-500 text-white text-sm font-bold cursor-pointer hover:bg-red-600 disabled:opacity-60">
-                            ❌ Reject
+                            <UiIcon name="x-circle" className="w-4 h-4 inline-block shrink-0" /> Reject
                           </button>
                         </>
                       )}
@@ -270,7 +271,7 @@ export default function VendorsPage() {
 
                 {/* Pipeline Checklist */}
                 <div className="bg-white rounded-2xl p-6 border border-slate-100">
-                  <h3 className="font-bold text-navy font-heading mb-4">🔄 Onboarding Pipeline</h3>
+                  <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Onboarding Pipeline</h3>
                   <div className="space-y-3">
                     {PIPELINE_STEPS.map((step, i) => {
                       const done = (selectedApp as any)[step.key] as boolean
@@ -281,10 +282,10 @@ export default function VendorsPage() {
                             disabled={saving || selectedApp.status === 'approved' || selectedApp.status === 'rejected'}
                             className={`w-7 h-7 rounded-full border-2 flex items-center justify-center flex-shrink-0 cursor-pointer transition-all disabled:cursor-not-allowed ${done ? 'bg-green-500 border-green-500 text-white' : 'border-slate-300 bg-white hover:border-green-400'}`}
                           >
-                            {done ? '✓' : i + 1}
+                            {done ? '' : i + 1}
                           </button>
                           <div className="flex-1 min-w-0">
-                            <p className={`text-sm font-bold ${done ? 'text-green-700' : 'text-navy'}`}>{step.icon} {step.label}</p>
+                            <p className={`text-sm font-bold ${done ? 'text-green-700' : 'text-navy'}`}><UiIcon name={step.icon} className="w-4 h-4 inline-block shrink-0" /> {step.label}</p>
                             <p className="text-xs text-slate-400 mt-0.5">{step.desc}</p>
                             {/* Scheduling inputs for step 3 and 4 */}
                             {i === 2 && done && (
@@ -338,7 +339,7 @@ export default function VendorsPage() {
 
                 {/* Application Details */}
                 <div className="bg-white rounded-2xl p-6 border border-slate-100">
-                  <h3 className="font-bold text-navy font-heading mb-4">📝 Application Details</h3>
+                  <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> Application Details</h3>
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div><p className="text-[10px] text-slate-400 uppercase font-bold">Education</p><p className="text-sm text-navy mt-0.5">{selectedApp.education || '-'}</p></div>
                     <div><p className="text-[10px] text-slate-400 uppercase font-bold">Experience</p><p className="text-sm text-navy mt-0.5">{selectedApp.experience_years} years</p></div>
@@ -348,7 +349,7 @@ export default function VendorsPage() {
                   {selectedApp.resume_link && (
                     <a href={selectedApp.resume_link} target="_blank" rel="noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-xl text-sm font-bold hover:bg-blue-100 mb-4">
-                      📄 View Resume / CV
+                      <UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> View Resume / CV
                     </a>
                   )}
 
@@ -360,7 +361,7 @@ export default function VendorsPage() {
                         {selectedApp.work_samples.map((ws, i) => (
                           <a key={i} href={ws.url} target="_blank" rel="noreferrer"
                             className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition-all">
-                            <span className="text-base">🔗</span>
+                            <span className="text-base"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /></span>
                             <div>
                               <p className="text-sm font-semibold text-navy">{ws.title || `Sample ${i + 1}`}</p>
                               {ws.description && <p className="text-xs text-slate-400">{ws.description}</p>}
@@ -406,7 +407,7 @@ export default function VendorsPage() {
             </div>
           ) : vendors.length === 0 ? (
             <div className="bg-white rounded-2xl p-10 text-center border border-slate-100">
-              <span className="text-4xl block mb-2">🏪</span>
+              <span className="text-4xl block mb-2"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-500">No approved vendors yet</p>
             </div>
           ) : (
@@ -429,10 +430,10 @@ export default function VendorsPage() {
                   </div>
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div className="bg-slate-50 rounded-xl p-3"><p className="text-lg font-bold text-navy">{v.total_projects}</p><p className="text-xs text-slate-400">Projects</p></div>
-                    <div className="bg-slate-50 rounded-xl p-3"><p className="text-lg font-bold text-navy">⭐ {v.rating}</p><p className="text-xs text-slate-400">Rating</p></div>
+                    <div className="bg-slate-50 rounded-xl p-3"><p className="text-lg font-bold text-navy">{v.rating}</p><p className="text-xs text-slate-400">Rating</p></div>
                     <div className="bg-slate-50 rounded-xl p-3"><p className="text-lg font-bold text-navy capitalize">{v.user?.status}</p><p className="text-xs text-slate-400">Status</p></div>
                   </div>
-                  {v.specialization && <p className="text-sm text-slate-500 mt-3">🎯 {v.specialization}</p>}
+                  {v.specialization && <p className="text-sm text-slate-500 mt-3">{v.specialization}</p>}
                 </div>
               ))}
             </div>
@@ -444,7 +445,7 @@ export default function VendorsPage() {
       {showRejectModal && selectedApp && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl">
-            <h3 className="font-bold text-navy text-lg mb-2 font-heading">❌ Reject Application</h3>
+            <h3 className="font-bold text-navy text-lg mb-2 font-heading"><UiIcon name="x-circle" className="w-4 h-4 inline-block shrink-0" /> Reject Application</h3>
             <p className="text-sm text-slate-500 mb-4">
               This will permanently delete all data for <strong>{selectedApp.fullname}</strong>. This action cannot be undone.
             </p>
@@ -454,7 +455,7 @@ export default function VendorsPage() {
             <div className="flex gap-3">
               <button onClick={handleReject} disabled={saving}
                 className="flex-1 py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm cursor-pointer hover:bg-red-600 disabled:opacity-60">
-                {saving ? '⏳ Rejecting...' : '🗑️ Reject & Erase Data'}
+                {saving ? 'Rejecting...' : 'Reject & Erase Data'}
               </button>
               <button onClick={() => setShowRejectModal(false)} className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm cursor-pointer hover:bg-slate-200">
                 Cancel

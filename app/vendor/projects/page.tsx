@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Project {
   id: number
@@ -39,7 +40,7 @@ export default function VendorProjectsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <div>
-        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}>📋 My Projects</h1>
+        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> My Projects</h1>
         <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', marginTop: 4 }}>All projects assigned to you</p>
       </div>
 
@@ -62,7 +63,7 @@ export default function VendorProjectsPage() {
       {/* Projects Grid */}
       {filtered.length === 0 ? (
         <div className="card-template" style={{ padding: 40, textAlign: 'center' }}>
-          <span style={{ fontSize: 40, display: 'block', marginBottom: 12 }}>📋</span>
+          <span style={{ fontSize: 40, display: 'block', marginBottom: 12 }}><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>No projects found</p>
         </div>
       ) : (

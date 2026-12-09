@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState, useEffect }
- from 'react'
+import { useState, useEffect } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface UserData {
   id: number
@@ -47,9 +47,9 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Overview',
       items: [
-        { icon: '📊', label: 'Dashboard', href: '/admin' },
-        { icon: '👑', label: 'Board View', href: '/admin/board' },
-        { icon: '📈', label: 'Analytics', href: '/admin/analytics' },
+        { icon: 'chart', label: 'Dashboard', href: '/admin' },
+        { icon: 'crown', label: 'Board View', href: '/admin/board' },
+        { icon: 'trending', label: 'Analytics', href: '/admin/analytics' },
       ],
     })
   }
@@ -59,8 +59,8 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'All Saarthi Head',
       items: [
-        { icon: '🏰', label: 'All Saarthi Hub', href: '/admin/all-saarthi' },
-        { icon: '👤', label: 'User Directory', href: '/admin/users' },
+        { icon: 'landmark', label: 'All Saarthi Hub', href: '/admin/all-saarthi' },
+        { icon: 'user', label: 'User Directory', href: '/admin/users' },
       ],
     })
   }
@@ -70,13 +70,13 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Board of Directors',
       items: [
-        { icon: '💰', label: 'Revenue & P&L', href: '/admin/board' },
-        { icon: '🎯', label: 'KPI Tracking', href: '/admin/board?tab=kpi' },
-        { icon: '📊', label: 'Pillar Performance', href: '/admin/board?tab=pillars' },
-        { icon: '📄', label: 'Investor Reports', href: '/admin/board?tab=reports' },
-        { icon: '⚖️', label: 'Legal & Policy', href: '/admin/board?tab=mou' },
-        { icon: '🗓️', label: 'Board Meetings', href: '/admin/board/meetings' },
-        { icon: '🌐', label: 'About Us Page', href: '/admin/board?tab=about' },
+        { icon: 'dollar', label: 'Revenue & P&L', href: '/admin/board' },
+        { icon: 'target', label: 'KPI Tracking', href: '/admin/board?tab=kpi' },
+        { icon: 'chart', label: 'Pillar Performance', href: '/admin/board?tab=pillars' },
+        { icon: 'file', label: 'Investor Reports', href: '/admin/board?tab=reports' },
+        { icon: 'scale', label: 'Legal & Policy', href: '/admin/board?tab=mou' },
+        { icon: 'calendar', label: 'Board Meetings', href: '/admin/board/meetings' },
+        { icon: 'globe', label: 'About Us Page', href: '/admin/board?tab=about' },
       ],
     })
   }
@@ -87,9 +87,9 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'CRM',
       items: [
-        { icon: '🎯', label: 'Lead Pipeline', href: '/admin/crm' },
-        { icon: '👤', label: 'Clients', href: '/admin/users' },
-        { icon: '📞', label: 'Call Logs', href: '/admin/pillars/calling' },
+        { icon: 'target', label: 'Lead Pipeline', href: '/admin/crm' },
+        { icon: 'user', label: 'Clients', href: '/admin/users' },
+        { icon: 'phone', label: 'Call Logs', href: '/admin/pillars/calling' },
       ],
     })
   }
@@ -99,16 +99,16 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Projects',
       items: [
-        { icon: '📋', label: 'Project Board', href: '/admin/projects' },
-        { icon: '📩', label: 'New Requests', href: '/admin/requests' },
-        { icon: '🏪', label: 'Vendors', href: '/admin/vendors' },
+        { icon: 'clipboard', label: 'Project Board', href: '/admin/projects' },
+        { icon: 'mail', label: 'New Requests', href: '/admin/requests' },
+        { icon: 'store', label: 'Vendors', href: '/admin/vendors' },
       ],
     })
   } else if (dept === 'operations') {
     all.push({
       title: 'Projects',
       items: [
-        { icon: '🏪', label: 'Vendors', href: '/admin/vendors' },
+        { icon: 'store', label: 'Vendors', href: '/admin/vendors' },
       ],
     })
   }
@@ -118,9 +118,9 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Finance',
       items: [
-        { icon: '💵', label: 'Revenue Dashboard', href: '/admin/finance' },
-        { icon: '🧾', label: 'Invoices', href: '/admin/finance/invoices' },
-        { icon: '⚠️', label: 'Pending Payments', href: '/admin/finance/pending' },
+        { icon: 'dollar', label: 'Revenue Dashboard', href: '/admin/finance' },
+        { icon: 'receipt', label: 'Invoices', href: '/admin/finance/invoices' },
+        { icon: 'alert', label: 'Pending Payments', href: '/admin/finance/pending' },
       ],
     })
   }
@@ -130,16 +130,16 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Marketing',
       items: [
-        { icon: '⚡', label: 'Saarthi Xpress', href: '/admin/marketing?tab=saarthi_xpress' },
-        { icon: '📣', label: 'Campaign Planner', href: '/admin/marketing?tab=campaigns' },
-        { icon: '📊', label: 'Lead Source Analytics', href: '/admin/marketing?tab=leads' },
-        { icon: '📅', label: 'Content Calendar', href: '/admin/marketing?tab=calendar' },
-        { icon: '📨', label: 'Bulk Outreach', href: '/admin/marketing/outreach' },
-        { icon: '🤝', label: 'Referral Manager', href: '/admin/marketing?tab=referral' },
-        { icon: '🎪', label: 'Event Creation', href: '/admin/marketing?tab=events' },
-        { icon: '🔍', label: 'Competitor Intel', href: '/admin/marketing?tab=competitor' },
-        { icon: '🎨', label: 'Brand Assets', href: '/admin/marketing?tab=brand' },
-        { icon: '📝', label: 'Blog Editor', href: '/admin/blogs' },
+        { icon: 'zap', label: 'Saarthi Xpress', href: '/admin/marketing?tab=saarthi_xpress' },
+        { icon: 'megaphone', label: 'Campaign Planner', href: '/admin/marketing?tab=campaigns' },
+        { icon: 'chart', label: 'Lead Source Analytics', href: '/admin/marketing?tab=leads' },
+        { icon: 'calendar', label: 'Content Calendar', href: '/admin/marketing?tab=calendar' },
+        { icon: 'mail', label: 'Bulk Outreach', href: '/admin/marketing/outreach' },
+        { icon: 'handshake', label: 'Referral Manager', href: '/admin/marketing?tab=referral' },
+        { icon: 'store', label: 'Event Creation', href: '/admin/marketing?tab=events' },
+        { icon: 'search', label: 'Competitor Intel', href: '/admin/marketing?tab=competitor' },
+        { icon: 'palette', label: 'Brand Assets', href: '/admin/marketing?tab=brand' },
+        { icon: 'file', label: 'Blog Editor', href: '/admin/blogs' },
       ],
     })
   }
@@ -149,7 +149,7 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Digital Saarthi',
       items: [
-        { icon: '💻', label: 'Digital Dashboard', href: '/admin/digital' },
+        { icon: 'code', label: 'Digital Dashboard', href: '/admin/digital' },
       ],
     })
   }
@@ -159,10 +159,10 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Staff Management',
       items: [
-        { icon: '👥', label: 'Team Directory', href: '/admin/staff' },
-        { icon: '💰', label: 'Payroll', href: '/admin/staff?tab=payroll' },
-        { icon: '⭐', label: 'Appraisals', href: '/admin/staff?tab=appraisals' },
-        { icon: '🏖️', label: 'Leaves & Attendance', href: '/admin/staff?tab=leaves' },
+        { icon: 'users', label: 'Team Directory', href: '/admin/staff' },
+        { icon: 'dollar', label: 'Payroll', href: '/admin/staff?tab=payroll' },
+        { icon: 'star', label: 'Appraisals', href: '/admin/staff?tab=appraisals' },
+        { icon: 'calendar', label: 'Leaves & Attendance', href: '/admin/staff?tab=leaves' },
       ],
     })
   }
@@ -170,13 +170,13 @@ function buildNavGroups(user: UserData): NavGroup[] {
   // ── 5 Pillars ──────────────────────────────────────
   if (isSuperAdmin || isPillar) {
     const pillarItems = isSuperAdmin ? [
-      { icon: '🎓', label: 'Campus Saarthi', href: '/admin/pillars/campus' },
-      { icon: '💻', label: 'Digital Saarthi', href: '/admin/pillars/digital' },
-      { icon: '📞', label: 'Calling Saarthi', href: '/admin/pillars/calling' },
-      { icon: '🏛️', label: 'Government Saarthi', href: '/admin/pillars/government' },
-      { icon: '🗺️', label: 'Market Saarthi', href: '/admin/pillars/market' },
+      { icon: 'graduation', label: 'Campus Saarthi', href: '/admin/pillars/campus' },
+      { icon: 'code', label: 'Digital Saarthi', href: '/admin/pillars/digital' },
+      { icon: 'phone', label: 'Calling Saarthi', href: '/admin/pillars/calling' },
+      { icon: 'building', label: 'Government Saarthi', href: '/admin/pillars/government' },
+      { icon: 'pin', label: 'Market Saarthi', href: '/admin/pillars/market' },
     ] : [
-      { icon: '🌟', label: `${pillar?.charAt(0).toUpperCase()}${pillar?.slice(1)} Saarthi`, href: `/admin/pillars/${pillar}` },
+      { icon: 'star', label: `${pillar?.charAt(0).toUpperCase()}${pillar?.slice(1)} Saarthi`, href: `/admin/pillars/${pillar}` },
     ]
 
     all.push({ title: 'Saarthi Pillars', items: pillarItems })
@@ -188,10 +188,10 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Operations Management',
       items: [
-        { icon: '⚙️', label: 'Operations Board', href: '/admin/operations' },
-        { icon: '🛒', label: 'Services Manager', href: '/admin/operations?tab=services' },
-        { icon: '📬', label: 'Contact Leads', href: '/admin/operations?tab=contact_leads' },
-        { icon: '📧', label: 'Subscribers', href: '/admin/operations?tab=subscribers' },
+        { icon: 'settings', label: 'Operations Board', href: '/admin/operations' },
+        { icon: 'cart', label: 'Services Manager', href: '/admin/operations?tab=services' },
+        { icon: 'mail', label: 'Contact Leads', href: '/admin/operations?tab=contact_leads' },
+        { icon: 'mail', label: 'Subscribers', href: '/admin/operations?tab=subscribers' },
       ],
     })
   }
@@ -200,9 +200,9 @@ function buildNavGroups(user: UserData): NavGroup[] {
   all.push({
     title: 'My Account',
     items: [
-      { icon: '👤', label: 'My Profile & Docs', href: '/admin/profile' },
-      { icon: '🏖️', label: 'My Leave', href: '/admin/profile?tab=leaves' },
-      { icon: '⭐', label: 'My Appraisals', href: '/admin/profile?tab=appraisals' },
+      { icon: 'user', label: 'My Profile & Docs', href: '/admin/profile' },
+      { icon: 'calendar', label: 'My Leave', href: '/admin/profile?tab=leaves' },
+      { icon: 'star', label: 'My Appraisals', href: '/admin/profile?tab=appraisals' },
     ],
   })
 
@@ -210,9 +210,9 @@ function buildNavGroups(user: UserData): NavGroup[] {
   all.push({
     title: 'Shared Tools',
     items: [
-      { icon: '📁', label: 'Team Workspace', href: '/admin/workspace' },
-      { icon: '🤖', label: 'Internal AI Chatbot', href: '/admin/chatbot' },
-      { icon: '📨', label: 'Newsletter Subscribers', href: '/admin/newsletter' },
+      { icon: 'folder', label: 'Team Workspace', href: '/admin/workspace' },
+      { icon: 'bot', label: 'Internal AI Chatbot', href: '/admin/chatbot' },
+      { icon: 'mail', label: 'Newsletter Subscribers', href: '/admin/newsletter' },
     ],
   })
 
@@ -221,10 +221,10 @@ function buildNavGroups(user: UserData): NavGroup[] {
     all.push({
       title: 'Platform',
       items: [
-        { icon: '👤', label: 'All Users', href: '/admin/users' },
-        { icon: '📩', label: 'Staff Requests', href: '/admin/staff-requests' },
-        { icon: '📢', label: 'Announcements', href: '/admin/announcements' },
-        { icon: '🏠', label: 'Homepage Styling', href: '/admin/homepage' },
+        { icon: 'user', label: 'All Users', href: '/admin/users' },
+        { icon: 'mail', label: 'Staff Requests', href: '/admin/staff-requests' },
+        { icon: 'megaphone', label: 'Announcements', href: '/admin/announcements' },
+        { icon: 'home', label: 'Homepage Styling', href: '/admin/homepage' },
       ],
     })
   }
@@ -233,8 +233,8 @@ function buildNavGroups(user: UserData): NavGroup[] {
   all.push({
     title: 'Settings',
     items: [
-      { icon: '⚙️', label: 'General & Security', href: '/admin/settings' },
-      { icon: '💳', label: 'Payment Gateways', href: '/admin/settings/payment-gateways' },
+      { icon: 'settings', label: 'General & Security', href: '/admin/settings' },
+      { icon: 'credit-card', label: 'Payment Gateways', href: '/admin/settings/payment-gateways' },
     ],
   })
 
@@ -295,11 +295,11 @@ export default function AdminSidebar({ user }: { user: UserData }) {
   }
 
   const getRoleBadge = () => {
-    if (user.role === 'super_admin') return { label: '👑 Super Admin', color: '#FF6B35' }
-    if (user.role === 'board_member') return { label: '🏦 Board Member', color: '#8B5CF6' }
-    if (user.role === 'pillar_member') return { label: `🌟 ${user.pillar_role} Saarthi`, color: '#10B981' }
-    if (user.role === 'admin' && user.department === 'all_saarthi') return { label: '👑 All Saarthi Head', color: '#FF6B35' }
-    if (user.role === 'admin') return { label: `⚙️ ${user.department?.toUpperCase()} Admin`, color: '#3B82F6' }
+    if (user.role === 'super_admin') return { label: 'Super Admin', color: '#FF6B35' }
+    if (user.role === 'board_member') return { label: 'Board Member', color: '#8B5CF6' }
+    if (user.role === 'pillar_member') return { label: `${user.pillar_role} Saarthi`, color: '#10B981' }
+    if (user.role === 'admin' && user.department === 'all_saarthi') return { label: 'All Saarthi Head', color: '#FF6B35' }
+    if (user.role === 'admin') return { label: `${user.department?.toUpperCase()} Admin`, color: '#3B82F6' }
     return { label: user.role, color: '#6B7280' }
   }
 
@@ -373,7 +373,7 @@ export default function AdminSidebar({ user }: { user: UserData }) {
                       transition: 'background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)',
                     }}
                   >
-                    <span style={{ fontSize: 14 }}>{item.icon}</span>
+                    <span style={{ fontSize: 14 }}><UiIcon name={item.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>{item.label}</span>
                     {item.badge ? (
                       <span style={{ marginLeft: 'auto', padding: '1px 5px', borderRadius: 'var(--radius-pill)', fontSize: 9, fontWeight: 700, backgroundColor: '#ef4444', color: '#fff' }}>{item.badge}</span>
@@ -389,10 +389,10 @@ export default function AdminSidebar({ user }: { user: UserData }) {
       {/* Footer */}
       <div style={{ padding: '8px 8px 14px', borderTop: '1px solid var(--color-hairline-soft)', flexShrink: 0 }}>
         <Link href="/" target="_blank" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 'var(--radius-md)', textDecoration: 'none', fontSize: 12, color: 'var(--color-ink-muted)' }}>
-          <span>🌐</span> View Website
+          <span><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /></span> View Website
         </Link>
         <button onClick={handleLogout} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 'var(--radius-md)', border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 12, color: '#f87171' }}>
-          <span>🚪</span> Sign Out
+          <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span> Sign Out
         </button>
       </div>
     </div>
@@ -412,7 +412,7 @@ export default function AdminSidebar({ user }: { user: UserData }) {
         className="admin-mobile-toggle"
         onClick={() => setMobileOpen(v => !v)}
       >
-        {mobileOpen ? '✕' : '☰'}
+        {mobileOpen ? '' : ''}
       </button>
 
       {/* Mobile overlay */}

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export interface ServiceTile {
   title: string
@@ -11,22 +12,22 @@ export interface ServiceTile {
 }
 
 const DEFAULT_TILES: ServiceTile[] = [
-  { title: 'Website & App Development',           color: '#0099ff', icon: '💻', audience: ['all', 'students', 'professionals', 'businesses'] },
-  { title: 'Research Paper & Thesis Writing',     color: '#22c55e', icon: '📄', audience: ['all', 'students', 'professionals'] },
-  { title: 'Assignment Help & Handmade Projects', color: '#f59e0b', icon: '✍️', audience: ['all', 'students'] },
-  { title: 'SEO & Digital Marketing',             color: '#ff7a3d', icon: '📣', audience: ['all', 'businesses', 'professionals'] },
-  { title: '3D Design & Video Editing',           color: '#d44df0', icon: '🎨', audience: ['all', 'businesses', 'professionals'] },
-  { title: 'API Integration & Automation',        color: '#6a4cf5', icon: '⚙️', audience: ['all', 'businesses', 'professionals'] },
-  { title: 'Government & Business Solutions',     color: '#FF6B35', icon: '🏛️', audience: ['all', 'businesses', 'government'] },
-  { title: 'Study Abroad & Visa Consulting',      color: '#06b6d4', icon: '🌍', audience: ['all', 'students', 'professionals'] },
+  { title: 'Website & App Development',           color: '#0099ff', icon: 'code',       audience: ['all', 'students', 'professionals', 'businesses'] },
+  { title: 'Research Paper & Thesis Writing',     color: '#22c55e', icon: 'file',       audience: ['all', 'students', 'professionals'] },
+  { title: 'Assignment Help & Handmade Projects', color: '#f59e0b', icon: 'pen',        audience: ['all', 'students'] },
+  { title: 'SEO & Digital Marketing',             color: '#ff7a3d', icon: 'megaphone',  audience: ['all', 'businesses', 'professionals'] },
+  { title: '3D Design & Video Editing',           color: '#d44df0', icon: 'palette',    audience: ['all', 'businesses', 'professionals'] },
+  { title: 'API Integration & Automation',        color: '#6a4cf5', icon: 'settings',   audience: ['all', 'businesses', 'professionals'] },
+  { title: 'Government & Business Solutions',     color: '#FF6B35', icon: 'building',   audience: ['all', 'businesses', 'government'] },
+  { title: 'Study Abroad & Visa Consulting',      color: '#06b6d4', icon: 'globe',      audience: ['all', 'students', 'professionals'] },
 ]
 
 const AUDIENCE_FILTERS = [
-  { key: 'all',           label: 'All Services',        emoji: '🏷️' },
-  { key: 'students',      label: 'For Students',        emoji: '🎓' },
-  { key: 'professionals', label: 'For Professionals',   emoji: '👨‍💼' },
-  { key: 'businesses',    label: 'For Businesses',      emoji: '🏢' },
-  { key: 'government',    label: 'For Government',      emoji: '🏛️' },
+  { key: 'all',           label: 'All Services',        emoji: 'tag' },
+  { key: 'students',      label: 'For Students',        emoji: 'graduation' },
+  { key: 'professionals', label: 'For Professionals',   emoji: 'briefcase' },
+  { key: 'businesses',    label: 'For Businesses',      emoji: 'building' },
+  { key: 'government',    label: 'For Government',      emoji: 'landmark' },
 ]
 
 function CategoryCard({ tile, index }: { tile: ServiceTile; index: number }) {
@@ -52,12 +53,15 @@ function CategoryCard({ tile, index }: { tile: ServiceTile; index: number }) {
       }}
     >
       <div style={{
-        fontSize: 28,
         marginBottom: 12,
+        color: tile.color,
         transition: 'transform 0.2s',
         transform: hovered ? 'scale(1.15)' : 'scale(1)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}>
-        {tile.icon}
+        <UiIcon name={tile.icon} className="w-7 h-7" />
       </div>
       <span style={{
         fontSize: 11.5, fontWeight: 600,
@@ -143,7 +147,7 @@ export default function ServiceTiles({ tiles = DEFAULT_TILES }: ServiceTilesProp
                 boxShadow: activeAudience === filter.key ? '0 4px 16px rgba(0,153,255,0.25)' : 'none',
               }}
             >
-              <span style={{ fontSize: 15 }}>{filter.emoji}</span>
+              <UiIcon name={filter.emoji} className="w-3.5 h-3.5 shrink-0" />
               {filter.label}
             </button>
           ))}

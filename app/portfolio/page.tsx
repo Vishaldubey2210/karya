@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PortfolioCaseStudies from '@/components/PortfolioCaseStudies'
+import { UiIcon } from '@/components/UiIcon'
 
 export const metadata: Metadata = {
   title: 'Portfolio & Verified Case Studies | Karya Saarthi',
@@ -72,7 +73,7 @@ export default function PortfolioPage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 sm:py-4.5 rounded-2xl bg-[#0E9E83] hover:bg-[#0B856E] text-white text-base sm:text-xl font-extrabold shadow-lg hover:shadow-2xl hover:shadow-[#0E9E83]/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer group"
                 title="View Official Live Portfolio (https://www.karyasaarthi.net/)"
               >
-                <span className="text-xl sm:text-2xl">💼</span>
+                <span className="text-xl sm:text-2xl"><UiIcon name="briefcase" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>View Portfolio</span>
                 <span aria-hidden="true" className="text-xl sm:text-2xl font-bold group-hover:translate-x-2 transition-transform duration-200">→</span>
               </a>
@@ -81,13 +82,13 @@ export default function PortfolioPage() {
             {/* Trust Badges */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
               <span className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full shadow-2xs">
-                🔒 Strict NDA Confidentiality
+                <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Strict NDA Confidentiality
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full shadow-2xs">
-                ⚡ Interactive Live Demos Available
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Interactive Live Demos Available
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full shadow-2xs">
-                ✓ 100% Verified Production Blueprints
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> 100% Verified Production Blueprints
               </span>
             </div>
           </div>

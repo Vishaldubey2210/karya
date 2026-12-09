@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logger } from '@/lib/logger'
 
 export const dynamic   = 'force-dynamic'
 export const revalidate = 0
@@ -55,6 +56,7 @@ export async function GET() {
       }
     )
   } catch (err) {
+    logger.warn('api/health:GET', 'Health check DB probe failed', undefined, err)
     return NextResponse.json(
       {
         status: 'unhealthy',

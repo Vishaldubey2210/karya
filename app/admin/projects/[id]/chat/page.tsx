@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
+import { UiIcon } from '@/components/UiIcon'
 
 // This is a modernized Chat interface with support for threads and mentions
 export default function ProjectChatPage() {
@@ -28,7 +29,7 @@ export default function ProjectChatPage() {
   return (
     <div className="flex flex-col h-[calc(100vh-100px)] max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mt-8">
       <div className="bg-navy p-4 text-white">
-        <h2 className="font-bold text-lg">💬 Project #{projectId} Discussion</h2>
+        <h2 className="font-bold text-lg">Project #{projectId} Discussion</h2>
         <p className="text-xs text-slate-300">Synced with Slack • Mentions enabled</p>
       </div>
       
@@ -51,7 +52,7 @@ export default function ProjectChatPage() {
 
       <div className="p-4 bg-white border-t border-slate-200">
         <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 focus-within:border-navy transition-colors">
-          <button className="p-2 text-slate-400 hover:text-navy cursor-pointer">📎</button>
+          <button className="p-2 text-slate-400 hover:text-navy cursor-pointer"><UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /></button>
           <input 
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}

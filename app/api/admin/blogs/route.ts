@@ -38,7 +38,7 @@ export async function GET(request: Request) {
     if (error) {
       console.warn('[blogs] Full join failed, trying plain query:', error.message)
 
-      // ⚠️ IMPORTANT: Must assign the result of .eq() back - it's immutable chain
+      // IMPORTANT: Must assign the result of .eq() back - it's immutable chain
       let fallbackQuery = supabase
         .from('blogs')
         .select('id, title, slug, excerpt, featured_image, is_featured, is_published, views, created_at, published_at, category_id, author_id')

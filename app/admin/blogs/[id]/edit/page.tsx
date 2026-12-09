@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import dynamic from 'next/dynamic'
+import { UiIcon } from '@/components/UiIcon'
 
 const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), { ssr: false, loading: () => <div className="h-[400px] bg-slate-50 rounded-xl animate-pulse" /> })
 
@@ -104,9 +105,9 @@ export default function EditBlogPage() {
 
   return (
     <div className="max-w-5xl space-y-6">
-      <h1 className="text-2xl font-bold text-navy font-heading">✏️ Edit Blog Post</h1>
+      <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> Edit Blog Post</h1>
 
-      {error && <div className="bg-red-50 text-red-600 px-4 py-3 rounded-xl text-sm">⚠️ {error}</div>}
+      {error && <div className="bg-red-50 text-red-600 px-4 py-3 rounded-xl text-sm">{error}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
@@ -155,7 +156,7 @@ export default function EditBlogPage() {
                 className="flex-1 px-4 py-3 rounded-xl bg-white border border-slate-200 focus:outline-none text-sm" />
               <button type="button" onClick={() => featuredImgRef.current?.click()} disabled={uploadingImg}
                 className="px-4 py-3 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap">
-                {uploadingImg ? '⏳ Uploading…' : '📁 Upload Image'}
+                {uploadingImg ? 'Uploading…' : 'Upload Image'}
               </button>
             </div>
             <input ref={featuredImgRef} type="file" accept="image/*" className="hidden"
@@ -166,14 +167,14 @@ export default function EditBlogPage() {
                 <img src={form.featured_image} alt="Featured preview" className="h-36 rounded-xl object-cover border border-slate-200 shadow-sm"
                   onError={e => (e.currentTarget.style.display = 'none')} />
                 <button type="button" onClick={() => setForm(f => ({ ...f, featured_image: '' }))}
-                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer hover:bg-red-600 shadow">✕</button>
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer hover:bg-red-600 shadow"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
             )}
           </div>
         </div>
 
         <div className="bg-slate-50 rounded-xl p-5 space-y-4">
-          <h3 className="font-semibold text-navy text-sm">🔍 SEO Settings</h3>
+          <h3 className="font-semibold text-navy text-sm"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /> SEO Settings</h3>
           <input type="text" value={form.meta_title} onChange={e => setForm(f => ({ ...f, meta_title: e.target.value }))} placeholder="Meta Title"
             className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:outline-none text-sm" />
           <textarea value={form.meta_description} onChange={e => setForm(f => ({ ...f, meta_description: e.target.value }))} rows={2} placeholder="Meta Description"
@@ -194,7 +195,7 @@ export default function EditBlogPage() {
         <div className="flex gap-3">
           <button type="submit" disabled={saving}
             className="px-8 py-3.5 rounded-xl bg-accent text-white font-bold shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-all cursor-pointer disabled:opacity-50">
-            {saving ? '⏳ Saving...' : '💾 Save Changes'}
+            {saving ? 'Saving...' : 'Save Changes'}
           </button>
           <button type="button" onClick={() => router.back()}
             className="px-6 py-3.5 rounded-xl bg-slate-100 text-slate-600 font-medium hover:bg-slate-200 transition-colors cursor-pointer">

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface UserData { id: number; fullname: string; email: string; role: string }
 
@@ -105,7 +106,7 @@ export default function VendorLayout({ children }: { children: React.ReactNode }
 
       {/* Mobile drawer */}
       <div style={{ position:'fixed', top:0, left:0, height:'100vh', width:240, zIndex:50, transform:mobileOpen?'translateX(0)':'translateX(-100%)', transition:'transform 260ms cubic-bezier(.4,0,.2,1)' }} className="vendor-drawer">
-        <button onClick={() => setMobileOpen(false)} style={{ position:'absolute', top:12, right:10, width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(255,255,255,0.08)', color:'rgba(255,255,255,0.5)', cursor:'pointer', fontSize:12, zIndex:1 }}>✕</button>
+        <button onClick={() => setMobileOpen(false)} style={{ position:'absolute', top:12, right:10, width:26, height:26, borderRadius:'50%', border:'none', background:'rgba(255,255,255,0.08)', color:'rgba(255,255,255,0.5)', cursor:'pointer', fontSize:12, zIndex:1 }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         <Sidebar user={user} pathname={pathname} onClose={() => setMobileOpen(false)} />
       </div>
 

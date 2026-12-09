@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
+import { Rocket, Target } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 
 const TimelineNode3D = dynamic(() => import('./ThreeElements').then(m => m.TimelineNode3D), { ssr: false })
 
@@ -50,12 +52,16 @@ export default function AboutSection() {
         {/* Vision & Mission */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-8 lg:p-10">
-            <div className="text-4xl mb-4">🎯</div>
+            <div className="w-11 h-11 rounded-xl bg-teal-50 text-[#0E9E83] flex items-center justify-center mb-4">
+              <Target className="w-6 h-6" aria-hidden="true" />
+            </div>
             <h3 className="text-2xl font-bold text-navy mb-4 font-heading">Our Vision</h3>
             <p className="text-slate-600 leading-relaxed">To become India&apos;s most trusted work companion platform where every student, professional, and business owner finds not just a service provider - but a mentor, guide, and Saarthi for their success journey.</p>
           </motion.div>
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-8 lg:p-10">
-            <div className="text-4xl mb-4">🚀</div>
+            <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+              <Rocket className="w-6 h-6" aria-hidden="true" />
+            </div>
             <h3 className="text-2xl font-bold text-navy mb-4 font-heading">Our Mission</h3>
             <p className="text-slate-600 leading-relaxed">To empower people with affordable, high-quality professional services while teaching and building skills. We believe in collaborative growth - we don&apos;t just do the work, we help you learn and grow.</p>
           </motion.div>
@@ -94,13 +100,15 @@ export default function AboutSection() {
         {/* Achievements */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { icon: '🏆', value: '500+', label: 'Happy Clients' },
-            { icon: '📦', value: '1000+', label: 'Projects Delivered' },
-            { icon: '⭐', value: '4.9/5', label: 'Average Rating' },
-            { icon: '🔄', value: '80%', label: 'Repeat Rate' },
+            { icon: 'trophy', value: '500+', label: 'Happy Clients' },
+            { icon: 'archive', value: '1000+', label: 'Projects Delivered' },
+            { icon: 'star', value: '4.9/5', label: 'Average Rating' },
+            { icon: 'refresh', value: '80%', label: 'Repeat Rate' },
           ].map(a => (
             <div key={a.label} className="text-center p-6 rounded-2xl bg-navy/5 hover:bg-navy hover:text-white transition-all duration-300 group cursor-pointer">
-              <div className="text-3xl mb-2">{a.icon}</div>
+              <div className="w-10 h-10 rounded-xl bg-navy/10 text-navy group-hover:bg-white/15 group-hover:text-white flex items-center justify-center mx-auto mb-3 transition-colors">
+                <UiIcon name={a.icon} className="w-5 h-5" />
+              </div>
               <div className="text-3xl font-extrabold text-navy group-hover:text-white font-heading">{a.value}</div>
               <div className="text-sm text-slate-500 group-hover:text-white/70 mt-1">{a.label}</div>
             </div>

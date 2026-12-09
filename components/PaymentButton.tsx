@@ -108,7 +108,7 @@ export default function PaymentButton({
 
       {error && (
         <p className="text-[11px] font-medium text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 max-w-xs break-words">
-          ⚠️ {error}
+          {error}
         </p>
       )}
     </div>

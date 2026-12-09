@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function EnterpriseClient() {
   const [formData, setFormData] = useState({
@@ -57,7 +58,7 @@ export default function EnterpriseClient() {
       id: 'engineering-pods',
       title: 'Dedicated Engineering Pods',
       badge: 'Core B2B Offering',
-      icon: '💻',
+      icon: 'code',
       description:
         'Full-stack, AI/ML, and cloud engineers embedded directly into your company’s product roadmap with sprint-based milestones and daily visibility.',
       highlights: [
@@ -71,7 +72,7 @@ export default function EnterpriseClient() {
       id: 'academic-rd',
       title: 'Institutional & University R&D Partnerships',
       badge: 'Higher Ed & Incubators',
-      icon: '🎓',
+      icon: 'graduation',
       description:
         'Bulk research methodology workshops, publication synthesis, and technical lab incubation tailored for universities, colleges, and research institutions.',
       highlights: [
@@ -85,7 +86,7 @@ export default function EnterpriseClient() {
       id: 'ai-automation',
       title: 'Custom AI, RAG & Workflow Automation',
       badge: 'Enterprise Intelligence',
-      icon: '🤖',
+      icon: 'bot',
       description:
         'Private enterprise knowledge bases, CRM and WhatsApp automation pipelines, and domain-tuned LLM workflows deployed securely on your infrastructure.',
       highlights: [
@@ -99,7 +100,7 @@ export default function EnterpriseClient() {
       id: 'white-label',
       title: 'White-Label Agency & Technical Fulfillment',
       badge: 'Consulting & Agencies',
-      icon: '🛡️',
+      icon: 'shield',
       description:
         'Confidential, high-velocity technical execution for digital agencies, consulting firms, and enterprise software houses needing elastic burst capacity.',
       highlights: [
@@ -113,22 +114,22 @@ export default function EnterpriseClient() {
 
   const governancePillars = [
     {
-      icon: '📜',
+      icon: 'file',
       title: '100% IP Ownership',
       desc: 'All custom source code, architectures, trained workflows, and research assets belong strictly to your organization upon milestone sign-off.',
     },
     {
-      icon: '🔒',
+      icon: 'lock',
       title: 'Mutual NDA Protection',
       desc: 'Legally enforceable Non-Disclosure Agreements executed prior to technical scoping to protect trade secrets and sensitive business data.',
     },
     {
-      icon: '💳',
+      icon: 'credit-card',
       title: 'GST-Compliant Invoicing',
       desc: 'Corporate tax invoices issued by Karyanex Private Limited with full GST input credit, milestone escrow, and predictable commercial terms.',
     },
     {
-      icon: '👤',
+      icon: 'user',
       title: 'Dedicated Account Lead',
       desc: 'Single senior technical point of contact with weekly executive reviews, SLA guarantees, and direct communication lines.',
     },
@@ -190,7 +191,7 @@ export default function EnterpriseClient() {
               onClick={() => setShowDeckModal(true)}
               className="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-800 dark:border-slate-700 dark:hover:border-slate-600 dark:text-slate-100 font-semibold text-sm sm:text-base bg-white dark:bg-slate-900/60 shadow-xs hover:shadow-md transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>📥</span>
+              <span><UiIcon name="download" className="w-4 h-4 inline-block shrink-0" /></span>
               <span>Download Enterprise Deck</span>
             </button>
           </div>
@@ -241,7 +242,7 @@ export default function EnterpriseClient() {
         <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-3.5 py-1.5 rounded-full mb-3 shadow-2xs">
-              ⚡ Tailored B2B Infrastructure
+              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Tailored B2B Infrastructure
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Core Enterprise Capabilities
@@ -260,7 +261,7 @@ export default function EnterpriseClient() {
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span className="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800">
-                      {item.icon}
+                      <UiIcon name={item.icon} className="w-4 h-4 inline-block shrink-0" />
                     </span>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full">
                       {item.badge}
@@ -282,7 +283,7 @@ export default function EnterpriseClient() {
                     {item.highlights.map((point, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
                         <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0 mt-0.5">
-                          ✓
+                          <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                         </span>
                         <span>{point}</span>
                       </div>
@@ -327,7 +328,7 @@ export default function EnterpriseClient() {
                 key={idx}
                 className="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-emerald-500/40 transition-colors"
               >
-                <span className="text-3xl mb-3 block">{g.icon}</span>
+                <span className="text-3xl mb-3 block"><UiIcon name={g.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <h4 className="text-base font-bold text-slate-900 dark:text-white mb-2">
                   {g.title}
                 </h4>
@@ -361,7 +362,7 @@ export default function EnterpriseClient() {
           <div className="bg-white dark:bg-[#0A1424] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl">
             {submitted ? (
               <div className="text-center py-10 space-y-4">
-                <span className="text-5xl block">🎉</span>
+                <span className="text-5xl block"><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
                 <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   Enterprise Request Received!
                 </h3>
@@ -379,7 +380,7 @@ export default function EnterpriseClient() {
                     rel="noopener noreferrer"
                     className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
                   >
-                    <span>💬</span>
+                    <span><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>Chat on Enterprise WhatsApp</span>
                   </a>
                   <button
@@ -405,7 +406,7 @@ export default function EnterpriseClient() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {errorMessage && (
                   <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 text-xs sm:text-sm font-medium">
-                    ⚠️ {errorMessage}
+                    {errorMessage}
                   </div>
                 )}
 
@@ -551,7 +552,7 @@ export default function EnterpriseClient() {
                     )}
                   </button>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-3">
-                    🔒 All submissions are strictly confidential and governed by our mutual Non-Disclosure Agreement standards.
+                    <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> All submissions are strictly confidential and governed by our mutual Non-Disclosure Agreement standards.
                   </p>
                 </div>
               </form>
@@ -574,7 +575,7 @@ export default function EnterpriseClient() {
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="text-2xl">📑</span>
+                <span className="text-2xl"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   Karya Saarthi Enterprise Overview
                 </h3>
@@ -584,7 +585,7 @@ export default function EnterpriseClient() {
                 onClick={() => setShowDeckModal(false)}
                 className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center text-sm font-bold cursor-pointer"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
 
@@ -594,19 +595,19 @@ export default function EnterpriseClient() {
 
             <ul className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-2 pl-1">
               <li className="flex items-center gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>Dedicated Pod SLA metrics, hourly &amp; sprint rate cards</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>Institutional MoU terms, academic compliance &amp; Turnitin standards</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>Private VPC RAG architecture blueprints &amp; data privacy standards</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>White-label agency service fulfillment and IP transfer covenants</span>
               </li>
             </ul>

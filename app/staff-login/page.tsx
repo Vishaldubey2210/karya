@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import { getDepartmentRoute } from '@/lib/org'
+import { UiIcon } from '@/components/UiIcon'
 
 /* ── Minimal Crisp Outline Icons ─────────────────────────────── */
 function MailIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -250,7 +251,7 @@ export default function StaffLoginPage() {
                 role="alert"
                 className="mb-5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5"
               >
-                <span className="text-rose-600 text-sm font-bold leading-none mt-0.5" aria-hidden="true">⚠</span>
+                <span className="text-rose-600 text-sm font-bold leading-none mt-0.5" aria-hidden="true"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
               </div>
             )}
@@ -261,7 +262,7 @@ export default function StaffLoginPage() {
                 role="status"
                 className="mb-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-3 flex items-start gap-2.5"
               >
-                <span className="text-amber-600 text-sm font-bold leading-none mt-0.5" aria-hidden="true">⏳</span>
+                <span className="text-amber-600 text-sm font-bold leading-none mt-0.5" aria-hidden="true"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-xs font-medium text-amber-800 leading-relaxed">
                   Your account is currently pending administrator approval. You will receive an email once approved.
                 </p>

@@ -1,16 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Stat { value: number; suffix: string; label: string; icon: string }
 
 const stats: Stat[] = [
-  { value: 5000,  suffix: '+',  label: 'Projects Completed',  icon: '✅' },
-  { value: 3200,  suffix: '+',  label: 'Happy Clients',       icon: '😊' },
-  { value: 98,    suffix: '%',  label: 'Success Rate',        icon: '🎯' },
-  { value: 150,   suffix: '+',  label: 'Expert Team',         icon: '👥' },
-  { value: 12,    suffix: '+',  label: 'States Served',       icon: '🗺️' },
-  { value: 24,    suffix: '/7', label: 'Support Available',   icon: '🎧' },
+  { value: 5000,  suffix: '+',  label: 'Projects Completed',  icon: 'check-circle' },
+  { value: 3200,  suffix: '+',  label: 'Happy Clients',       icon: 'award' },
+  { value: 98,    suffix: '%',  label: 'Success Rate',        icon: 'target' },
+  { value: 150,   suffix: '+',  label: 'Expert Team',         icon: 'users' },
+  { value: 12,    suffix: '+',  label: 'States Served',       icon: 'pin' },
+  { value: 24,    suffix: '/7', label: 'Support Available',   icon: 'headphones' },
 ]
 
 function AnimatedCounter({ target, suffix, duration = 2000 }: { target: number; suffix: string; duration?: number }) {
@@ -60,7 +61,9 @@ export default function LiveStatsBar() {
         <div className="stats-grid">
           {stats.map((stat, i) => (
             <div key={stat.label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', justifyContent: 'center' }}>
-              <span style={{ fontSize: 18, flexShrink: 0 }}>{stat.icon}</span>
+              <span style={{ flexShrink: 0, display: 'inline-flex', color: 'var(--color-accent-teal, #0E9E83)' }}>
+                <UiIcon name={stat.icon} className="w-5 h-5" />
+              </span>
               <div>
                 <div style={{ fontSize: 18, fontWeight: 800, fontFamily: 'var(--font-display)', color: 'var(--color-ink)', lineHeight: 1, whiteSpace: 'nowrap', letterSpacing: '-0.5px' }}>
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />

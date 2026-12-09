@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from '@/lib/motion'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Vendor { id: number; fullname: string; email: string; phone: string; activeJobs: number }
 interface SOP { id: number; title: string; content: string | null; category: string; version: string; is_published: boolean; updated_at: string }
@@ -25,15 +26,15 @@ interface ServiceItem {
 }
 
 const TABS = [
-  { key: 'dashboard', label: '📊 Ops Dashboard' },
-  { key: 'contact_leads', label: '📬 Contact Leads' },
-  { key: 'subscribers', label: '📧 Subscribers' },
-  { key: 'vendors', label: '👷 Vendors' },
-  { key: 'services', label: '🛒 Services' },
-  { key: 'sop', label: '📚 SOP Library' },
-  { key: 'resources', label: '🗂️ Resources' },
-  { key: 'inventory', label: '🛠️ Inventory' },
-  { key: 'legal_upload', label: '📎 Document Upload' },
+  { key: 'dashboard', label: 'Ops Dashboard' },
+  { key: 'contact_leads', label: 'Contact Leads' },
+  { key: 'subscribers', label: 'Subscribers' },
+  { key: 'vendors', label: 'Vendors' },
+  { key: 'services', label: 'Services' },
+  { key: 'sop', label: 'SOP Library' },
+  { key: 'resources', label: 'Resources' },
+  { key: 'inventory', label: 'Inventory' },
+  { key: 'legal_upload', label: 'Document Upload' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
@@ -85,13 +86,13 @@ function VendorApplicationsQuickView() {
   return (
     <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-bold text-navy font-heading">📋 Vendor Applications</h3>
+        <h3 className="font-bold text-navy font-heading"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Vendor Applications</h3>
         <a href="/admin/vendors" className="text-xs font-bold text-accent hover:underline">View All & Manage →</a>
       </div>
       {loadingApps ? (
         <div className="space-y-2">{[1,2,3].map(i => <div key={i} className="h-10 bg-slate-100 rounded-xl animate-pulse" />)}</div>
       ) : pendingApps.length === 0 ? (
-        <div className="text-center py-6 text-slate-400"><span className="text-3xl block mb-2">✅</span><p className="text-sm">No pending applications</p></div>
+        <div className="text-center py-6 text-slate-400"><span className="text-3xl block mb-2"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span><p className="text-sm">No pending applications</p></div>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 mb-4">
@@ -121,7 +122,7 @@ function VendorApplicationsQuickView() {
             ))}
           </div>
           <a href="/admin/vendors" className="mt-3 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-navy text-white text-xs font-bold hover:opacity-90 transition-opacity">
-            🏪 Open Vendor Applications Panel
+            <UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /> Open Vendor Applications Panel
           </a>
         </>
       )}
@@ -346,27 +347,27 @@ export default function OperationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">⚙️ Operations</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="settings" className="w-4 h-4 inline-block shrink-0" /> Operations</h1>
           <p className="text-slate-500 text-sm">SLA · Vendor mgmt · SOPs · Resource allocation · Inventory</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <button onClick={openGC} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: '#8B5CF6' }}>💬 Group Chat</button>
-          <button onClick={openMeet} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: 'var(--color-accent-blue)' }}>📹 Meetings</button>
-          <button onClick={openDM} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: '#ff7a3d' }}>✉️ Direct Chat</button>
+          <button onClick={openGC} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: '#8B5CF6' }}><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Group Chat</button>
+          <button onClick={openMeet} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: 'var(--color-accent-blue)' }}><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /> Meetings</button>
+          <button onClick={openDM} className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" style={{ background: '#ff7a3d' }}><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Direct Chat</button>
         </div>
       </div>
 
       {/* SLA KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { label: 'SLA Breached', v: slaData.breached, icon: '🔴', c: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
-          { label: 'At Risk (< 24h)', v: slaData.atRisk, icon: '⚠️', c: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-          { label: 'On Track', v: slaData.onTrack, icon: '✅', c: '#10B981', bg: 'rgba(16,185,129,0.15)' },
+          { label: 'SLA Breached', v: slaData.breached, icon: 'flame', c: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
+          { label: 'At Risk (< 24h)', v: slaData.atRisk, icon: 'alert', c: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
+          { label: 'On Track', v: slaData.onTrack, icon: 'check-circle', c: '#10B981', bg: 'rgba(16,185,129,0.15)' },
         ].map((k, i) => (
           <motion.div key={k.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
             className="rounded-2xl p-4 border" style={{ background: k.bg, borderColor: `${k.c}30` }}>
             <p className="text-2xl font-extrabold font-heading" style={{ color: k.c }}>{k.v}</p>
-            <p className="text-xs font-medium mt-0.5" style={{ color: k.c }}>{k.icon} {k.label}</p>
+            <p className="text-xs font-medium mt-0.5" style={{ color: k.c }}><UiIcon name={k.icon} className="w-4 h-4 inline-block shrink-0" /> {k.label}</p>
           </motion.div>
         ))}
       </div>
@@ -374,7 +375,7 @@ export default function OperationsPage() {
       {/* Expiry warnings */}
       {expiringItems.length > 0 && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-3">
-          <span className="text-amber-500 text-xl">⏳</span>
+          <span className="text-amber-500 text-xl"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="text-sm text-amber-700">{expiringItems.length} tool(s) have subscription renewal in the next 30 days: {expiringItems.map(i => i.name).join(', ')}</p>
         </div>
       )}
@@ -398,7 +399,7 @@ export default function OperationsPage() {
         <div className="space-y-5">
           {/* Vendor Workload Heatmap */}
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">🌡️ Team Availability & Workload Heatmap</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="activity" className="w-4 h-4 inline-block shrink-0" /> Team Availability & Workload Heatmap</h3>
             {loading ? (
               <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-12 bg-slate-100 rounded-xl animate-pulse" />)}</div>
             ) : vendors.length === 0 ? (
@@ -421,7 +422,7 @@ export default function OperationsPage() {
                         <div className="h-full rounded-full transition-all" style={{ width: `${load}%`, background: heatColor }} />
                       </div>
                       <p className="text-[9px] mt-1 font-bold" style={{ color: heatColor }}>
-                        {load > 75 ? '🔴 Overloaded' : load > 50 ? '🟡 High load' : load > 25 ? '🔵 Moderate' : '🟢 Available'}
+                        {load > 75 ? 'Overloaded' : load > 50 ? 'High load' : load > 25 ? 'Moderate' : 'Available'}
                       </p>
                     </div>
                   )
@@ -432,7 +433,7 @@ export default function OperationsPage() {
 
           {/* Inter-Dept Task Coordination */}
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">🔗 Inter-Department Task Coordination</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> Inter-Department Task Coordination</h3>
             <div className="bg-slate-50 rounded-xl p-4 space-y-3 mb-4">
               <div className="grid grid-cols-3 gap-3">
                 <input value={newInterTask.task} onChange={e => setNewInterTask(p => ({ ...p, task: e.target.value }))}
@@ -478,10 +479,10 @@ export default function OperationsPage() {
 
           {/* Approved Vendor Workload */}
           <div>
-            <h3 className="font-bold text-navy font-heading mb-3">✅ Active Vendor Workload</h3>
+            <h3 className="font-bold text-navy font-heading mb-3"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Active Vendor Workload</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {loading ? Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-36 bg-white rounded-2xl animate-pulse border border-slate-100" />) :
-                vendors.length === 0 ? <div className="col-span-3 text-center py-12 text-slate-400"><span className="text-4xl block mb-3">👷</span><p>No vendors found</p></div> :
+                vendors.length === 0 ? <div className="col-span-3 text-center py-12 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /></span><p>No vendors found</p></div> :
                   vendors.map((v, i) => (
                     <motion.div key={v.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                       className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
@@ -495,8 +496,8 @@ export default function OperationsPage() {
                       <div className="flex justify-between text-xs mb-1"><span className="text-slate-400">Active Jobs</span><span className="font-bold" style={{ color: v.activeJobs > 5 ? '#EF4444' : v.activeJobs > 3 ? '#F59E0B' : '#10B981' }}>{v.activeJobs}</span></div>
                       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.min((v.activeJobs / 8) * 100, 100)}%`, background: v.activeJobs > 5 ? '#EF4444' : v.activeJobs > 3 ? '#F59E0B' : '#10B981' }} /></div>
                       <div className="flex gap-2 mt-3">
-                        <a href={`mailto:${v.email}`} className="flex-1 text-center py-1.5 rounded-lg bg-slate-50 text-xs text-slate-500 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors">✉️ Email</a>
-                        {v.phone && <a href={`https://wa.me/${v.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="flex-1 text-center py-1.5 rounded-lg bg-green-50 text-xs text-green-600 font-bold cursor-pointer hover:bg-green-100 transition-colors">💬 WhatsApp</a>}
+                        <a href={`mailto:${v.email}`} className="flex-1 text-center py-1.5 rounded-lg bg-slate-50 text-xs text-slate-500 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Email</a>
+                        {v.phone && <a href={`https://wa.me/${v.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="flex-1 text-center py-1.5 rounded-lg bg-green-50 text-xs text-green-600 font-bold cursor-pointer hover:bg-green-100 transition-colors"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> WhatsApp</a>}
                       </div>
                     </motion.div>
                   ))}
@@ -526,7 +527,7 @@ export default function OperationsPage() {
                   <textarea rows={4} value={sopForm.content} onChange={e => setSopForm(p => ({ ...p, content: e.target.value }))} placeholder="Step-by-step content..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                   <div className="flex items-center gap-4">
                     <label className="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" checked={sopForm.is_published} onChange={e => setSopForm(p => ({ ...p, is_published: e.target.checked }))} className="rounded" /> Publish now</label>
-                    <button type="submit" disabled={savingSop} className="px-4 py-2 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{savingSop ? '⏳' : '💾 Save'}</button>
+                    <button type="submit" disabled={savingSop} className="px-4 py-2 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{savingSop ? '' : 'Save'}</button>
                     <button type="button" onClick={() => setShowSopForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -535,12 +536,12 @@ export default function OperationsPage() {
           </AnimatePresence>
           <div className="space-y-3">
             {sopLoading ? Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-24 bg-white rounded-2xl animate-pulse border border-slate-100" />) :
-              sops.length === 0 ? <div className="bg-white rounded-2xl p-10 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📚</span><p>No SOP documents yet</p></div> :
+              sops.length === 0 ? <div className="bg-white rounded-2xl p-10 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="book" className="w-4 h-4 inline-block shrink-0" /></span><p>No SOP documents yet</p></div> :
                 sops.map(sop => (
                   <div key={sop.id} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-3">
-                        <span className="text-xl">📋</span>
+                        <span className="text-xl"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></span>
                         <div>
                           <h3 className="font-bold text-navy">{sop.title}</h3>
                           <div className="flex items-center gap-2 mt-0.5">
@@ -562,7 +563,7 @@ export default function OperationsPage() {
       {activeTab === 'resources' && (
         <div className="space-y-5">
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">🗂️ Resource Allocation Summary</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="folder" className="w-4 h-4 inline-block shrink-0" /> Resource Allocation Summary</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {vendors.slice(0, 6).map(v => {
                 const utilization = Math.min((v.activeJobs / 6) * 100, 100)
@@ -593,7 +594,7 @@ export default function OperationsPage() {
           <div className="flex justify-between items-center">
             <div>
               <p className="text-sm text-slate-500">{inventory.length} tools / subscriptions tracked</p>
-              {expiringItems.length > 0 && <p className="text-xs text-amber-600 font-bold">⚠️ {expiringItems.length} expiring soon</p>}
+              {expiringItems.length > 0 && <p className="text-xs text-amber-600 font-bold">{expiringItems.length} expiring soon</p>}
             </div>
             <button onClick={() => setShowInvForm(v => !v)} className="px-4 py-2 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: 'var(--color-accent-blue)' }}>+ Add Item</button>
           </div>
@@ -611,14 +612,14 @@ export default function OperationsPage() {
                   <input type="date" value={invForm.renewal_date} onChange={e => setInvForm(p => ({ ...p, renewal_date: e.target.value }))} placeholder="Renewal date" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                 </div>
                 <div className="flex gap-3 mt-3">
-                  <button onClick={saveInventoryItem} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">💾 Save</button>
+                  <button onClick={saveInventoryItem} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="save" className="w-4 h-4 inline-block shrink-0" /> Save</button>
                   <button onClick={() => setShowInvForm(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs cursor-pointer">Cancel</button>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
           {inventory.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🛠️</span><p>No tools tracked yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="wrench" className="w-4 h-4 inline-block shrink-0" /></span><p>No tools tracked yet</p></div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               <table className="w-full text-xs">
@@ -632,7 +633,7 @@ export default function OperationsPage() {
                     const isExpiringSoon = item.renewal_date && new Date(item.renewal_date).getTime() - Date.now() < 30 * 86400000
                     return (
                       <tr key={item.id} className={`border-b border-slate-50 hover:bg-slate-50/60 ${isExpiringSoon ? 'bg-amber-50/40' : ''}`}>
-                        <td className="px-3 py-3 font-semibold text-navy">{item.name} {isExpiringSoon && '⚠️'}</td>
+                        <td className="px-3 py-3 font-semibold text-navy">{item.name} {isExpiringSoon && ''}</td>
                         <td className="px-3 py-3 capitalize text-slate-500">{item.type}</td>
                         <td className="px-3 py-3 text-slate-500">{item.vendor || '-'}</td>
                         <td className="px-3 py-3 font-bold text-navy">{item.cost ? `₹${item.cost.toLocaleString('en-IN')}` : '-'}</td>
@@ -641,7 +642,7 @@ export default function OperationsPage() {
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'}`}>{item.status}</span>
                         </td>
                         <td className="px-3 py-3">
-                          <button onClick={() => removeInventoryItem(item.id)} className="w-7 h-7 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer text-xs">🗑</button>
+                          <button onClick={() => removeInventoryItem(item.id)} className="w-7 h-7 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer text-xs"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                         </td>
                       </tr>
                     )
@@ -657,17 +658,17 @@ export default function OperationsPage() {
       {activeTab === 'legal_upload' && (
         <div className="space-y-5 max-w-2xl">
           <div>
-            <h2 className="text-xl font-bold text-navy font-heading">📎 Submit Document for BOD Approval</h2>
+            <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /> Submit Document for BOD Approval</h2>
             <p className="text-slate-500 text-sm mt-1">Upload policies, SOPs, MOUs, or legal documents. They will be assigned pending_approval status and reviewed by the Board of Directors.</p>
           </div>
           {docSaved && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3">
-              <span className="text-2xl">✅</span>
+              <span className="text-2xl"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
               <div>
                 <p className="font-bold text-green-800">Document submitted successfully!</p>
                 <p className="text-xs text-green-600">It's now pending BOD approval. You'll be notified once reviewed.</p>
               </div>
-              <button onClick={() => setDocSaved(false)} className="ml-auto text-green-500 cursor-pointer">✕</button>
+              <button onClick={() => setDocSaved(false)} className="ml-auto text-green-500 cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
             </motion.div>
           )}
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
@@ -684,12 +685,12 @@ export default function OperationsPage() {
               <textarea rows={3} value={docForm.description} onChange={e => setDocForm(p => ({ ...p, description: e.target.value }))}
                 placeholder="Brief description of the document..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
               <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-700">
-                ℹ️ This document will be submitted with <strong>Pending Approval</strong> status and must be reviewed and approved by the Board of Directors before taking effect.
+                ℹ<UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> This document will be submitted with <strong>Pending Approval</strong> status and must be reviewed and approved by the Board of Directors before taking effect.
               </div>
               <button type="submit" disabled={savingDoc}
                 className="px-6 py-3 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60 hover:opacity-90"
                 style={{ background: 'var(--color-accent-blue)' }}>
-                {savingDoc ? '⏳ Submitting...' : '📤 Submit for BOD Approval'}
+                {savingDoc ? 'Submitting...' : 'Submit for BOD Approval'}
               </button>
             </form>
           </div>
@@ -771,11 +772,11 @@ export default function OperationsPage() {
             const res = await fetch('/api/admin/services/seed', { method: 'POST' })
             const data = await res.json()
             if (!res.ok) throw new Error(data.error || 'Seed failed')
-            alert(`✅ Successfully synced ${data.count || 1209} official services to your database!`)
+            alert(`Successfully synced ${data.count || 1209} official services to your database!`)
             const d = await fetch('/api/admin/services?limit=2000').then(r => r.json())
             setServices(d.services || [])
           } catch (err: unknown) {
-            alert(`❌ Error seeding catalog: ${err instanceof Error ? err.message : String(err)}`)
+            alert(`Error seeding catalog: ${err instanceof Error ? err.message : String(err)}`)
           } finally {
             setSeedingCatalog(false)
           }
@@ -792,7 +793,7 @@ export default function OperationsPage() {
             const res = await fetch('/api/admin/services', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
             const result = await res.json()
             if (!res.ok) {
-              alert(`❌ Error saving service:\n${result.error || 'Unknown error'}${result.details ? '\n' + result.details : ''}`)
+              alert(`Error saving service:\n${result.error || 'Unknown error'}${result.details ? '\n' + result.details : ''}`)
               return
             }
             const d = await fetch('/api/admin/services?limit=2000').then(r => r.json())
@@ -800,7 +801,7 @@ export default function OperationsPage() {
             setShowServiceForm(false); setEditingServiceId(null)
             setServiceForm(BLANK_FORM)
           } catch (e: unknown) {
-            alert(`❌ Network error: ${e instanceof Error ? e.message : String(e)}`)
+            alert(`Network error: ${e instanceof Error ? e.message : String(e)}`)
           } finally {
             setSavingService(false)
           }
@@ -823,7 +824,7 @@ export default function OperationsPage() {
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-bold text-navy font-heading">🛒 Services Manager</h2>
+                <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="cart" className="w-4 h-4 inline-block shrink-0" /> Services Manager</h2>
                 <p className="text-slate-400 text-sm mt-0.5">{services.length} services total · {filteredServices.length} shown · {services.filter(s=>s.is_active).length} active</p>
               </div>
               <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
@@ -834,7 +835,7 @@ export default function OperationsPage() {
                   className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90 flex items-center gap-2 border border-teal-600 bg-[#0E9E83] disabled:opacity-50 transition-all shadow-sm"
                   title="Populate Supabase database with all 1,209 official services from the pricing catalog"
                 >
-                  <span>⚡</span> {seedingCatalog ? 'Seeding Catalog...' : 'Seed 1,209 Services'}
+                  <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span> {seedingCatalog ? 'Seeding Catalog...' : 'Seed 1,209 Services'}
                 </button>
                 <button
                   type="button"
@@ -865,7 +866,7 @@ export default function OperationsPage() {
                   <button onClick={bulkDelete} disabled={bulkDeleting}
                     className="px-4 py-2 rounded-lg text-xs font-bold text-white cursor-pointer disabled:opacity-60"
                     style={{ background: '#EF4444' }}>
-                    {bulkDeleting ? '⏳ Deleting...' : `🗑 Delete ${selectedServices.size} Selected`}
+                    {bulkDeleting ? 'Deleting...' : `Delete ${selectedServices.size} Selected`}
                   </button>
                   <button onClick={() => setSelectedServices(new Set())}
                     className="px-3 py-2 rounded-lg text-xs font-bold text-slate-500 bg-white border border-slate-200 cursor-pointer">
@@ -888,7 +889,7 @@ export default function OperationsPage() {
                     color: servicesAudienceFilter === a ? '#fff' : '#64748b',
                     borderColor: servicesAudienceFilter === a ? 'transparent' : '#e2e8f0',
                   }}>
-                  {a === 'all' ? '🌐 All' : a === 'student' ? '🎓 Students' : '💼 Businesses'}
+                  {a === 'all' ? 'All' : a === 'student' ? 'Students' : 'Businesses'}
                 </button>
               ))}
             </div>
@@ -915,7 +916,7 @@ export default function OperationsPage() {
               {showServiceForm && (
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-                  <h3 className="font-bold text-navy mb-4 font-heading">{editingServiceId ? '✏️ Edit Service' : '+ Add New Service'}</h3>
+                  <h3 className="font-bold text-navy mb-4 font-heading">{editingServiceId ? 'Edit Service' : '+ Add New Service'}</h3>
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input value={serviceForm.title} onChange={e => setServiceForm(p => ({ ...p, title: e.target.value }))}
@@ -940,7 +941,7 @@ export default function OperationsPage() {
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🖼️</span> Service Card Image (1:1 Square)
+                            <span><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /></span> Service Card Image (1:1 Square)
                           </p>
                           <p className="text-[11px] text-slate-500">
                             Square 1:1 image displayed on /services cards. Upload directly or paste any direct URL.
@@ -952,7 +953,7 @@ export default function OperationsPage() {
                             onClick={() => setServiceForm(p => ({ ...p, featured_image: '' }))}
                             className="text-xs font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
                           >
-                            ✕ Remove Image
+                            <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Remove Image
                           </button>
                         )}
                       </div>
@@ -977,11 +978,11 @@ export default function OperationsPage() {
                                 className="hidden"
                                 disabled={uploadingImage}
                               />
-                              <span>{uploadingImage ? '⏳ Uploading…' : '📁 Upload 1:1 File'}</span>
+                              <span>{uploadingImage ? 'Uploading…' : 'Upload 1:1 File'}</span>
                             </label>
                           </div>
                           {serviceForm.featured_image && serviceForm.featured_image.includes('lh3.googleusercontent.com') && (
-                            <p className="text-[10px] text-green-600 font-medium">✅ Google Drive share link auto-converted to direct CDN image</p>
+                            <p className="text-[10px] text-green-600 font-medium"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Google Drive share link auto-converted to direct CDN image</p>
                           )}
                           <input
                             value={serviceForm.tags}
@@ -1009,7 +1010,7 @@ export default function OperationsPage() {
                               </>
                             ) : (
                               <div className="text-center p-2">
-                                <span className="text-xl block opacity-40">🖼️</span>
+                                <span className="text-xl block opacity-40"><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /></span>
                                 <span className="text-[9px] text-slate-400 font-bold block mt-1">1:1 Square</span>
                               </div>
                             )}
@@ -1026,9 +1027,9 @@ export default function OperationsPage() {
                       <p className="text-xs font-bold text-slate-500 mb-2 uppercase tracking-wider">Who is this service for? *</p>
                       <div className="flex gap-3 flex-wrap">
                         {([
-                          { key: 'student',  icon: '🎓', label: 'Students',    color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
-                          { key: 'business', icon: '💼', label: 'Businesses', color: '#0B2545', bg: 'rgba(11,37,69,0.1)', border: 'rgba(11,37,69,0.3)' },
-                          { key: 'both',     icon: '🌐', label: 'Both',       color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
+                          { key: 'student',  icon: 'graduation', label: 'Students',    color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
+                          { key: 'business', icon: 'briefcase', label: 'Businesses', color: '#0B2545', bg: 'rgba(11,37,69,0.1)', border: 'rgba(11,37,69,0.3)' },
+                          { key: 'both',     icon: 'globe', label: 'Both',       color: '#0E9E83', bg: 'rgba(14,158,131,0.1)',  border: 'rgba(14,158,131,0.3)'  },
                         ] as const).map(opt => (
                           <button
                             key={opt.key}
@@ -1045,7 +1046,7 @@ export default function OperationsPage() {
                               boxShadow: serviceForm.audience === opt.key ? `0 0 0 3px ${opt.bg}` : 'none',
                             }}
                           >
-                            <span style={{ fontSize: 18 }}>{opt.icon}</span>
+                            <span style={{ fontSize: 18 }}><UiIcon name={opt.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                             {opt.label}
                           </button>
                         ))}
@@ -1064,7 +1065,7 @@ export default function OperationsPage() {
                     <div className="flex gap-3 pt-2">
                       <button disabled={savingService || !serviceForm.title} onClick={saveService}
                         className="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold cursor-pointer disabled:opacity-60">
-                        {savingService ? '⏳ Saving...' : editingServiceId ? '💾 Update Service' : '✅ Create Service'}
+                        {savingService ? 'Saving...' : editingServiceId ? 'Update Service' : 'Create Service'}
                       </button>
                       <button onClick={() => { setShowServiceForm(false); setEditingServiceId(null) }} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                     </div>
@@ -1080,7 +1081,7 @@ export default function OperationsPage() {
               </div>
             ) : filteredServices.length === 0 ? (
               <div className="text-center py-16 bg-white rounded-2xl border border-slate-100 text-slate-400">
-                <span className="text-4xl block mb-3">🛒</span>
+                <span className="text-4xl block mb-3"><UiIcon name="cart" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p>No services found. Add your first service above!</p>
               </div>
             ) : (
@@ -1097,10 +1098,10 @@ export default function OperationsPage() {
                         <img src={s.featured_image} alt={s.title} className="w-full h-full object-cover" onError={e => (e.currentTarget.style.display='none')} />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-4xl opacity-25">🛒</span>
+                          <span className="text-4xl opacity-25"><UiIcon name="cart" className="w-4 h-4 inline-block shrink-0" /></span>
                         </div>
                       )}
-                      {s.is_featured && <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-bold">⭐ Featured</span>}
+                      {s.is_featured && <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-bold"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured</span>}
                       {!s.is_active && <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/50 text-white text-[9px] font-bold">Inactive</span>}
                       {/* Select checkbox */}
                       <label className="absolute top-2 left-2 cursor-pointer z-10" onClick={e => e.stopPropagation()}>
@@ -1115,13 +1116,13 @@ export default function OperationsPage() {
                       </label>
                       {/* Audience badge */}
                       {s.tags?.includes('student') && !s.tags?.includes('business') && (
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-blue-500 text-white text-[9px] font-bold">🎓 Student</span>
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-blue-500 text-white text-[9px] font-bold"><UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" /> Student</span>
                       )}
                       {s.tags?.includes('business') && !s.tags?.includes('student') && (
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold">💼 Business</span>
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold"><UiIcon name="briefcase" className="w-4 h-4 inline-block shrink-0" /> Business</span>
                       )}
                       {s.tags?.includes('student') && s.tags?.includes('business') && (
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[9px] font-bold">🌐 Both</span>
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[9px] font-bold"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Both</span>
                       )}
                     </div>
                     <div className="p-4 flex flex-col flex-1">
@@ -1141,11 +1142,11 @@ export default function OperationsPage() {
                           const aud = getAudienceFromTags(s.tags || [])
                           setServiceForm({ title: s.title, category: s.category, short_description: s.short_description || '', price_min: s.price_min?.toString() || '', price_max: s.price_max?.toString() || '', delivery_days: s.delivery_days.toString(), featured_image: s.featured_image || '', tags: (s.tags || []).filter((t: string) => t !== 'student' && t !== 'business').join(', '), audience: aud, is_featured: s.is_featured, is_active: s.is_active })
                           setEditingServiceId(s.id); setShowServiceForm(true)
-                        }} className="flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold cursor-pointer hover:bg-blue-100 flex items-center justify-center gap-1">✏️ Edit</button>
+                        }} className="flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold cursor-pointer hover:bg-blue-100 flex items-center justify-center gap-1"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> Edit</button>
                         <button onClick={async () => {
                           await fetch(`/api/admin/services?id=${s.id}`, { method: 'DELETE' })
                           setServices(p => p.filter(x => x.id !== s.id))
-                        }} className="w-9 h-9 rounded-lg bg-red-50 text-red-400 text-sm flex items-center justify-center cursor-pointer hover:bg-red-100">🗑</button>
+                        }} className="w-9 h-9 rounded-lg bg-red-50 text-red-400 text-sm flex items-center justify-center cursor-pointer hover:bg-red-100"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </div>
                     </div>
                   </motion.div>
@@ -1161,7 +1162,7 @@ export default function OperationsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h3 className="font-bold text-navy font-heading">📬 Contact Form Leads</h3>
+              <h3 className="font-bold text-navy font-heading"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Contact Form Leads</h3>
               <p className="text-xs text-slate-400 mt-0.5">{contactLeads.length} submissions from the public contact page</p>
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -1172,14 +1173,14 @@ export default function OperationsPage() {
                 ))}
               </div>
               <button onClick={() => { setContactLoading(true); fetch('/api/contact').then(r => r.json()).then(d => setContactLeads(d.submissions || [])).finally(() => setContactLoading(false)) }}
-                className="px-3 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">🔄 Refresh</button>
+                className="px-3 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Refresh</button>
             </div>
           </div>
           {contactLoading ? (
             <div className="space-y-3">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-16 bg-white rounded-xl animate-pulse border border-slate-100" />)}</div>
           ) : contactLeads.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100">
-              <span className="text-5xl block mb-3">📬</span>
+              <span className="text-5xl block mb-3"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-400 text-sm font-medium">No contact form submissions yet.</p>
               <p className="text-slate-300 text-xs mt-1">They appear here when users fill the "Get In Touch" form.</p>
             </div>
@@ -1215,9 +1216,9 @@ export default function OperationsPage() {
                           <td className="px-3 py-3 text-slate-400 whitespace-nowrap">{new Date(lead.created_at).toLocaleDateString('en-IN')}</td>
                           <td className="px-3 py-3">
                             <div className="flex gap-1 flex-wrap">
-                              {lead.status === 'new' && <button onClick={() => updateContactStatus(lead.id, 'contacted')} className="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 text-[10px] font-bold cursor-pointer hover:bg-amber-100">📞 Contacted</button>}
-                              {lead.status === 'contacted' && <button onClick={() => updateContactStatus(lead.id, 'converted')} className="px-2 py-1 rounded-lg bg-green-50 text-green-600 text-[10px] font-bold cursor-pointer hover:bg-green-100">✅ Converted</button>}
-                              {lead.status !== 'closed' && <button onClick={() => updateContactStatus(lead.id, 'closed')} className="px-2 py-1 rounded-lg bg-slate-50 text-slate-500 text-[10px] font-bold cursor-pointer hover:bg-slate-100">✕ Close</button>}
+                              {lead.status === 'new' && <button onClick={() => updateContactStatus(lead.id, 'contacted')} className="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 text-[10px] font-bold cursor-pointer hover:bg-amber-100"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /> Contacted</button>}
+                              {lead.status === 'contacted' && <button onClick={() => updateContactStatus(lead.id, 'converted')} className="px-2 py-1 rounded-lg bg-green-50 text-green-600 text-[10px] font-bold cursor-pointer hover:bg-green-100"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Converted</button>}
+                              {lead.status !== 'closed' && <button onClick={() => updateContactStatus(lead.id, 'closed')} className="px-2 py-1 rounded-lg bg-slate-50 text-slate-500 text-[10px] font-bold cursor-pointer hover:bg-slate-100"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Close</button>}
                             </div>
                           </td>
                         </tr>
@@ -1236,17 +1237,17 @@ export default function OperationsPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h3 className="font-bold text-navy font-heading">📧 Newsletter Subscribers</h3>
+              <h3 className="font-bold text-navy font-heading"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Newsletter Subscribers</h3>
               <p className="text-xs text-slate-400 mt-0.5">{subscribers.length} people subscribed via the homepage "Stay in the Loop" form</p>
             </div>
             <button onClick={() => { setSubLoading(true); fetch('/api/newsletter/subscribers?limit=500').then(r => r.json()).then(d => setSubscribers(d.subscribers || [])).finally(() => setSubLoading(false)) }}
-              className="px-3 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">🔄 Refresh</button>
+              className="px-3 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Refresh</button>
           </div>
           {subLoading ? (
             <div className="space-y-3">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-12 bg-white rounded-xl animate-pulse border border-slate-100" />)}</div>
           ) : subscribers.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100">
-              <span className="text-5xl block mb-3">📧</span>
+              <span className="text-5xl block mb-3"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-400 text-sm">No subscribers yet.</p>
             </div>
           ) : (

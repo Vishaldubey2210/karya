@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAuth } from '@/lib/auth/middleware'
+import { UiIcon } from '@/components/UiIcon'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,7 +18,7 @@ export default async function NewsletterSubscribersPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold font-heading text-[var(--color-ink)]">📨 Newsletter Subscribers</h1>
+          <h1 className="text-2xl font-bold font-heading text-[var(--color-ink)]"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Newsletter Subscribers</h1>
           <p className="text-sm text-[var(--color-ink-muted)] mt-1">Manage users who opted in to receive updates.</p>
         </div>
         <div className="text-sm font-bold bg-[var(--color-surface-2)] text-[var(--color-accent-blue)] px-4 py-2 rounded-xl border border-[var(--color-hairline)]">
@@ -45,7 +46,7 @@ export default async function NewsletterSubscribersPage() {
               ) : !subscribers || subscribers.length === 0 ? (
                 <tr>
                   <td colSpan={3} className="px-6 py-12 text-center text-[var(--color-ink-muted)]">
-                    <span className="text-4xl mb-3 block">📭</span>
+                    <span className="text-4xl mb-3 block"><UiIcon name="inbox" className="w-4 h-4 inline-block shrink-0" /></span>
                     <p className="font-semibold text-base text-[var(--color-ink)]">No subscribers yet</p>
                     <p className="text-sm">When users subscribe, they will appear here.</p>
                   </td>

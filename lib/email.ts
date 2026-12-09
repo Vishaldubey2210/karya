@@ -60,17 +60,17 @@ export function otpEmail(otp: string, purpose: string, name?: string) {
     return {
       subject: 'Password Reset OTP - Karya Saarthi',
       html: emailWrapper(`
-        <h2 style="color: #1B3A6B; margin-top: 0;">🔐 Password Reset Request</h2>
+        <h2 style="color: #1B3A6B; margin-top: 0;">Password Reset Request</h2>
         <p style="color: #64748b;">${greeting}</p>
         <p style="color: #64748b;">You requested to reset your password. Use the OTP below to proceed:</p>
         <div style="background: linear-gradient(135deg, #1B3A6B, #0f2545); border-radius: 12px; padding: 24px; text-align: center; margin: 24px 0;">
           <p style="color: #94a3b8; margin: 0 0 8px; font-size: 14px;">Your OTP Code</p>
           <h1 style="color: white; margin: 0; font-size: 36px; letter-spacing: 8px; font-family: monospace;">${otp}</h1>
         </div>
-        <p style="color: #64748b; font-size: 14px;">⏰ This code expires in <strong>10 minutes</strong>.</p>
+        <p style="color: #64748b; font-size: 14px;">This code expires in <strong>10 minutes</strong>.</p>
         <p style="color: #64748b; font-size: 14px;">If you didn't request this, please ignore this email. Your password will remain unchanged.</p>
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-        <p style="color: #94a3b8; font-size: 12px;">⚠️ Never share this OTP with anyone. Karya Saarthi will never ask for your OTP via phone or message.</p>
+        <p style="color: #94a3b8; font-size: 12px;">Never share this OTP with anyone. Karya Saarthi will never ask for your OTP via phone or message.</p>
       `),
     }
   }
@@ -78,17 +78,17 @@ export function otpEmail(otp: string, purpose: string, name?: string) {
   return {
     subject: 'Email Verification OTP - Karya Saarthi',
     html: emailWrapper(`
-      <h2 style="color: #1B3A6B; margin-top: 0;">✉️ Verify Your Email</h2>
+      <h2 style="color: #1B3A6B; margin-top: 0;">Verify Your Email</h2>
       <p style="color: #64748b;">${greeting}</p>
       <p style="color: #64748b;">Welcome to Karya Saarthi! Please verify your email address using the OTP below:</p>
       <div style="background: linear-gradient(135deg, #FF6B35, #e55a2b); border-radius: 12px; padding: 24px; text-align: center; margin: 24px 0;">
         <p style="color: rgba(255,255,255,0.8); margin: 0 0 8px; font-size: 14px;">Your Verification Code</p>
         <h1 style="color: white; margin: 0; font-size: 36px; letter-spacing: 8px; font-family: monospace;">${otp}</h1>
       </div>
-      <p style="color: #64748b; font-size: 14px;">⏰ This code expires in <strong>10 minutes</strong>.</p>
+      <p style="color: #64748b; font-size: 14px;">This code expires in <strong>10 minutes</strong>.</p>
       <p style="color: #64748b; font-size: 14px;">Once verified, your account will be created and you can start using our services.</p>
       <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-      <p style="color: #94a3b8; font-size: 12px;">⚠️ Never share this OTP with anyone. Karya Saarthi will never ask for your OTP via phone or message.</p>
+      <p style="color: #94a3b8; font-size: 12px;">Never share this OTP with anyone. Karya Saarthi will never ask for your OTP via phone or message.</p>
     `),
   }
 }
@@ -111,7 +111,7 @@ export function approvedEmail(name: string, department: string) {
   return {
     subject: 'Admin Access Approved - Karya Saarthi',
     html: emailWrapper(`
-      <h2 style="color: #1B3A6B; margin-top: 0;">🎉 You're Approved!</h2>
+      <h2 style="color: #1B3A6B; margin-top: 0;">You're Approved!</h2>
       <p style="color: #64748b;">Hi <strong>${name}</strong>, your admin access has been approved for the <strong>${department}</strong> department.</p>
       <a href="${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/admin" 
          style="display: inline-block; background: #FF6B35; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">
@@ -148,16 +148,16 @@ export function projectProgressEmail({
   projectUrl: string
 }) {
   const statusLine = newStatus
-    ? `<p style="color:#64748b;">📋 <strong>Status:</strong> ${newStatus.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase())}</p>`
+    ? `<p style="color:#64748b;"><strong>Status:</strong> ${newStatus.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase())}</p>`
     : ''
   const progressLine = newProgress !== undefined
-    ? `<p style="color:#64748b;">📊 <strong>Progress:</strong> ${newProgress}%</p>`
+    ? `<p style="color:#64748b;"><strong>Progress:</strong> ${newProgress}%</p>`
     : ''
 
   return {
     subject: `Project Update: "${projectName}" - Karya Saarthi`,
     html: emailWrapper(`
-      <h2 style="color:#1B3A6B;margin-top:0;">🔄 Project Update</h2>
+      <h2 style="color:#1B3A6B;margin-top:0;">Project Update</h2>
       <p style="color:#64748b;">Hi <strong>${recipientName}</strong>,</p>
       <p style="color:#64748b;">Your project <strong>"${projectName}"</strong> has been updated by <strong>${updatedBy}</strong>.</p>
       <div style="background:#f1f5f9;border-radius:10px;padding:16px;margin:20px 0;">
@@ -185,7 +185,7 @@ export function newProjectMessageEmail({
   return {
     subject: `New Message in "${projectName}" - Karya Saarthi`,
     html: emailWrapper(`
-      <h2 style="color:#1B3A6B;margin-top:0;">💬 New Message</h2>
+      <h2 style="color:#1B3A6B;margin-top:0;">New Message</h2>
       <p style="color:#64748b;">Hi <strong>${recipientName}</strong>,</p>
       <p style="color:#64748b;"><strong>${senderName}</strong> sent a message in your project <strong>"${projectName}"</strong>:</p>
       <div style="background:#f1f5f9;border-radius:10px;padding:16px;margin:20px 0;border-left:4px solid #1B3A6B;">
@@ -213,7 +213,7 @@ export function newEnquiryEmail({
   return {
     subject: `New Service Enquiry from ${name} - Karya Saarthi`,
     html: emailWrapper(`
-      <h2 style="color:#1B3A6B;margin-top:0;">📝 New Enquiry Received</h2>
+      <h2 style="color:#1B3A6B;margin-top:0;">New Enquiry Received</h2>
       <p style="color:#64748b;">You have received a new service enquiry.</p>
       <div style="background:#f1f5f9;border-radius:10px;padding:16px;margin:20px 0;">
         <p style="margin:4px 0;"><strong>Name:</strong> ${name}</p>

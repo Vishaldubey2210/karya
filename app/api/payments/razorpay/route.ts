@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server'
 import { getRazorpayClient } from '@/lib/razorpay'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { getCurrentUser } from '@/lib/auth/middleware'
+import { withApiErrorHandler } from '@/lib/api-error'
+import { logger } from '@/lib/logger'
 
 // POST /api/payments/razorpay - create Razorpay order
-export async function POST(request: Request) {
-  try {
+export const POST = withApiErrorHandler('api/payments/razorpay:POST', async (request: Request) => {
     const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
     const keySecret = process.env.RAZORPAY_KEY_SECRET
 
@@ -92,9 +93,10 @@ export async function POST(request: Request) {
         })
       }
     } catch (dbErr: any) {
-      console.warn('[Razorpay API] DB payment record logging error:', dbErr?.message || dbErr)
+      logger.warn('api/payments/razorpay:POST', 'DB payment record logging error', undefined, dbErr)
     }
 
+    logger.info('api/payments/razorpay:POST', 'Razorpay order created', { orderId: order.id, amountInPaise })
     return NextResponse.json({
       success: true,
       orderId: order.id,
@@ -107,14 +109,4 @@ export async function POST(request: Request) {
         contact: customer_phone || (user as any)?.phone || '',
       },
     })
-  } catch (err: any) {
-    console.error('[Razorpay Order Creation Error]:', err)
-    return NextResponse.json(
-      {
-        error: err?.error?.description || err?.message || 'Failed to create Razorpay order',
-        details: err?.error || err,
-      },
-      { status: 500 }
-    )
-  }
-}
+})

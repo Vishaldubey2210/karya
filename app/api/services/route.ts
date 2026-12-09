@@ -4,9 +4,11 @@ export const revalidate = 0
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth/middleware'
+import { ApiError, withApiErrorHandler } from '@/lib/api-error'
+import { logger } from '@/lib/logger'
 
 // GET /api/services
-export async function GET(request: Request) {
+export const GET = withApiErrorHandler('api/services:GET', async (request: Request) => {
   const { searchParams } = new URL(request.url)
   const category = searchParams.get('category')
   const search = searchParams.get('q')
@@ -57,7 +59,10 @@ export async function GET(request: Request) {
   }
 
   const { data, error, count } = await query
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) {
+    logger.error('api/services:GET', 'Supabase services query failed', error)
+    throw new ApiError(error.message, 500, 'SERVICES_QUERY_FAILED')
+  }
 
   // Sanitize featured_image
   const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|avif|bmp)(\?.*)?$/i
@@ -84,39 +89,36 @@ export async function GET(request: Request) {
 
   return NextResponse.json({ services: sanitized, total: count || 0, page, limit })
   } catch (err) {
+    logger.warn('api/services:GET', 'Falling back to empty DB services list', undefined, err)
     return NextResponse.json({ services: [], total: 0, page, limit })
   }
-}
+})
 
 // POST /api/services (admin)
-export async function POST(request: Request) {
+export const POST = withApiErrorHandler('api/services:POST', async (request: Request) => {
   const user = await getCurrentUser()
   if (!user || !['super_admin', 'admin'].includes(user.role)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
+    throw new ApiError('Unauthorized', 403, 'FORBIDDEN')
   }
 
-  try {
-    const body = await request.json()
-    const { title, category, description, short_description, price_min, price_max, delivery_days, tags, expert_id } = body
+  const body = await request.json()
+  const { title, category, description, short_description, price_min, price_max, delivery_days, tags, expert_id } = body
 
-    if (!title || !category) {
-      return NextResponse.json({ error: 'title and category required' }, { status: 400 })
-    }
-
-    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now()
-
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from('services')
-      .insert({ title, slug, category, description, short_description, price_min, price_max, delivery_days: delivery_days || 3, tags: tags || [], expert_id: expert_id || null, is_active: true })
-      .select()
-      .single()
-
-    if (error) throw error
-    return NextResponse.json({ service: data }, { status: 201 })
-  } catch (err) {
-    console.error(err)
-    return NextResponse.json({ error: 'Failed to create service' }, { status: 500 })
+  if (!title || !category) {
+    throw new ApiError('title and category required', 400, 'VALIDATION_ERROR')
   }
-}
+
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now()
+
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('services')
+    .insert({ title, slug, category, description, short_description, price_min, price_max, delivery_days: delivery_days || 3, tags: tags || [], expert_id: expert_id || null, is_active: true })
+    .select()
+    .single()
+
+  if (error) throw new ApiError(error.message, 500, 'SERVICE_CREATE_FAILED')
+  logger.info('api/services:POST', 'Created service', { serviceId: data?.id, slug })
+  return NextResponse.json({ service: data }, { status: 201 })
+})
 

@@ -100,25 +100,14 @@ export default function FAQSection() {
       <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Refined Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#159B83] bg-teal-50/90 dark:bg-teal-950/60 border border-[#159B83]/25 px-3.5 py-1.5 rounded-full shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#159B83]" />
-            <span>Answers &amp; Clarifications</span>
-          </span>
-
           <h2
-            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-[#E2E8F0] mt-5 mb-3.5 tracking-tight leading-[1.15]"
+            className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#172B45] dark:text-[#E2E8F0] mb-3.5 tracking-tight leading-[1.15]"
           >
             Frequently Asked{' '}
             <span className="text-[#159B83]">
               Questions
             </span>
           </h2>
-
-          <p
-            className="text-sm sm:text-base text-[#64748B] dark:text-slate-400 leading-relaxed font-normal"
-          >
-            Clear information regarding confidentiality, originality standards, international payments, and guaranteed deliveries.
-          </p>
         </div>
 
         {/* Minimal, Elegant FAQ Accordion List */}

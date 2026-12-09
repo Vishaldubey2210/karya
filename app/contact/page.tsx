@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { UiIcon } from '@/components/UiIcon'
 
 const ENTERPRISE_METRICS = [
   { value: '99.4%', label: 'On-Time Milestone SLA', color: '#172B45' },
@@ -37,12 +38,12 @@ const ENTERPRISE_BLUEPRINT = [
 ]
 
 const SERVICE_CATEGORIES = [
-  { id: 'academic', name: 'Academic & Research Support', short: 'Academic & Research', icon: '🎓' },
-  { id: 'technical', name: 'Software & Full-Stack Web Development', short: 'Software & Web', icon: '💻' },
-  { id: 'marketing', name: 'Digital Growth & International SEO', short: 'Digital Growth', icon: '📈' },
-  { id: 'xpress', name: 'Saarthi Xpress (Fast-Track Technical Support)', short: 'Saarthi Xpress ⚡', icon: '⚡' },
-  { id: 'enterprise', name: 'Enterprise & Institutional Consulting', short: 'Enterprise', icon: '🏢' },
-  { id: 'custom', name: 'Other Custom Project Requirements', short: 'Custom Scope', icon: '✨' },
+  { id: 'academic', name: 'Academic & Research Support', short: 'Academic & Research', icon: 'graduation' },
+  { id: 'technical', name: 'Software & Full-Stack Web Development', short: 'Software & Web', icon: 'code' },
+  { id: 'marketing', name: 'Digital Growth & International SEO', short: 'Digital Growth', icon: 'trending' },
+  { id: 'xpress', name: 'Saarthi Xpress (Fast-Track Technical Support)', short: 'Saarthi Xpress', icon: 'zap' },
+  { id: 'enterprise', name: 'Enterprise & Institutional Consulting', short: 'Enterprise', icon: 'building' },
+  { id: 'custom', name: 'Other Custom Project Requirements', short: 'Custom Scope', icon: 'sparkles' },
 ]
 
 const CONTACT_CHANNELS = [
@@ -146,19 +147,19 @@ function WhatsAppOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) 
 }
 
 const DIAL_CODES = [
-  { code: '+1', country: 'US / Canada', flag: '🇺🇸' },
-  { code: '+44', country: 'United Kingdom', flag: '🇬🇧' },
-  { code: '+91', country: 'India', flag: '🇮🇳' },
-  { code: '+61', country: 'Australia', flag: '🇦🇺' },
-  { code: '+971', country: 'UAE', flag: '🇦🇪' },
-  { code: '+49', country: 'Germany', flag: '🇩🇪' },
-  { code: '+65', country: 'Singapore', flag: '🇸🇬' },
-  { code: '+33', country: 'France', flag: '🇫🇷' },
-  { code: '+966', country: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: '+81', country: 'Japan', flag: '🇯🇵' },
-  { code: '+92', country: 'Pakistan', flag: '🇵🇰' },
-  { code: '+86', country: 'China', flag: '🇨🇳' },
-  { code: '+64', country: 'New Zealand', flag: '🇳🇿' },
+  { code: '+1', country: 'US / Canada', flag: 'US' },
+  { code: '+44', country: 'United Kingdom', flag: 'GB' },
+  { code: '+91', country: 'India', flag: 'IN' },
+  { code: '+61', country: 'Australia', flag: 'AU' },
+  { code: '+971', country: 'UAE', flag: 'AE' },
+  { code: '+49', country: 'Germany', flag: 'DE' },
+  { code: '+65', country: 'Singapore', flag: 'SG' },
+  { code: '+33', country: 'France', flag: 'FR' },
+  { code: '+966', country: 'Saudi Arabia', flag: 'SA' },
+  { code: '+81', country: 'Japan', flag: 'JP' },
+  { code: '+92', country: 'Pakistan', flag: 'PK' },
+  { code: '+86', country: 'China', flag: 'CN' },
+  { code: '+64', country: 'New Zealand', flag: 'NZ' },
 ]
 
 function ContactForm() {
@@ -292,15 +293,15 @@ function ContactForm() {
         {/* Quick Micro-Trust Badges */}
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 mt-6 pt-6 border-t border-slate-200/80 text-xs sm:text-[13px] text-[#64748B] font-medium">
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-[#159B83] font-bold">✓</span>
+            <span className="text-[#159B83] font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>Strict NDA Confidentiality</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-[#159B83] font-bold">✓</span>
+            <span className="text-[#159B83] font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>Guaranteed Response &lt; 24h</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="text-[#F2A900] font-bold">✓</span>
+            <span className="text-[#F2A900] font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>Direct Specialist Collaboration</span>
           </span>
         </div>
@@ -341,7 +342,7 @@ function ContactForm() {
               {/* Status Alerts */}
               {status === 'success' && (
                 <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-3">
-                  <span className="text-[#159B83] text-base font-bold flex-shrink-0">✓</span>
+                  <span className="text-[#159B83] text-base font-bold flex-shrink-0"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <span className="font-bold block">Inquiry Submitted Successfully!</span>
                     <p className="mt-0.5 text-emerald-800 leading-relaxed">{msg}</p>
@@ -350,7 +351,7 @@ function ContactForm() {
               )}
               {status === 'error' && (
                 <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm flex items-start gap-3">
-                  <span className="text-rose-600 text-base font-bold flex-shrink-0">✕</span>
+                  <span className="text-rose-600 text-base font-bold flex-shrink-0"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <span className="font-bold block">Submission Problem</span>
                     <p className="mt-0.5 text-rose-700 leading-relaxed">{msg}</p>
@@ -377,7 +378,7 @@ function ContactForm() {
                             : 'bg-[#F8FAFC] hover:bg-teal-50/60 text-[#172B45] border-[#E2E8F0] hover:border-[#159B83]/40'
                         }`}
                       >
-                        <span>{cat.icon}</span>
+                        <span><UiIcon name={cat.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                         <span>{cat.short}</span>
                       </button>
                     )
@@ -441,15 +442,15 @@ function ContactForm() {
                       onChange={(e) => setForm({ ...form, country: e.target.value })}
                       className="w-full h-11 px-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#1E293B] text-xs sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[#159B83]/20 focus:border-[#159B83] focus:bg-white transition-all cursor-pointer"
                     >
-                      <option value="United States">🇺🇸 United States (US)</option>
-                      <option value="United Kingdom">🇬🇧 United Kingdom (UK)</option>
-                      <option value="Canada">🇨🇦 Canada (CA)</option>
-                      <option value="Australia">🇦🇺 Australia (AU)</option>
-                      <option value="India">🇮🇳 India (IN)</option>
-                      <option value="Pakistan">🇵🇰 Pakistan (PK)</option>
-                      <option value="Germany">🇩🇪 Germany (DE)</option>
-                      <option value="United Arab Emirates">🇦🇪 United Arab Emirates (UAE)</option>
-                      <option value="Other">🌍 Other International</option>
+                      <option value="United States">US United States (US)</option>
+                      <option value="United Kingdom">GB United Kingdom (UK)</option>
+                      <option value="Canada">CA Canada (CA)</option>
+                      <option value="Australia">AU Australia (AU)</option>
+                      <option value="India">IN India (IN)</option>
+                      <option value="Pakistan">PK Pakistan (PK)</option>
+                      <option value="Germany">DE Germany (DE)</option>
+                      <option value="United Arab Emirates">AE United Arab Emirates (UAE)</option>
+                      <option value="Other">Other International</option>
                     </select>
                   </div>
 
@@ -504,7 +505,7 @@ function ContactForm() {
             {/* Balanced Submit Footer (Zero Excessive Whitespace) */}
             <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
               <span className="text-[11.5px] text-[#64748B] flex items-center gap-1.5">
-                <span>🔒</span>
+                <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>Encrypted transmission. No marketing spam.</span>
               </span>
 

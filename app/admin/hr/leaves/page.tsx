@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface LeaveRequest {
   id: number
@@ -58,7 +59,7 @@ export default function LeavesPage() {
     <div className="space-y-6 max-w-5xl">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-navy font-heading">🏖️ Leave Requests</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-navy font-heading"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Leave Requests</h1>
           <p className="text-slate-500 text-sm mt-0.5">
             {pendingCount > 0 ? <span className="text-amber-600 font-semibold">{pendingCount} pending approvals</span> : 'All requests processed'}
           </p>
@@ -83,7 +84,7 @@ export default function LeavesPage() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-slate-400">
-            <span className="text-4xl block mb-3">🏖️</span>
+            <span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
             <p>No {filter !== 'all' ? filter : ''} leave requests</p>
           </div>
         ) : (
@@ -125,11 +126,11 @@ export default function LeavesPage() {
                     <div className="flex gap-2">
                       <button onClick={() => handleAction(req.id, 'approved')} disabled={actionId === req.id}
                         className="flex-1 px-3 py-2.5 rounded-xl bg-green-50 text-green-600 text-xs font-bold hover:bg-green-100 cursor-pointer disabled:opacity-50 transition-colors">
-                        ✓ Approve
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approve
                       </button>
                       <button onClick={() => handleAction(req.id, 'rejected')} disabled={actionId === req.id}
                         className="flex-1 px-3 py-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 cursor-pointer disabled:opacity-50 transition-colors">
-                        ✕ Reject
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject
                       </button>
                     </div>
                   )}
@@ -177,11 +178,11 @@ export default function LeavesPage() {
                           <div className="flex gap-1.5">
                             <button onClick={() => handleAction(req.id, 'approved')} disabled={actionId === req.id}
                               className="px-3 py-1.5 rounded-lg bg-green-50 text-green-600 text-xs font-bold hover:bg-green-100 cursor-pointer disabled:opacity-50">
-                              ✓ Approve
+                              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approve
                             </button>
                             <button onClick={() => handleAction(req.id, 'rejected')} disabled={actionId === req.id}
                               className="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 cursor-pointer disabled:opacity-50">
-                              ✕ Reject
+                              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject
                             </button>
                           </div>
                         ) : (

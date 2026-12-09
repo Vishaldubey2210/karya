@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Project {
   id: number; service_type: string; description: string | null; budget: number | null
@@ -18,21 +19,21 @@ interface Checklist { id: number; item: string; checked: boolean }
 interface TeamMember { id: number; fullname: string; email: string }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; icon: string }> = {
-  pending: { label: 'To-Do', color: '#6B7280', bg: 'rgba(255,255,255,0.08)', icon: '📋' },
-  assigned: { label: 'Assigned', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', icon: '👤' },
-  in_progress: { label: 'In Progress', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', icon: '🔄' },
-  review: { label: 'Review', color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)', icon: '👁️' },
-  completed: { label: 'Done', color: '#10B981', bg: 'rgba(16,185,129,0.15)', icon: '✅' },
-  cancelled: { label: 'Cancelled', color: '#EF4444', bg: 'rgba(239,68,68,0.15)', icon: '❌' },
+  pending: { label: 'To-Do', color: '#6B7280', bg: 'rgba(255,255,255,0.08)', icon: 'clipboard' },
+  assigned: { label: 'Assigned', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', icon: 'user' },
+  in_progress: { label: 'In Progress', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', icon: 'refresh' },
+  review: { label: 'Review', color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)', icon: 'eye' },
+  completed: { label: 'Done', color: '#10B981', bg: 'rgba(16,185,129,0.15)', icon: 'check-circle' },
+  cancelled: { label: 'Cancelled', color: '#EF4444', bg: 'rgba(239,68,68,0.15)', icon: 'x-circle' },
 }
 const PRIORITY_COLOR: Record<string, string> = { low: '#6B7280', medium: '#F59E0B', high: '#EF4444', urgent: '#DC2626' }
 
 function fmtDate(iso: string) { return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) }
 function fmtDeadline(iso: string) {
   const h = (new Date(iso).getTime() - Date.now()) / 3600000
-  if (h < 0) return `⚠️ ${Math.abs(Math.round(h))}h overdue`
-  if (h < 24) return `⚡ ${Math.round(h)}h left`
-  return `📅 ${Math.round(h / 24)}d left`
+  if (h < 0) return `${Math.abs(Math.round(h))}h overdue`
+  if (h < 24) return `${Math.round(h)}h left`
+  return `${Math.round(h / 24)}d left`
 }
 
 // ── Sub-panels ────────────────────────────────────────────────────
@@ -43,16 +44,16 @@ function ContactCard({ person, label, onClose }: { person: { fullname: string; e
       <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} onClick={(e: React.MouseEvent) => e.stopPropagation()} className="bg-[var(--color-surface-1)] rounded-2xl p-6 w-72 shadow-2xl shadow-black/80">
         <div className="flex items-center justify-between mb-4">
           <span className="font-bold text-[var(--color-ink)]">{label}</span>
-          <button onClick={onClose} className="text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer text-xl">✕</button>
+          <button onClick={onClose} className="text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer text-xl"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         </div>
         <div className="flex items-center gap-3 mb-4">
           <div className="w-12 h-12 rounded-xl bg-[rgba(0,153,255,0.12)] flex items-center justify-center font-bold text-[var(--color-ink)] text-lg">{person.fullname.charAt(0)}</div>
           <p className="font-bold text-[var(--color-ink)]">{person.fullname}</p>
         </div>
         <div className="space-y-2">
-          <a href={`mailto:${person.email}`} className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--color-surface-2)] hover:bg-blue-50 transition-colors text-xs text-[var(--color-ink)]">✉️ {person.email}</a>
-          {person.phone && <a href={`tel:${person.phone}`} className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--color-surface-2)] hover:bg-green-50 transition-colors text-xs text-[var(--color-ink)]">📞 {person.phone}</a>}
-          {person.phone && <a href={`https://wa.me/${person.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-2.5 rounded-xl bg-green-50 text-xs font-bold text-green-700">💬 WhatsApp</a>}
+          <a href={`mailto:${person.email}`} className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--color-surface-2)] hover:bg-blue-50 transition-colors text-xs text-[var(--color-ink)]">{person.email}</a>
+          {person.phone && <a href={`tel:${person.phone}`} className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--color-surface-2)] hover:bg-green-50 transition-colors text-xs text-[var(--color-ink)]">{person.phone}</a>}
+          {person.phone && <a href={`https://wa.me/${person.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 p-2.5 rounded-xl bg-green-50 text-xs font-bold text-green-700"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> WhatsApp</a>}
         </div>
       </motion.div>
     </motion.div>
@@ -187,13 +188,13 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
             <h2 className="font-bold text-[var(--color-ink)] text-lg font-heading">#{project.id} - {project.service_type}</h2>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: STATUS_CFG[project.status]?.bg, color: STATUS_CFG[project.status]?.color }}>
-                {STATUS_CFG[project.status]?.icon} {STATUS_CFG[project.status]?.label}
+                <UiIcon name={STATUS_CFG[project.status]?.icon} className="w-4 h-4 inline-block shrink-0" /> {STATUS_CFG[project.status]?.label}
               </span>
-              {project.is_escalated && <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-[10px] font-bold">🚨 Escalated</span>}
+              {project.is_escalated && <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-[10px] font-bold"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Escalated</span>}
               {project.priority && <span className="text-[10px] font-bold capitalize" style={{ color: PRIORITY_COLOR[project.priority] }}>● {project.priority}</span>}
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-hairline)] flex items-center justify-center text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline-soft)] cursor-pointer text-lg">✕</button>
+          <button onClick={onClose} className="w-8 h-8 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-hairline)] flex items-center justify-center text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline-soft)] cursor-pointer text-lg"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         </div>
 
         {/* Project info */}
@@ -260,7 +261,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
           {(['tasks', 'comm', 'checklist', 'billing'] as const).map(t => (
             <button key={t} onClick={() => setActiveTab(t)}
               className={`px-3 py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${activeTab === t ? 'bg-[var(--color-surface-2)] text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline)]'}`}>
-              {t === 'tasks' ? '📋 Tasks' : t === 'comm' ? '💬 Comm Log' : t === 'checklist' ? '✅ Checklist' : '💰 Billing'}
+              {t === 'tasks' ? 'Tasks' : t === 'comm' ? 'Comm Log' : t === 'checklist' ? 'Checklist' : 'Billing'}
             </button>
           ))}
         </div>
@@ -286,7 +287,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                   <input type="date" value={newTask.deadline} onChange={e => setNewTask(p => ({ ...p, deadline: e.target.value }))}
                     className="px-2 py-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface-1)] text-xs focus:outline-none" />
                 </div>
-                <button onClick={saveTask} disabled={saving} className="px-4 py-2 rounded-lg bg-[var(--color-inverse-surface)] text-[var(--color-on-primary)] text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{saving ? '⏳' : '+ Add Task'}</button>
+                <button onClick={saveTask} disabled={saving} className="px-4 py-2 rounded-lg bg-[var(--color-inverse-surface)] text-[var(--color-on-primary)] text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{saving ? '' : '+ Add Task'}</button>
               </div>
 
               {/* Kanban */}
@@ -304,8 +305,8 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                         {colTasks.map(task => (
                           <div key={task.id} className="bg-[var(--color-surface-1)] rounded-lg p-2.5  border border-white/60">
                             <p className="text-xs font-semibold text-[var(--color-ink)]">{task.title}</p>
-                            {task.assignee && <p className="text-[10px] text-[var(--color-ink-muted)] mt-0.5">👤 {task.assignee}</p>}
-                            {task.deadline && <p className="text-[10px] text-amber-500 mt-0.5">📅 {fmtDate(task.deadline)}</p>}
+                            {task.assignee && <p className="text-[10px] text-[var(--color-ink-muted)] mt-0.5">{task.assignee}</p>}
+                            {task.deadline && <p className="text-[10px] text-amber-500 mt-0.5">{fmtDate(task.deadline)}</p>}
                             <div className="flex gap-1 mt-1.5 flex-wrap">
                               {col !== 'todo' && <button onClick={() => updateTaskStatus(task.id, TASK_COLS[TASK_COLS.indexOf(col) - 1])} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-hairline)] text-[var(--color-ink-muted)] cursor-pointer">←</button>}
                               {col !== 'done' && <button onClick={() => updateTaskStatus(task.id, TASK_COLS[TASK_COLS.indexOf(col) + 1])} className="text-[9px] px-1.5 py-0.5 rounded font-bold cursor-pointer" style={{ background: cfg.bg, color: cfg.color }}>→</button>}
@@ -334,12 +335,12 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
               <div className="space-y-2">
                 {commLogs.length === 0 ? (
                   <div className="text-center py-8 text-[var(--color-ink-muted)] text-sm">
-                    <span className="text-3xl block mb-2">💬</span>No communication logs yet
+                    <span className="text-3xl block mb-2"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>No communication logs yet
                   </div>
                 ) : commLogs.map(log => (
                   <div key={log.id} className="bg-[var(--color-surface-1)] border border-[var(--color-hairline-soft)] rounded-xl p-3">
                     <p className="text-sm text-[var(--color-ink)]">{log.note}</p>
-                    <p className="text-[10px] text-[var(--color-ink-muted)] mt-1">👤 {log.author} · {new Date(log.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                    <p className="text-[10px] text-[var(--color-ink-muted)] mt-1">{log.author} · {new Date(log.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
                   </div>
                 ))}
               </div>
@@ -370,12 +371,12 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
               <div className="space-y-2">
                 {checklist.length === 0 ? (
                   <div className="text-center py-8 text-[var(--color-ink-muted)] text-sm">
-                    <span className="text-3xl block mb-2">✅</span>No checklist items yet
+                    <span className="text-3xl block mb-2"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>No checklist items yet
                   </div>
                 ) : checklist.map(item => (
                   <div key={item.id} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${item.checked ? 'bg-green-50 border-green-200' : 'bg-[var(--color-surface-1)] border-[var(--color-hairline-soft)]'}`}
                     onClick={() => toggleCheck(item.id)}>
-                    <span className={`text-xl flex-shrink-0 ${item.checked ? 'text-green-500' : 'text-[var(--color-hairline)]'}`}>{item.checked ? '✅' : '⬜'}</span>
+                    <span className={`text-xl flex-shrink-0 ${item.checked ? 'text-green-500' : 'text-[var(--color-hairline)]'}`}>{item.checked ? '' : '⬜'}</span>
                     <p className={`text-sm flex-1 ${item.checked ? 'line-through text-[var(--color-ink-muted)]' : 'text-[var(--color-ink)]'}`}>{item.item}</p>
                   </div>
                 ))}
@@ -387,7 +388,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
           {activeTab === 'billing' && (
             <div className="space-y-4">
               <div className="bg-[var(--color-surface-2)] rounded-xl p-5">
-                <h4 className="font-bold text-[var(--color-ink)] mb-4">💰 Project Billing Status</h4>
+                <h4 className="font-bold text-[var(--color-ink)] mb-4"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Project Billing Status</h4>
                 <div className="space-y-3">
                   <div className="flex justify-between p-3 bg-[var(--color-surface-1)] rounded-xl border border-[var(--color-hairline-soft)]">
                     <span className="text-sm text-[var(--color-ink-muted)]">Budget</span>
@@ -417,11 +418,11 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
                     className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold cursor-pointer transition-opacity"
                     style={{ background: 'var(--color-primary)', color: 'var(--color-on-primary)', opacity: (!project.budget || saving) ? 0.5 : 1 }}
                   >
-                    {saving ? '⏳ Generating...' : '💳 Generate Invoice & Request Payment'}
+                    {saving ? 'Generating...' : 'Generate Invoice & Request Payment'}
                   </button>
                 )}
                 <a href="/admin/finance/invoices" className="mt-2 block w-full text-center py-2.5 rounded-xl bg-[var(--color-inverse-surface)] text-[var(--color-on-primary)] text-sm font-bold cursor-pointer hover:opacity-90">
-                  🧾 View All Invoices
+                  <UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /> View All Invoices
                 </a>
               </div>
             </div>
@@ -436,7 +437,7 @@ function ProjectDetailPanel({ project, onClose, team, updateProject }: { project
 function GanttView({ projects }: { projects: Project[] }) {
   const now = new Date()
   const projectsWithDeadline = projects.filter(p => p.deadline && p.created_at)
-  if (projectsWithDeadline.length === 0) return <div className="bg-[var(--color-surface-1)] rounded-2xl p-12 text-center border border-[var(--color-hairline-soft)] text-[var(--color-ink-muted)]"><span className="text-4xl block mb-3">📅</span><p>No projects with deadlines set</p></div>
+  if (projectsWithDeadline.length === 0) return <div className="bg-[var(--color-surface-1)] rounded-2xl p-12 text-center border border-[var(--color-hairline-soft)] text-[var(--color-ink-muted)]"><span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span><p>No projects with deadlines set</p></div>
 
   const minDate = new Date(Math.min(...projectsWithDeadline.map(p => new Date(p.created_at).getTime())))
   const maxDate = new Date(Math.max(...projectsWithDeadline.map(p => new Date(p.deadline!).getTime())))
@@ -444,7 +445,7 @@ function GanttView({ projects }: { projects: Project[] }) {
 
   return (
     <div className="bg-[var(--color-surface-1)] rounded-2xl p-6 border border-[var(--color-hairline-soft)]  overflow-x-auto">
-      <h3 className="font-bold text-[var(--color-ink)] font-heading mb-5">📅 Project Timeline (Gantt)</h3>
+      <h3 className="font-bold text-[var(--color-ink)] font-heading mb-5"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Project Timeline (Gantt)</h3>
       <div className="space-y-3 min-w-[600px]">
         {/* Header */}
         <div className="flex items-center gap-2 pb-2 border-b border-[var(--color-hairline-soft)]">
@@ -474,7 +475,7 @@ function GanttView({ projects }: { projects: Project[] }) {
                 <motion.div initial={{ width: 0, x: `${left}%` }} animate={{ width: `${width}%`, x: `${left}%` }} transition={{ duration: 0.8 }}
                   className="absolute inset-y-1 rounded-full flex items-center px-2"
                   style={{ background: isOverdue ? '#EF4444' : cfg.color, left: `${left}%`, width: `${width}%` }}>
-                  <span className="text-[9px] text-[var(--color-on-primary)] font-bold truncate">{cfg.icon} {p.service_type}</span>
+                  <span className="text-[9px] text-[var(--color-on-primary)] font-bold truncate"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /> {p.service_type}</span>
                 </motion.div>
                 {/* Now marker */}
                 {now >= minDate && now <= maxDate && (
@@ -558,7 +559,7 @@ export default function ProjectManagerPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--color-ink)] font-heading">📋 Project Manager</h1>
+          <h1 className="text-2xl font-bold text-[var(--color-ink)] font-heading"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Project Manager</h1>
           <p className="text-[var(--color-ink-muted)] text-sm">Kanban · Gantt · Task assignment · Client comm · Quality sign-off</p>
         </div>
         <button onClick={() => setShowNew(true)}
@@ -568,13 +569,13 @@ export default function ProjectManagerPage() {
 
       {/* Search + tabs */}
       <div className="flex gap-3 flex-wrap items-center">
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="🔍 Search projects or clients..."
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search projects or clients..."
           className="px-4 py-2.5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface-1)] text-sm focus:outline-none focus:border-[var(--color-hairline)] flex-1 min-w-64" />
         <div className="flex gap-1 bg-[var(--color-surface-1)] border border-[var(--color-hairline)] rounded-xl p-1">
           {(['kanban', 'gantt', 'list'] as const).map(t => (
             <button key={t} onClick={() => setActiveTab(t)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${activeTab === t ? 'bg-[var(--color-surface-2)] text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline)]'}`}>
-              {t === 'kanban' ? '📊 Kanban' : t === 'gantt' ? '📅 Gantt' : '📋 List'}
+              {t === 'kanban' ? 'Kanban' : t === 'gantt' ? 'Gantt' : 'List'}
             </button>
           ))}
         </div>
@@ -585,7 +586,7 @@ export default function ProjectManagerPage() {
         {['', 'pending', 'in_progress', 'review', 'completed', 'cancelled'].map(s => (
           <button key={s} onClick={() => setFilter(s)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${filter === s ? 'bg-[var(--color-surface-2)] text-[var(--color-ink)]' : 'bg-[var(--color-surface-1)] text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline)] border border-[var(--color-hairline)]'}`}>
-            {s === '' ? `All (${projects.length})` : `${STATUS_CFG[s]?.icon} ${STATUS_CFG[s]?.label} (${projects.filter(p => p.status === s).length})`}
+            {s === '' ? `All (${projects.length})` : `${STATUS_CFG[s]?.label} (${projects.filter(p => p.status === s).length})`}
           </button>
         ))}
       </div>
@@ -604,7 +605,7 @@ export default function ProjectManagerPage() {
               return (
                 <div key={col} className="bg-[var(--color-surface-2)] rounded-2xl p-3 border border-[var(--color-hairline)] min-w-[240px] min-h-[300px]">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: cfg.bg, color: cfg.color }}>{cfg.icon} {cfg.label}</span>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: cfg.bg, color: cfg.color }}><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /> {cfg.label}</span>
                     <span className="text-xs font-bold text-[var(--color-ink-muted)]">{colProjects.length}</span>
                   </div>
                   <div className="space-y-2">
@@ -617,18 +618,18 @@ export default function ProjectManagerPage() {
                             <p className="text-xs font-bold text-[var(--color-ink)] mt-0.5 truncate">{p.service_type}</p>
                           </div>
                           <div className="flex gap-1 flex-shrink-0">
-                            {p.is_escalated && <span className="text-xs" title="Escalated">🚨</span>}
+                            {p.is_escalated && <span className="text-xs" title="Escalated"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>}
                             <div className="w-2 h-2 rounded-full mt-1 flex-shrink-0" style={{ background: PRIORITY_COLOR[p.priority || 'medium'] }} />
                           </div>
                         </div>
-                        {p.client && <p className="text-[10px] text-[var(--color-ink-muted)] mt-1 truncate">👤 {p.client.fullname}</p>}
-                        {p.vendor && <p className="text-[10px] text-[var(--color-ink-muted)] truncate">🔧 {p.vendor.fullname}</p>}
+                        {p.client && <p className="text-[10px] text-[var(--color-ink-muted)] mt-1 truncate">{p.client.fullname}</p>}
+                        {p.vendor && <p className="text-[10px] text-[var(--color-ink-muted)] truncate">{p.vendor.fullname}</p>}
                         {p.deadline && <p className="text-[10px] text-amber-500 mt-1">{fmtDeadline(p.deadline)}</p>}
                         {p.budget && <p className="text-[10px] text-green-600 font-bold">₹{(Number(p.budget) / 1000).toFixed(0)}K</p>}
                         <div className="mt-2 flex gap-1">
                           {col !== 'pending' && <button onClick={e => { e.stopPropagation(); updateProject(p.id, { status: prevStatus[col] }) }} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-hairline)] text-[var(--color-ink-muted)] cursor-pointer hover:bg-[var(--color-surface-2)] border border-[var(--color-hairline-soft)]">← Back</button>}
                           {col !== 'completed' && <button onClick={e => { e.stopPropagation(); updateProject(p.id, { status: nextStatus[col] }) }} className="text-[9px] px-1.5 py-0.5 rounded font-bold cursor-pointer" style={{ background: cfg.bg, color: cfg.color }}>→ Next</button>}
-                          <button onClick={e => { e.stopPropagation(); toggleEscalate(p) }} className={`text-[9px] px-1.5 py-0.5 rounded cursor-pointer ml-auto ${p.is_escalated ? 'bg-red-100 text-red-600' : 'bg-[var(--color-surface-2)] border border-[var(--color-hairline)] text-[var(--color-ink-muted)]'}`} title="Flag escalation">🚨</button>
+                          <button onClick={e => { e.stopPropagation(); toggleEscalate(p) }} className={`text-[9px] px-1.5 py-0.5 rounded cursor-pointer ml-auto ${p.is_escalated ? 'bg-red-100 text-red-600' : 'bg-[var(--color-surface-2)] border border-[var(--color-hairline)] text-[var(--color-ink-muted)]'}`} title="Flag escalation"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></button>
                         </div>
                       </div>
                     ))}
@@ -684,12 +685,12 @@ export default function ProjectManagerPage() {
                         <td className="px-3 py-3 font-semibold text-[var(--color-ink)]">{p.budget ? `₹${(Number(p.budget) / 1000).toFixed(0)}K` : '-'}</td>
                         <td className="px-3 py-3">
                           <span className="px-2 py-1 rounded-full text-[10px] font-bold whitespace-nowrap" style={{ background: STATUS_CFG[p.status]?.bg, color: STATUS_CFG[p.status]?.color }}>
-                            {STATUS_CFG[p.status]?.icon} {STATUS_CFG[p.status]?.label}
+                            <UiIcon name={STATUS_CFG[p.status]?.icon} className="w-4 h-4 inline-block shrink-0" /> {STATUS_CFG[p.status]?.label}
                           </span>
                         </td>
                         <td className="px-3 py-3 capitalize" style={{ color: PRIORITY_COLOR[p.priority || 'medium'] }}>● {p.priority || 'medium'}</td>
                         <td className="px-3 py-3 text-[var(--color-ink-muted)]">{p.deadline ? fmtDeadline(p.deadline) : '-'}</td>
-                        <td className="px-3 py-3">{p.is_escalated && <span title="Escalated" className="text-base">🚨</span>}</td>
+                        <td className="px-3 py-3">{p.is_escalated && <span title="Escalated" className="text-base"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>}</td>
                         <td className="px-3 py-3">
                           {updatingId === p.id ? (
                             <div className="w-4 h-4 border-2 border-[var(--color-hairline)]/20 border-t-navy rounded-full animate-spin" />
@@ -717,7 +718,7 @@ export default function ProjectManagerPage() {
               className="bg-[var(--color-surface-1)] rounded-2xl p-6 w-full max-w-md shadow-2xl shadow-black/80 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="font-bold text-[var(--color-ink)] font-heading">+ New Project</h3>
-                <button onClick={() => setShowNew(false)} className="text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer text-xl">✕</button>
+                <button onClick={() => setShowNew(false)} className="text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer text-xl"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
               <form onSubmit={createProject} className="space-y-3">
                 <input required value={form.service_type} onChange={e => setForm(p => ({ ...p, service_type: e.target.value }))}
@@ -746,7 +747,7 @@ export default function ProjectManagerPage() {
                 <button type="submit" disabled={saving}
                   className="w-full py-3 rounded-xl font-bold text-[var(--color-on-primary)] cursor-pointer disabled:opacity-60 hover:opacity-90 transition-opacity"
                   style={{ background: 'var(--color-accent-blue)' }}>
-                  {saving ? '⏳ Creating...' : '✅ Create Project'}
+                  {saving ? 'Creating...' : 'Create Project'}
                 </button>
               </form>
             </motion.div>

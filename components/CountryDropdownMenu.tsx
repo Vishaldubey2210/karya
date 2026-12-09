@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, useMemo } from 'react'
+import { Check, Coins, Globe, MapPin, Search, X } from 'lucide-react'
 import { CountryInfo, searchCountries, CountrySearchResult, COUNTRIES_DATA } from '@/lib/countriesData'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
@@ -101,7 +102,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
 
   const regionTabs = [
     { id: 'All', label: 'All 195' },
-    { id: 'Popular', label: '⭐ Popular' },
+    { id: 'Popular', label: 'Popular' },
     { id: 'Asia', label: 'Asia' },
     { id: 'Europe', label: 'Europe' },
     { id: 'Americas', label: 'Americas' },
@@ -131,9 +132,9 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
         aria-haspopup="true"
         aria-label="Select Country & Currency"
       >
-        <span className="text-xs">🌐</span>
+        <Globe className="w-3.5 h-3.5 text-teal-400 shrink-0" aria-hidden="true" />
         <span className="font-semibold text-white tracking-tight flex items-center gap-1">
-          <span>{activeCountry.flag}</span>
+          <span className="text-[10px] font-mono font-bold px-1 py-0.2 rounded bg-slate-800 text-teal-300 border border-slate-700">{activeCountry.flag}</span>
           <span className="max-w-[70px] xs:max-w-[100px] sm:max-w-none truncate">{activeCountry.name}</span>
         </span>
         <span className="text-amber-300 font-mono text-[10px] sm:text-[10.5px] font-bold">
@@ -160,7 +161,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/95 flex items-center justify-between">
             <div className="min-w-0 pr-2">
               <div className="flex items-center gap-1.5">
-                <span className="text-base sm:text-lg">🌐</span>
+                <Globe className="w-4 h-4 text-[#0E9E83] shrink-0" aria-hidden="true" />
                 <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                   {t('modal.selectCountry', 'Select Country & Currency (195 Countries Supported)')}
                 </h4>
@@ -180,7 +181,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                 className="w-6 h-6 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700"
                 aria-label="Close menu"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -189,7 +190,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           <div className="px-3 sm:px-4 py-2.5 bg-slate-50/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between mb-1.5 px-0.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                <span>💱</span>
+                <Coins className="w-3 h-3 text-[#0E9E83]" aria-hidden="true" />
                 <span>Quick Currency:</span>
               </span>
               <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/60 dark:border-emerald-700/50 px-2 py-0.5 rounded">
@@ -222,8 +223,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           {/* Search Bar */}
           <div className="p-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a]">
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-xs sm:text-sm pointer-events-none">
-                🔍
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none">
+                <Search className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
               <input
                 ref={searchInputRef}
@@ -239,7 +240,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                   onClick={() => setSearchQuery('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
                 >
-                  ✕
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -270,7 +271,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
           <div className="max-h-[320px] sm:max-h-[360px] overflow-y-auto p-2 sm:p-3 divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-[#0f172a] overscroll-contain">
             {searchResults.length === 0 ? (
               <div className="text-center py-10 px-4">
-                <span className="text-3xl block mb-2">🌍</span>
+                <Globe className="w-8 h-8 text-slate-400 mx-auto mb-2" aria-hidden="true" />
                 <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
                   {t('modal.noResults', 'No matching countries or cities found')}
                 </p>
@@ -294,7 +295,7 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-lg sm:text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-300 border border-slate-200 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform">
                           {country.flag}
                         </span>
                         <div className="min-w-0">
@@ -309,7 +310,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
 
                           {matchedCity && (
                             <div className="flex items-center gap-1 text-[9px] text-emerald-600 dark:text-emerald-400 font-medium">
-                              <span>📍 City:</span>
+                              <MapPin className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                              <span>City:</span>
                               <span className="font-semibold">{matchedCity}</span>
                             </div>
                           )}
@@ -321,8 +323,8 @@ export default function CountryDropdownMenu({ onOpenFullModal }: CountryDropdown
                           {country.currency}
                         </span>
                         {isSelected && (
-                          <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center text-[10px] font-bold">
-                            ✓
+                          <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center">
+                            <Check className="w-2.5 h-2.5" aria-hidden="true" />
                           </span>
                         )}
                       </div>

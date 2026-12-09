@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { UiIcon } from '@/components/UiIcon'
 
 interface VendorRatingModalProps {
   isOpen: boolean;
@@ -65,14 +66,14 @@ export function VendorRatingModal({ isOpen, onClose, projectId, vendorId, vendor
           {success ? (
             <div className="text-center py-8">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">✅</span>
+                <span className="text-3xl"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
               </div>
               <h3 className="text-xl font-bold text-navy mb-2 font-heading">Rating Submitted!</h3>
               <p className="text-slate-500 text-sm">Thank you for providing feedback on {vendorName}.</p>
             </div>
           ) : (
             <>
-              <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+              <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               
               <div className="mb-6 mt-2 text-center">
                 <h3 className="text-2xl font-bold text-navy font-heading mb-2">Rate {vendorName}</h3>
@@ -90,7 +91,7 @@ export function VendorRatingModal({ isOpen, onClose, projectId, vendorId, vendor
                     className="text-4xl transition-transform hover:scale-110 cursor-pointer"
                   >
                     <span className={star <= (hoveredRating || rating) ? 'text-amber-400 drop-shadow-md' : 'text-slate-200 grayscale'}>
-                      ⭐
+                      <UiIcon name="star" className="w-4 h-4 inline-block shrink-0" />
                     </span>
                   </button>
                 ))}

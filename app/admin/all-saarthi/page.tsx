@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import { STAFF_ROLE_CONFIGS, formatDepartmentLabel } from '@/lib/org'
+import { UiIcon } from '@/components/UiIcon'
 
 interface User {
   id: number
@@ -186,16 +187,16 @@ export default function AllSaarthiPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">🏰 All Saarthi Hub</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="landmark" className="w-4 h-4 inline-block shrink-0" /> All Saarthi Hub</h1>
         <p className="text-slate-500 text-sm mt-1">Unified command room for managing database queries, organization structure, and checking pillar metrics.</p>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-2 border-b border-slate-200 pb-0">
         {[
-          { key: 'hub', label: '📊 Pillar Hub', icon: '⚡' },
-          { key: 'users', label: '👥 User Directory', icon: '👤' },
-          { key: 'sql', label: '💽 SQL Executor', icon: '💻' }
+          { key: 'hub', label: 'Pillar Hub', icon: 'zap' },
+          { key: 'users', label: 'User Directory', icon: 'user' },
+          { key: 'sql', label: 'SQL Executor', icon: 'code' }
         ].map(tab => (
           <button
             key={tab.key}
@@ -204,7 +205,7 @@ export default function AllSaarthiPage() {
               activeTab === tab.key ? 'border-accent text-accent' : 'border-transparent text-slate-500 hover:text-navy'
             }`}
           >
-            <span>{tab.icon}</span>
+            <span><UiIcon name={tab.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <span>{tab.label}</span>
           </button>
         ))}
@@ -226,7 +227,7 @@ export default function AllSaarthiPage() {
                 {/* Campus Saarthi */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
                   <div>
-                    <span className="text-2xl">🎓</span>
+                    <span className="text-2xl"><UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" /></span>
                     <h3 className="font-bold text-navy text-sm font-heading mt-2">Campus Saarthi</h3>
                   </div>
                   <div className="mt-4">
@@ -238,7 +239,7 @@ export default function AllSaarthiPage() {
                 {/* Calling Saarthi */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
                   <div>
-                    <span className="text-2xl">📞</span>
+                    <span className="text-2xl"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /></span>
                     <h3 className="font-bold text-navy text-sm font-heading mt-2">Calling Saarthi</h3>
                   </div>
                   <div className="mt-4 flex gap-4">
@@ -256,7 +257,7 @@ export default function AllSaarthiPage() {
                 {/* Digital Saarthi */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
                   <div>
-                    <span className="text-2xl">🌐</span>
+                    <span className="text-2xl"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /></span>
                     <h3 className="font-bold text-navy text-sm font-heading mt-2">Digital Saarthi</h3>
                   </div>
                   <div className="mt-4 flex gap-4">
@@ -274,7 +275,7 @@ export default function AllSaarthiPage() {
                 {/* Government Saarthi */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
                   <div>
-                    <span className="text-2xl">🏛</span>
+                    <span className="text-2xl"><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /></span>
                     <h3 className="font-bold text-navy text-sm font-heading mt-2">Government Saarthi</h3>
                   </div>
                   <div className="mt-4 flex gap-4">
@@ -292,7 +293,7 @@ export default function AllSaarthiPage() {
                 {/* Marketing Saarthi */}
                 <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
                   <div>
-                    <span className="text-2xl">🤝</span>
+                    <span className="text-2xl"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /></span>
                     <h3 className="font-bold text-navy text-sm font-heading mt-2">Marketing Saarthi</h3>
                   </div>
                   <div className="mt-4 flex gap-4">
@@ -314,7 +315,7 @@ export default function AllSaarthiPage() {
             {/* Quick Hub Panel Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-                <h3 className="font-bold text-navy font-heading text-base mb-3">🏢 Saarthi System Directories</h3>
+                <h3 className="font-bold text-navy font-heading text-base mb-3"><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /> Saarthi System Directories</h3>
                 <p className="text-sm text-slate-500 mb-4">View total active user profiles and approve any pending admin requests.</p>
                 {stats && (
                   <div className="flex gap-4">
@@ -332,7 +333,7 @@ export default function AllSaarthiPage() {
 
               <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
                 <div>
-                  <h3 className="font-bold text-navy font-heading text-base mb-2">⚡ Direct Query Tool</h3>
+                  <h3 className="font-bold text-navy font-heading text-base mb-2"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Direct Query Tool</h3>
                   <p className="text-sm text-slate-500">Run quick select queries on your schema directly. Perfect for checking logs and database health.</p>
                 </div>
                 <button
@@ -473,7 +474,7 @@ export default function AllSaarthiPage() {
                                 >
                                   <option value="customer">Customer</option>
                                   <option value="vendor">Vendor</option>
-                                  <option value="board_member">👔 Board Member</option>
+                                  <option value="board_member">Board Member</option>
                                   <option disabled>── Staff Roles ──</option>
                                   <option value="admin">Global Admin</option>
                                   <option value="digital_head">Digital Marketing Head</option>
@@ -511,7 +512,7 @@ export default function AllSaarthiPage() {
                                   onClick={() => deleteUser(u.id, u.fullname)}
                                   className="px-2 py-1 rounded bg-red-600 text-white text-xs font-semibold hover:bg-red-700 cursor-pointer"
                                 >
-                                  🗑 Delete
+                                  <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /> Delete
                                 </button>
                               )}
                             </div>
@@ -531,7 +532,7 @@ export default function AllSaarthiPage() {
             {/* SQL Input Area */}
             <div className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-navy font-heading text-base">💻 Raw SQL Command Executor</h3>
+                <h3 className="font-bold text-navy font-heading text-base"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Raw SQL Command Executor</h3>
                 <span className="text-xs text-slate-400 font-mono">Supabase SQL Editor Mock</span>
               </div>
               <textarea
@@ -547,7 +548,7 @@ export default function AllSaarthiPage() {
                   disabled={sqlRunning}
                   className="px-5 py-2.5 rounded-xl bg-accent text-white font-bold text-sm hover:bg-accent-dark transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {sqlRunning ? '⏳ Executing Query...' : '⚡ Run Query'}
+                  {sqlRunning ? 'Executing Query...' : 'Run Query'}
                 </button>
                 <button
                   onClick={() => setSqlQuery('SELECT * FROM users LIMIT 5;')}
@@ -560,7 +561,7 @@ export default function AllSaarthiPage() {
 
             {/* Query Results Display */}
             <div className="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm min-h-[150px]">
-              <h4 className="font-bold text-navy font-heading text-sm mb-3">🗂 Query Output</h4>
+              <h4 className="font-bold text-navy font-heading text-sm mb-3"><UiIcon name="folder" className="w-4 h-4 inline-block shrink-0" /> Query Output</h4>
               
               {sqlError && (
                 <div className="p-4 bg-red-50 text-red-700 border border-red-100 rounded-xl font-mono text-xs whitespace-pre-wrap">
@@ -570,7 +571,7 @@ export default function AllSaarthiPage() {
 
               {sqlSuccessMessage && (
                 <p className="text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-100   p-3 rounded-xl mb-3">
-                  ✔ {sqlSuccessMessage}
+                  {sqlSuccessMessage}
                 </p>
               )}
 

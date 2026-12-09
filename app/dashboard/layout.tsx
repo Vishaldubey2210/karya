@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import DashboardSidebar from '@/components/DashboardSidebar'
 import DirectChatPanel from '@/components/admin/DirectChatPanel'
+import { UiIcon } from '@/components/UiIcon'
 
 interface UserData { id: number; fullname: string; email: string; role: string; department: string | null; is_approved: boolean; user_type: string }
 
@@ -50,7 +51,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Mobile sidebar drawer */}
       <div style={{ position: 'fixed', top: 0, left: 0, height: '100vh', width: 240, zIndex: 50, transform: mobileOpen ? 'translateX(0)' : 'translateX(-100%)', transition: 'transform 260ms cubic-bezier(.4,0,.2,1)' }} className="dash-drawer">
-        <button onClick={() => setMobileOpen(false)} style={{ position: 'absolute', top: 12, right: 10, width: 26, height: 26, borderRadius: '50%', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#172B45', cursor: 'pointer', fontSize: 12, zIndex: 1 }}>✕</button>
+        <button onClick={() => setMobileOpen(false)} style={{ position: 'absolute', top: 12, right: 10, width: 26, height: 26, borderRadius: '50%', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#172B45', cursor: 'pointer', fontSize: 12, zIndex: 1 }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         <DashboardSidebar user={user} onClose={() => setMobileOpen(false)} onChatSupportClick={() => { setShowDMPanel(v => !v); setMobileOpen(false) }} />
       </div>
 

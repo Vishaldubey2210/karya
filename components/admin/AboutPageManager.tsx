@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 interface CompanyInfo {
@@ -110,7 +111,7 @@ export default function AboutPageManager() {
   // Achievements
   const [showAchForm, setShowAchForm] = useState(false)
   const [editingAch, setEditingAch] = useState<Achievement | null>(null)
-  const [achForm, setAchForm] = useState({ icon: '🏆', value: '', label: '' })
+  const [achForm, setAchForm] = useState({ icon: 'trophy', value: '', label: '' })
   const [savingAch, setSavingAch] = useState(false)
 
   // ── Fetch ─────────────────────────────────────────────────
@@ -124,7 +125,7 @@ export default function AboutPageManager() {
       setData({ company: merged, timeline: d.timeline || [], members: d.members || [], achievements: d.achievements || [] })
       setCompany(merged)
     } catch {
-      notify('⚠️ Failed to load about data')
+      notify('Failed to load about data')
     } finally {
       setLoading(false)
     }
@@ -142,9 +143,9 @@ export default function AboutPageManager() {
         body: JSON.stringify({ type: 'company', ...company }),
       })
       if (!res.ok) throw new Error()
-      notify('✅ Company info saved!')
+      notify('Company info saved!')
       await fetchData()
-    } catch { notify('❌ Failed to save company info') }
+    } catch { notify('Failed to save company info') }
     setSavingCompany(false)
   }
 
@@ -165,10 +166,10 @@ export default function AboutPageManager() {
         : { type: 'timeline', ...timelineForm, sort_order: data.timeline.length + 1 }
       const res = await fetch('/api/admin/about', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       if (!res.ok) throw new Error()
-      notify(`✅ Timeline ${editingTimeline ? 'updated' : 'added'}!`)
+      notify(`Timeline ${editingTimeline ? 'updated' : 'added'}!`)
       setShowTimelineForm(false)
       await fetchData()
-    } catch { notify('❌ Failed to save') }
+    } catch { notify('Failed to save') }
     setSavingTimeline(false)
   }
 
@@ -176,7 +177,7 @@ export default function AboutPageManager() {
     if (!confirm('Delete this timeline event?')) return
     await fetch(`/api/admin/about?type=timeline&id=${id}`, { method: 'DELETE' })
     setData(p => ({ ...p, timeline: p.timeline.filter(t => t.id !== id) }))
-    notify('🗑 Timeline event deleted')
+    notify('Timeline event deleted')
   }
 
   // ── Members ──────────────────────────────────────────────
@@ -198,10 +199,10 @@ export default function AboutPageManager() {
         : { type: 'member', ...memberForm, sort_order: data.members.length + 1 }
       const res = await fetch('/api/admin/about', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       if (!res.ok) throw new Error()
-      notify(`✅ Member ${editingMember ? 'updated' : 'added'}!`)
+      notify(`Member ${editingMember ? 'updated' : 'added'}!`)
       setShowMemberForm(false)
       await fetchData()
-    } catch { notify('❌ Failed to save member') }
+    } catch { notify('Failed to save member') }
     setSavingMember(false)
   }
 
@@ -212,20 +213,20 @@ export default function AboutPageManager() {
       body: JSON.stringify({ type: 'member', id: m.id, is_active: !m.is_active }),
     })
     await fetchData()
-    notify(`${!m.is_active ? '✅ Member shown' : '👁 Member hidden'} on public page`)
+    notify(`${!m.is_active ? 'Member shown' : 'Member hidden'} on public page`)
   }
 
   const deleteMember = async (id: number, name: string) => {
     if (!confirm(`Delete ${name}?`)) return
     await fetch(`/api/admin/about?type=member&id=${id}`, { method: 'DELETE' })
     setData(p => ({ ...p, members: p.members.filter(m => m.id !== id) }))
-    notify('🗑 Member deleted')
+    notify('Member deleted')
   }
 
   // ── Achievements ─────────────────────────────────────────
   const openAchForm = (a?: Achievement) => {
     setEditingAch(a || null)
-    setAchForm(a ? { icon: a.icon, value: a.value, label: a.label } : { icon: '🏆', value: '', label: '' })
+    setAchForm(a ? { icon: a.icon, value: a.value, label: a.label } : { icon: 'trophy', value: '', label: '' })
     setShowAchForm(true)
   }
 
@@ -239,10 +240,10 @@ export default function AboutPageManager() {
         : { type: 'achievement', ...achForm, sort_order: data.achievements.length + 1 }
       const res = await fetch('/api/admin/about', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       if (!res.ok) throw new Error()
-      notify(`✅ Achievement ${editingAch ? 'updated' : 'added'}!`)
+      notify(`Achievement ${editingAch ? 'updated' : 'added'}!`)
       setShowAchForm(false)
       await fetchData()
-    } catch { notify('❌ Failed to save') }
+    } catch { notify('Failed to save') }
     setSavingAch(false)
   }
 
@@ -250,7 +251,7 @@ export default function AboutPageManager() {
     if (!confirm('Delete this achievement?')) return
     await fetch(`/api/admin/about?type=achievement&id=${id}`, { method: 'DELETE' })
     setData(p => ({ ...p, achievements: p.achievements.filter(a => a.id !== id) }))
-    notify('🗑 Achievement deleted')
+    notify('Achievement deleted')
   }
 
   // ── Render ──────────────────────────────────────────────
@@ -259,25 +260,25 @@ export default function AboutPageManager() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-xl font-bold text-navy font-heading">🌐 About Page Manager</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> About Page Manager</h2>
           <p className="text-xs text-slate-400 mt-0.5">All changes reflect immediately on the public /about page</p>
         </div>
         <button onClick={fetchData} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-500 text-xs font-bold cursor-pointer hover:bg-slate-50 transition-colors">
-          🔄 Refresh
+          <UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Refresh
         </button>
       </div>
 
       {/* Sub-navigation */}
       <div className="flex gap-2 flex-wrap">
-        <SectionTab active={section === 'company'} onClick={() => setSection('company')}>🏢 Company Info</SectionTab>
+        <SectionTab active={section === 'company'} onClick={() => setSection('company')}><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /> Company Info</SectionTab>
         <SectionTab active={section === 'timeline'} onClick={() => setSection('timeline')}>
-          📅 Timeline {!loading && <span className="ml-1 opacity-60">({data.timeline.length})</span>}
+          Timeline {!loading && <span className="ml-1 opacity-60">({data.timeline.length})</span>}
         </SectionTab>
         <SectionTab active={section === 'members'} onClick={() => setSection('members')}>
-          👥 Team Members {!loading && <span className="ml-1 opacity-60">({data.members.length})</span>}
+          Team Members {!loading && <span className="ml-1 opacity-60">({data.members.length})</span>}
         </SectionTab>
         <SectionTab active={section === 'achievements'} onClick={() => setSection('achievements')}>
-          🏆 Stats {!loading && <span className="ml-1 opacity-60">({data.achievements.length})</span>}
+          Stats {!loading && <span className="ml-1 opacity-60">({data.achievements.length})</span>}
         </SectionTab>
       </div>
 
@@ -290,7 +291,7 @@ export default function AboutPageManager() {
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
               className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-5">
               <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <span className="text-2xl">🏢</span>
+                <span className="text-2xl"><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /></span>
                 <div>
                   <h3 className="font-bold text-navy font-heading">Company Vision, Mission &amp; Story</h3>
                   <p className="text-xs text-slate-400 mt-0.5">These fields appear on the public /about page</p>
@@ -303,7 +304,7 @@ export default function AboutPageManager() {
               <button onClick={saveCompany} disabled={savingCompany}
                 className="w-full py-3 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60 hover:opacity-90 transition-opacity"
                 style={{ background: 'var(--color-accent-blue)' }}>
-                {savingCompany ? '⏳ Saving...' : '💾 Save Company Info'}
+                {savingCompany ? 'Saving...' : 'Save Company Info'}
               </button>
             </motion.div>
           )}
@@ -323,7 +324,7 @@ export default function AboutPageManager() {
                 {showTimelineForm && (
                   <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-3">
-                    <h4 className="font-bold text-navy">{editingTimeline ? '✏️ Edit Milestone' : '➕ New Milestone'}</h4>
+                    <h4 className="font-bold text-navy">{editingTimeline ? 'Edit Milestone' : 'New Milestone'}</h4>
                     <div className="grid grid-cols-5 gap-3">
                       <input value={timelineForm.year} onChange={e => setTimelineForm(p => ({ ...p, year: e.target.value }))}
                         placeholder="Year" className="col-span-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-navy" />
@@ -335,7 +336,7 @@ export default function AboutPageManager() {
                     <div className="flex gap-3">
                       <button onClick={saveTimeline} disabled={savingTimeline || !timelineForm.title}
                         className="px-5 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">
-                        {savingTimeline ? '⏳' : editingTimeline ? '💾 Update' : '✅ Add'}
+                        {savingTimeline ? '' : editingTimeline ? 'Update' : 'Add'}
                       </button>
                       <button onClick={() => setShowTimelineForm(false)} className="text-sm text-slate-400 cursor-pointer hover:text-slate-600">Cancel</button>
                     </div>
@@ -358,9 +359,9 @@ export default function AboutPageManager() {
                       </div>
                       <div className="flex gap-2 flex-shrink-0">
                         <button onClick={() => openTimelineForm(item)}
-                          className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 text-xs flex items-center justify-center cursor-pointer hover:bg-blue-100">✏️</button>
+                          className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 text-xs flex items-center justify-center cursor-pointer hover:bg-blue-100"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /></button>
                         <button onClick={() => deleteTimeline(item.id)}
-                          className="w-8 h-8 rounded-lg bg-red-50 text-red-400 text-xs flex items-center justify-center cursor-pointer hover:bg-red-100">🗑</button>
+                          className="w-8 h-8 rounded-lg bg-red-50 text-red-400 text-xs flex items-center justify-center cursor-pointer hover:bg-red-100"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </div>
                     </motion.div>
                   ))}
@@ -368,7 +369,7 @@ export default function AboutPageManager() {
               </div>
               {data.timeline.length === 0 && (
                 <div className="text-center py-16 text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
-                  <p className="text-4xl mb-3">📅</p>
+                  <p className="text-4xl mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></p>
                   <p className="font-semibold">No timeline events yet</p>
                   <p className="text-xs mt-1">Click &quot;Add Milestone&quot; to create your first entry</p>
                 </div>
@@ -394,7 +395,7 @@ export default function AboutPageManager() {
                 {showMemberForm && (
                   <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-4">
-                    <h4 className="font-bold text-navy text-base">{editingMember ? '✏️ Edit Member' : '➕ Add Team Member'}</h4>
+                    <h4 className="font-bold text-navy text-base">{editingMember ? 'Edit Member' : 'Add Team Member'}</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <FieldInput label="Full Name *" value={memberForm.name} onChange={v => setMemberForm(p => ({ ...p, name: v }))} />
                       <FieldInput label="Role / Designation *" value={memberForm.role} onChange={v => setMemberForm(p => ({ ...p, role: v }))} />
@@ -427,7 +428,7 @@ export default function AboutPageManager() {
                     <div className="flex gap-3 pt-2">
                       <button onClick={saveMember} disabled={savingMember || !memberForm.name}
                         className="px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-bold cursor-pointer disabled:opacity-60 hover:opacity-90">
-                        {savingMember ? '⏳ Saving...' : editingMember ? '💾 Update Member' : '✅ Add Member'}
+                        {savingMember ? 'Saving...' : editingMember ? 'Update Member' : 'Add Member'}
                       </button>
                       <button onClick={() => { setShowMemberForm(false); setEditingMember(null) }}
                         className="text-sm text-slate-400 cursor-pointer hover:text-slate-600">Cancel</button>
@@ -479,13 +480,13 @@ export default function AboutPageManager() {
                       )}
                       <div className="flex gap-2 mt-auto pt-2 border-t border-slate-50">
                         <button onClick={() => openMemberForm(m)}
-                          className="flex-1 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold cursor-pointer hover:bg-blue-100 transition-colors">✏️ Edit</button>
+                          className="flex-1 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold cursor-pointer hover:bg-blue-100 transition-colors"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> Edit</button>
                         <button onClick={() => toggleMemberActive(m)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${m.is_active ? 'bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)]' : 'bg-[rgba(16,185,129,0.1)] text-[#34d399] hover:bg-[rgba(16,185,129,0.2)]'}`}>
-                          {m.is_active ? '👁 Hide' : '✅ Show'}
+                          {m.is_active ? 'Hide' : 'Show'}
                         </button>
                         <button onClick={() => deleteMember(m.id, m.name)}
-                          className="w-8 h-8 rounded-lg bg-red-50 text-red-400 text-xs flex items-center justify-center cursor-pointer hover:bg-red-100 transition-colors">🗑</button>
+                          className="w-8 h-8 rounded-lg bg-red-50 text-red-400 text-xs flex items-center justify-center cursor-pointer hover:bg-red-100 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </div>
                     </div>
                   </motion.div>
@@ -493,7 +494,7 @@ export default function AboutPageManager() {
               </div>
               {data.members.length === 0 && (
                 <div className="text-center py-16 text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
-                  <p className="text-4xl mb-3">👥</p>
+                  <p className="text-4xl mb-3"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /></p>
                   <p className="font-semibold">No team members yet</p>
                   <p className="text-xs mt-1 max-w-xs mx-auto">Click &quot;Add Member&quot; to add your first team member. They will appear on the public About page.</p>
                 </div>
@@ -516,12 +517,12 @@ export default function AboutPageManager() {
                 {showAchForm && (
                   <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                    <h4 className="font-bold text-navy mb-3">{editingAch ? '✏️ Edit Stat' : '➕ Add Achievement Stat'}</h4>
+                    <h4 className="font-bold text-navy mb-3">{editingAch ? 'Edit Stat' : 'Add Achievement Stat'}</h4>
                     <div className="grid grid-cols-3 gap-3 mb-3">
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Emoji Icon</label>
                         <input value={achForm.icon} onChange={e => setAchForm(p => ({ ...p, icon: e.target.value }))}
-                          placeholder="🏆" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-center text-xl focus:outline-none" />
+                          placeholder="" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-center text-xl focus:outline-none" />
                       </div>
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase mb-1">Value *</label>
@@ -537,7 +538,7 @@ export default function AboutPageManager() {
                     <div className="flex gap-3">
                       <button onClick={saveAch} disabled={savingAch || !achForm.value}
                         className="px-5 py-2 rounded-xl bg-green-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">
-                        {savingAch ? '⏳' : editingAch ? '💾 Update' : '✅ Add Stat'}
+                        {savingAch ? '' : editingAch ? 'Update' : 'Add Stat'}
                       </button>
                       <button onClick={() => setShowAchForm(false)} className="text-sm text-slate-400 cursor-pointer hover:text-slate-600">Cancel</button>
                     </div>
@@ -549,21 +550,21 @@ export default function AboutPageManager() {
                 {data.achievements.map((a, i) => (
                   <motion.div key={a.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.05 }}
                     className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm text-center hover:shadow-md transition-shadow">
-                    <div className="text-3xl mb-1">{a.icon}</div>
+                    <div className="text-3xl mb-1"><UiIcon name={a.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                     <p className="text-2xl font-extrabold text-navy font-heading">{a.value}</p>
                     <p className="text-slate-400 text-xs mt-1 mb-4">{a.label}</p>
                     <div className="flex gap-2">
                       <button onClick={() => openAchForm(a)}
-                        className="flex-1 py-1 rounded-lg bg-blue-50 text-blue-500 text-[10px] font-bold cursor-pointer hover:bg-blue-100">✏️</button>
+                        className="flex-1 py-1 rounded-lg bg-blue-50 text-blue-500 text-[10px] font-bold cursor-pointer hover:bg-blue-100"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /></button>
                       <button onClick={() => deleteAch(a.id)}
-                        className="flex-1 py-1 rounded-lg bg-red-50 text-red-400 text-[10px] font-bold cursor-pointer hover:bg-red-100">🗑</button>
+                        className="flex-1 py-1 rounded-lg bg-red-50 text-red-400 text-[10px] font-bold cursor-pointer hover:bg-red-100"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                     </div>
                   </motion.div>
                 ))}
               </div>
               {data.achievements.length === 0 && (
                 <div className="text-center py-16 text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
-                  <p className="text-4xl mb-3">🏆</p>
+                  <p className="text-4xl mb-3"><UiIcon name="trophy" className="w-4 h-4 inline-block shrink-0" /></p>
                   <p className="font-semibold">No stats yet</p>
                   <p className="text-xs mt-1">Add achievement stats like &quot;500+ Projects&quot; to display on the About page</p>
                 </div>

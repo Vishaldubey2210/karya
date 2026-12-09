@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface AttendanceRow {
   user_id: number
@@ -36,7 +37,7 @@ export default function AttendancePage() {
     <div className="space-y-6 max-w-5xl">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">📅 Attendance</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Attendance</h1>
           <p className="text-slate-500 text-sm mt-0.5">{monthLabel} overview</p>
         </div>
         <input type="month" value={month} onChange={e => setMonth(e.target.value)}
@@ -50,7 +51,7 @@ export default function AttendancePage() {
           </div>
         ) : rows.length === 0 ? (
           <div className="p-12 text-center text-slate-400">
-            <span className="text-4xl block mb-3">📅</span>
+            <span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
             <p>No attendance data for {monthLabel}</p>
           </div>
         ) : (

@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState, useEffect } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Campaign {
   id: number
@@ -177,14 +178,14 @@ export default function MarketingOutreachPage() {
           <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Integration Status</p>
           <div className="flex flex-wrap gap-3">
             <div className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${integrationStatus.email ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
-              <span>{integrationStatus.email ? '✅' : '❌'}</span>
+              <span>{integrationStatus.email ? '' : ''}</span>
               <span>Email (SMTP)</span>
               {!integrationStatus.email && (
                 <span className="text-[10px] font-normal opacity-80"> - Add SMTP_HOST, SMTP_USER, SMTP_PASS to .env.local</span>
               )}
             </div>
             <div className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${integrationStatus.whatsapp ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
-              <span>{integrationStatus.whatsapp ? '✅' : '❌'}</span>
+              <span>{integrationStatus.whatsapp ? '' : ''}</span>
               <span>WhatsApp (Meta API)</span>
               {!integrationStatus.whatsapp && (
                 <span className="text-[10px] font-normal opacity-80"> - Add WHATSAPP_ACCESS_TOKEN & WHATSAPP_PHONE_NUMBER_ID to .env.local</span>
@@ -193,7 +194,7 @@ export default function MarketingOutreachPage() {
           </div>
           {(!integrationStatus.email || !integrationStatus.whatsapp) && (
             <p className="mt-3 text-xs text-amber-700 bg-amber-50 rounded-xl px-3 py-2">
-              ⚠️ After adding credentials to <code className="font-mono">.env.local</code>, restart the dev server (<code className="font-mono">npm run dev</code>) for changes to take effect.
+              <UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> After adding credentials to <code className="font-mono">.env.local</code>, restart the dev server (<code className="font-mono">npm run dev</code>) for changes to take effect.
             </p>
           )}
         </div>
@@ -205,8 +206,8 @@ export default function MarketingOutreachPage() {
             <label className="space-y-1 text-sm">
               <span className="font-medium text-slate-600">Channel</span>
               <select value={channel} onChange={e => setChannel(e.target.value as 'email' | 'whatsapp')} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none">
-                <option value="email">Email {integrationStatus && !integrationStatus.email ? '⚠ Not configured' : ''}</option>
-                <option value="whatsapp">WhatsApp {integrationStatus && !integrationStatus.whatsapp ? '⚠ Not configured' : ''}</option>
+                <option value="email">Email {integrationStatus && !integrationStatus.email ? 'Not configured' : ''}</option>
+                <option value="whatsapp">WhatsApp {integrationStatus && !integrationStatus.whatsapp ? 'Not configured' : ''}</option>
               </select>
             </label>
             <label className="space-y-1 text-sm">
@@ -233,13 +234,13 @@ export default function MarketingOutreachPage() {
           </label>
 
           <div className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-700">
-            ⚠ Please note: Sending process is asynchronous. You can close this tab or page, the campaign will continue running in the background.
+            <UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Please note: Sending process is asynchronous. You can close this tab or page, the campaign will continue running in the background.
           </div>
 
           {/* Not-configured warning for selected channel */}
           {integrationStatus && !channelReady && (
             <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 border border-red-100">
-              ❌ <strong>{channel === 'email' ? 'Email (SMTP)' : 'WhatsApp'}</strong> integration is not configured.
+              <UiIcon name="x-circle" className="w-4 h-4 inline-block shrink-0" /> <strong>{channel === 'email' ? 'Email (SMTP)' : 'WhatsApp'}</strong> integration is not configured.
               {channel === 'whatsapp'
                 ? ' Add WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID to .env.local, then restart the server.'
                 : ' Add SMTP_HOST, SMTP_USER, and SMTP_PASS to .env.local, then restart the server.'}
@@ -253,7 +254,7 @@ export default function MarketingOutreachPage() {
             disabled={sending || recipients.length === 0 || (integrationStatus != null && !channelReady)}
             className="rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white disabled:opacity-50 hover:bg-accent-dark transition-colors cursor-pointer"
           >
-            {sending ? '⏳ Triggering Campaign...' : `🚀 Start Bulk Outreach (${recipients.length} Contact${recipients.length === 1 ? '' : 's'})`}
+            {sending ? 'Triggering Campaign...' : `Start Bulk Outreach (${recipients.length} Contact${recipients.length === 1 ? '' : 's'})`}
           </button>
         </form>
 
@@ -324,7 +325,7 @@ export default function MarketingOutreachPage() {
                   <div key={c.id} className="p-3 border border-slate-100 rounded-xl hover:border-slate-200 transition-all text-xs">
                     <div className="flex justify-between items-start mb-1.5">
                       <span className="font-bold text-navy capitalize">
-                        {c.channel === 'email' ? '✉ Email' : '💬 WhatsApp'}
+                        {c.channel === 'email' ? 'Email' : 'WhatsApp'}
                       </span>
                       <span className={`px-1.5 py-0.5 rounded text-[10px] capitalize font-bold ${
                         c.status === 'completed' ? 'bg-green-50 text-green-600' :

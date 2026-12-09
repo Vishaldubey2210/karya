@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface AdminRequest {
   id: number
@@ -49,7 +50,7 @@ export default function RequestsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[var(--color-ink)] font-heading">📩 Admin Requests</h1>
+        <h1 className="text-2xl font-bold text-[var(--color-ink)] font-heading"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Admin Requests</h1>
         <p className="text-[var(--color-ink-muted)] text-sm mt-1">{pending.length} pending request(s)</p>
       </div>
 
@@ -92,14 +93,14 @@ export default function RequestsPage() {
                   disabled={actionLoading === req.id}
                   className="flex-1 py-2.5 rounded-xl bg-green-500 text-[var(--color-on-primary)] text-sm font-bold hover:bg-green-600 transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {actionLoading === req.id ? '...' : '✓ Approve'}
+                  {actionLoading === req.id ? '...' : 'Approve'}
                 </button>
                 <button
                   onClick={() => handleAction(req.id, 'reject')}
                   disabled={actionLoading === req.id}
                   className="flex-1 py-2.5 rounded-xl bg-red-50 text-red-600 text-sm font-bold hover:bg-red-100 transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  ✕ Reject
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject
                 </button>
               </div>
             </motion.div>
@@ -107,7 +108,7 @@ export default function RequestsPage() {
         </div>
       ) : (
         <div className="bg-[var(--color-surface-1)] rounded-2xl p-10 text-center  border border-[var(--color-hairline-soft)]">
-          <span className="text-4xl block mb-3">✅</span>
+          <span className="text-4xl block mb-3"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="text-[var(--color-ink-muted)]">No pending admin requests</p>
         </div>
       )}

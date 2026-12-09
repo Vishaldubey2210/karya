@@ -8,6 +8,7 @@ import DirectChatPanel from '@/components/admin/DirectChatPanel'
 import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
 import PaymentButton from '@/components/PaymentButton'
 import ProjectGroupChat from '@/components/ProjectGroupChat'
+import { UiIcon } from '@/components/UiIcon'
 
 interface UserData { id: number; fullname: string; email: string; phone?: string | null; role: string; department: string | null; is_approved: boolean; user_type: string; client_number?: string; wallet_balance?: number }
 interface Project { id: number; service_type: string; description: string; status: string; progress: number; budget: number | null; created_at: string; vendor: { id: number; fullname: string; avatar_url?: string } | null }
@@ -69,16 +70,16 @@ function DashboardLoading() {
 export default function DashboardWrapper() { return <Suspense fallback={<DashboardLoading />}><DashboardPage /></Suspense> }
 
 const trackingSteps = [
-  { label: 'Request', key: 'pending', icon: '📝' },
-  { label: 'Assigned', key: 'assigned', icon: '👨‍💼' },
-  { label: 'Progress', key: 'in_progress', icon: '🔄' },
-  { label: 'Review', key: 'review', icon: '🔍' },
-  { label: 'Delivered', key: 'delivered', icon: '📦' },
-  { label: 'Completed', key: 'completed', icon: '✅' },
+  { label: 'Request', key: 'pending', icon: 'file' },
+  { label: 'Assigned', key: 'assigned', icon: 'briefcase' },
+  { label: 'Progress', key: 'in_progress', icon: 'refresh' },
+  { label: 'Review', key: 'review', icon: 'search' },
+  { label: 'Delivered', key: 'delivered', icon: 'archive' },
+  { label: 'Completed', key: 'completed', icon: 'check-circle' },
 ]
 const SERVICE_TYPES = ['Thesis Writing','Project Report','Research Paper','Presentation','Resume Building','Business Plan','Website Development','Data Analysis','Other']
 
-// ⭐ Star Rating Component
+// Star Rating Component
 function StarRating({ value, onChange, readOnly = false }: { value: number; onChange?: (v: number) => void; readOnly?: boolean }) {
   const [hover, setHover] = useState(0)
   return (
@@ -89,7 +90,7 @@ function StarRating({ value, onChange, readOnly = false }: { value: number; onCh
           onMouseLeave={() => !readOnly && setHover(0)}
           onClick={() => onChange?.(star)}
           className={`text-2xl transition-transform ${!readOnly ? 'cursor-pointer hover:scale-125' : ''}`}>
-          <span className={`${(hover || value) >= star ? 'opacity-100' : 'opacity-25'}`}>⭐</span>
+          <span className={`${(hover || value) >= star ? 'opacity-100' : 'opacity-25'}`}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></span>
         </button>
       ))}
     </div>
@@ -353,14 +354,14 @@ function DashboardPage() {
       {isWelcome && (
         <div style={{ background:'#ECFDF5', border:'1px solid #6EE7B7', borderRadius:14, padding:'14px 18px', marginBottom:16, display:'flex', alignItems:'center', justifyContent:'space-between', gap:12, flexWrap:'wrap', boxShadow:'0 2px 10px rgba(21,155,131,0.08)' }}>
           <p className="text-body-sm" style={{ color:'#064E3B', margin:0 }}>
-            🎉 <strong>Welcome to Karya Saarthi!</strong> Your account is live — Client Number <strong style={{ fontFamily:'monospace', color:'#0E7490', background:'#FFFFFF', padding:'2px 7px', borderRadius:6, border:'1px solid #A7F3D0' }}>{clientNumber}</strong> assigned &amp; <strong style={{ color:'#B45309' }}>₹{walletBalance.toLocaleString('en-IN')} Welcome Bonus</strong> added to your Wallet.
+            <UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /> <strong>Welcome to Karya Saarthi!</strong> Your account is live — Client Number <strong style={{ fontFamily:'monospace', color:'#0E7490', background:'#FFFFFF', padding:'2px 7px', borderRadius:6, border:'1px solid #A7F3D0' }}>{clientNumber}</strong> assigned &amp; <strong style={{ color:'#B45309' }}>₹{walletBalance.toLocaleString('en-IN')} Welcome Bonus</strong> added to your Wallet.
           </p>
         </div>
       )}
 
       {isPending && user?.role === 'pending_admin' && (
         <div style={{ background:'#FFFBEB',border:'1px solid #FDE68A',borderRadius:12,padding:'12px 18px',marginBottom:16 }}>
-          <p className="text-body-sm" style={{ color:'#92400E', margin:0 }}>⏳ Admin Access Pending - awaiting Super Admin approval.</p>
+          <p className="text-body-sm" style={{ color:'#92400E', margin:0 }}><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> Admin Access Pending - awaiting Super Admin approval.</p>
         </div>
       )}
 
@@ -444,7 +445,7 @@ function DashboardPage() {
           <div style={{ display:'flex',alignItems:'center',gap:10 }}>
             <div style={{ position:'relative' }}>
               <button onClick={()=>{const o=!showNotifs;setShowNotifs(o);if(o&&unreadCount>0)markAllRead()}} className="ks-icon-btn" style={{ width:42,height:42,borderRadius:'50%',border:'1px solid rgba(255,255,255,0.22)',background:'rgba(255,255,255,0.12)',cursor:'pointer',fontSize:16,position:'relative',color:'#fff',backdropFilter:'blur(6px)' }}>
-                🔔{unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:17,height:17,borderRadius:'50%',background:'#F2A900',color:'#172B45',fontSize:10,fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 2px 6px rgba(0,0,0,0.2)' }}>{unreadCount}</span>}
+                {unreadCount>0&&<span style={{ position:'absolute',top:-2,right:-2,width:17,height:17,borderRadius:'50%',background:'#F2A900',color:'#172B45',fontSize:10,fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 2px 6px rgba(0,0,0,0.2)' }}>{unreadCount}</span>}
               </button>
               {showNotifs&&(
                 <div className="notif-dropdown" style={{ position:'absolute',top:48,width:300,background:'#FFFFFF',border:'1px solid #E2E8F0',borderRadius:16,zIndex:60,overflow:'hidden',boxShadow:'0 16px 40px rgba(23,43,69,0.18)' }}>
@@ -482,14 +483,14 @@ function DashboardPage() {
         {/* 1. Client Number & Phone */}
         <div className="ks-dash-card ks-card-navy" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #172B45', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#159B83' }}>🪪 Client Number</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#159B83' }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Client Number</span>
             <button
               type="button"
               onClick={copyClientNumber}
               className="ks-btn-pill-teal"
               style={{ background: copiedClientId ? '#159B83' : '#F0FDF9', border:'1px solid #99F6E4', color: copiedClientId ? '#FFFFFF' : '#0F766E', borderRadius:999, padding:'4px 12px', fontSize:10.5, fontWeight:700, cursor:'pointer' }}
             >
-              {copiedClientId ? '✓ Copied' : 'Copy ID'}
+              {copiedClientId ? 'Copied' : 'Copy ID'}
             </button>
           </div>
           <div>
@@ -503,7 +504,7 @@ function DashboardPage() {
         {/* 2. Karya Saarthi Wallet */}
         <div className="ks-dash-card ks-card-gold" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #F2A900', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#B45309' }}>💰 Karya Saarthi Wallet</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#B45309' }}><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Karya Saarthi Wallet</span>
             <span style={{ fontSize:10, fontWeight:800, background:'#ECFDF5', color:'#047857', border:'1px solid #A7F3D0', borderRadius:999, padding:'2px 9px' }}>1-YR VALIDITY</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
@@ -533,7 +534,7 @@ function DashboardPage() {
         {/* 3. Official MOU & NDA */}
         <div className="ks-dash-card ks-card-teal" style={{ background:'#FFFFFF', border:'1px solid #E2E8F0', borderTop:'3.5px solid #159B83', borderRadius:18, padding:'18px 20px', display:'flex', flexDirection:'column', justifyContent:'space-between', gap:12, boxShadow:'0 4px 16px rgba(23,43,69,0.05)' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#172B45' }}>📜 Official MOU &amp; NDA</span>
+            <span style={{ fontSize:11, fontWeight:800, textTransform:'uppercase', letterSpacing:'0.08em', color:'#172B45' }}>Official MOU &amp; NDA</span>
             <span style={{ fontSize:10, fontWeight:800, background:'#EFF6FF', color:'#1D4ED8', border:'1px solid #BFDBFE', borderRadius:999, padding:'2px 9px' }}>VERIFIED</span>
           </div>
           <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:10, flexWrap:'wrap' }}>
@@ -610,7 +611,7 @@ function DashboardPage() {
             <div style={{ width:34,height:34,borderRadius:'50%',background:'#172B45',color:'#FFFFFF',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:12,flexShrink:0 }}>{currentProject.vendor.fullname.charAt(0)}</div>
             <div style={{ flex:1 }}>
               <p className="text-body-sm" style={{ color:'#172B45',fontWeight:700 }}>{currentProject.vendor.fullname}</p>
-              {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'#64748B' }}>⭐ {vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
+              {vendorRatings[currentProject.vendor.id]&&<p className="text-micro" style={{ color:'#64748B' }}>{vendorRatings[currentProject.vendor.id].avg.toFixed(1)} ({vendorRatings[currentProject.vendor.id].total} reviews)</p>}
             </div>
             <button onClick={()=>openChat(currentProject.id)} style={{ background:'#F0FDF9',border:'1px solid #99F6E4',color:'#0F766E',borderRadius:100,padding:'6px 14px',fontSize:12,fontWeight:700,cursor:'pointer' }}>Chat</button>
           </div>
@@ -621,7 +622,7 @@ function DashboardPage() {
           <div style={{ position:'absolute',top:17,left:'4%',height:2,background:'#159B83',width:`${currentStepIdx >= 0 ? Math.max(0,(currentStepIdx/(trackingSteps.length-1))*92) : 0}%`,transition:'width 600ms ease' }} />
           {trackingSteps.map((step,i)=>(
             <div key={step.key} style={{ flex:1,minWidth:62,textAlign:'center',position:'relative' }}>
-              <div style={{ width:34,height:34,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'#159B83':'#F8FAFC',border:`2px solid ${i<=currentStepIdx?'#159B83':'#CBD5E1'}`,transition:'all 300ms ease',boxShadow:i<=currentStepIdx?'0 3px 10px rgba(21,155,131,0.28)':'none' }}>{step.icon}</div>
+              <div style={{ width:34,height:34,margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,position:'relative',zIndex:1,background:i<=currentStepIdx?'#159B83':'#F8FAFC',border:`2px solid ${i<=currentStepIdx?'#159B83':'#CBD5E1'}`,transition:'all 300ms ease',boxShadow:i<=currentStepIdx?'0 3px 10px rgba(21,155,131,0.28)':'none' }}><UiIcon name={step.icon} className="w-4 h-4 inline-block shrink-0" /></div>
               <p style={{ marginTop:6,fontSize:10.5,fontWeight:700,color:i<=currentStepIdx?'#172B45':'#94A3B8' }}>{step.label}</p>
             </div>
           ))}
@@ -665,7 +666,7 @@ function DashboardPage() {
         </div>
         {filtered.length===0?(
           <div style={{ padding:'44px 24px',textAlign:'center' }}>
-            <p style={{ fontSize:32,marginBottom:10 }}>📫</p>
+            <p style={{ fontSize:32,marginBottom:10 }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></p>
             <p className="text-body" style={{ color:'#64748B',fontWeight:600 }}>No projects found</p>
           </div>
         ):filtered.map(p=>{
@@ -684,7 +685,7 @@ function DashboardPage() {
                 <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:10 }}>
                   <div style={{ width:22,height:22,borderRadius:'50%',background:'#172B45',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,color:'#FFFFFF',flexShrink:0 }}>{p.vendor.fullname.charAt(0)}</div>
                   <span className="text-micro" style={{ color:'#475569',fontWeight:600 }}>{p.vendor.fullname}</span>
-                  {vendorRatings[p.vendor.id]&&<span className="text-micro" style={{ color:'#D97706',fontWeight:700 }}>⭐ {vendorRatings[p.vendor.id].avg.toFixed(1)}</span>}
+                  {vendorRatings[p.vendor.id]&&<span className="text-micro" style={{ color:'#D97706',fontWeight:700 }}>{vendorRatings[p.vendor.id].avg.toFixed(1)}</span>}
                 </div>
               )}
               <div style={{ height:5,background:'#F1F5F9',borderRadius:99,overflow:'hidden',marginBottom:12 }}>
@@ -698,10 +699,10 @@ function DashboardPage() {
                   )}
                 </div>
                 <div style={{ display:'flex',gap:6 }}>
-                  {p.status==='completed'&&p.vendor&&!ratedProjects.has(p.id)&&<button onClick={()=>{setRatingProject(p);setRatingValue(0);setReviewText('')}} style={{ background:'#FFFBEB',border:'1px solid #FDE68A',color:'#B45309',borderRadius:100,padding:'6px 12px',fontSize:11,fontWeight:700,cursor:'pointer' }}>⭐ Rate</button>}
-                  {p.status==='completed'&&ratedProjects.has(p.id)&&<span className="text-micro" style={{ color:'#047857',padding:'6px 10px',fontWeight:700 }}>✓ Rated</span>}
+                  {p.status==='completed'&&p.vendor&&!ratedProjects.has(p.id)&&<button onClick={()=>{setRatingProject(p);setRatingValue(0);setReviewText('')}} style={{ background:'#FFFBEB',border:'1px solid #FDE68A',color:'#B45309',borderRadius:100,padding:'6px 12px',fontSize:11,fontWeight:700,cursor:'pointer' }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Rate</button>}
+                  {p.status==='completed'&&ratedProjects.has(p.id)&&<span className="text-micro" style={{ color:'#047857',padding:'6px 10px',fontWeight:700 }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Rated</span>}
                   <button onClick={()=>openChat(p.id)} style={{ background:chatProject===p.id?'#172B45':'#F0FDF9',border:`1px solid ${chatProject===p.id?'#172B45':'#99F6E4'}`,color:chatProject===p.id?'#FFFFFF':'#0F766E',borderRadius:100,padding:'6px 14px',fontSize:11,fontWeight:700,cursor:'pointer',transition:'all 140ms ease' }}>
-                    {chatProject===p.id?'▲ Close':'💬 Team Chat'}
+                    {chatProject===p.id?'▲ Close':'Team Chat'}
                   </button>
                 </div>
               </div>
@@ -738,7 +739,7 @@ function DashboardPage() {
             <span style={{ fontSize:12,color:'#64748B',fontWeight:600 }}>{invoices.length} invoice{invoices.length!==1?'s':''}</span>
           </div>
           {invoices.map(inv=>{
-            const is=inv.status==='paid'?{bg:'#ECFDF5',col:'#047857',lbl:'✅ Paid'}:inv.status==='overdue'?{bg:'#FEF2F2',col:'#DC2626',lbl:'⚠️ Overdue'}:{bg:'#FFFBEB',col:'#B45309',lbl:'⏳ Pending'}
+            const is=inv.status==='paid'?{bg:'#ECFDF5',col:'#047857',lbl:'Paid'}:inv.status==='overdue'?{bg:'#FEF2F2',col:'#DC2626',lbl:'Overdue'}:{bg:'#FFFBEB',col:'#B45309',lbl:'Pending'}
             return (
               <div key={inv.id} style={{ padding:'14px 22px',borderBottom:'1px solid #F1F5F9',display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,flexWrap:'wrap' }}>
                 <div style={{ flex: '1 1 200px', minWidth: 0 }}>

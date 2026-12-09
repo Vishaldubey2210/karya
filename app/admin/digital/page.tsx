@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from '@/lib/motion'
 import { ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, PieChart, Pie, Cell } from 'recharts'
 import InterdeptTaskInbox from '@/components/admin/InterdeptTaskInbox'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 // ── Types ──────────────────────────────────────────────
 interface Creator { id: number; name: string; email?: string; phone?: string; platforms: string[]; categories: string[]; status: string; rate_per_post: number; notes?: string }
@@ -16,20 +17,20 @@ interface CalEntry { id: number; title: string; platform: string; content_type: 
 
 // ── Tabs ───────────────────────────────────────────────
 const TABS = [
-  { key: 'overview',   label: '📊 Overview' },
-  { key: 'seo',        label: '🔍 SEO' },
-  { key: 'ads',        label: '💰 Paid Ads' },
-  { key: 'social',     label: '📱 Social Media' },
-  { key: 'email',      label: '📧 Email' },
-  { key: 'funnel',     label: '🔽 Funnel' },
-  { key: 'creators',   label: '👥 Creator Roster' },
-  { key: 'submissions',label: '📥 Submissions' },
-  { key: 'analytics',  label: '📈 Creator Analytics' },
-  { key: 'leads',      label: '📡 Lead Gen' },
-  { key: 'revenue',    label: '💰 Revenue' },
-  { key: 'chat',       label: '💬 Creator Chat' },
-  { key: 'creatives',  label: '🎨 Ad Creatives' },
-  { key: 'calendar',   label: '📅 Content Calendar' },
+  { key: 'overview',   label: 'Overview' },
+  { key: 'seo',        label: 'SEO' },
+  { key: 'ads',        label: 'Paid Ads' },
+  { key: 'social',     label: 'Social Media' },
+  { key: 'email',      label: 'Email' },
+  { key: 'funnel',     label: 'Funnel' },
+  { key: 'creators',   label: 'Creator Roster' },
+  { key: 'submissions',label: 'Submissions' },
+  { key: 'analytics',  label: 'Creator Analytics' },
+  { key: 'leads',      label: 'Lead Gen' },
+  { key: 'revenue',    label: 'Revenue' },
+  { key: 'chat',       label: 'Creator Chat' },
+  { key: 'creatives',  label: 'Ad Creatives' },
+  { key: 'calendar',   label: 'Content Calendar' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
@@ -81,10 +82,10 @@ function SqlSetupBanner() {
   const [copied, setCopied] = useState(false)
   return (
     <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-4 mb-4">
-      <p className="text-sm text-amber-700 font-medium">⚠️ Database tables not set up yet. Run <code className="bg-amber-100 px-1 rounded">digital_saarthi_setup.sql</code> in Supabase SQL Editor to enable full features.</p>
+      <p className="text-sm text-amber-700 font-medium"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Database tables not set up yet. Run <code className="bg-amber-100 px-1 rounded">digital_saarthi_setup.sql</code> in Supabase SQL Editor to enable full features.</p>
       <button onClick={() => { navigator.clipboard.writeText('digital_saarthi_setup.sql'); setCopied(true); setTimeout(() => setCopied(false), 2000) }}
         className="px-3 py-1.5 rounded-lg bg-amber-200 text-amber-800 text-xs font-bold cursor-pointer whitespace-nowrap">
-        {copied ? '✓ Copied!' : '📋 Copy filename'}
+        {copied ? 'Copied!' : 'Copy filename'}
       </button>
     </div>
   )
@@ -345,7 +346,7 @@ export default function DigitalPage() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl">
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">🖥️ Digital Saarthi</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="monitor" className="w-4 h-4 inline-block shrink-0" /> Digital Saarthi</h1>
         <p className="text-slate-500 text-sm">Online marketing · Creator roster · Ad creatives · Lead gen · Revenue attribution · Content calendar</p>
       </div>
 
@@ -363,19 +364,19 @@ export default function DigitalPage() {
       {activeTab === 'overview' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="👥" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString() || '-'} color="#8B5CF6" />
-            <MetricCard icon="📥" label="Pending Submissions" value={submissions.filter(s => s.status === 'pending').length.toString() || '-'} color="#F59E0B" />
-            <MetricCard icon="📡" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString() || '-'} color="#3B82F6" />
-            <MetricCard icon="💰" label="Revenue Attributed" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}` || '-'} color="#10B981" />
+            <MetricCard icon="" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString() || '-'} color="#8B5CF6" />
+            <MetricCard icon="" label="Pending Submissions" value={submissions.filter(s => s.status === 'pending').length.toString() || '-'} color="#F59E0B" />
+            <MetricCard icon="" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString() || '-'} color="#3B82F6" />
+            <MetricCard icon="" label="Revenue Attributed" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}` || '-'} color="#10B981" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="🔍" label="Organic Traffic" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
-            <MetricCard icon="💰" label="Ad Spend" value={`₹${adCampaigns.reduce((a, b) => a + b.spend, 0).toLocaleString('en-IN')}`} color="#EF4444" />
-            <MetricCard icon="✅" label="Conversions" value={adCampaigns.reduce((a, b) => a + b.conversions, 0).toString()} color="#10B981" />
-            <MetricCard icon="🎨" label="Pending Creatives" value={creatives.filter(c => c.status === 'pending').length.toString()} color="#8B5CF6" />
+            <MetricCard icon="" label="Organic Traffic" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
+            <MetricCard icon="" label="Ad Spend" value={`₹${adCampaigns.reduce((a, b) => a + b.spend, 0).toLocaleString('en-IN')}`} color="#EF4444" />
+            <MetricCard icon="" label="Conversions" value={adCampaigns.reduce((a, b) => a + b.conversions, 0).toString()} color="#10B981" />
+            <MetricCard icon="" label="Pending Creatives" value={creatives.filter(c => c.status === 'pending').length.toString()} color="#8B5CF6" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">📅 Content Calendar - This Month</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Content Calendar - This Month</h3>
             <div className="grid grid-cols-7 gap-1 text-center text-xs text-slate-400 mb-2">
               {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} className="font-bold">{d}</div>)}
             </div>
@@ -404,10 +405,10 @@ export default function DigitalPage() {
       {activeTab === 'seo' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="🔍" label="Organic Traffic (est.)" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : keywords.length > 0 ? '< 100' : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
-            <MetricCard icon="🏆" label="Avg. Position" value={keywords.length > 0 ? `#${computedSeo.avgPos.toFixed(1)}` : '-'} color="#8B5CF6" />
-            <MetricCard icon="🖱️" label="Est. Click-Through Rate" value={keywords.length > 0 ? `${computedSeo.ctr.toFixed(1)}%` : '-'} color="#10B981" />
-            <MetricCard icon="📈" label="Keywords Tracked" value={keywords.length > 0 ? keywords.length.toString() : '-'} color="#FF6B35" />
+            <MetricCard icon="" label="Organic Traffic (est.)" value={computedSeo.traffic > 0 ? computedSeo.traffic.toLocaleString() : keywords.length > 0 ? '< 100' : '-'} change={computedSeo.trafficChange ? `${computedSeo.trafficChange}%` : undefined} color="#3B82F6" />
+            <MetricCard icon="" label="Avg. Position" value={keywords.length > 0 ? `#${computedSeo.avgPos.toFixed(1)}` : '-'} color="#8B5CF6" />
+            <MetricCard icon="" label="Est. Click-Through Rate" value={keywords.length > 0 ? `${computedSeo.ctr.toFixed(1)}%` : '-'} color="#10B981" />
+            <MetricCard icon="" label="Keywords Tracked" value={keywords.length > 0 ? keywords.length.toString() : '-'} color="#FF6B35" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
             <div className="flex items-center justify-between mb-4">
@@ -419,7 +420,7 @@ export default function DigitalPage() {
                 <button onClick={saveKw} className="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">+ Add</button>
               </div>
             </div>
-            {keywords.length === 0 ? <EmptyState icon="🔍" label="Add keywords to track rankings" /> : (
+            {keywords.length === 0 ? <EmptyState icon="" label="Add keywords to track rankings" /> : (
               <table className="w-full text-xs">
                 <thead><tr className="border-b border-slate-100">{['Keyword','Position','Vol./mo','7d Change',''].map(h => <th key={h} className="pb-2 text-left font-bold text-slate-400 uppercase text-[10px]">{h}</th>)}</tr></thead>
                 <tbody>
@@ -429,7 +430,7 @@ export default function DigitalPage() {
                       <td className="py-2.5"><span className={`px-2 py-0.5 rounded-full font-bold ${kw.position <= 10 ? 'bg-green-100 text-green-700' : kw.position <= 30 ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-500'}`}>#{kw.position}</span></td>
                       <td className="py-2.5 text-slate-500">{kw.volume?.toLocaleString()}</td>
                       <td className="py-2.5"><span className={`font-bold ${kw.change > 0 ? 'text-green-500' : kw.change < 0 ? 'text-red-500' : 'text-slate-400'}`}>{kw.change > 0 ? '↑' : kw.change < 0 ? '↓' : '→'} {Math.abs(kw.change)}</span></td>
-                      <td className="py-2.5 text-right"><button onClick={() => deleteItem('keywords', kw.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button></td>
+                      <td className="py-2.5 text-right"><button onClick={() => deleteItem('keywords', kw.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -443,10 +444,10 @@ export default function DigitalPage() {
       {activeTab === 'ads' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="💰" label="Total Ad Spend" value={`₹${adCampaigns.reduce((a, b) => a + b.spend, 0).toLocaleString('en-IN')}`} color="#EF4444" />
-            <MetricCard icon="🖱️" label="Total Clicks" value={adCampaigns.reduce((a, b) => a + b.clicks, 0).toLocaleString()} color="#3B82F6" />
-            <MetricCard icon="✅" label="Conversions" value={adCampaigns.reduce((a, b) => a + b.conversions, 0).toString()} color="#10B981" />
-            <MetricCard icon="💵" label="Avg. CPC" value={adCampaigns.length > 0 ? `₹${(adCampaigns.reduce((a, b) => a + b.cpc, 0) / adCampaigns.length).toFixed(2)}` : '₹0'} color="#F59E0B" />
+            <MetricCard icon="" label="Total Ad Spend" value={`₹${adCampaigns.reduce((a, b) => a + b.spend, 0).toLocaleString('en-IN')}`} color="#EF4444" />
+            <MetricCard icon="" label="Total Clicks" value={adCampaigns.reduce((a, b) => a + b.clicks, 0).toLocaleString()} color="#3B82F6" />
+            <MetricCard icon="" label="Conversions" value={adCampaigns.reduce((a, b) => a + b.conversions, 0).toString()} color="#10B981" />
+            <MetricCard icon="" label="Avg. CPC" value={adCampaigns.length > 0 ? `₹${(adCampaigns.reduce((a, b) => a + b.cpc, 0) / adCampaigns.length).toFixed(2)}` : '₹0'} color="#F59E0B" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
             <h3 className="font-bold text-navy font-heading mb-4">Ad Campaigns - ROI Tracker</h3>
@@ -460,7 +461,7 @@ export default function DigitalPage() {
               <input type="number" value={newAd.conversions} onChange={e => setNewAd(p => ({ ...p, conversions: e.target.value }))} placeholder="Conversions" className="col-span-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none" />
               <button onClick={saveAd} className="col-span-3 px-4 py-2 rounded-lg bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">+ Add Campaign</button>
             </div>
-            {adCampaigns.length === 0 ? <EmptyState icon="💰" label="No ad campaigns tracked yet" /> : (
+            {adCampaigns.length === 0 ? <EmptyState icon="" label="No ad campaigns tracked yet" /> : (
               <div className="space-y-3">
                 {adCampaigns.map(c => {
                   const roi = c.spend > 0 ? ((c.conversions * 5000 - c.spend) / c.spend * 100) : 0
@@ -474,7 +475,7 @@ export default function DigitalPage() {
                         <div className="text-center"><p className="font-bold text-green-600">{c.conversions}</p><p className="text-slate-400">Conv.</p></div>
                         <div className="text-center"><p className="font-bold text-slate-500">₹{c.cpc?.toFixed(2)}</p><p className="text-slate-400">CPC</p></div>
                         <div className="text-center"><p className={`font-bold ${roi >= 0 ? 'text-green-600' : 'text-red-500'}`}>{roi >= 0 ? '+' : ''}{roi.toFixed(0)}%</p><p className="text-slate-400">ROI</p></div>
-                        <button onClick={() => deleteItem('ads', c.id)} className="text-slate-300 hover:text-red-500">🗑️</button>
+                        <button onClick={() => deleteItem('ads', c.id)} className="text-slate-300 hover:text-red-500"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </div>
                     </div>
                   )
@@ -497,9 +498,9 @@ export default function DigitalPage() {
               <input type="datetime-local" value={newPost.date} onChange={e => setNewPost(p => ({ ...p, date: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <textarea value={newPost.content} onChange={e => setNewPost(p => ({ ...p, content: e.target.value }))} placeholder="Post caption / content..." rows={1} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
             </div>
-            <button onClick={savePost} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">📅 Schedule Post</button>
+            <button onClick={savePost} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Schedule Post</button>
           </div>
-          {socialPosts.length === 0 ? <EmptyState icon="📱" label="No posts scheduled yet" /> : (
+          {socialPosts.length === 0 ? <EmptyState icon="" label="No posts scheduled yet" /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {socialPosts.map((p, i) => (
                 <motion.div key={p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
@@ -508,7 +509,7 @@ export default function DigitalPage() {
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white text-sm" style={{ background: PLATFORM_COLORS[p.platform] || '#6B7280' }}>{p.platform?.[0]}</div>
                     <div><p className="font-bold text-navy text-sm">{p.platform}</p><p className="text-[10px] text-slate-400">{p.date ? new Date(p.date).toLocaleDateString('en-IN') : 'Not scheduled'}</p></div>
                     <Badge status={p.status} />
-                    <button onClick={() => deleteItem('social', p.id)} className="ml-auto text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                    <button onClick={() => deleteItem('social', p.id)} className="ml-auto text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                   <p className="text-sm text-slate-600 line-clamp-2">{p.content}</p>
                 </motion.div>
@@ -522,10 +523,10 @@ export default function DigitalPage() {
       {activeTab === 'email' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="📧" label="Total Sent" value={emailCamps.reduce((a, b) => a + b.sent, 0).toLocaleString()} color="#3B82F6" />
-            <MetricCard icon="📬" label="Avg Open Rate" value={emailCamps.length > 0 ? `${(emailCamps.reduce((a, b) => a + (b.sent > 0 ? b.opens / b.sent * 100 : 0), 0) / emailCamps.length).toFixed(1)}%` : '0%'} color="#10B981" />
-            <MetricCard icon="🖱️" label="Avg Click Rate" value={emailCamps.length > 0 ? `${(emailCamps.reduce((a, b) => a + (b.sent > 0 ? b.clicks / b.sent * 100 : 0), 0) / emailCamps.length).toFixed(1)}%` : '0%'} color="#FF6B35" />
-            <MetricCard icon="📊" label="Campaigns" value={emailCamps.length.toString()} color="#8B5CF6" />
+            <MetricCard icon="" label="Total Sent" value={emailCamps.reduce((a, b) => a + b.sent, 0).toLocaleString()} color="#3B82F6" />
+            <MetricCard icon="" label="Avg Open Rate" value={emailCamps.length > 0 ? `${(emailCamps.reduce((a, b) => a + (b.sent > 0 ? b.opens / b.sent * 100 : 0), 0) / emailCamps.length).toFixed(1)}%` : '0%'} color="#10B981" />
+            <MetricCard icon="" label="Avg Click Rate" value={emailCamps.length > 0 ? `${(emailCamps.reduce((a, b) => a + (b.sent > 0 ? b.clicks / b.sent * 100 : 0), 0) / emailCamps.length).toFixed(1)}%` : '0%'} color="#FF6B35" />
+            <MetricCard icon="" label="Campaigns" value={emailCamps.length.toString()} color="#8B5CF6" />
           </div>
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
             <h3 className="font-bold text-navy font-heading mb-4">Log Email Campaign</h3>
@@ -537,7 +538,7 @@ export default function DigitalPage() {
             </div>
             <button onClick={saveEmail} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">+ Log Campaign</button>
           </div>
-          {emailCamps.length === 0 ? <EmptyState icon="📧" label="No email campaigns logged yet" /> : (
+          {emailCamps.length === 0 ? <EmptyState icon="" label="No email campaigns logged yet" /> : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               <table className="w-full text-xs">
                 <thead><tr className="bg-slate-50 border-b border-slate-100">{['Subject','Sent','Opens','Open Rate','Clicks','Click Rate','Date',''].map(h => <th key={h} className="px-4 py-3 text-left font-bold text-slate-400 uppercase text-[10px]">{h}</th>)}</tr></thead>
@@ -554,7 +555,7 @@ export default function DigitalPage() {
                         <td className="px-4 py-3 text-slate-500">{ec.clicks}</td>
                         <td className="px-4 py-3"><span className={`font-bold ${Number(clickRate) > 3 ? 'text-green-600' : 'text-amber-500'}`}>{clickRate}%</span></td>
                         <td className="px-4 py-3 text-slate-400">{new Date(ec.date).toLocaleDateString('en-IN')}</td>
-                        <td className="px-4 py-3"><button onClick={() => deleteItem('email', ec.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button></td>
+                        <td className="px-4 py-3"><button onClick={() => deleteItem('email', ec.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button></td>
                       </tr>
                     )
                   })}
@@ -569,7 +570,7 @@ export default function DigitalPage() {
       {activeTab === 'funnel' && (
         <div className="space-y-5">
           <div className="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-6">🔽 Conversion Funnel Visualiser</h3>
+            <h3 className="font-bold text-navy font-heading mb-6"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Conversion Funnel Visualiser</h3>
             <div className="space-y-3">
               {funnelStages.map((stage, i) => {
                 const width = (stage.count / maxFunnel) * 100
@@ -608,7 +609,7 @@ export default function DigitalPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-navy font-heading">👥 Content Creator Roster</h3>
+              <h3 className="font-bold text-navy font-heading"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /> Content Creator Roster</h3>
               <p className="text-xs text-slate-400 mt-0.5">Manage creator profiles and platform assignments</p>
             </div>
             <button onClick={() => setShowCreatorForm(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#8B5CF6' }}>
@@ -648,7 +649,7 @@ export default function DigitalPage() {
             )}
           </AnimatePresence>
 
-          {creators.length === 0 ? <EmptyState icon="👥" label="No creators added yet. Add your first content creator." action={<button onClick={() => setShowCreatorForm(true)} className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer">+ Add Creator</button>} /> : (
+          {creators.length === 0 ? <EmptyState icon="" label="No creators added yet. Add your first content creator." action={<button onClick={() => setShowCreatorForm(true)} className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer">+ Add Creator</button>} /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {creators.map((c, i) => (
                 <motion.div key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
@@ -681,7 +682,7 @@ export default function DigitalPage() {
                     </div>
                     <button onClick={() => { setActiveTab('chat'); setSelectedCreatorChat(c) }}
                       className="px-3 py-1.5 rounded-lg text-xs font-bold text-purple-600 bg-purple-50 hover:bg-purple-100 cursor-pointer transition-colors">
-                      💬 Chat
+                      <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Chat
                     </button>
                   </div>
                 </motion.div>
@@ -695,7 +696,7 @@ export default function DigitalPage() {
       {activeTab === 'submissions' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">📥 Submit Content for Review</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="download" className="w-4 h-4 inline-block shrink-0" /> Submit Content for Review</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <select value={subForm.creator_id} onChange={e => setSubForm(p => ({ ...p, creator_id: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
                 <option value=""> - Select Creator - </option>
@@ -711,10 +712,10 @@ export default function DigitalPage() {
               <input value={subForm.content_url} onChange={e => setSubForm(p => ({ ...p, content_url: e.target.value }))} placeholder="Content URL / Drive link" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input type="datetime-local" value={subForm.scheduled_for} onChange={e => setSubForm(p => ({ ...p, scheduled_for: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             </div>
-            <button onClick={saveSubmission} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}>📤 Submit for Review</button>
+            <button onClick={saveSubmission} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}><UiIcon name="upload" className="w-4 h-4 inline-block shrink-0" /> Submit for Review</button>
           </div>
 
-          {submissions.length === 0 ? <EmptyState icon="📥" label="No submissions yet" /> : (
+          {submissions.length === 0 ? <EmptyState icon="" label="No submissions yet" /> : (
             <div className="space-y-3">
               {submissions.map((s, i) => (
                 <motion.div key={s.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
@@ -729,14 +730,14 @@ export default function DigitalPage() {
                         <Badge status={s.status} />
                       </div>
                       <p className="text-xs text-slate-400">{s.creator?.name || `Creator #${s.creator_id}`} · {s.platform} · {s.content_type}</p>
-                      {s.content_url && <a href={s.content_url} target="_blank" rel="noreferrer" className="text-xs text-blue-500 hover:underline mt-1 block">🔗 View Content</a>}
-                      {s.reviewer_notes && <p className="text-xs text-slate-500 mt-1.5 bg-slate-50 px-2 py-1 rounded-lg">📝 {s.reviewer_notes}</p>}
+                      {s.content_url && <a href={s.content_url} target="_blank" rel="noreferrer" className="text-xs text-blue-500 hover:underline mt-1 block"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> View Content</a>}
+                      {s.reviewer_notes && <p className="text-xs text-slate-500 mt-1.5 bg-slate-50 px-2 py-1 rounded-lg">{s.reviewer_notes}</p>}
                     </div>
                     <div className="text-xs text-slate-400 flex-shrink-0">{new Date(s.submitted_at).toLocaleDateString('en-IN')}</div>
                     {s.status === 'pending' && (
                       <div className="flex gap-2 flex-shrink-0">
-                        <button onClick={() => reviewSubmission(s.id, 'approved')} className="px-3 py-1.5 rounded-lg bg-green-100 text-green-700 text-xs font-bold cursor-pointer hover:bg-green-200">✓ Approve</button>
-                        <button onClick={() => { const note = prompt('Rejection/revision notes:'); if (note !== null) reviewSubmission(s.id, 'rejected', note) }} className="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold cursor-pointer hover:bg-red-200">✕ Reject</button>
+                        <button onClick={() => reviewSubmission(s.id, 'approved')} className="px-3 py-1.5 rounded-lg bg-green-100 text-green-700 text-xs font-bold cursor-pointer hover:bg-green-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approve</button>
+                        <button onClick={() => { const note = prompt('Rejection/revision notes:'); if (note !== null) reviewSubmission(s.id, 'rejected', note) }} className="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold cursor-pointer hover:bg-red-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject</button>
                         <button onClick={() => { const note = prompt('Revision notes:'); if (note !== null) reviewSubmission(s.id, 'revision', note) }} className="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-600 text-xs font-bold cursor-pointer hover:bg-blue-200">↻ Revision</button>
                       </div>
                     )}
@@ -752,13 +753,13 @@ export default function DigitalPage() {
       {activeTab === 'analytics' && (
         <div className="space-y-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="👥" label="Total Creators" value={creators.length.toString()} color="#8B5CF6" />
-            <MetricCard icon="✅" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString()} color="#10B981" />
-            <MetricCard icon="📥" label="Total Submissions" value={submissions.length.toString()} color="#3B82F6" />
-            <MetricCard icon="✓" label="Approved" value={submissions.filter(s => s.status === 'approved').length.toString()} color="#FF6B35" />
+            <MetricCard icon="" label="Total Creators" value={creators.length.toString()} color="#8B5CF6" />
+            <MetricCard icon="" label="Active Creators" value={creators.filter(c => c.status === 'active').length.toString()} color="#10B981" />
+            <MetricCard icon="" label="Total Submissions" value={submissions.length.toString()} color="#3B82F6" />
+            <MetricCard icon="" label="Approved" value={submissions.filter(s => s.status === 'approved').length.toString()} color="#FF6B35" />
           </div>
 
-          {creators.length === 0 ? <EmptyState icon="📊" label="Add creators first to see analytics" /> : (
+          {creators.length === 0 ? <EmptyState icon="" label="Add creators first to see analytics" /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {creators.map((c, i) => {
                 const creatorSubs = submissions.filter(s => s.creator_id === c.id)
@@ -799,9 +800,9 @@ export default function DigitalPage() {
       {activeTab === 'leads' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="📡" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString()} color="#3B82F6" />
+            <MetricCard icon="" label="Total Leads" value={leads.reduce((a, b) => a + b.lead_count, 0).toLocaleString()} color="#3B82F6" />
             {['organic','paid_ads','social','email'].map(ch => (
-              <MetricCard key={ch} icon={ch === 'organic' ? '🌱' : ch === 'paid_ads' ? '💰' : ch === 'social' ? '📱' : '📧'}
+              <MetricCard key={ch} icon={ch === 'organic' ? '' : ch === 'paid_ads' ? '' : ch === 'social' ? '' : ''}
                 label={ch.replace('_',' ').toUpperCase()}
                 value={leads.filter(l => l.channel === ch).reduce((a, b) => a + b.lead_count, 0).toLocaleString()}
                 color={ch === 'organic' ? '#10B981' : ch === 'paid_ads' ? '#EF4444' : ch === 'social' ? '#E1306C' : '#F59E0B'} />
@@ -809,7 +810,7 @@ export default function DigitalPage() {
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">📡 Log Lead Generation</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="radio" className="w-4 h-4 inline-block shrink-0" /> Log Lead Generation</h4>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               <select value={leadForm.channel} onChange={e => setLeadForm(p => ({ ...p, channel: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
                 {['organic','paid_ads','social','email','referral','direct','other'].map(c => <option key={c} value={c}>{c.replace('_',' ')}</option>)}
@@ -822,7 +823,7 @@ export default function DigitalPage() {
             <button onClick={saveLead} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#3B82F6' }}>+ Log Leads</button>
           </div>
 
-          {leads.length === 0 ? <EmptyState icon="📡" label="No leads logged yet" /> : (
+          {leads.length === 0 ? <EmptyState icon="" label="No leads logged yet" /> : (
             <>
               {/* Channel breakdown chart */}
               <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
@@ -871,14 +872,14 @@ export default function DigitalPage() {
       {activeTab === 'revenue' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <MetricCard icon="💰" label="Total Revenue" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}`} color="#10B981" />
-            <MetricCard icon="📡" label="Leads Generated" value={revenue.reduce((a, b) => a + b.leads_generated, 0).toLocaleString()} color="#3B82F6" />
-            <MetricCard icon="✅" label="Total Conversions" value={revenue.reduce((a, b) => a + b.conversions, 0).toLocaleString()} color="#8B5CF6" />
-            <MetricCard icon="📊" label="Campaigns Tracked" value={revenue.length.toString()} color="#FF6B35" />
+            <MetricCard icon="" label="Total Revenue" value={`₹${revenue.reduce((a, b) => a + b.revenue_amount, 0).toLocaleString('en-IN')}`} color="#10B981" />
+            <MetricCard icon="" label="Leads Generated" value={revenue.reduce((a, b) => a + b.leads_generated, 0).toLocaleString()} color="#3B82F6" />
+            <MetricCard icon="" label="Total Conversions" value={revenue.reduce((a, b) => a + b.conversions, 0).toLocaleString()} color="#8B5CF6" />
+            <MetricCard icon="" label="Campaigns Tracked" value={revenue.length.toString()} color="#FF6B35" />
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">💰 Log Revenue Attribution</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Log Revenue Attribution</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <input value={revForm.campaign_name} onChange={e => setRevForm(p => ({ ...p, campaign_name: e.target.value }))} placeholder="Campaign name *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={revForm.channel} onChange={e => setRevForm(p => ({ ...p, channel: e.target.value }))} placeholder="Channel (Social, SEO...)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -897,7 +898,7 @@ export default function DigitalPage() {
             <button onClick={saveRevenue} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#10B981' }}>+ Log Revenue</button>
           </div>
 
-          {revenue.length === 0 ? <EmptyState icon="💰" label="No revenue attribution logged yet" /> : (
+          {revenue.length === 0 ? <EmptyState icon="" label="No revenue attribution logged yet" /> : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-auto">
               <table className="w-full text-xs min-w-[700px]">
                 <thead><tr className="bg-slate-50 border-b border-slate-100">{['Campaign','Channel','Creator','Revenue','Leads','Conversions','Period'].map(h => <th key={h} className="px-4 py-3 text-left font-bold text-slate-400 uppercase text-[10px]">{h}</th>)}</tr></thead>
@@ -924,11 +925,11 @@ export default function DigitalPage() {
       {activeTab === 'chat' && (
         <div className="space-y-4">
           <div>
-            <h3 className="font-bold text-navy font-heading">💬 Direct Chat with Creators</h3>
+            <h3 className="font-bold text-navy font-heading"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Direct Chat with Creators</h3>
             <p className="text-xs text-slate-400 mt-0.5">Select a creator to open a direct message conversation</p>
           </div>
 
-          {creators.length === 0 ? <EmptyState icon="💬" label="Add creators first to start chatting" /> : (
+          {creators.length === 0 ? <EmptyState icon="" label="Add creators first to start chatting" /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {creators.map((c, i) => (
                 <motion.div key={c.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
@@ -953,7 +954,7 @@ export default function DigitalPage() {
                     }}
                     className="w-full py-2.5 rounded-xl font-bold text-sm text-white cursor-pointer hover:opacity-90 transition-all"
                     style={{ background: '#8B5CF6' }}>
-                    💬 Open Chat
+                    <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Open Chat
                   </button>
                 </motion.div>
               ))}
@@ -963,13 +964,13 @@ export default function DigitalPage() {
           {/* Chat panel placeholder - note about integration */}
           {selectedCreatorChat && (
             <div className="bg-purple-50 border border-purple-200 rounded-2xl p-5">
-              <p className="text-sm font-bold text-purple-700 mb-1">💬 Chatting with: {selectedCreatorChat.name}</p>
+              <p className="text-sm font-bold text-purple-700 mb-1">Chatting with: {selectedCreatorChat.name}</p>
               <p className="text-xs text-purple-500">
                 This opens the Direct Chat panel. If the creator has a user account in the system, messages will be delivered via the internal DM system.
                 Click <strong>Open Chat</strong> on any card above to launch the chat panel (uses the Direct Chat system already in the topbar).
               </p>
               {ChatComp && (
-                <div className="mt-3 text-xs text-purple-600 font-medium">✅ Chat component loaded - use the "Open Chat" button on each creator card.</div>
+                <div className="mt-3 text-xs text-purple-600 font-medium">Chat component loaded - use the "Open Chat" button on each creator card.</div>
               )}
             </div>
           )}
@@ -980,7 +981,7 @@ export default function DigitalPage() {
       {activeTab === 'creatives' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">🎨 Add Ad Creative</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" /> Add Ad Creative</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <input value={creativeForm.title} onChange={e => setCreativeForm(p => ({ ...p, title: e.target.value }))} placeholder="Creative title *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={creativeForm.asset_url} onChange={e => setCreativeForm(p => ({ ...p, asset_url: e.target.value }))} placeholder="Asset URL / Drive link *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -995,10 +996,10 @@ export default function DigitalPage() {
               <input value={creativeForm.dimensions} onChange={e => setCreativeForm(p => ({ ...p, dimensions: e.target.value }))} placeholder="Dimensions (e.g. 1080x1080)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <textarea value={creativeForm.notes} onChange={e => setCreativeForm(p => ({ ...p, notes: e.target.value }))} placeholder="Notes" rows={1} className="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
             </div>
-            <button onClick={saveCreative} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}>📤 Upload Creative</button>
+            <button onClick={saveCreative} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}><UiIcon name="upload" className="w-4 h-4 inline-block shrink-0" /> Upload Creative</button>
           </div>
 
-          {creatives.length === 0 ? <EmptyState icon="🎨" label="No ad creatives in library yet" /> : (
+          {creatives.length === 0 ? <EmptyState icon="" label="No ad creatives in library yet" /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {creatives.map((cr, i) => (
                 <motion.div key={cr.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
@@ -1009,7 +1010,7 @@ export default function DigitalPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={cr.asset_url} alt={cr.title} className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
                     ) : (
-                      <span className="text-5xl">{cr.asset_type === 'video' ? '🎬' : cr.asset_type === 'gif' ? '🔄' : '🖼'}</span>
+                      <span className="text-5xl">{cr.asset_type === 'video' ? '' : cr.asset_type === 'gif' ? '' : ''}</span>
                     )}
                     <div className="absolute top-2 right-2"><Badge status={cr.status} /></div>
                     <div className="absolute top-2 left-2"><span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/30 text-white capitalize">{cr.asset_type}</span></div>
@@ -1017,19 +1018,19 @@ export default function DigitalPage() {
                   <div className="p-4">
                     <p className="font-bold text-navy text-sm mb-1">{cr.title}</p>
                     <div className="flex gap-2 text-[10px] text-slate-400 mb-3">
-                      {cr.platform && <span>📍 {cr.platform}</span>}
-                      {cr.dimensions && <span>📐 {cr.dimensions}</span>}
-                      {cr.campaign && <span>📢 {cr.campaign}</span>}
+                      {cr.platform && <span>{cr.platform}</span>}
+                      {cr.dimensions && <span>{cr.dimensions}</span>}
+                      {cr.campaign && <span>{cr.campaign}</span>}
                     </div>
                     <div className="flex gap-2">
                       <a href={cr.asset_url} target="_blank" rel="noreferrer"
                         className="flex-1 flex items-center justify-center py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition-colors">
-                        🔗 View
+                        <UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> View
                       </a>
                       {cr.status === 'pending' && (
                         <>
-                          <button onClick={() => reviewCreative(cr.id, 'approved')} className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-green-100 text-green-700 cursor-pointer hover:bg-green-200">✓</button>
-                          <button onClick={() => reviewCreative(cr.id, 'rejected')} className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-100 text-red-600 cursor-pointer hover:bg-red-200">✕</button>
+                          <button onClick={() => reviewCreative(cr.id, 'approved')} className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-green-100 text-green-700 cursor-pointer hover:bg-green-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
+                          <button onClick={() => reviewCreative(cr.id, 'rejected')} className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-100 text-red-600 cursor-pointer hover:bg-red-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                         </>
                       )}
                     </div>
@@ -1046,7 +1047,7 @@ export default function DigitalPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-navy font-heading">📅 Content Calendar</h3>
+              <h3 className="font-bold text-navy font-heading"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Content Calendar</h3>
               <p className="text-xs text-slate-400 mt-0.5">Schedule and track content across platforms and creators</p>
             </div>
             <div className="flex items-center gap-3">
@@ -1071,7 +1072,7 @@ export default function DigitalPage() {
               <input type="date" value={calForm.scheduled_date} onChange={e => setCalForm(p => ({ ...p, scheduled_date: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <textarea value={calForm.notes} onChange={e => setCalForm(p => ({ ...p, notes: e.target.value }))} placeholder="Notes" rows={1} className="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
             </div>
-            <button onClick={saveCalEntry} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: 'var(--color-accent-blue)' }}>📅 Add to Calendar</button>
+            <button onClick={saveCalEntry} className="mt-3 px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: 'var(--color-accent-blue)' }}><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Add to Calendar</button>
           </div>
 
           {/* Calendar grid */}
@@ -1100,7 +1101,7 @@ export default function DigitalPage() {
                               }}
                               title={`${e.title} (${e.status}) - click to advance status`}>
                               {e.title.slice(0, 12)}{e.title.length > 12 ? '…' : ''}
-                              {e.status === 'published' && ' ✓'}
+                              {e.status === 'published' && ''}
                             </div>
                           ))}
                         </div>

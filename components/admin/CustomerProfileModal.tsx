@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface CustomerProfile {
   id: number
@@ -55,7 +56,7 @@ export default function CustomerProfileModal({ userId, onClose }: Props) {
                 onClick={onClose}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-sm cursor-pointer transition-colors"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
               {loading ? (
                 <div className="flex items-center gap-4">
@@ -91,13 +92,13 @@ export default function CustomerProfileModal({ userId, onClose }: Props) {
               ) : profile ? (
                 <>
                   {[
-                    { icon: '📧', label: 'Email', value: profile.email },
-                    { icon: '📱', label: 'Phone', value: profile.phone || 'Not provided' },
-                    { icon: '📅', label: 'Member Since', value: new Date(profile.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) },
-                    { icon: '📋', label: 'Total Projects', value: `${totalProjects} request${totalProjects !== 1 ? 's' : ''}` },
+                    { icon: 'mail', label: 'Email', value: profile.email },
+                    { icon: 'smartphone', label: 'Phone', value: profile.phone || 'Not provided' },
+                    { icon: 'calendar', label: 'Member Since', value: new Date(profile.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) },
+                    { icon: 'clipboard', label: 'Total Projects', value: `${totalProjects} request${totalProjects !== 1 ? 's' : ''}` },
                   ].map(item => (
                     <div key={item.label} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
-                      <span className="text-lg">{item.icon}</span>
+                      <span className="text-lg"><UiIcon name={item.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                       <div>
                         <p className="text-xs text-slate-400 font-medium">{item.label}</p>
                         <p className="text-sm font-semibold text-navy mt-0.5">{item.value}</p>

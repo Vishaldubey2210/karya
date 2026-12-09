@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
+import { UiIcon } from '@/components/UiIcon'
 
 const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), { ssr: false, loading: () => <div className="h-[400px] bg-slate-50 rounded-xl animate-pulse" /> })
 
@@ -83,11 +84,11 @@ export default function NewBlogPage() {
   return (
     <div className="max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">📝 New Blog Post</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> New Blog Post</h1>
         <p className="text-slate-500 text-sm mt-1">Create a new blog article with rich content, images, and formatting</p>
       </div>
 
-      {error && <div className="bg-red-50 text-red-600 px-4 py-3 rounded-xl text-sm">⚠️ {error}</div>}
+      {error && <div className="bg-red-50 text-red-600 px-4 py-3 rounded-xl text-sm">{error}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Title */}
@@ -170,7 +171,7 @@ export default function NewBlogPage() {
                 disabled={uploadingImg}
                 className="px-4 py-3 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap flex items-center gap-2"
               >
-                {uploadingImg ? '⏳ Uploading…' : '📁 Upload Image'}
+                {uploadingImg ? 'Uploading…' : 'Upload Image'}
               </button>
             </div>
             <input
@@ -193,7 +194,7 @@ export default function NewBlogPage() {
                   type="button"
                   onClick={() => setForm(f => ({ ...f, featured_image: '' }))}
                   className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer hover:bg-red-600 shadow"
-                >✕</button>
+                ><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
             )}
           </div>
@@ -201,7 +202,7 @@ export default function NewBlogPage() {
 
         {/* SEO */}
         <div className="bg-slate-50 rounded-xl p-5 space-y-4 border border-slate-100">
-          <h3 className="font-semibold text-navy text-sm">🔍 SEO Settings</h3>
+          <h3 className="font-semibold text-navy text-sm"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /> SEO Settings</h3>
           <input
             type="text"
             value={form.meta_title}
@@ -247,7 +248,7 @@ export default function NewBlogPage() {
             disabled={loading}
             className="px-8 py-3.5 rounded-xl bg-accent text-white font-bold shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-all cursor-pointer disabled:opacity-50"
           >
-            {loading ? '⏳ Saving...' : form.is_published ? '🚀 Publish Blog' : '💾 Save as Draft'}
+            {loading ? 'Saving...' : form.is_published ? 'Publish Blog' : 'Save as Draft'}
           </button>
           <button
             type="button"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import InterdeptTaskInbox from '@/components/admin/InterdeptTaskInbox'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Invoice {
   id: number
@@ -67,8 +68,8 @@ function CreateInvoiceModal({ onClose, onCreated }: { onClose: () => void; onCre
       <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} onClick={(e: React.MouseEvent) => e.stopPropagation()}
         className="bg-white rounded-3xl p-6 w-full max-w-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
-          <h3 className="font-bold text-navy font-heading text-lg">🧾 Create Invoice</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer text-xl">✕</button>
+          <h3 className="font-bold text-navy font-heading text-lg"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /> Create Invoice</h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer text-xl"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
@@ -97,7 +98,7 @@ function CreateInvoiceModal({ onClose, onCreated }: { onClose: () => void; onCre
                   <input type="number" value={item.unit_price} onChange={e => updateItem(i, 'unit_price', parseFloat(e.target.value))}
                     min="0" placeholder="Rate ₹" className="col-span-3 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:border-navy" />
                   <button type="button" onClick={() => removeItem(i)}
-                    className="col-span-1 flex items-center justify-center text-red-400 hover:text-red-600 cursor-pointer text-lg">✕</button>
+                    className="col-span-1 flex items-center justify-center text-red-400 hover:text-red-600 cursor-pointer text-lg"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                 </div>
               ))}
             </div>
@@ -121,7 +122,7 @@ function CreateInvoiceModal({ onClose, onCreated }: { onClose: () => void; onCre
           <button type="submit" disabled={saving}
             className="w-full py-3 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
             style={{ background: '#ff7a3d' }}>
-            {saving ? '⏳ Creating...' : '🧾 Create Invoice (Draft)'}
+            {saving ? 'Creating...' : 'Create Invoice (Draft)'}
           </button>
         </form>
       </motion.div>
@@ -163,7 +164,7 @@ export default function FinancePage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">💵 Finance Dashboard</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Finance Dashboard</h1>
           <p className="text-slate-500 text-sm mt-0.5">Invoice management & revenue tracking</p>
         </div>
         <button onClick={() => setShowCreate(true)}
@@ -176,14 +177,14 @@ export default function FinancePage() {
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Total Collected', value: `₹${summary.total.toLocaleString('en-IN')}`, icon: '✅', color: '#10B981' },
-          { label: 'Pending', value: `₹${summary.pending.toLocaleString('en-IN')}`, icon: '⏳', color: '#F59E0B' },
-          { label: 'Overdue', value: `₹${summary.overdue.toLocaleString('en-IN')}`, icon: '⚠️', color: '#EF4444' },
-          { label: 'Drafts', value: String(summary.draft), icon: '📄', color: '#6B7280' },
+          { label: 'Total Collected', value: `₹${summary.total.toLocaleString('en-IN')}`, icon: 'check-circle', color: '#10B981' },
+          { label: 'Pending', value: `₹${summary.pending.toLocaleString('en-IN')}`, icon: 'clock', color: '#F59E0B' },
+          { label: 'Overdue', value: `₹${summary.overdue.toLocaleString('en-IN')}`, icon: 'alert', color: '#EF4444' },
+          { label: 'Drafts', value: String(summary.draft), icon: 'file', color: '#6B7280' },
         ].map((kpi, i) => (
           <motion.div key={kpi.label} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
             className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <div className="text-2xl mb-2">{kpi.icon}</div>
+            <div className="text-2xl mb-2"><UiIcon name={kpi.icon} className="w-4 h-4 inline-block shrink-0" /></div>
             <p className="text-xl font-extrabold font-heading" style={{ color: kpi.color }}>{kpi.value}</p>
             <p className="text-xs text-slate-400 mt-0.5">{kpi.label}</p>
           </motion.div>
@@ -213,7 +214,7 @@ export default function FinancePage() {
           </div>
         ) : invoices.length === 0 ? (
           <div className="p-10 text-center text-slate-400">
-            <span className="text-4xl block mb-3">🧾</span>
+            <span className="text-4xl block mb-3"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></span>
             <p>No invoices found</p>
           </div>
         ) : (
@@ -248,7 +249,7 @@ export default function FinancePage() {
                       <td className="px-4 py-3">
                         <span className="px-2.5 py-1 rounded-full text-[10px] font-bold"
                           style={{ background: isOverdue ? '#FEE2E2' : cfg.bg, color: isOverdue ? '#EF4444' : cfg.color }}>
-                          {isOverdue ? '⚠️ Overdue' : cfg.label}
+                          {isOverdue ? 'Overdue' : cfg.label}
                         </span>
                       </td>
                       <td className="px-4 py-3">

@@ -17,6 +17,7 @@ import {
   Scale,
   ArrowRight,
 } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 
 type MouTrack = 'institutional' | 'enterprise' | 'client'
 
@@ -168,7 +169,7 @@ export default function MouPage() {
                 <span>Back to Dashboard</span>
               </Link>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] bg-teal-50 border border-teal-200/80 px-3.5 py-1.5 rounded-full">
-                📁 Client Workspace Active
+                <UiIcon name="folder" className="w-4 h-4 inline-block shrink-0" /> Client Workspace Active
               </span>
             </div>
           )}
@@ -395,7 +396,7 @@ export default function MouPage() {
 
                   {errorMsg && (
                     <p className="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-                      ⚠️ {errorMsg}
+                      {errorMsg}
                     </p>
                   )}
 

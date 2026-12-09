@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { getActiveFestival, FestivalConfig } from '@/lib/festivalTheme'
+import { UiIcon } from '@/components/UiIcon'
 
 interface FestiveLogoProps {
   size?: number
@@ -70,7 +71,7 @@ export default function FestiveLogo({
                 title="Merry Christmas from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🎅
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
 
@@ -85,7 +86,7 @@ export default function FestiveLogo({
                 title="Happy New Year from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🎉
+                <UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
 
@@ -100,7 +101,7 @@ export default function FestiveLogo({
                 title="Happy Diwali from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🪔
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
 
@@ -114,7 +115,7 @@ export default function FestiveLogo({
                 title="Happy Holi from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🎨
+                <UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
 
@@ -128,7 +129,7 @@ export default function FestiveLogo({
                 title="Happy Dussehra from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🏹
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
 
@@ -142,7 +143,7 @@ export default function FestiveLogo({
                 title="Happy Raksha Bandhan from Karya Saarthi!"
                 aria-hidden="true"
               >
-                🪢
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </span>
             )}
           </>

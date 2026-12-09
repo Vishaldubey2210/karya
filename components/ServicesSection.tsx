@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useReveal } from '@/hooks/useReveal'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Service {
   id: number
@@ -29,8 +30,8 @@ const CAT_COLORS: Record<string, string> = {
 }
 
 const CAT_ICONS: Record<string, string> = {
-  academic: '🎓', technical: '💻', business: '💼',
-  government: '🏛️', design: '🎨', marketing: '📣', legal: '⚖️', other: '📁',
+  academic: '', technical: '', business: '',
+  government: '', design: '', marketing: '', legal: '', other: '',
 }
 
 export default function ServicesSection() {
@@ -106,7 +107,7 @@ export default function ServicesSection() {
             : services.map((s, i) => {
                 const catKey = s.category.toLowerCase()
                 const color = CAT_COLORS[catKey] || CAT_COLORS.other
-                const icon  = CAT_ICONS[catKey]  || '📁'
+                const icon  = CAT_ICONS[catKey]  || ''
                 return (
                   <Link
                     key={s.id}
@@ -133,7 +134,7 @@ export default function ServicesSection() {
                     <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                         <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'capitalize', padding: '2px 8px', borderRadius: 'var(--radius-pill)', background: `${color}18`, color }}>{s.category}</span>
-                        {s.is_featured && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 'var(--radius-pill)', backgroundColor: '#0d1f17', color: '#22c55e' }}>⭐ Featured</span>}
+                        {s.is_featured && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 'var(--radius-pill)', backgroundColor: '#0d1f17', color: '#22c55e' }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured</span>}
                       </div>
                       <h3 className="text-body-sm" style={{ color: 'var(--color-ink)', marginBottom: 6, fontWeight: 700, fontFamily: 'var(--font-display)' }}>{s.title}</h3>
                       <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', lineHeight: 1.5, flex: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{s.short_description}</p>

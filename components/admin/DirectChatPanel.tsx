@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Contact {
   id: number
@@ -165,7 +166,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
     <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-canvas">
       {messages.length === 0 ? (
         <div className="flex flex-col items-center justify-center h-full text-ink-muted text-center">
-          <span className="text-5xl mb-3">👋</span>
+          <span className="text-5xl mb-3"><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="font-semibold text-ink">No messages yet</p>
           <p className="text-sm mt-1">Start the conversation!</p>
         </div>
@@ -182,7 +183,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
                     <div className="mt-1.5">
                       {m.file_type === 'image'
                         ? <a href={m.attachment_url} target="_blank" rel="noopener noreferrer"><img src={m.attachment_url} alt="attachment" className="max-w-[180px] rounded-lg" /></a>
-                        : <a href={m.attachment_url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg ${mine ? 'bg-surface-1/20 text-black' : 'bg-surface-2 text-ink'}`}>📎 Download File</a>
+                        : <a href={m.attachment_url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg ${mine ? 'bg-surface-1/20 text-black' : 'bg-surface-2 text-ink'}`}><UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /> Download File</a>
                       }
                     </div>
                   )}
@@ -206,7 +207,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
         disabled={uploading}
         className="px-3 py-2 rounded-xl bg-surface-2 text-ink-muted hover:bg-surface-2 cursor-pointer text-base flex-shrink-0"
       >
-        {uploading ? '⏳' : '📎'}
+        {uploading ? '' : ''}
       </button>
       <input
         value={newMsg}
@@ -220,7 +221,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
         disabled={!newMsg.trim() || sending || !canSend}
         className="px-4 py-2 rounded-xl bg-white text-black font-bold text-sm cursor-pointer disabled:opacity-50  shadow-accent/20 transition-opacity"
       >
-        {sending ? '⏳' : 'Send'}
+        {sending ? '' : 'Send'}
       </button>
     </div>
   )
@@ -243,13 +244,13 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
           {/* Header */}
         <div className="bg-surface-1 text-ink px-5 py-4 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-lg">🎧</span>
+            <span className="text-lg"><UiIcon name="headphones" className="w-4 h-4 inline-block shrink-0" /></span>
             <div>
               <h3 className="font-bold font-heading text-sm">Chat with Support</h3>
               <p className="text-xs text-black/50">Operations Team · Karya Saarthi</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center cursor-pointer transition-colors text-sm">✕</button>
+          <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center cursor-pointer transition-colors text-sm"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         </div>
 
         {loading ? (
@@ -291,7 +292,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
       {/* Top bar */}
       <div className="bg-surface-1 text-ink px-5 py-4 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-3">
-          <span className="text-lg">💬</span>
+          <span className="text-lg"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
           <div>
             <h3 className="font-bold font-heading text-sm">
               Direct Messages
@@ -300,7 +301,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
             <p className="text-xs text-black/50">Chat with customers or vendors</p>
           </div>
         </div>
-        <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center cursor-pointer transition-colors text-sm">✕</button>
+        <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center cursor-pointer transition-colors text-sm"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
       </div>
 
       {/* Tab switcher */}
@@ -315,7 +316,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
                 : 'text-ink-muted hover:bg-surface-2'
             }`}
           >
-            {t === 'customer' ? '👤 Customers' : '🏪 Vendors'}
+            {t === 'customer' ? 'Customers' : 'Vendors'}
             {contacts.filter(c => c.role === t && c.unreadCount > 0).length > 0 && (
               <span className="w-2 h-2 rounded-full bg-red-500 inline-block flex-shrink-0" />
             )}
@@ -348,7 +349,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
               ))
             ) : tabContacts.length === 0 ? (
               <div className="p-6 text-center text-ink-muted">
-                <p className="text-2xl mb-2">{tab === 'customer' ? '👤' : '🏪'}</p>
+                <p className="text-2xl mb-2">{tab === 'customer' ? '' : ''}</p>
                 <p className="text-xs">No {tab}s registered yet</p>
               </div>
             ) : (
@@ -372,7 +373,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
                     <p className="text-xs font-semibold text-ink truncate">{contact.fullname}</p>
                     {contact.lastMessage ? (
                       <p className={`text-[10px] truncate mt-0.5 ${contact.unreadCount > 0 ? 'font-semibold text-ink' : 'text-ink-muted'}`}>
-                        {contact.lastMessage.sender_id === currentUserId ? 'You: ' : ''}{contact.lastMessage.content || '📎 File'}
+                        {contact.lastMessage.sender_id === currentUserId ? 'You: ' : ''}{contact.lastMessage.content || 'File'}
                       </p>
                     ) : (
                       <p className="text-[10px] text-ink-muted mt-0.5">{contact.email}</p>
@@ -408,7 +409,7 @@ export default function DirectChatPanel({ currentUserId, mode, onClose }: Props)
             </motion.div>
           ) : (
             <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hidden sm:flex flex-1 items-center justify-center flex-col text-ink-muted text-center p-6">
-              <span className="text-5xl mb-3">{tab === 'customer' ? '👤' : '🏪'}</span>
+              <span className="text-5xl mb-3">{tab === 'customer' ? '' : ''}</span>
               <p className="font-semibold text-ink-muted">Select a {tab}</p>
               <p className="text-sm mt-1">Choose a {tab} from the list to start chatting</p>
             </motion.div>

@@ -34,6 +34,7 @@ import {
   ChevronRight,
   type LucideIcon,
 } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 
 export type PolicyTabId =
   | 'overview'
@@ -373,7 +374,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 bg-slate-100 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             )}
           </div>
@@ -400,7 +401,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                 <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 rounded-2xl bg-teal-50 border border-teal-200 text-[#0E9E83] flex items-center justify-center text-lg font-bold">
-                      ⚖️
+                      <UiIcon name="scale" className="w-4 h-4 inline-block shrink-0" />
                     </div>
                     <div>
                       <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -470,7 +471,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
 
                   {/* Callout Notice from PDF */}
                   <div className="mt-6 rounded-2xl bg-amber-50/90 border border-amber-200/90 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed flex items-start gap-3">
-                    <span className="text-lg">📌</span>
+                    <span className="text-lg"><UiIcon name="thumbtack" className="w-4 h-4 inline-block shrink-0" /></span>
                     <div>
                       <strong className="font-bold">Footer Navigation Mapping:</strong> This unified policy document governs all services offered on <strong className="font-bold">www.karyasaarthi.com</strong> and its official browser extensions, covering <span className="font-semibold underline">Privacy Policy (Section 1 &amp; 7)</span>, <span className="font-semibold underline">Terms of Service (Section 2, 4, 6 &amp; 8)</span>, <span className="font-semibold underline">Refund &amp; Scope Policy (Section 3)</span>, <span className="font-semibold underline">Academics and Fair Use Disclaimer (Section 5)</span>, and <span className="font-semibold underline">Grievance Redressal (Section 9)</span>.
                     </div>
@@ -562,7 +563,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl shrink-0">
-                    🔒
+                    <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -612,7 +613,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                   {/* Chrome Extension & Browser Data Practices */}
                   <div className="rounded-2xl bg-blue-50/60 border border-blue-200/70 p-5 sm:p-6 space-y-3">
                     <h3 className="text-base font-bold text-blue-950 flex items-center gap-2">
-                      <span>🧩</span>
+                      <span><UiIcon name="blocks" className="w-4 h-4 inline-block shrink-0" /></span>
                       Google Chrome Extension &amp; Browser Data Practices
                     </h3>
                     <ul className="space-y-2.5 text-sm text-blue-900 list-disc pl-5">
@@ -682,7 +683,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
-                    📜
+                    <UiIcon name="file" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -859,7 +860,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
-                    🔄
+                    <UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -898,7 +899,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                   {/* Urgent Delivery (Saarthi Express) */}
                   <div className="space-y-2">
                     <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <span>⚡</span>
+                      <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                       Urgent delivery (Saarthi Express, 24 to 72 hours)
                     </h3>
                     <ul className="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
@@ -943,7 +944,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">
-                    🎓
+                    <UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -1020,7 +1021,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0">
-                    🍪
+                    <UiIcon name="cookie" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -1071,7 +1072,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     </h2>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0">
-                    ⚖️
+                    <UiIcon name="scale" className="w-4 h-4 inline-block shrink-0" />
                   </div>
                 </div>
 
@@ -1085,7 +1086,7 @@ export default function ApplePolicyPortal({ defaultTab = 'overview' }: ApplePoli
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
                       <div className="flex items-center gap-4">
                         <div className="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center text-2xl font-bold shadow-2xs">
-                          🏛️
+                          <UiIcon name="building" className="w-4 h-4 inline-block shrink-0" />
                         </div>
                         <div>
                           <h3 className="text-lg sm:text-xl font-bold text-slate-900">Chiranjeevi</h3>

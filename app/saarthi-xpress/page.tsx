@@ -3,6 +3,7 @@
 
 import React, { useEffect, useState, useCallback, useRef, useMemo, memo } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -13,23 +14,24 @@ import {
   CATEGORY_PILLS,
   matchesCategory,
 } from '@/lib/saarthiXpressData'
+import { UiIcon } from '@/components/UiIcon'
 
 const ITEMS_PER_PAGE = 12
 
 const WHY_REASONS = [
-  { icon: '⚡', title: 'Fast Turnaround', desc: 'Get work done quickly within 1 to 24 hours' },
-  { icon: '👨‍💼', title: 'Expert Professionals', desc: 'Vetted & specialized technical team' },
-  { icon: '💰', title: 'Transparent Pricing', desc: 'Upfront estimates with no hidden fees' },
-  { icon: '🔒', title: 'Secure & Confidential', desc: 'Strict non-disclosure on all deliverables' },
-  { icon: '⭐', title: '120+ Quick Services', desc: 'Academic, code, design & business in one place' },
-  { icon: '🎧', title: '24/7 Live Support', desc: 'Round-the-clock assistance and instant response for urgent queries' },
+  { icon: 'zap', title: 'Fast Turnaround', desc: 'Get work done quickly within 1 to 24 hours' },
+  { icon: 'briefcase', title: 'Expert Professionals', desc: 'Vetted & specialized technical team' },
+  { icon: 'dollar', title: 'Transparent Pricing', desc: 'Upfront estimates with no hidden fees' },
+  { icon: 'lock', title: 'Secure & Confidential', desc: 'Strict non-disclosure on all deliverables' },
+  { icon: 'star', title: '120+ Quick Services', desc: 'Academic, code, design & business in one place' },
+  { icon: 'headphones', title: '24/7 Live Support', desc: 'Round-the-clock assistance and instant response for urgent queries' },
 ]
 
 const HOW_IT_WORKS_STEPS = [
-  { step: '01', title: 'Choose Service', desc: 'Pick your required express solution from our 116+ curated services.', icon: '🔍' },
-  { step: '02', title: 'Share Requirements', desc: 'Submit your files, project guidelines, and target delivery deadline.', icon: '📋' },
-  { step: '03', title: 'Fast Execution', desc: 'Matched instantly with vetted domain experts for rapid completion.', icon: '⚡' },
-  { step: '04', title: 'Review & Download', desc: 'Inspect your verified deliverables, request tweaks, and approve.', icon: '✅' },
+  { step: '01', title: 'Choose Service', desc: 'Pick your required express solution from our 116+ curated services.', icon: 'search' },
+  { step: '02', title: 'Share Requirements', desc: 'Submit your files, project guidelines, and target delivery deadline.', icon: 'clipboard' },
+  { step: '03', title: 'Fast Execution', desc: 'Matched instantly with vetted domain experts for rapid completion.', icon: 'zap' },
+  { step: '04', title: 'Review & Download', desc: 'Inspect your verified deliverables, request tweaks, and approve.', icon: 'check-circle' },
 ]
 
 // ── Clean Modern Minimalist Header Banner Visual Resolver ───────────────────
@@ -48,7 +50,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 1. Plagiarism & Turnitin
   if (t.includes('plagiarism') || t.includes('turnitin') || t.includes('originality')) {
     return {
-      icon: '🛡️',
+      icon: 'shield',
       gradient: 'from-[#071322] via-[#0B1E36] to-[#0D384D]',
       glowColor: 'rgba(56, 189, 248, 0.35)',
       accentPill: 'Originality & Audit',
@@ -59,7 +61,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 2. AI Detection & Humanisation
   if (t.includes('humanis') || t.includes('detector') || t.includes('ai content')) {
     return {
-      icon: '🤖',
+      icon: 'bot',
       gradient: 'from-[#081729] via-[#0E2442] to-[#123954]',
       glowColor: 'rgba(56, 189, 248, 0.35)',
       accentPill: 'AI Content Polish',
@@ -70,7 +72,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 3. Academic & Research (Thesis, Synopsis, Citation, Dissertation, Proposal, Paper)
   if (c.includes('academic') || t.includes('thesis') || t.includes('synopsis') || t.includes('citation') || t.includes('research') || t.includes('dissertation') || t.includes('paper') || t.includes('lab') || t.includes('assignment') || t.includes('literature') || t.includes('bibliography') || t.includes('exam')) {
     return {
-      icon: '🎓',
+      icon: 'graduation',
       gradient: 'from-[#09182B] via-[#0F2848] to-[#153D66]',
       glowColor: 'rgba(96, 165, 250, 0.35)',
       accentPill: 'Academic & Research',
@@ -81,7 +83,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 4. Presentations & Slides (PPT, Viva, Pitch)
   if (t.includes('ppt') || t.includes('presentation') || t.includes('slide') || t.includes('pitch') || t.includes('viva') || t.includes('deck')) {
     return {
-      icon: '📊',
+      icon: 'chart',
       gradient: 'from-[#121A24] via-[#1A2634] to-[#24374A]',
       glowColor: 'rgba(251, 191, 36, 0.35)',
       accentPill: 'Presentation & Deck',
@@ -92,7 +94,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 5. Video, Reels, Motion & Audio
   if (t.includes('video') || t.includes('reel') || t.includes('short') || t.includes('motion') || t.includes('animation') || t.includes('audio') || t.includes('podcast') || t.includes('subtitl') || t.includes('caption')) {
     return {
-      icon: '🎬',
+      icon: 'film',
       gradient: 'from-[#141528] via-[#182038] to-[#102F54]',
       glowColor: 'rgba(236, 72, 153, 0.35)',
       accentPill: 'Video & Animation',
@@ -103,7 +105,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 6. Design, Branding, Logo & Creative
   if (c.includes('design') || t.includes('logo') || t.includes('flyer') || t.includes('poster') || t.includes('infographic') || t.includes('banner') || t.includes('thumbnail') || t.includes('card') || t.includes('retouch') || t.includes('cover') || t.includes('vector')) {
     return {
-      icon: '🎨',
+      icon: 'palette',
       gradient: 'from-[#171424] via-[#221C38] to-[#30264E]',
       glowColor: 'rgba(168, 85, 247, 0.35)',
       accentPill: 'Design & Creative',
@@ -114,7 +116,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 7. Resume, Career & Professional
   if (c.includes('career') || t.includes('resume') || t.includes('cv') || t.includes('ats') || t.includes('cover letter') || t.includes('linkedin') || t.includes('sop') || t.includes('lor') || t.includes('interview') || t.includes('bio') || t.includes('salary')) {
     return {
-      icon: '💼',
+      icon: 'briefcase',
       gradient: 'from-[#081C33] via-[#0E2749] to-[#133A66]',
       glowColor: 'rgba(45, 212, 191, 0.35)',
       accentPill: 'Career & Profile',
@@ -125,7 +127,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 8. Tech, Code, Web & Dev
   if (c.includes('tech') || t.includes('wordpress') || t.includes('shopify') || t.includes('speed') || t.includes('python') || t.includes('api') || t.includes('html') || t.includes('css') || t.includes('bug') || t.includes('domain') || t.includes('hosting') || t.includes('analytics') || t.includes('ssl') || t.includes('ui')) {
     return {
-      icon: '💻',
+      icon: 'code',
       gradient: 'from-[#081528] via-[#0E1E38] to-[#1A2E4C]',
       glowColor: 'rgba(56, 189, 248, 0.35)',
       accentPill: 'Web & Tech Fix',
@@ -136,7 +138,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 9. Business, Legal, Strategy & Analysis
   if (c.includes('business') || c.includes('legal') || t.includes('business plan') || t.includes('swot') || t.includes('competitor') || t.includes('canvas') || t.includes('nda') || t.includes('policy') || t.includes('contract') || t.includes('persona') || t.includes('sales')) {
     return {
-      icon: '📈',
+      icon: 'trending',
       gradient: 'from-[#0A1B22] via-[#162E37] to-[#214352]',
       glowColor: 'rgba(52, 211, 153, 0.35)',
       accentPill: 'Business & Strategy',
@@ -147,7 +149,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
   // 10. Data, Excel, Documents & Transcription
   if (t.includes('excel') || t.includes('data') || t.includes('ocr') || t.includes('transcription') || t.includes('pdf') || t.includes('cleaning') || t.includes('document')) {
     return {
-      icon: '📑',
+      icon: 'file',
       gradient: 'from-[#091724] via-[#13273B] to-[#1E3F5E]',
       glowColor: 'rgba(34, 211, 238, 0.35)',
       accentPill: 'Data & Documents',
@@ -157,7 +159,7 @@ function getServiceBannerVisual(svc: XService): ServiceVisual {
 
   // Default Express Service
   return {
-    icon: '⚡',
+    icon: 'zap',
     gradient: 'from-[#071322] via-[#0B1E36] to-[#0D384D]',
     glowColor: 'rgba(245, 158, 11, 0.35)',
     accentPill: svc.category || 'Express Service',
@@ -223,14 +225,14 @@ const XServiceCard = memo(function XServiceCard({
               </div>
 
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 border border-amber-300 shadow-sm uppercase tracking-tight">
-                <span>✦</span> {deliveryBadge} Delivery
+                <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span> {deliveryBadge} Delivery
               </span>
             </div>
 
             {/* Center Section: Value Headline + Service Title */}
             <div className="relative z-10 flex flex-col items-center justify-center my-auto text-center px-1">
               <p className="text-xs font-black text-cyan-200 uppercase tracking-wider mb-2 drop-shadow-sm flex items-center justify-center gap-1.5 line-clamp-1">
-                <span>{visual.icon}</span>
+                <span><UiIcon name={visual.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>{visual.headline}</span>
               </p>
 
@@ -239,18 +241,18 @@ const XServiceCard = memo(function XServiceCard({
               </div>
 
               <div className="mt-2.5 flex items-center justify-center gap-2 text-[10px] text-slate-300 font-semibold tracking-wide">
-                <span>✓ 100% Verified</span> • <span>⚡ Rapid Turnaround</span> • <span>🔒 Strict NDA</span>
+                <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> 100% Verified</span> • <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Rapid Turnaround</span> • <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Strict NDA</span>
               </div>
             </div>
 
             {/* Bottom Contact Details Strip */}
             <div className="relative z-10 -mx-3.5 -mb-3.5 bg-slate-950/95 border-t border-slate-700/80 px-3 py-1.5 flex flex-col gap-1 text-slate-200">
               <div className="flex items-center justify-between gap-1.5 text-xs">
-                <span className="text-white font-bold truncate">✉ support@karyasaarthi.com</span>
-                <span className="text-amber-300 font-extrabold shrink-0">📞 +91-8595025753</span>
+                <span className="text-white font-bold truncate"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> support@karyasaarthi.com</span>
+                <span className="text-amber-300 font-extrabold shrink-0"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /> +91-8595025753</span>
               </div>
               <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5 border-t border-slate-800/90">
-                <span className="text-teal-300 font-bold">🌐 www.karyasaarthi.com</span>
+                <span className="text-teal-300 font-bold"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> www.karyasaarthi.com</span>
                 <span className="text-amber-400 font-extrabold uppercase">Express Delivery</span>
               </div>
             </div>
@@ -391,7 +393,7 @@ function EnquiryModal({ svc, onClose }: { svc: XService; onClose: () => void }) 
       >
         {sent ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+            <div style={{ fontSize: 48, marginBottom: 16 }}><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></div>
             <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 8 }}>
               Request Sent!
             </h3>
@@ -418,7 +420,7 @@ function EnquiryModal({ svc, onClose }: { svc: XService; onClose: () => void }) 
           <>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div>
-                <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)' }}>⚡ Quick Request</h3>
+                <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)' }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Quick Request</h3>
                 <p style={{ fontSize: 11, color: '#f59e0b', marginTop: 2 }}>
                   {svc.title}
                   {svc.price_min && (
@@ -432,7 +434,7 @@ function EnquiryModal({ svc, onClose }: { svc: XService; onClose: () => void }) 
                 onClick={onClose}
                 style={{ fontSize: 18, color: 'var(--color-ink-muted)', background: 'none', border: 'none', cursor: 'pointer' }}
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -504,7 +506,7 @@ function EnquiryModal({ svc, onClose }: { svc: XService; onClose: () => void }) 
                   opacity: sending ? 0.6 : 1,
                 }}
               >
-                {sending ? '⏳ Sending…' : '⚡ Submit Request'}
+                {sending ? 'Sending…' : 'Submit Request'}
               </button>
             </form>
           </>
@@ -746,9 +748,10 @@ export default function SaarthiXpressPage() {
     setCurrentPage(1)
   }
 
+  const router = useRouter()
   const handleEnquire = useCallback((svc: XService) => {
-    setEnquireSvc(svc)
-  }, [])
+    router.push(`/estimate?service=${encodeURIComponent(svc.title)}`)
+  }, [router])
 
   const handleOpenChat = useCallback((customMsg?: string) => {
     if (typeof window !== 'undefined') {
@@ -893,7 +896,7 @@ export default function SaarthiXpressPage() {
                   zIndex: 2,
                 }}
               >
-                🔍
+                <UiIcon name="search" className="w-4 h-4 inline-block shrink-0" />
               </span>
               <input
                 type="text"
@@ -997,7 +1000,7 @@ export default function SaarthiXpressPage() {
               {/* Sleek Search Input Bar */}
               <div className="relative min-w-[260px] md:max-w-[320px] w-full">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
-                  🔍
+                  <UiIcon name="search" className="w-4 h-4 inline-block shrink-0" />
                 </span>
                 <input
                   type="text"
@@ -1012,7 +1015,7 @@ export default function SaarthiXpressPage() {
                     onClick={() => setSearch('')}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1"
                   >
-                    ✕
+                    <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                   </button>
                 )}
               </div>
@@ -1086,7 +1089,7 @@ export default function SaarthiXpressPage() {
                   justifyContent: 'center',
                 }}
               >
-                <span style={{ fontSize: 44, display: 'block', marginBottom: 14 }}>⚡</span>
+                <span style={{ fontSize: 44, display: 'block', marginBottom: 14 }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                 <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 8 }}>
                   No express services match your filter
                 </h3>
@@ -1111,7 +1114,7 @@ export default function SaarthiXpressPage() {
                     boxShadow: '0 4px 14px rgba(255,122,61,0.35)',
                   }}
                 >
-                  📱 WhatsApp Us
+                  <UiIcon name="smartphone" className="w-4 h-4 inline-block shrink-0" /> WhatsApp Us
                 </a>
               </div>
             ) : (
@@ -1243,7 +1246,7 @@ export default function SaarthiXpressPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white m-0 flex items-center gap-2">
-                    <span className="text-amber-500">⚡</span> Why Choose Saarthi Express?
+                    <span className="text-amber-500"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span> Why Choose Saarthi Express?
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-0">
                     Guaranteed turnaround, expert specialists, and strict quality assurance on every order.
@@ -1254,7 +1257,7 @@ export default function SaarthiXpressPage() {
                   onClick={() => handleOpenChat()}
                   className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md border-0 cursor-pointer transition-transform hover:scale-[1.02] shrink-0"
                 >
-                  💬 Talk to Saarthi (AI)
+                  <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Talk to Saarthi (AI)
                 </button>
               </div>
 
@@ -1266,7 +1269,7 @@ export default function SaarthiXpressPage() {
                     className="bg-white dark:bg-[#1E293B] p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex items-start gap-4 group"
                   >
                     <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl shrink-0 border border-orange-200/70 dark:border-orange-800/60 group-hover:scale-105 transition-transform">
-                      {r.icon}
+                      <UiIcon name={r.icon} className="w-4 h-4 inline-block shrink-0" />
                     </div>
                     <div>
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mb-1">{r.title}</h4>
@@ -1306,7 +1309,7 @@ export default function SaarthiXpressPage() {
                   </div>
 
                   {/* Step Icon */}
-                  <div className="text-2xl mb-2">{s.icon}</div>
+                  <div className="text-2xl mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></div>
 
                   {/* Step Title */}
                   <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1.5">
@@ -1342,7 +1345,7 @@ export default function SaarthiXpressPage() {
             />
             <div className="relative z-10 text-center md:text-left">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">
-                🚀 Need something custom & urgent?
+                <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /> Need something custom & urgent?
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-1 mb-2 tracking-tight">
                 Tell us what you need done right now
@@ -1359,14 +1362,14 @@ export default function SaarthiXpressPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold text-xs bg-emerald-600 hover:bg-emerald-700 shadow-md transition-transform hover:scale-[1.02] text-decoration-none"
               >
-                <span>📱 WhatsApp Us</span>
+                <span><UiIcon name="smartphone" className="w-4 h-4 inline-block shrink-0" /> WhatsApp Us</span>
               </a>
               <button
                 type="button"
                 onClick={() => handleOpenChat('I need express delivery help with my project')}
                 className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md transition-transform hover:scale-[1.02] cursor-pointer border-0"
               >
-                <span>💬 Talk to Your Saarthi (AI) →</span>
+                <span><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Talk to Your Saarthi (AI) →</span>
               </button>
             </div>
           </div>

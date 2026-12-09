@@ -78,7 +78,7 @@ export default async function HackathonsPage() {
         subtext="Join India's most challenging hackathons. Compete with top talent, innovate, and take home massive rewards."
         primaryLabel="Contact Support →"
         primaryHref="/contact"
-        secondaryLabel="💬 WhatsApp Us"
+        secondaryLabel="WhatsApp Us"
         secondaryHref="https://wa.me/918595025753"
         variant="orange"
       />

@@ -3,24 +3,25 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion } from '@/lib/motion'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Caller { id: number; fullname: string; email: string; phone: string; shift: string; calls_today: number; leads_today: number; conversion_rate: number; revenue: number; target_calls: number }
 interface CallLog { id: number; caller_name: string; prospect_name: string; prospect_phone: string | null; duration: string | null; outcome: string; notes: string | null; created_at: string }
 interface Script { id: number; title: string; content: string | null; objection_handling: string | null }
 
-const TABS = ['📞 Roster', '📋 Call Logs', '📊 Performance', '📝 Scripts', '🗓️ Schedule'] as const
+const TABS = ['Roster', 'Call Logs', 'Performance', 'Scripts', 'Schedule'] as const
 type Tab = typeof TABS[number]
 
 const OUTCOME_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  interested: { label: 'Interested 🤝', color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)' },
+  interested: { label: 'Interested', color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)' },
   not_interested: { label: 'Not Interested', color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
-  callback: { label: 'Call Back 📞', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-  converted: { label: 'Converted ✅', color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
+  callback: { label: 'Call Back', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
+  converted: { label: 'Converted', color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
   no_answer: { label: 'No Answer', color: '#6B7280', bg: 'rgba(255,255,255,0.08)' },
 }
 
 export default function CallingSaarthiPage() {
-  const [activeTab, setActiveTab] = useState<Tab>('📞 Roster')
+  const [activeTab, setActiveTab] = useState<Tab>('Roster')
   const [callers, setCallers] = useState<Caller[]>([])
   const [callLogs, setCallLogs] = useState<CallLog[]>([])
   const [scripts, setScripts] = useState<Script[]>([])
@@ -110,17 +111,17 @@ export default function CallingSaarthiPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl">
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
-      <div><h1 className="text-2xl font-bold text-navy font-heading">📞 Calling Saarthi</h1><p className="text-slate-500 text-sm">Caller roster · Call logs · Scripts · Performance · Schedules</p></div>
+      <div><h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /> Calling Saarthi</h1><p className="text-slate-500 text-sm">Caller roster · Call logs · Scripts · Performance · Schedules</p></div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { icon: '👥', label: 'Callers', value: String(callers.length), color: '#3B82F6' },
-          { icon: '📞', label: 'Total Calls', value: String(totalCalls), color: '#FF6B35' },
-          { icon: '✅', label: 'Converted', value: String(totalConverted), color: '#10B981' },
-          { icon: '📈', label: 'Conv. Rate', value: totalCalls > 0 ? `${((totalConverted / totalCalls) * 100).toFixed(1)}%` : '0%', color: '#8B5CF6' },
+          { icon: 'users', label: 'Callers', value: String(callers.length), color: '#3B82F6' },
+          { icon: 'phone', label: 'Total Calls', value: String(totalCalls), color: '#FF6B35' },
+          { icon: 'check-circle', label: 'Converted', value: String(totalConverted), color: '#10B981' },
+          { icon: 'trending', label: 'Conv. Rate', value: totalCalls > 0 ? `${((totalConverted / totalCalls) * 100).toFixed(1)}%` : '0%', color: '#8B5CF6' },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-2xl block mb-2">{s.icon}</span>
+            <span className="text-2xl block mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold text-navy">{s.value}</p>
             <p className="text-xs text-slate-400">{s.label}</p>
           </div>
@@ -132,7 +133,7 @@ export default function CallingSaarthiPage() {
       </div>
 
       {/* ── ROSTER ── */}
-      {activeTab === '📞 Roster' && (
+      {activeTab === 'Roster' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <p className="text-sm text-slate-500">{callers.length} callers active</p>
@@ -150,7 +151,7 @@ export default function CallingSaarthiPage() {
                 <input type="number" value={form.target_calls} onChange={e => setForm(p => ({ ...p, target_calls: e.target.value }))} placeholder="Daily call target" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               </div>
               <div className="flex gap-3">
-                <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '⏳' : '✅ Add Caller'}</button>
+                <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '' : 'Add Caller'}</button>
                 <button type="button" onClick={() => setShowNew(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
               </div>
             </form>
@@ -158,7 +159,7 @@ export default function CallingSaarthiPage() {
           {loading ? (
             <div className="grid grid-cols-3 gap-4">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-48 bg-white rounded-2xl animate-pulse border border-slate-100" />)}</div>
           ) : callers.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📞</span><p>No callers yet. Add your first caller above.</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /></span><p>No callers yet. Add your first caller above.</p></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {callers.map((c, i) => (
@@ -184,7 +185,7 @@ export default function CallingSaarthiPage() {
       )}
 
       {/* ── CALL LOGS ── */}
-      {activeTab === '📋 Call Logs' && (
+      {activeTab === 'Call Logs' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-3">
             <h4 className="font-bold text-navy">Log a Call</h4>
@@ -198,10 +199,10 @@ export default function CallingSaarthiPage() {
               </select>
               <input value={newCall.notes} onChange={e => setNewCall(p => ({ ...p, notes: e.target.value }))} placeholder="Notes" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             </div>
-            <button onClick={logCall} disabled={logSaving} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{logSaving ? '⏳ Saving...' : '📋 Log Call'}</button>
+            <button onClick={logCall} disabled={logSaving} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{logSaving ? 'Saving...' : 'Log Call'}</button>
           </div>
           {logsLoading ? <div className="h-32 bg-white rounded-2xl animate-pulse border border-slate-100" /> :
-            callLogs.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📋</span><p>No calls logged yet</p></div> :
+            callLogs.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></span><p>No calls logged yet</p></div> :
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead><tr className="bg-slate-50 border-b border-slate-100">{['Caller', 'Prospect', 'Phone', 'Duration', 'Outcome', 'Notes', 'Time'].map(h => <th key={h} className="px-3 py-3 text-left font-bold text-slate-400 uppercase text-[10px] whitespace-nowrap">{h}</th>)}</tr></thead>
@@ -227,7 +228,7 @@ export default function CallingSaarthiPage() {
       )}
 
       {/* ── PERFORMANCE ── */}
-      {activeTab === '📊 Performance' && (
+      {activeTab === 'Performance' && (
         <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-5">
           <h3 className="font-bold text-navy font-heading">Caller Performance Dashboard</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -255,22 +256,22 @@ export default function CallingSaarthiPage() {
       )}
 
       {/* ── SCRIPTS ── */}
-      {activeTab === '📝 Scripts' && (
+      {activeTab === 'Scripts' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-3">
             <h4 className="font-bold text-navy">Add Call Script</h4>
             <input value={newScript.title} onChange={e => setNewScript(p => ({ ...p, title: e.target.value }))} placeholder="Script title *" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             <textarea rows={4} value={newScript.content} onChange={e => setNewScript(p => ({ ...p, content: e.target.value }))} placeholder="Step-by-step calling guide..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
             <textarea rows={2} value={newScript.objection} onChange={e => setNewScript(p => ({ ...p, objection: e.target.value }))} placeholder="Common objections & handling..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
-            <button onClick={saveScript} disabled={scriptSaving} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{scriptSaving ? '⏳' : '+ Add Script'}</button>
+            <button onClick={saveScript} disabled={scriptSaving} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{scriptSaving ? '' : '+ Add Script'}</button>
           </div>
           {scriptsLoading ? <div className="h-24 bg-white rounded-2xl animate-pulse border border-slate-100" /> :
-            scripts.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📝</span><p>No scripts yet. 2 sample scripts were seeded - check if the SQL migration has been run.</p></div> :
+            scripts.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span><p>No scripts yet. 2 sample scripts were seeded - check if the SQL migration has been run.</p></div> :
               scripts.map(s => (
                 <div key={s.id} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-navy">{s.title}</h3>
-                    <button onClick={() => deleteScript(s.id)} className="text-xs text-red-400 hover:text-red-600 cursor-pointer px-2 py-1 rounded-lg hover:bg-red-50">✕ Delete</button>
+                    <button onClick={() => deleteScript(s.id)} className="text-xs text-red-400 hover:text-red-600 cursor-pointer px-2 py-1 rounded-lg hover:bg-red-50"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Delete</button>
                   </div>
                   {s.content && <div className="p-3 rounded-xl bg-slate-50 mb-2"><p className="text-[10px] font-bold text-slate-400 mb-1">SCRIPT</p><p className="text-sm text-slate-600 whitespace-pre-wrap">{s.content}</p></div>}
                   {s.objection_handling && <div className="p-3 rounded-xl bg-amber-50"><p className="text-[10px] font-bold text-amber-600 mb-1">OBJECTION HANDLING</p><p className="text-sm text-slate-600">{s.objection_handling}</p></div>}
@@ -280,7 +281,7 @@ export default function CallingSaarthiPage() {
       )}
 
       {/* ── SCHEDULE ── */}
-      {activeTab === '🗓️ Schedule' && (
+      {activeTab === 'Schedule' && (
         <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
           <h3 className="font-bold text-navy font-heading mb-5">Shift Schedule</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

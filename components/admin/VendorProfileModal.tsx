@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface VendorStats {
   completedProjects: number
@@ -69,7 +70,7 @@ export default function VendorProfileModal({ vendorId, onClose }: Props) {
                 onClick={onClose}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-sm cursor-pointer transition-colors"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
               {loading ? (
                 <div className="flex items-center gap-4">
@@ -91,7 +92,7 @@ export default function VendorProfileModal({ vendorId, onClose }: Props) {
                     )}
                     {stats && stats.avgRating > 0 && (
                       <div className="flex items-center gap-1 mt-1">
-                        <span className="text-sm">⭐</span>
+                        <span className="text-sm"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></span>
                         <span className="text-sm font-semibold">{stats.avgRating.toFixed(1)}</span>
                         <span className="text-xs text-white/60">({stats.totalRatings} reviews)</span>
                       </div>
@@ -124,12 +125,12 @@ export default function VendorProfileModal({ vendorId, onClose }: Props) {
               ) : user ? (
                 <>
                   {[
-                    { icon: '📧', label: 'Email', value: user.email },
-                    { icon: '📱', label: 'Phone', value: user.phone || 'Not provided' },
-                    { icon: '📅', label: 'Joined', value: new Date(user.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) },
+                    { icon: 'mail', label: 'Email', value: user.email },
+                    { icon: 'smartphone', label: 'Phone', value: user.phone || 'Not provided' },
+                    { icon: 'calendar', label: 'Joined', value: new Date(user.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) },
                   ].map(item => (
                     <div key={item.label} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
-                      <span className="text-lg">{item.icon}</span>
+                      <span className="text-lg"><UiIcon name={item.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                       <div>
                         <p className="text-xs text-slate-400 font-medium">{item.label}</p>
                         <p className="text-sm font-semibold text-navy mt-0.5">{item.value}</p>

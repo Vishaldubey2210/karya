@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 // ─── Types ────────────────────────────────────────────────────
 interface Lead {
@@ -26,21 +27,21 @@ interface RevSummary { totalRevenue: number; pendingRevenue: number; overdueCoun
 
 // ─── Constants ───────────────────────────────────────────────
 const TABS = [
-  { key: 'leads',    label: '🎯 Lead Management' },
-  { key: 'clients',  label: '👥 Client Management' },
-  { key: 'invoices', label: '🧾 Invoices' },
-  { key: 'reports',  label: '📊 Reports' },
+  { key: 'leads',    label: 'Lead Management' },
+  { key: 'clients',  label: 'Client Management' },
+  { key: 'invoices', label: 'Invoices' },
+  { key: 'reports',  label: 'Reports' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
 const STAGES = ['new', 'contacted', 'interested', 'proposal', 'won', 'lost']
 const STAGE_CFG: Record<string, { label: string; color: string; bg: string; icon: string }> = {
   new:       { label: 'New',          color: '#6B7280', bg: 'rgba(255,255,255,0.08)', icon: '🆕' },
-  contacted: { label: 'Contacted',    color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', icon: '📞' },
-  interested:{ label: 'Interested',   color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)', icon: '🤝' },
-  proposal:  { label: 'Proposal Sent',color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', icon: '📄' },
-  won:       { label: 'Won ✅',       color: '#10B981', bg: 'rgba(16,185,129,0.15)', icon: '🏆' },
-  lost:      { label: 'Lost',         color: '#EF4444', bg: 'rgba(239,68,68,0.15)', icon: '❌' },
+  contacted: { label: 'Contacted',    color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', icon: 'phone' },
+  interested:{ label: 'Interested',   color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)', icon: 'handshake' },
+  proposal:  { label: 'Proposal Sent',color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', icon: 'file' },
+  won:       { label: 'Won',       color: '#10B981', bg: 'rgba(16,185,129,0.15)', icon: 'trophy' },
+  lost:      { label: 'Lost',         color: '#EF4444', bg: 'rgba(239,68,68,0.15)', icon: 'x-circle' },
 }
 const SOURCES = ['website','social_media','referral','cold_call','email','walk_in','campus','digital','calling','government','market','whatsapp','field','other']
 const PILLARS = ['calling','campus','digital','government','market','operations']
@@ -48,8 +49,8 @@ const SEGMENTS = ['student','startup','corporate','government','individual']
 const INV_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   draft:     { label: 'Draft',     color: '#6B7280', bg: 'rgba(255,255,255,0.08)' },
   sent:      { label: 'Sent',      color: '#3B82F6', bg: 'rgba(59,130,246,0.15)' },
-  paid:      { label: 'Paid ✅',   color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
-  overdue:   { label: 'Overdue ⚠️',color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
+  paid:      { label: 'Paid',   color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
+  overdue:   { label: 'Overdue',color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
   cancelled: { label: 'Cancelled', color: '#9CA3AF', bg: 'rgba(255,255,255,0.05)' },
 }
 
@@ -184,7 +185,7 @@ export default function CRMPage() {
     })
     if (res.status === 409) {
       const d = await res.json()
-      alert(`⚠️ ${d.error}`)
+      alert(`${d.error}`)
     } else if (res.ok) {
       setShowNewLead(false)
       setNewLead({ name: '', email: '', phone: '', source: 'website', stage: 'new', expected_value: '', notes: '', next_followup: '', pillar: '', segment: 'student', service_interest: '' })
@@ -273,7 +274,7 @@ export default function CRMPage() {
     setSaving(true)
     const targetClients = clients.filter(c => bulkMsg.segment === 'all' || c.segment === bulkMsg.segment)
     await fetch('/api/admin/crm/clients', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...bulkMsg, recipient_count: targetClients.length }) }).catch(() => {})
-    alert(`✅ Message logged for ${targetClients.length} client(s). Integration with WhatsApp/Email dispatch needed.`)
+    alert(`Message logged for ${targetClients.length} client(s). Integration with WhatsApp/Email dispatch needed.`)
     setShowBulkMsg(false)
     setBulkMsg({ segment: 'all', channel: 'whatsapp', subject: '', message: '' })
     setSaving(false)
@@ -298,7 +299,7 @@ export default function CRMPage() {
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">🔗 CRM - Customer Relations</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> CRM - Customer Relations</h1>
         <p className="text-slate-500 text-sm">Leads · Clients · Invoices · Revenue Reports · Segments</p>
       </div>
 
@@ -307,19 +308,19 @@ export default function CRMPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {todayFollowUps.length > 0 && (
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('leads')}>
-              <span className="text-xl">📞</span>
+              <span className="text-xl"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /></span>
               <div><p className="font-bold text-blue-700 text-sm">{todayFollowUps.length} follow-up(s) today</p><p className="text-xs text-blue-500 truncate">{todayFollowUps.map(l => l.name).join(', ')}</p></div>
             </div>
           )}
           {overdueFollowUps.length > 0 && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('leads')}>
-              <span className="text-xl">⚠️</span>
+              <span className="text-xl"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
               <div><p className="font-bold text-red-700 text-sm">{overdueFollowUps.length} overdue follow-up(s)</p><p className="text-xs text-red-500 truncate">{overdueFollowUps.map(l => l.name).join(', ')}</p></div>
             </div>
           )}
           {overdueInvoices.length > 0 && (
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('invoices')}>
-              <span className="text-xl">🧾</span>
+              <span className="text-xl"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></span>
               <div><p className="font-bold text-amber-700 text-sm">{overdueInvoices.length} invoice(s) overdue</p><p className="text-xs text-amber-500">Click to manage</p></div>
             </div>
           )}
@@ -357,7 +358,7 @@ export default function CRMPage() {
           {Object.values(phoneGroups).filter(g => g.length > 1).map((group, idx) => (
             <div key={idx} className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-2">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-sm font-bold text-amber-800">⚠️ Duplicate Leads Detected (Phone: {group[0].phone})</span>
+                <span className="text-sm font-bold text-amber-800">Duplicate Leads Detected (Phone: {group[0].phone})</span>
                 <button 
                   onClick={async () => {
                     const primary = group[0];
@@ -378,7 +379,7 @@ export default function CRMPage() {
               <ul className="text-xs text-amber-700 list-disc ml-5 mt-1 space-y-1">
                 {group.map((l, i) => (
                   <li key={l.id}>
-                    {i === 0 ? '👑 Primary: ' : '➖ Duplicate: '} 
+                    {i === 0 ? 'Primary: ' : 'Duplicate: '} 
                     <strong>{l.name}</strong> ({l.email || 'no email'}) - ID: {l.id} - Source: {l.source} - Created: {new Date(l.created_at).toLocaleDateString('en-IN')}
                   </li>
                 ))}
@@ -388,7 +389,7 @@ export default function CRMPage() {
 
           {/* Filters */}
           <div className="flex gap-2 flex-wrap items-center">
-            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="🔍 Search lead..." className="flex-1 min-w-40 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-navy" />
+            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search lead..." className="flex-1 min-w-40 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-navy" />
             <select value={sourceFilter} onChange={e => setSourceFilter(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
               <option value="all">All Sources</option>
               {SOURCES.map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
@@ -403,7 +404,7 @@ export default function CRMPage() {
             </select>
             <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
             <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
-            <button onClick={loadLeads} className="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer hover:bg-slate-200">🔄 Refresh</button>
+            <button onClick={loadLeads} className="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer hover:bg-slate-200"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Refresh</button>
             <button onClick={() => setShowNewLead(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#10B981' }}>+ Add Lead</button>
           </div>
 
@@ -437,7 +438,7 @@ export default function CRMPage() {
                   </div>
                   <textarea value={newLead.notes} onChange={e => setNewLead(p => ({ ...p, notes: e.target.value }))} placeholder="Notes" rows={1} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                   <div className="col-span-3 flex gap-3">
-                    <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '⏳ Saving...' : '✅ Add Lead'}</button>
+                    <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? 'Saving...' : 'Add Lead'}</button>
                     <button type="button" onClick={() => setShowNewLead(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -464,7 +465,7 @@ export default function CRMPage() {
                         <tr key={lead.id} className={`border-b border-slate-50 hover:bg-slate-50/60 transition-colors ${isDup ? 'bg-amber-50/40' : isToday ? 'bg-blue-50/40' : ''}`}>
                           <td className="px-3 py-3">
                             <button onClick={() => setSelectedLead(lead)} className="text-left group cursor-pointer">
-                              <p className="font-bold text-navy group-hover:text-accent transition-colors">{lead.name} {isDup && '⚠️'}</p>
+                              <p className="font-bold text-navy group-hover:text-accent transition-colors">{lead.name} {isDup && ''}</p>
                               <p className="text-[10px] text-slate-400">{new Date(lead.created_at).toLocaleDateString('en-IN')}</p>
                             </button>
                           </td>
@@ -476,13 +477,13 @@ export default function CRMPage() {
                             <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 capitalize block w-fit mb-0.5">{lead.source?.replace(/_/g, ' ')}</span>
                             {lead.pillar && <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-500 capitalize text-[9px] font-bold">{lead.pillar}</span>}
                           </td>
-                          <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full font-bold text-[10px] whitespace-nowrap" style={{ background: sc.bg, color: sc.color }}>{sc.icon} {sc.label}</span></td>
+                          <td className="px-3 py-3"><span className="px-2 py-0.5 rounded-full font-bold text-[10px] whitespace-nowrap" style={{ background: sc.bg, color: sc.color }}><UiIcon name={sc.icon} className="w-4 h-4 inline-block shrink-0" /> {sc.label}</span></td>
                           <td className="px-3 py-3 font-bold text-navy">{lead.expected_value ? `₹${Number(lead.expected_value).toLocaleString('en-IN')}` : '-'}</td>
                           <td className="px-3 py-3"><LeadScore lead={lead} /></td>
                           <td className="px-3 py-3">
                             {lead.next_followup ? (
                               <span className={`font-bold text-[10px] ${isToday ? 'text-blue-600' : isOverdue ? 'text-red-500' : 'text-slate-400'}`}>
-                                {isOverdue && !isToday ? '⚠️ ' : isToday ? '📞 ' : ''}{new Date(lead.next_followup).toLocaleDateString('en-IN')}
+                                {isOverdue && !isToday ? '' : isToday ? '' : ''}{new Date(lead.next_followup).toLocaleDateString('en-IN')}
                               </span>
                             ) : <span className="text-slate-300"> - </span>}
                           </td>
@@ -523,29 +524,29 @@ export default function CRMPage() {
           </div>
 
           <div className="flex gap-3 flex-wrap items-center">
-            <input value={clientSearch} onChange={e => setClientSearch(e.target.value)} placeholder="🔍 Search clients..." className="flex-1 min-w-40 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
-            <button onClick={() => setShowBulkMsg(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#8B5CF6' }}>📢 Bulk Message</button>
+            <input value={clientSearch} onChange={e => setClientSearch(e.target.value)} placeholder="Search clients..." className="flex-1 min-w-40 px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
+            <button onClick={() => setShowBulkMsg(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#8B5CF6' }}><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Bulk Message</button>
           </div>
 
           {/* Bulk message form */}
           <AnimatePresence>
             {showBulkMsg && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-4">📢 Send Bulk Message to Clients</h4>
+                <h4 className="font-bold text-navy mb-4"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Send Bulk Message to Clients</h4>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   <select value={bulkMsg.segment} onChange={e => setBulkMsg(p => ({ ...p, segment: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
                     <option value="all">All Clients ({clients.length})</option>
                     {SEGMENTS.map(s => <option key={s} value={s}>{s} ({clients.filter(c => c.segment === s).length})</option>)}
                   </select>
                   <select value={bulkMsg.channel} onChange={e => setBulkMsg(p => ({ ...p, channel: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
-                    <option value="whatsapp">💬 WhatsApp</option>
-                    <option value="email">📧 Email</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="email">Email</option>
                   </select>
                   {bulkMsg.channel === 'email' && <input value={bulkMsg.subject} onChange={e => setBulkMsg(p => ({ ...p, subject: e.target.value }))} placeholder="Email subject" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />}
                   <textarea value={bulkMsg.message} onChange={e => setBulkMsg(p => ({ ...p, message: e.target.value }))} placeholder="Message content *" rows={3} className="col-span-3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                 </div>
                 <div className="flex gap-3 mt-3">
-                  <button onClick={sendBulkMessage} disabled={saving || !bulkMsg.message} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: '#8B5CF6' }}>📤 Send to {bulkMsg.segment === 'all' ? clients.length : clients.filter(c => c.segment === bulkMsg.segment).length} client(s)</button>
+                  <button onClick={sendBulkMessage} disabled={saving || !bulkMsg.message} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: '#8B5CF6' }}>Send to {bulkMsg.segment === 'all' ? clients.length : clients.filter(c => c.segment === bulkMsg.segment).length} client(s)</button>
                   <button onClick={() => setShowBulkMsg(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
                 </div>
               </motion.div>
@@ -575,7 +576,7 @@ export default function CRMPage() {
                               <div className="w-8 h-8 rounded-lg bg-[rgba(0,153,255,0.12)] flex items-center justify-center font-bold text-navy text-sm">{client.fullname[0]}</div>
                               <div>
                                 <p className="font-bold text-navy group-hover:text-accent">{client.fullname}</p>
-                                {renewalAlert && <p className="text-[9px] text-amber-500 font-bold">🔄 Renewal opportunity</p>}
+                                {renewalAlert && <p className="text-[9px] text-amber-500 font-bold"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Renewal opportunity</p>}
                               </div>
                             </button>
                           </td>
@@ -589,10 +590,10 @@ export default function CRMPage() {
                           <td className="px-3 py-3 text-slate-400">{new Date(client.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</td>
                           <td className="px-3 py-3">
                             <div className="flex gap-1">
-                              <a href={`mailto:${client.email}`} className="px-2 py-1 rounded-lg bg-[rgba(0,153,255,0.1)] text-[#60b4ff] hover:bg-[rgba(0,153,255,0.2)] cursor-pointer">✉️</a>
-                              {client.phone && <a href={`https://wa.me/${client.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="px-2 py-1 rounded-lg bg-[rgba(16,185,129,0.1)] text-[#34d399] hover:bg-[rgba(16,185,129,0.2)] cursor-pointer">💬</a>}
+                              <a href={`mailto:${client.email}`} className="px-2 py-1 rounded-lg bg-[rgba(0,153,255,0.1)] text-[#60b4ff] hover:bg-[rgba(0,153,255,0.2)] cursor-pointer"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /></a>
+                              {client.phone && <a href={`https://wa.me/${client.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="px-2 py-1 rounded-lg bg-[rgba(16,185,129,0.1)] text-[#34d399] hover:bg-[rgba(16,185,129,0.2)] cursor-pointer"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></a>}
                               <button onClick={() => { setInvForm(p => ({ ...p, client_name: client.fullname, client_email: client.email, client_phone: client.phone || '' })); setActiveTab('invoices'); setShowInvForm(true) }}
-                                className="px-2 py-1 rounded-lg bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)] cursor-pointer">🧾</button>
+                                className="px-2 py-1 rounded-lg bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)] cursor-pointer"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></button>
                             </div>
                           </td>
                         </tr>
@@ -611,13 +612,13 @@ export default function CRMPage() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: '💰', label: 'Total Paid', value: `₹${invSummary.totalRevenue.toLocaleString('en-IN')}`, color: '#10B981' },
-              { icon: '⏳', label: 'Outstanding', value: `₹${invSummary.pendingRevenue.toLocaleString('en-IN')}`, color: '#F59E0B' },
-              { icon: '⚠️', label: 'Overdue', value: invSummary.overdueCount.toString(), color: '#EF4444' },
-              { icon: '📋', label: 'Total Invoices', value: invoices.length.toString(), color: '#3B82F6' },
+              { icon: 'dollar', label: 'Total Paid', value: `₹${invSummary.totalRevenue.toLocaleString('en-IN')}`, color: '#10B981' },
+              { icon: 'clock', label: 'Outstanding', value: `₹${invSummary.pendingRevenue.toLocaleString('en-IN')}`, color: '#F59E0B' },
+              { icon: 'alert', label: 'Overdue', value: invSummary.overdueCount.toString(), color: '#EF4444' },
+              { icon: 'clipboard', label: 'Total Invoices', value: invoices.length.toString(), color: '#3B82F6' },
             ].map(s => (
               <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                <span className="text-2xl block mb-2">{s.icon}</span>
+                <span className="text-2xl block mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-2xl font-extrabold" style={{ color: s.color }}>{s.value}</p>
                 <p className="text-xs text-slate-400">{s.label}</p>
               </div>
@@ -636,7 +637,7 @@ export default function CRMPage() {
             </select>
             <input type="date" value={invDateFrom} onChange={e => setInvDateFrom(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
             <input type="date" value={invDateTo} onChange={e => setInvDateTo(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none" />
-            <button onClick={loadInvoices} className="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">🔄</button>
+            <button onClick={loadInvoices} className="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer"><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /></button>
             <button onClick={() => setShowInvForm(v => !v)} className="ml-auto px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: 'var(--color-accent-blue)' }}>+ Create Invoice</button>
           </div>
 
@@ -644,7 +645,7 @@ export default function CRMPage() {
           <AnimatePresence>
             {showInvForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-md">
-                <h3 className="font-bold text-navy font-heading mb-4">🧾 Create Invoice</h3>
+                <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /> Create Invoice</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
                   <input value={invForm.client_name} onChange={e => setInvForm(p => ({ ...p, client_name: e.target.value }))} placeholder="Client name *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   <input value={invForm.client_email} onChange={e => setInvForm(p => ({ ...p, client_email: e.target.value }))} placeholder="Client email" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -669,7 +670,7 @@ export default function CRMPage() {
                         <input type="number" value={item.rate} onChange={e => { const n = [...invItems]; n[i] = { ...n[i], rate: Number(e.target.value), amount: n[i].qty * Number(e.target.value) }; setInvItems(n) }} placeholder="Rate" className="px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none" />
                         <div className="flex items-center gap-1">
                           <span className="text-xs font-bold text-navy">₹{(item.qty * item.rate).toLocaleString('en-IN')}</span>
-                          {invItems.length > 1 && <button type="button" onClick={() => setInvItems(p => p.filter((_, j) => j !== i))} className="text-red-400 hover:text-red-600 cursor-pointer text-xs ml-auto">✕</button>}
+                          {invItems.length > 1 && <button type="button" onClick={() => setInvItems(p => p.filter((_, j) => j !== i))} className="text-red-400 hover:text-red-600 cursor-pointer text-xs ml-auto"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>}
                         </div>
                       </div>
                     ))}
@@ -685,7 +686,7 @@ export default function CRMPage() {
 
                 <textarea value={invForm.notes} onChange={e => setInvForm(p => ({ ...p, notes: e.target.value }))} placeholder="Notes / terms" rows={2} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none mb-4" />
                 <div className="flex gap-3">
-                  <button onClick={createInvoice} disabled={saving || !invForm.client_name} className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '⏳' : '🧾 Create Invoice'}</button>
+                  <button onClick={createInvoice} disabled={saving || !invForm.client_name} className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '' : 'Create Invoice'}</button>
                   <button onClick={() => setShowInvForm(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
                 </div>
               </motion.div>
@@ -694,7 +695,7 @@ export default function CRMPage() {
 
           {/* Invoices table */}
           {invoices.length === 0 ? (
-            <div className="text-center py-14 bg-white rounded-2xl border border-slate-100"><span className="text-5xl block mb-3">🧾</span><p className="text-slate-400 text-sm">No invoices yet</p></div>
+            <div className="text-center py-14 bg-white rounded-2xl border border-slate-100"><span className="text-5xl block mb-3"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></span><p className="text-slate-400 text-sm">No invoices yet</p></div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-auto">
               <table className="w-full text-xs min-w-[700px]">
@@ -712,14 +713,14 @@ export default function CRMPage() {
                         <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-500 capitalize">{inv.pillar || '-'}</span></td>
                         <td className="px-4 py-3 font-bold text-navy">₹{inv.total_amount?.toLocaleString('en-IN')}</td>
                         <td className="px-4 py-3"><Badge status={inv.status} cfg={INV_STATUS_CFG} /></td>
-                        <td className="px-4 py-3"><span className={isOverdue ? 'text-red-500 font-bold' : 'text-slate-400'}>{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'} {isOverdue && '⚠️'}</span></td>
+                        <td className="px-4 py-3"><span className={isOverdue ? 'text-red-500 font-bold' : 'text-slate-400'}>{inv.due_date ? new Date(inv.due_date).toLocaleDateString('en-IN') : '-'} {isOverdue && ''}</span></td>
                         <td className="px-4 py-3">
                           <div className="flex gap-1 flex-wrap">
-                            {inv.status === 'draft' && <button onClick={() => updateInvStatus(inv.id, 'sent')} className="px-2 py-1 rounded-lg bg-blue-100 text-blue-600 font-bold text-[10px] cursor-pointer">📤 Send</button>}
-                            {['draft','sent'].includes(inv.status) && <button onClick={() => updateInvStatus(inv.id, 'paid')} className="px-2 py-1 rounded-lg bg-green-100 text-green-600 font-bold text-[10px] cursor-pointer">✅ Paid</button>}
-                            {inv.status === 'sent' && isOverdue && <button onClick={() => updateInvStatus(inv.id, 'overdue')} className="px-2 py-1 rounded-lg bg-red-100 text-red-500 font-bold text-[10px] cursor-pointer">⚠️ Mark Overdue</button>}
-                            <button onClick={() => printInvoice(inv)} className="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 font-bold text-[10px] cursor-pointer">🖨️</button>
-                            <button onClick={() => deleteInvoice(inv.id)} className="px-2 py-1 rounded-lg bg-slate-50 text-slate-400 hover:text-red-500 font-bold text-[10px] cursor-pointer">🗑️</button>
+                            {inv.status === 'draft' && <button onClick={() => updateInvStatus(inv.id, 'sent')} className="px-2 py-1 rounded-lg bg-blue-100 text-blue-600 font-bold text-[10px] cursor-pointer"><UiIcon name="upload" className="w-4 h-4 inline-block shrink-0" /> Send</button>}
+                            {['draft','sent'].includes(inv.status) && <button onClick={() => updateInvStatus(inv.id, 'paid')} className="px-2 py-1 rounded-lg bg-green-100 text-green-600 font-bold text-[10px] cursor-pointer"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Paid</button>}
+                            {inv.status === 'sent' && isOverdue && <button onClick={() => updateInvStatus(inv.id, 'overdue')} className="px-2 py-1 rounded-lg bg-red-100 text-red-500 font-bold text-[10px] cursor-pointer"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Mark Overdue</button>}
+                            <button onClick={() => printInvoice(inv)} className="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 font-bold text-[10px] cursor-pointer"><UiIcon name="printer" className="w-4 h-4 inline-block shrink-0" /></button>
+                            <button onClick={() => deleteInvoice(inv.id)} className="px-2 py-1 rounded-lg bg-slate-50 text-slate-400 hover:text-red-500 font-bold text-[10px] cursor-pointer"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                           </div>
                         </td>
                       </tr>
@@ -737,25 +738,25 @@ export default function CRMPage() {
         <div className="space-y-5">
           {/* Date range filter */}
           <div className="flex gap-3 items-center flex-wrap bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
-            <p className="text-sm font-bold text-navy">📊 Custom Report Range</p>
+            <p className="text-sm font-bold text-navy"><UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Custom Report Range</p>
             <input type="date" value={invDateFrom} onChange={e => setInvDateFrom(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             <span className="text-slate-400 text-sm">→</span>
             <input type="date" value={invDateTo} onChange={e => setInvDateTo(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             <button onClick={loadInvoices} className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">Apply Filter</button>
             <button onClick={() => { setInvDateFrom(''); setInvDateTo(''); loadInvoices() }} className="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">Reset</button>
-            <button onClick={() => window.print()} className="ml-auto px-4 py-2 rounded-xl font-bold text-white text-xs cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}>🖨️ Export PDF</button>
+            <button onClick={() => window.print()} className="ml-auto px-4 py-2 rounded-xl font-bold text-white text-xs cursor-pointer hover:opacity-90" style={{ background: '#ff7a3d' }}><UiIcon name="printer" className="w-4 h-4 inline-block shrink-0" /> Export PDF</button>
           </div>
 
           {/* Summary Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: '💰', label: 'Revenue Collected', value: `₹${invSummary.totalRevenue.toLocaleString('en-IN')}`, color: '#10B981' },
-              { icon: '⏳', label: 'Pending Collection', value: `₹${invSummary.pendingRevenue.toLocaleString('en-IN')}`, color: '#F59E0B' },
-              { icon: '🏆', label: 'Won Leads', value: leads.filter(l => l.stage === 'won').length.toString(), color: '#8B5CF6' },
-              { icon: '📈', label: 'Conversion Rate', value: leads.length > 0 ? `${((leads.filter(l => l.stage === 'won').length / leads.length) * 100).toFixed(1)}%` : '0%', color: '#3B82F6' },
+              { icon: 'dollar', label: 'Revenue Collected', value: `₹${invSummary.totalRevenue.toLocaleString('en-IN')}`, color: '#10B981' },
+              { icon: 'clock', label: 'Pending Collection', value: `₹${invSummary.pendingRevenue.toLocaleString('en-IN')}`, color: '#F59E0B' },
+              { icon: 'trophy', label: 'Won Leads', value: leads.filter(l => l.stage === 'won').length.toString(), color: '#8B5CF6' },
+              { icon: 'trending', label: 'Conversion Rate', value: leads.length > 0 ? `${((leads.filter(l => l.stage === 'won').length / leads.length) * 100).toFixed(1)}%` : '0%', color: '#3B82F6' },
             ].map(s => (
               <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                <span className="text-2xl block mb-2">{s.icon}</span>
+                <span className="text-2xl block mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-2xl font-extrabold" style={{ color: s.color }}>{s.value}</p>
                 <p className="text-xs text-slate-400">{s.label}</p>
               </div>
@@ -765,7 +766,7 @@ export default function CRMPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Revenue by Pillar */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">💰 Revenue by Pillar</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Revenue by Pillar</h3>
               {Object.keys(invSummary.byPillar).length === 0 ? (
                 <p className="text-slate-400 text-sm text-center py-6">No paid invoices yet</p>
               ) : (
@@ -789,7 +790,7 @@ export default function CRMPage() {
 
             {/* Lead Pipeline value */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">🎯 Pipeline Value by Stage</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="target" className="w-4 h-4 inline-block shrink-0" /> Pipeline Value by Stage</h3>
               <div className="space-y-3">
                 {STAGES.filter(s => s !== 'lost').map(stage => {
                   const stageLeads = leads.filter(l => l.stage === stage)
@@ -799,7 +800,7 @@ export default function CRMPage() {
                   return (
                     <div key={stage}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="font-medium text-slate-600">{cfg.icon} {cfg.label}</span>
+                        <span className="font-medium text-slate-600"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /> {cfg.label}</span>
                         <span className="font-bold text-navy">{stageLeads.length} leads · ₹{value.toLocaleString('en-IN')}</span>
                       </div>
                       <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -813,7 +814,7 @@ export default function CRMPage() {
 
             {/* Lead source breakdown */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">🎯 Leads by Source</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="target" className="w-4 h-4 inline-block shrink-0" /> Leads by Source</h3>
               {Object.keys(bySource).length === 0 ? <p className="text-slate-400 text-sm text-center py-6">No leads yet</p> : (
                 <div className="space-y-3">
                   {Object.entries(bySource).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([src, count]) => {
@@ -832,7 +833,7 @@ export default function CRMPage() {
 
             {/* Monthly revenue */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">📅 Monthly Revenue Trend</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Monthly Revenue Trend</h3>
               {Object.keys(invSummary.monthly).length === 0 ? <p className="text-slate-400 text-sm text-center py-6">No paid invoices yet</p> : (
                 <div className="space-y-2">
                   {Object.entries(invSummary.monthly).sort().slice(-6).map(([month, amount]) => {
@@ -856,7 +857,7 @@ export default function CRMPage() {
 
           {/* Conversion analysis */}
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-4">📈 Conversion Rate Analysis</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Conversion Rate Analysis</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { label: 'Total Leads', value: leads.length, color: '#6B7280' },
@@ -884,7 +885,7 @@ export default function CRMPage() {
               className="w-full max-w-md h-full bg-white shadow-2xl overflow-y-auto p-6" onClick={(e: React.MouseEvent) => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-5">
                 <h2 className="font-bold text-navy text-lg font-heading">Lead Detail</h2>
-                <button onClick={() => setSelectedLead(null)} className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center cursor-pointer hover:bg-slate-200">✕</button>
+                <button onClick={() => setSelectedLead(null)} className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center cursor-pointer hover:bg-slate-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-14 h-14 rounded-2xl bg-[rgba(0,153,255,0.12)] flex items-center justify-center font-bold text-navy text-2xl">{selectedLead.name[0]}</div>
@@ -924,7 +925,7 @@ export default function CRMPage() {
                       <button key={s} onClick={() => updateLeadStage(selectedLead.id, s)}
                         className="flex items-center gap-1.5 px-2 py-2 rounded-xl cursor-pointer border text-xs font-medium transition-all"
                         style={{ borderColor: selectedLead.stage === s ? cfg.color : '#E5E7EB', background: selectedLead.stage === s ? cfg.bg : '#F9FAFB', color: selectedLead.stage === s ? cfg.color : '#374151' }}>
-                        <span>{cfg.icon}</span><span>{cfg.label}</span>
+                        <span><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></span><span>{cfg.label}</span>
                       </button>
                     )
                   })}
@@ -942,7 +943,7 @@ export default function CRMPage() {
                     <input type="date" value={nextFollowup} onChange={e => setNextFollowup(e.target.value)} className="flex-1 px-2 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none" placeholder="Next follow-up date" />
                   </div>
                   <textarea value={followupNote} onChange={e => setFollowupNote(e.target.value)} placeholder="Add a note..." rows={2} className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none resize-none" />
-                  <button onClick={addFollowupLog} disabled={saving || !followupNote} className="w-full py-2 rounded-xl font-bold text-white text-xs cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '⏳' : '💬 Add Note'}</button>
+                  <button onClick={addFollowupLog} disabled={saving || !followupNote} className="w-full py-2 rounded-xl font-bold text-white text-xs cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '' : 'Add Note'}</button>
                 </div>
               </div>
 
@@ -959,7 +960,7 @@ export default function CRMPage() {
                           {log.creator && <span className="text-[9px] text-slate-400">by {log.creator.fullname}</span>}
                         </div>
                         <p className="text-xs text-slate-600">{log.note}</p>
-                        {log.next_followup && <p className="text-[9px] text-blue-500 mt-1">📅 Next: {new Date(log.next_followup).toLocaleDateString('en-IN')}</p>}
+                        {log.next_followup && <p className="text-[9px] text-blue-500 mt-1">Next: {new Date(log.next_followup).toLocaleDateString('en-IN')}</p>}
                       </div>
                     ))}
                   </div>
@@ -982,7 +983,7 @@ export default function CRMPage() {
                   <h2 className="font-bold text-navy text-lg font-heading">{selectedInvoice.invoice_number}</h2>
                   <Badge status={selectedInvoice.status} cfg={INV_STATUS_CFG} />
                 </div>
-                <button onClick={() => setSelectedInvoice(null)} className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center cursor-pointer hover:bg-slate-200">✕</button>
+                <button onClick={() => setSelectedInvoice(null)} className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center cursor-pointer hover:bg-slate-200"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
 
               <div className="space-y-2 mb-5">
@@ -1024,9 +1025,9 @@ export default function CRMPage() {
               )}
 
               <div className="flex flex-wrap gap-2">
-                {selectedInvoice.status === 'draft' && <button onClick={() => { updateInvStatus(selectedInvoice.id, 'sent'); setSelectedInvoice(p => p ? { ...p, status: 'sent' } : p) }} className="px-4 py-2 rounded-xl bg-blue-500 text-white font-bold text-xs cursor-pointer">📤 Mark Sent</button>}
-                {['draft','sent','overdue'].includes(selectedInvoice.status) && <button onClick={() => { updateInvStatus(selectedInvoice.id, 'paid'); setSelectedInvoice(p => p ? { ...p, status: 'paid' } : p) }} className="px-4 py-2 rounded-xl bg-green-500 text-white font-bold text-xs cursor-pointer">✅ Mark Paid</button>}
-                <button onClick={() => printInvoice(selectedInvoice)} className="px-4 py-2 rounded-xl bg-navy text-white font-bold text-xs cursor-pointer">🖨️ Print</button>
+                {selectedInvoice.status === 'draft' && <button onClick={() => { updateInvStatus(selectedInvoice.id, 'sent'); setSelectedInvoice(p => p ? { ...p, status: 'sent' } : p) }} className="px-4 py-2 rounded-xl bg-blue-500 text-white font-bold text-xs cursor-pointer"><UiIcon name="upload" className="w-4 h-4 inline-block shrink-0" /> Mark Sent</button>}
+                {['draft','sent','overdue'].includes(selectedInvoice.status) && <button onClick={() => { updateInvStatus(selectedInvoice.id, 'paid'); setSelectedInvoice(p => p ? { ...p, status: 'paid' } : p) }} className="px-4 py-2 rounded-xl bg-green-500 text-white font-bold text-xs cursor-pointer"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Mark Paid</button>}
+                <button onClick={() => printInvoice(selectedInvoice)} className="px-4 py-2 rounded-xl bg-navy text-white font-bold text-xs cursor-pointer"><UiIcon name="printer" className="w-4 h-4 inline-block shrink-0" /> Print</button>
               </div>
             </motion.div>
           </motion.div>

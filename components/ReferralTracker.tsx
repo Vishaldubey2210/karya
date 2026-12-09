@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function ReferralTracker() {
   const [activeRef, setActiveRef] = useState<string | null>(null)
@@ -32,7 +33,7 @@ export default function ReferralTracker() {
   return (
     <div className="fixed top-20 right-4 z-50 max-w-sm bg-gradient-to-r from-[#0B2545] to-[#13315C] text-white p-3.5 rounded-2xl shadow-xl border border-amber-400/50 text-xs flex items-center justify-between gap-3 animate-in slide-in-from-top-4 duration-300">
       <div className="flex items-center gap-2.5">
-        <span className="text-xl shrink-0">🎉</span>
+        <span className="text-xl shrink-0"><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
         <div>
           <div className="font-extrabold text-amber-300">
             Referral Discount Active!
@@ -48,7 +49,7 @@ export default function ReferralTracker() {
         className="text-slate-300 hover:text-white p-1 text-sm cursor-pointer"
         aria-label="Dismiss banner"
       >
-        ✕
+        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
       </button>
     </div>
   )

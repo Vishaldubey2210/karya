@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Announcement {
   id: number
@@ -15,10 +16,10 @@ interface Announcement {
 }
 
 const TYPE_CONFIG = {
-  info: { label: 'Info', icon: 'ℹ️', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)' },
-  success: { label: 'Success', icon: '✅', color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
-  warning: { label: 'Warning', icon: '⚠️', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
-  urgent: { label: 'Urgent', icon: '🚨', color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
+  info: { label: 'Info', icon: 'ℹ', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)' },
+  success: { label: 'Success', icon: 'check-circle', color: '#10B981', bg: 'rgba(16,185,129,0.15)' },
+  warning: { label: 'Warning', icon: 'alert', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' },
+  urgent: { label: 'Urgent', icon: 'alert', color: '#EF4444', bg: 'rgba(239,68,68,0.15)' },
 }
 
 export default function AnnouncementsPage() {
@@ -66,7 +67,7 @@ export default function AnnouncementsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">📣 Announcements</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Announcements</h1>
           <p className="text-slate-500 text-sm mt-0.5">Broadcast messages to staff, vendors, or customers</p>
         </div>
         <button onClick={() => setShowCreate(v => !v)}
@@ -81,7 +82,7 @@ export default function AnnouncementsPage() {
         {showCreate && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
             className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-4">📝 New Announcement</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> New Announcement</h3>
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Title *</label>
@@ -100,7 +101,7 @@ export default function AnnouncementsPage() {
                   <select value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-navy">
                     {Object.entries(TYPE_CONFIG).map(([k, v]) => (
-                      <option key={k} value={k}>{v.icon} {v.label}</option>
+                      <option key={k} value={k}><UiIcon name={v.icon} className="w-4 h-4 inline-block shrink-0" /> {v.label}</option>
                     ))}
                   </select>
                 </div>
@@ -116,13 +117,13 @@ export default function AnnouncementsPage() {
               <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
                 <input type="checkbox" checked={form.is_pinned} onChange={e => setForm(p => ({ ...p, is_pinned: e.target.checked }))}
                   className="rounded" />
-                📌 Pin this announcement (shows at top)
+                <UiIcon name="thumbtack" className="w-4 h-4 inline-block shrink-0" /> Pin this announcement (shows at top)
               </label>
               <div className="flex gap-3">
                 <button type="submit" disabled={saving}
                   className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
                   style={{ background: '#ff7a3d' }}>
-                  {saving ? '⏳ Publishing...' : '📣 Publish'}
+                  {saving ? 'Publishing...' : 'Publish'}
                 </button>
                 <button type="button" onClick={() => setShowCreate(false)}
                   className="px-6 py-2.5 rounded-xl font-medium text-slate-600 bg-slate-100 text-sm cursor-pointer hover:bg-slate-200">
@@ -141,7 +142,7 @@ export default function AnnouncementsPage() {
         </div>
       ) : announcements.length === 0 ? (
         <div className="bg-white rounded-2xl p-10 text-center shadow-sm border border-slate-100">
-          <span className="text-4xl block mb-3">📣</span>
+          <span className="text-4xl block mb-3"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="text-slate-400">No announcements yet. Create the first one!</p>
         </div>
       ) : (
@@ -155,12 +156,12 @@ export default function AnnouncementsPage() {
                   <div className="flex items-start gap-3 flex-1">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
                       style={{ background: cfg.bg }}>
-                      {cfg.icon}
+                      <UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <h3 className="font-bold text-navy">{a.title}</h3>
-                        {a.is_pinned && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">📌 Pinned</span>}
+                        {a.is_pinned && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"><UiIcon name="thumbtack" className="w-4 h-4 inline-block shrink-0" /> Pinned</span>}
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize"
                           style={{ background: cfg.bg, color: cfg.color }}>
                           {a.type}
@@ -177,7 +178,7 @@ export default function AnnouncementsPage() {
                   </div>
                   <button onClick={() => handleDelete(a.id)}
                     className="w-7 h-7 rounded-full bg-red-50 text-red-400 flex items-center justify-center text-sm cursor-pointer hover:bg-red-100 flex-shrink-0">
-                    ✕
+                    <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                   </button>
                 </div>
               </motion.div>

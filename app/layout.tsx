@@ -12,6 +12,7 @@ import { CurrencyProvider } from '@/context/CurrencyContext'
 import { ThemeProvider } from '@/context/ThemeContext'
 import ReferralTracker from '@/components/ReferralTracker'
 import AutoSignupPopup from '@/components/AutoSignupPopup'
+import OfferPopup from '@/components/OfferPopup'
 import CookieConsentBanner from '@/components/CookieConsentBanner'
 import SessionInactivityGuard from '@/components/SessionInactivityGuard'
 
@@ -144,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans overflow-x-hidden", geist.variable)}
+      className={cn(GeistSans.variable, inter.variable, sora.variable, "font-sans overflow-x-clip", geist.variable)}
     >
       <head>
         {/* Favicons */}
@@ -198,7 +199,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="antialiased bg-white dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] overflow-x-hidden w-full max-w-full min-h-screen"
+        className="antialiased bg-white dark:bg-[#0B2545] text-slate-900 dark:text-[#E2E8F0] overflow-x-clip w-full max-w-full min-h-screen"
         style={{
           fontFamily: `var(--font-inter, 'Inter', system-ui, sans-serif)`,
         }}
@@ -225,6 +226,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ReferralTracker />
                 {children}
                 <AutoSignupPopup />
+                <OfferPopup />
                 <CookieConsentBanner />
             </CurrencyProvider>
           </LanguageProvider>

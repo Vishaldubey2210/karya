@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from '@/lib/motion'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AboutPageManager from '@/components/admin/AboutPageManager'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 interface BoardData {
   revenue: { total: number; thisMonth: number; pending: number; overdueCount: number }
@@ -65,26 +66,26 @@ function RevenueBar({ data }: { data: { month: string; revenue: number }[] }) {
 }
 
 const PILLAR_CONFIG: Record<string, { icon: string; color: string }> = {
-  campus: { icon: '🎓', color: '#3B82F6' },
-  digital: { icon: '💻', color: '#8B5CF6' },
-  calling: { icon: '📞', color: '#FF6B35' },
-  government: { icon: '🏛️', color: '#10B981' },
-  market: { icon: '🗺️', color: '#F59E0B' },
+  campus: { icon: 'graduation', color: '#3B82F6' },
+  digital: { icon: 'code', color: '#8B5CF6' },
+  calling: { icon: 'phone', color: '#FF6B35' },
+  government: { icon: 'building', color: '#10B981' },
+  market: { icon: 'pin', color: '#F59E0B' },
 }
 
 const TABS = [
-  { key: 'overview', label: '📊 Overview' },
-  { key: 'pl', label: '💹 P&L' },
-  { key: 'pillars', label: '🌟 Pillars' },
-  { key: 'kpi', label: '🎯 KPI Scorecards' },
-  { key: 'budget', label: '💼 Budget' },
-  { key: 'risk', label: '⚠️ Risk & Compliance' },
-  { key: 'reports', label: '📄 Reports' },
-  { key: 'mou', label: '⚖️ Legal & Policy' },
-  { key: 'announce', label: '📢 Announcements' },
-  { key: 'boarddocs', label: '📋 Board Docs' },
-  { key: 'brand', label: '🎨 Brand Assets' },
-  { key: 'about', label: '🌐 About Page' },
+  { key: 'overview', label: 'Overview' },
+  { key: 'pl', label: 'P&L' },
+  { key: 'pillars', label: 'Pillars' },
+  { key: 'kpi', label: 'KPI Scorecards' },
+  { key: 'budget', label: 'Budget' },
+  { key: 'risk', label: 'Risk & Compliance' },
+  { key: 'reports', label: 'Reports' },
+  { key: 'mou', label: 'Legal & Policy' },
+  { key: 'announce', label: 'Announcements' },
+  { key: 'boarddocs', label: 'Board Docs' },
+  { key: 'brand', label: 'Brand Assets' },
+  { key: 'about', label: 'About Page' },
 ] as const
 
 type Tab = typeof TABS[number]['key']
@@ -219,7 +220,7 @@ function BoardDashboard() {
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-navy font-heading">🏦 Board of Directors</h1>
+          <h1 className="text-2xl lg:text-3xl font-bold text-navy font-heading"><UiIcon name="landmark" className="w-4 h-4 inline-block shrink-0" /> Board of Directors</h1>
           <p className="text-slate-500 text-sm mt-1">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
         </div>
         <button onClick={fetchBoard} className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer transition-all">↻ Refresh Data</button>
@@ -240,17 +241,17 @@ function BoardDashboard() {
         <>
           {/* Revenue KPIs */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <KPICard icon="💰" label="Total Revenue" value={`₹${(d?.revenue.total || 0).toLocaleString('en-IN')}`} color="#10B981" delay={0} />
-            <KPICard icon="📅" label="This Month" value={`₹${(d?.revenue.thisMonth || 0).toLocaleString('en-IN')}`} sub="Current month" color="#3B82F6" delay={0.05} />
-            <KPICard icon="⏳" label="Outstanding" value={`₹${(d?.revenue.pending || 0).toLocaleString('en-IN')}`} sub={`${d?.revenue.overdueCount || 0} overdue`} color="#F59E0B" delay={0.1} />
-            <KPICard icon="🎯" label="Lead Conversion" value={`${d?.leads.conversionRate || 0}%`} sub={`${d?.leads.won} won of ${d?.leads.total}`} color="#8B5CF6" delay={0.15} />
+            <KPICard icon="" label="Total Revenue" value={`₹${(d?.revenue.total || 0).toLocaleString('en-IN')}`} color="#10B981" delay={0} />
+            <KPICard icon="" label="This Month" value={`₹${(d?.revenue.thisMonth || 0).toLocaleString('en-IN')}`} sub="Current month" color="#3B82F6" delay={0.05} />
+            <KPICard icon="" label="Outstanding" value={`₹${(d?.revenue.pending || 0).toLocaleString('en-IN')}`} sub={`${d?.revenue.overdueCount || 0} overdue`} color="#F59E0B" delay={0.1} />
+            <KPICard icon="" label="Lead Conversion" value={`${d?.leads.conversionRate || 0}%`} sub={`${d?.leads.won} won of ${d?.leads.total}`} color="#8B5CF6" delay={0.15} />
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <KPICard icon="📋" label="Total Projects" value={String(d?.projects.total || 0)} color="#1B3A6B" delay={0.2} />
-            <KPICard icon="🔄" label="Active Projects" value={String(d?.projects.active || 0)} color="#FF6B35" delay={0.25} />
-            <KPICard icon="✅" label="Completed" value={String(d?.projects.completed || 0)} sub={`${d?.projects.total ? Math.round((d.projects.completed / d.projects.total) * 100) : 0}% success`} color="#10B981" delay={0.3} />
-            <KPICard icon="👥" label="Total Clients" value={String(d?.team.clients || 0)} sub={`${d?.team.vendors || 0} vendors · ${d?.team.internal || 0} staff`} color="#6B7280" delay={0.35} />
+            <KPICard icon="" label="Total Projects" value={String(d?.projects.total || 0)} color="#1B3A6B" delay={0.2} />
+            <KPICard icon="" label="Active Projects" value={String(d?.projects.active || 0)} color="#FF6B35" delay={0.25} />
+            <KPICard icon="" label="Completed" value={String(d?.projects.completed || 0)} sub={`${d?.projects.total ? Math.round((d.projects.completed / d.projects.total) * 100) : 0}% success`} color="#10B981" delay={0.3} />
+            <KPICard icon="" label="Total Clients" value={String(d?.team.clients || 0)} sub={`${d?.team.vendors || 0} vendors · ${d?.team.internal || 0} staff`} color="#6B7280" delay={0.35} />
           </div>
 
           {/* Revenue + Top Projects */}
@@ -258,7 +259,7 @@ function BoardDashboard() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
               className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
               <div className="flex items-center justify-between mb-5">
-                <h3 className="font-bold text-navy font-heading">📈 Revenue Trend (6 months)</h3>
+                <h3 className="font-bold text-navy font-heading"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Revenue Trend (6 months)</h3>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-700">↑ Pipeline: ₹{((d?.leads.pipelineValue || 0) / 1000).toFixed(0)}K</span>
               </div>
               {d?.revenueByMonth && <RevenueBar data={d.revenueByMonth} />}
@@ -276,7 +277,7 @@ function BoardDashboard() {
             {/* Top Projects */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="font-bold text-navy font-heading mb-4">🏆 Top Projects</h3>
+              <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="trophy" className="w-4 h-4 inline-block shrink-0" /> Top Projects</h3>
               <div className="space-y-3">
                 {(d?.topProjects || []).length === 0 ? (
                   <p className="text-slate-400 text-xs text-center py-4">No projects yet</p>
@@ -298,7 +299,7 @@ function BoardDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="font-bold text-navy font-heading mb-4">👤 Top Clients by Revenue</h3>
+              <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="user" className="w-4 h-4 inline-block shrink-0" /> Top Clients by Revenue</h3>
               {(d?.topClients || []).length === 0 ? (
                 <p className="text-slate-400 text-xs text-center py-4">No client revenue data yet</p>
               ) : (d?.topClients || []).map((c, i) => (
@@ -318,13 +319,13 @@ function BoardDashboard() {
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="font-bold text-navy font-heading mb-4">👥 Team Structure & Headcount</h3>
+              <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /> Team Structure & Headcount</h3>
               <div className="space-y-3">
                 {Object.entries(d?.headcountByPillar || {}).map(([pillar, count]) => {
-                  const cfg = PILLAR_CONFIG[pillar] || { icon: '🌟', color: '#6B7280' }
+                  const cfg = PILLAR_CONFIG[pillar] || { icon: 'star', color: '#6B7280' }
                   return (
                     <div key={pillar} className="flex items-center gap-3">
-                      <span className="text-lg">{cfg.icon}</span>
+                      <span className="text-lg"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                       <div className="flex-1">
                         <div className="flex justify-between text-xs mb-1">
                           <span className="font-medium text-slate-600 capitalize">{pillar} Saarthi</span>
@@ -358,14 +359,14 @@ function BoardDashboard() {
           {(d?.riskAlerts || []).length > 0 && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-              <h3 className="font-bold text-navy font-heading mb-4">⚠️ Active Risk Alerts</h3>
+              <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Active Risk Alerts</h3>
               <div className="space-y-2">
                 {(d?.riskAlerts || []).map((alert, i) => {
-                  const sev = { high: { bg: 'rgba(239,68,68,0.15)', color: '#EF4444', icon: '🔴' }, medium: { bg: 'rgba(245,158,11,0.15)', color: '#F59E0B', icon: '🟡' }, low: { bg: 'rgba(59,130,246,0.15)', color: '#3B82F6', icon: '🔵' } }
+                  const sev = { high: { bg: 'rgba(239,68,68,0.15)', color: '#EF4444', icon: 'flame' }, medium: { bg: 'rgba(245,158,11,0.15)', color: '#F59E0B', icon: 'alert' }, low: { bg: 'rgba(59,130,246,0.15)', color: '#3B82F6', icon: 'info' } }
                   const cfg = sev[alert.severity as keyof typeof sev] || sev.low
                   return (
                     <div key={i} className="flex items-center gap-3 p-3 rounded-xl" style={{ background: cfg.bg }}>
-                      <span>{cfg.icon}</span>
+                      <span><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                       <p className="text-sm font-medium" style={{ color: cfg.color }}>{alert.message}</p>
                       <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold uppercase" style={{ background: cfg.color + '20', color: cfg.color }}>{alert.type}</span>
                     </div>
@@ -380,7 +381,7 @@ function BoardDashboard() {
       {/* ── P&L TAB ── */}
       {activeTab === 'pl' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">💹 P&L Overview</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> P&L Overview</h2>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Monthly P&L */}
             <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
@@ -423,7 +424,7 @@ function BoardDashboard() {
                     { label: 'Gross Revenue', value: d?.revenue.total || 0, color: '#10B981', prefix: '+' },
                     { label: 'Pending Collection', value: d?.revenue.pending || 0, color: '#F59E0B', prefix: '~' },
                     { label: 'Active Pipeline', value: d?.leads.pipelineValue || 0, color: '#3B82F6', prefix: '~' },
-                    { label: 'Overdue Invoices', value: (d?.revenue.overdueCount || 0), color: '#EF4444', prefix: '⚠️', isCount: true },
+                    { label: 'Overdue Invoices', value: (d?.revenue.overdueCount || 0), color: '#EF4444', prefix: '', isCount: true },
                   ].map(item => (
                     <div key={item.label} className="flex items-center justify-between py-2 border-b border-slate-50 last:border-0">
                       <p className="text-sm text-slate-600">{item.label}</p>
@@ -436,7 +437,7 @@ function BoardDashboard() {
                 <button onClick={() => window.print()}
                   className="mt-5 w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer hover:opacity-90 transition-opacity"
                   style={{ background: 'var(--color-accent-blue)' }}>
-                  🖨️ Print P&L Report
+                  <UiIcon name="printer" className="w-4 h-4 inline-block shrink-0" /> Print P&L Report
                 </button>
               </div>
 
@@ -468,17 +469,17 @@ function BoardDashboard() {
       {activeTab === 'reports' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-2xl p-12 text-center border border-slate-100 shadow-sm">
-          <span className="text-4xl block mb-3">📄</span>
+          <span className="text-4xl block mb-3"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
           <h3 className="font-bold text-navy font-heading text-xl">Investor Reports Generator</h3>
           <p className="text-slate-500 mb-6 mt-2 max-w-sm mx-auto">Generate comprehensive PDF reports combining revenue, headcount, and pillar performance metrics for executive review.</p>
-          <button className="px-6 py-3 rounded-xl font-bold text-white bg-navy cursor-pointer shadow-md hover:opacity-90">⬇️ Generate Annual Report (PDF)</button>
+          <button className="px-6 py-3 rounded-xl font-bold text-white bg-navy cursor-pointer shadow-md hover:opacity-90">⬇<UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Generate Annual Report (PDF)</button>
         </motion.div>
       )}
 
       {/* ── PILLARS TAB ── */}
       {activeTab === 'pillars' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">🌟 Pillar Performance Comparison</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Pillar Performance Comparison</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {Object.entries(PILLAR_CONFIG).map(([pillar, cfg], i) => {
               const headcount = d?.headcountByPillar?.[pillar] || 0
@@ -487,7 +488,7 @@ function BoardDashboard() {
                 <motion.div key={pillar} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{ background: `${cfg.color}15` }}>{cfg.icon}</div>
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{ background: `${cfg.color}15` }}><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                     <div>
                       <h3 className="font-bold text-navy font-heading capitalize">{pillar} Saarthi</h3>
                       <p className="text-xs text-slate-400">{headcount} team members</p>
@@ -530,15 +531,15 @@ function BoardDashboard() {
       {/* ── KPI SCORECARDS TAB ── */}
       {activeTab === 'kpi' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">🎯 Strategic KPI Scorecards</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="target" className="w-4 h-4 inline-block shrink-0" /> Strategic KPI Scorecards</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { label: 'Revenue Growth', value: d?.revenueByMonth?.slice(-1)[0]?.revenue || 0, target: 1000000, icon: '📈', color: '#10B981', format: 'currency' },
-              { label: 'Lead Conversion Rate', value: d?.leads.conversionRate || 0, target: 30, icon: '🎯', color: '#8B5CF6', format: 'percent' },
-              { label: 'Project Completion Rate', value: d?.projects.total ? Math.round((d.projects.completed / d.projects.total) * 100) : 0, target: 80, icon: '✅', color: '#3B82F6', format: 'percent' },
-              { label: 'Active Client Portfolio', value: d?.team.clients || 0, target: 500, icon: '👤', color: '#FF6B35', format: 'number' },
-              { label: 'Total Team Strength', value: (d?.team.internal || 0) + Object.values(d?.headcountByPillar || {}).reduce((a, b) => a + b, 0), target: 50, icon: '👥', color: 'var(--color-ink)', format: 'number' },
-              { label: 'Pending Revenue Collection', value: d?.revenue.pending || 0, target: 0, icon: '⏳', color: '#F59E0B', format: 'currency', inverse: true },
+              { label: 'Revenue Growth', value: d?.revenueByMonth?.slice(-1)[0]?.revenue || 0, target: 1000000, icon: 'trending', color: '#10B981', format: 'currency' },
+              { label: 'Lead Conversion Rate', value: d?.leads.conversionRate || 0, target: 30, icon: 'target', color: '#8B5CF6', format: 'percent' },
+              { label: 'Project Completion Rate', value: d?.projects.total ? Math.round((d.projects.completed / d.projects.total) * 100) : 0, target: 80, icon: 'check-circle', color: '#3B82F6', format: 'percent' },
+              { label: 'Active Client Portfolio', value: d?.team.clients || 0, target: 500, icon: 'user', color: '#FF6B35', format: 'number' },
+              { label: 'Total Team Strength', value: (d?.team.internal || 0) + Object.values(d?.headcountByPillar || {}).reduce((a, b) => a + b, 0), target: 50, icon: 'users', color: 'var(--color-ink)', format: 'number' },
+              { label: 'Pending Revenue Collection', value: d?.revenue.pending || 0, target: 0, icon: 'clock', color: '#F59E0B', format: 'currency', inverse: true },
             ].map((kpi, i) => {
               const progress = kpi.inverse
                 ? Math.max(0, 100 - (kpi.value / Math.max(kpi.target, 1)) * 100)
@@ -549,7 +550,7 @@ function BoardDashboard() {
                 <motion.div key={kpi.label} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.08 }}
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl">{kpi.icon}</span>
+                    <span className="text-2xl"><UiIcon name={kpi.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: scoreColor + '20', color: scoreColor }}>{score}</span>
                   </div>
                   <h3 className="font-bold text-navy text-sm mb-2">{kpi.label}</h3>
@@ -576,7 +577,7 @@ function BoardDashboard() {
       {/* ── BUDGET TAB ── */}
       {activeTab === 'budget' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">💼 Budget Allocation Tracker</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="briefcase" className="w-4 h-4 inline-block shrink-0" /> Budget Allocation Tracker</h2>
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
             <div className="space-y-5">
               {(d?.budgetAllocation || []).map((dept, i) => {
@@ -586,7 +587,7 @@ function BoardDashboard() {
                   <motion.div key={dept.department} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }}>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-base">{PILLAR_CONFIG[dept.department.toLowerCase().split(' ')[0]]?.icon || '🏢'}</span>
+                        <span className="text-base">{PILLAR_CONFIG[dept.department.toLowerCase().split(' ')[0]]?.icon || ''}</span>
                         <span className="font-semibold text-navy text-sm">{dept.department}</span>
                         {isOver && <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-[10px] font-bold">Over Budget</span>}
                       </div>
@@ -629,22 +630,22 @@ function BoardDashboard() {
       {/* ── RISK & COMPLIANCE TAB ── */}
       {activeTab === 'risk' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">⚠️ Risk & Compliance Alerts</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Risk & Compliance Alerts</h2>
           {(d?.riskAlerts || []).length === 0 ? (
             <div className="bg-green-50 border border-green-200 rounded-2xl p-12 text-center">
-              <span className="text-5xl block mb-3">🛡️</span>
+              <span className="text-5xl block mb-3"><UiIcon name="shield" className="w-4 h-4 inline-block shrink-0" /></span>
               <h3 className="font-bold text-green-800">All Clear!</h3>
               <p className="text-green-600 text-sm mt-1">No active risk or compliance alerts</p>
             </div>
           ) : (
             <div className="space-y-3">
               {(d?.riskAlerts || []).map((alert, i) => {
-                const sev = { high: { bg: 'rgba(239,68,68,0.15)', border: '#FECACA', color: '#DC2626', icon: '🔴', label: 'HIGH RISK' }, medium: { bg: 'rgba(245,158,11,0.15)', border: '#FDE68A', color: '#D97706', icon: '🟡', label: 'MEDIUM' }, low: { bg: 'rgba(59,130,246,0.15)', border: '#BFDBFE', color: '#2563EB', icon: '🔵', label: 'LOW' } }
+                const sev = { high: { bg: 'rgba(239,68,68,0.15)', border: '#FECACA', color: '#DC2626', icon: 'flame', label: 'HIGH RISK' }, medium: { bg: 'rgba(245,158,11,0.15)', border: '#FDE68A', color: '#D97706', icon: 'alert', label: 'MEDIUM' }, low: { bg: 'rgba(59,130,246,0.15)', border: '#BFDBFE', color: '#2563EB', icon: 'info', label: 'LOW' } }
                 const cfg = sev[alert.severity as keyof typeof sev] || sev.low
                 return (
                   <motion.div key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }}
                     className="p-4 rounded-2xl border flex items-center gap-4" style={{ background: cfg.bg, borderColor: cfg.border }}>
-                    <span className="text-2xl flex-shrink-0">{cfg.icon}</span>
+                    <span className="text-2xl flex-shrink-0"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                     <div className="flex-1">
                       <p className="font-bold text-sm" style={{ color: cfg.color }}>{alert.message}</p>
                       <p className="text-xs text-slate-500 mt-0.5 capitalize">Category: {alert.type}</p>
@@ -658,7 +659,7 @@ function BoardDashboard() {
 
           {/* Compliance checklist */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-4">📋 Compliance Checklist</h3>
+            <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Compliance Checklist</h3>
             <div className="space-y-3">
               {[
                 { item: 'All active invoices have been reviewed', status: (d?.revenue.overdueCount || 0) === 0 },
@@ -668,7 +669,7 @@ function BoardDashboard() {
                 { item: 'Risk assessment completed for current quarter', status: true },
               ].map((check, i) => (
                 <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
-                  <span className={`text-xl flex-shrink-0 ${check.status ? 'text-green-500' : 'text-red-400'}`}>{check.status ? '✅' : '❌'}</span>
+                  <span className={`text-xl flex-shrink-0 ${check.status ? 'text-green-500' : 'text-red-400'}`}>{check.status ? '' : ''}</span>
                   <p className={`text-sm ${check.status ? 'text-slate-600' : 'text-red-600 font-medium'}`}>{check.item}</p>
                 </div>
               ))}
@@ -680,14 +681,14 @@ function BoardDashboard() {
       {/* ── MOU TRACKER TAB ── */}
       {activeTab === 'mou' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-navy font-heading">🤝 MOU / Agreement Tracker</h2>
+          <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /> MOU / Agreement Tracker</h2>
           {mouLoading ? (
             <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-20 bg-white rounded-2xl animate-pulse border border-slate-100" />)}</div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               {mous.filter(m => ['mou', 'agreement'].includes(m.type)).length === 0 ? (
                 <div className="p-12 text-center text-slate-400">
-                  <span className="text-4xl block mb-3">🤝</span>
+                  <span className="text-4xl block mb-3"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p>No MOUs or agreements registered yet.</p>
                   <p className="text-xs mt-1">Operations team can upload documents for BOD review.</p>
                 </div>
@@ -704,7 +705,7 @@ function BoardDashboard() {
                     const sc = STATUS_CFG[doc.status] || STATUS_CFG.draft
                     return (
                       <div key={doc.id} className="p-4 flex items-center gap-4 hover:bg-slate-50/60 transition-colors flex-wrap">
-                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-slate-50 flex-shrink-0">🤝</div>
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-slate-50 flex-shrink-0"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /></div>
                         <div className="flex-1 min-w-0">
                           <p className="font-bold text-navy text-sm">{doc.title}</p>
                           {doc.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{doc.description}</p>}
@@ -724,7 +725,7 @@ function BoardDashboard() {
                             <option key={val} value={val}>{cfg.label}</option>
                           ))}
                         </select>
-                        {doc.status === 'expired' && <span className="text-xs font-bold text-red-500">⚠️ Renewal Required</span>}
+                        {doc.status === 'expired' && <span className="text-xs font-bold text-red-500"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Renewal Required</span>}
                         {doc.status === 'pending_approval' && <span className="text-xs font-bold text-amber-500 animate-pulse">Needs Review</span>}
                       </div>
                     )
@@ -740,7 +741,7 @@ function BoardDashboard() {
       {activeTab === 'announce' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <h2 className="text-xl font-bold text-navy font-heading">📢 Announcement Publisher</h2>
+            <h2 className="text-xl font-bold text-navy font-heading"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Announcement Publisher</h2>
             <button onClick={() => setShowAnnForm(v => !v)}
               className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90 transition-opacity"
               style={{ background: '#ff7a3d' }}>
@@ -752,7 +753,7 @@ function BoardDashboard() {
             {showAnnForm && (
               <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-                <h3 className="font-bold text-navy font-heading mb-4">📝 New Announcement</h3>
+                <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> New Announcement</h3>
                 <form onSubmit={publishAnnouncement} className="space-y-4">
                   <input required value={annForm.title} onChange={e => setAnnForm(p => ({ ...p, title: e.target.value }))}
                     placeholder="Announcement title *"
@@ -770,7 +771,7 @@ function BoardDashboard() {
                     <button type="submit" disabled={savingAnn}
                       className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
                       style={{ background: 'var(--color-accent-blue)' }}>
-                      {savingAnn ? '⏳ Publishing...' : '📢 Publish Now'}
+                      {savingAnn ? 'Publishing...' : 'Publish Now'}
                     </button>
                     <button type="button" onClick={() => setShowAnnForm(false)} className="px-4 py-2.5 rounded-xl bg-[rgba(255,255,255,0.06)] text-[var(--color-ink-muted)] text-sm cursor-pointer hover:bg-[rgba(255,255,255,0.1)]">Cancel</button>
                   </div>
@@ -785,21 +786,21 @@ function BoardDashboard() {
             <div className="space-y-3">
               {announcements.length === 0 ? (
                 <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
-                  <span className="text-4xl block mb-3">📢</span>
+                  <span className="text-4xl block mb-3"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p>No announcements yet. Publish your first one above.</p>
                 </div>
               ) : announcements.map((ann, i) => {
                 const TYPE_CFG: Record<string, { bg: string; color: string; icon: string }> = {
-                  info: { bg: 'rgba(59,130,246,0.15)', color: '#2563EB', icon: 'ℹ️' },
-                  success: { bg: 'rgba(16,185,129,0.15)', color: '#059669', icon: '✅' },
-                  warning: { bg: 'rgba(245,158,11,0.15)', color: '#D97706', icon: '⚠️' },
-                  urgent: { bg: 'rgba(239,68,68,0.15)', color: '#DC2626', icon: '🚨' },
+                  info: { bg: 'rgba(59,130,246,0.15)', color: '#2563EB', icon: 'ℹ' },
+                  success: { bg: 'rgba(16,185,129,0.15)', color: '#059669', icon: 'check-circle' },
+                  warning: { bg: 'rgba(245,158,11,0.15)', color: '#D97706', icon: 'alert' },
+                  urgent: { bg: 'rgba(239,68,68,0.15)', color: '#DC2626', icon: 'alert' },
                 }
                 const cfg = TYPE_CFG[ann.type] || TYPE_CFG.info
                 return (
                   <motion.div key={ann.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                     className={`p-5 rounded-2xl border flex items-start gap-4`} style={{ background: cfg.bg + '60', borderColor: cfg.color + '30' }}>
-                    <span className="text-2xl flex-shrink-0">{cfg.icon}</span>
+                    <span className="text-2xl flex-shrink-0"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <p className="font-bold text-navy">{ann.title}</p>
@@ -844,7 +845,7 @@ function BoardDashboard() {
                   placeholder="Meeting minutes / decisions taken..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                 <div className="flex gap-3">
                   <button type="submit" disabled={savingNote}
-                    className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingNote ? '⏳' : '💾 Save Notes'}</button>
+                    className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingNote ? '' : 'Save Notes'}</button>
                   <button type="button" onClick={() => setShowNoteForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                 </div>
               </form>
@@ -853,7 +854,7 @@ function BoardDashboard() {
           {noteLoading ? (
             <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-28 bg-white rounded-2xl animate-pulse border border-slate-100" />)}</div>
           ) : boardNotes.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📋</span><p>No meeting notes yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /></span><p>No meeting notes yet</p></div>
           ) : (
             <div className="space-y-4">
               {boardNotes.map((n, i) => (
@@ -862,11 +863,11 @@ function BoardDashboard() {
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h3 className="font-bold text-navy">{n.title}</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">📅 {new Date(n.meeting_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{new Date(n.meeting_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                     </div>
                     {n.file_url && (
                       <a href={n.file_url} target="_blank" rel="noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold hover:bg-blue-100 transition-colors">📎 Doc</a>
+                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold hover:bg-blue-100 transition-colors"><UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /> Doc</a>
                     )}
                   </div>
                   {n.agenda && (
@@ -915,7 +916,7 @@ function BoardDashboard() {
                   placeholder="Description..." rows={2} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                 <div className="flex gap-3 col-span-2">
                   <button type="submit" disabled={savingAsset}
-                    className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingAsset ? '⏳' : '🎨 Save Asset'}</button>
+                    className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingAsset ? '' : 'Save Asset'}</button>
                   <button type="button" onClick={() => setShowAssetForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                 </div>
               </form>
@@ -924,16 +925,16 @@ function BoardDashboard() {
           {assetLoading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-36 bg-white rounded-2xl animate-pulse border border-slate-100" />)}</div>
           ) : brandAssets.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🎨</span><p>No brand assets uploaded yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" /></span><p>No brand assets uploaded yet</p></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {brandAssets.map((a, i) => {
-                const CAT_ICONS: Record<string, string> = { logo: '🏷️', guideline: '📐', template: '📄', banner: '🖼️', presentation: '📊', legal: '⚖️', other: '📁' }
+                const CAT_ICONS: Record<string, string> = { logo: '', guideline: '', template: '', banner: '', presentation: '', legal: '', other: '' }
                 return (
                   <motion.div key={a.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                     className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
                     <div className="flex items-start gap-3 mb-3">
-                      <div className="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-2xl flex-shrink-0">{CAT_ICONS[a.category] || '📁'}</div>
+                      <div className="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-2xl flex-shrink-0">{CAT_ICONS[a.category] || ''}</div>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-navy text-sm truncate">{a.name}</p>
                         <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[10px] font-bold capitalize">{a.category}</span>
@@ -942,7 +943,7 @@ function BoardDashboard() {
                     {a.description && <p className="text-xs text-slate-500 mb-3 line-clamp-2">{a.description}</p>}
                     <p className="text-[10px] text-slate-400 mb-3">{new Date(a.created_at).toLocaleDateString('en-IN')}</p>
                     <a href={a.file_url} target="_blank" rel="noreferrer"
-                      className="block w-full text-center py-2 bg-purple-50 text-purple-600 text-xs font-bold rounded-xl hover:bg-purple-100 transition-colors">🔗 Open Asset</a>
+                      className="block w-full text-center py-2 bg-purple-50 text-purple-600 text-xs font-bold rounded-xl hover:bg-purple-100 transition-colors"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> Open Asset</a>
                   </motion.div>
                 )
               })}

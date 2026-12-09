@@ -48,7 +48,7 @@ export default function UnsubscribeClient() {
       <div className="max-w-md w-full bg-[var(--color-surface-1)] p-8 rounded-3xl shadow-2xl shadow-black/50 border border-[var(--color-hairline)] text-center">
         
         <div className="w-16 h-16 mx-auto bg-[var(--color-surface-2)] border border-[var(--color-hairline)] text-3xl flex items-center justify-center rounded-2xl mb-6">
-          {status === 'success' ? '👋' : '📬'}
+          {status === 'success' ? '' : ''}
         </div>
 
         <h1 className="text-2xl font-bold font-heading text-[var(--color-ink)] mb-3">

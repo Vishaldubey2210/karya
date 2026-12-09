@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { Star } from 'lucide-react'
 import { useCurrency } from '@/context/CurrencyContext'
 
 interface ScrollingAnnouncementBarProps {
@@ -25,7 +26,7 @@ export default function ScrollingAnnouncementBar({ onOfferClick }: ScrollingAnno
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-300 hover:text-white font-bold text-[11px] sm:text-xs tracking-tight transition-all shrink-0 group shadow-2xs"
           title="Open Karya Saarthi Refer & Earn Program"
         >
-          <span className="text-amber-400">⭐</span>
+          <Star className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" aria-hidden="true" />
           <span className="font-extrabold uppercase tracking-wide">
             Refer &amp; Earn Program
           </span>

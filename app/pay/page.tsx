@@ -311,7 +311,7 @@ export default function PayPage() {
                   </p>
                   {walletRedeemedNotice && (
                     <p className="mt-1.5 text-emerald-800 font-medium">
-                      ✓ {walletRedeemedNotice}
+                      {walletRedeemedNotice}
                     </p>
                   )}
                 </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { motion } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Meeting { id: number; title: string; description: string | null; jitsi_room: string; scheduled_at: string | null; duration_min: number; created_at: string }
 
@@ -44,7 +45,7 @@ export default function BoardMeetingsPage() {
     <div className="space-y-5 max-w-4xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">🗓️ Board Meetings</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Board Meetings</h1>
           <p className="text-slate-500 text-sm">Schedule &amp; join board meetings via Jitsi Meet</p>
         </div>
         <button onClick={() => setShowForm(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer" style={{ background: 'var(--color-accent-blue)' }}>+ Schedule Meeting</button>
@@ -60,7 +61,7 @@ export default function BoardMeetingsPage() {
             <textarea rows={2} value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} placeholder="Meeting agenda / notes..." className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? '⏳ Creating...' : '🗓️ Schedule Meeting'}</button>
+            <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{saving ? 'Creating...' : 'Schedule Meeting'}</button>
             <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
           </div>
         </motion.form>
@@ -72,7 +73,7 @@ export default function BoardMeetingsPage() {
         <>
           {upcoming.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-navy uppercase tracking-wider">📅 Upcoming</h2>
+              <h2 className="text-sm font-bold text-navy uppercase tracking-wider"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Upcoming</h2>
               {upcoming.map((m, i) => (
                 <MeetingCard key={m.id} meeting={m} delay={i * 0.05} />
               ))}
@@ -80,7 +81,7 @@ export default function BoardMeetingsPage() {
           )}
           {past.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider">🕐 Past Meetings</h2>
+              <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> Past Meetings</h2>
               {past.map((m, i) => (
                 <MeetingCard key={m.id} meeting={m} delay={i * 0.05} isPast />
               ))}
@@ -88,7 +89,7 @@ export default function BoardMeetingsPage() {
           )}
           {meetings.length === 0 && (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
-              <span className="text-4xl block mb-3">🗓️</span>
+              <span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
               <p>No meetings scheduled. Create one above.</p>
             </div>
           )}
@@ -107,14 +108,14 @@ function MeetingCard({ meeting, delay, isPast }: { meeting: Meeting; delay: numb
           <h3 className="font-bold text-navy">{meeting.title}</h3>
           {meeting.description && <p className="text-xs text-slate-400 mt-1 truncate">{meeting.description}</p>}
           <div className="flex gap-4 mt-2 text-xs text-slate-400 flex-wrap">
-            {meeting.scheduled_at && <span>📅 {new Date(meeting.scheduled_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>}
-            <span>⏱️ {meeting.duration_min} min</span>
-            <span className="font-mono text-blue-400">🔗 {meeting.jitsi_room}</span>
+            {meeting.scheduled_at && <span>{new Date(meeting.scheduled_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>}
+            <span>{meeting.duration_min} min</span>
+            <span className="font-mono text-blue-400">{meeting.jitsi_room}</span>
           </div>
         </div>
         {!isPast && (
           <a href={joinUrl} target="_blank" rel="noreferrer" className="ml-4 flex-shrink-0 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer">
-            📹 Join Now
+            <UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /> Join Now
           </a>
         )}
       </div>

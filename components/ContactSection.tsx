@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
+import { UiIcon } from '@/components/UiIcon'
 
 const ContactMapPin = dynamic(() => import('./ThreeElements').then(m => m.ContactMapPin), { ssr: false })
 
@@ -54,13 +55,13 @@ export default function ContactSection() {
               <h4 className="font-bold text-navy text-lg mb-4 font-heading text-center">Find Us</h4>
               <div className="space-y-4">
                 {[
-                  { icon: '📍', label: 'Address', value: 'Gali No 1, Block A, Uttarakhand Enclave, Delhi' },
-                  { icon: '📱', label: 'Phone', value: '+91 8595025753 / +91 6238521530' },
-                  { icon: '✉️', label: 'Email', value: 'support@karyasaarthi.com' },
-                  { icon: '🕐', label: 'Hours', value: 'Available 24/7 (Closed only on major festivals)' },
+                  { icon: 'pin', label: 'Address', value: 'Gali No 1, Block A, Uttarakhand Enclave, Delhi' },
+                  { icon: 'smartphone', label: 'Phone', value: '+91 8595025753 / +91 6238521530' },
+                  { icon: 'mail', label: 'Email', value: 'support@karyasaarthi.com' },
+                  { icon: 'clock', label: 'Hours', value: 'Available 24/7 (Closed only on major festivals)' },
                 ].map(c => (
                   <div key={c.label} className="flex items-start gap-4">
-                    <span className="text-2xl">{c.icon}</span>
+                    <span className="text-2xl"><UiIcon name={c.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                     <div>
                       <h5 className="font-semibold text-navy text-sm">{c.label}</h5>
                       <p className="text-slate-500 text-sm">{c.value}</p>
@@ -75,7 +76,7 @@ export default function ContactSection() {
               <h3 className="text-xl font-bold mb-3 font-heading">Ready to Transform Your Work?</h3>
               <p className="text-white/70 text-sm mb-6">Join 500+ satisfied clients who trust Karya Saarthi</p>
               <a href="https://wa.me/918595025753" target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-3.5 rounded-xl bg-green-500 text-white font-bold hover:bg-green-600 shadow-lg shadow-green-500/30 transition-all cursor-pointer">
-                💬 WhatsApp Us Now
+                <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> WhatsApp Us Now
               </a>
             </div>
           </motion.div>

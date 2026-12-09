@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Stats {
   totalRevenue: number
@@ -121,14 +122,14 @@ export default function AnalyticsPage() {
   }, [range])
 
   const kpis = stats ? [
-    { label: 'Total Revenue', value: `₹${(stats.totalRevenue || 0).toLocaleString('en-IN')}`, icon: '💰', color: '#22c55e', change: '+12%' },
-    { label: 'Total Projects', value: stats.totalProjects, icon: '📋', color: '#3b82f6', change: `${stats.activeProjects} active` },
-    { label: 'Total Clients', value: stats.totalUsers, icon: '👥', color: '#a78bfa', change: `${Math.round(stats.totalUsers * 0.1)} new` },
-    { label: 'Vendors', value: stats.totalVendors, icon: '🏪', color: '#f59e0b', change: 'Approved' },
-    { label: 'Total Leads', value: stats.totalLeads, icon: '🎯', color: '#ff7a3d', change: `${stats.wonLeads} won` },
-    { label: 'Completion', value: `${stats.totalProjects > 0 ? Math.round((stats.completedProjects / stats.totalProjects) * 100) : 0}%`, icon: '✅', color: '#06b6d4', change: `${stats.completedProjects} done` },
-    { label: 'Blog Views', value: (stats.totalBlogViews || 0).toLocaleString(), icon: '👁️', color: '#ec4899', change: 'All time' },
-    { label: 'Events', value: stats.totalEvents, icon: '📅', color: '#8b5cf6', change: 'Hosted' },
+    { label: 'Total Revenue', value: `₹${(stats.totalRevenue || 0).toLocaleString('en-IN')}`, icon: 'dollar', color: '#22c55e', change: '+12%' },
+    { label: 'Total Projects', value: stats.totalProjects, icon: 'clipboard', color: '#3b82f6', change: `${stats.activeProjects} active` },
+    { label: 'Total Clients', value: stats.totalUsers, icon: 'users', color: '#a78bfa', change: `${Math.round(stats.totalUsers * 0.1)} new` },
+    { label: 'Vendors', value: stats.totalVendors, icon: 'store', color: '#f59e0b', change: 'Approved' },
+    { label: 'Total Leads', value: stats.totalLeads, icon: 'target', color: '#ff7a3d', change: `${stats.wonLeads} won` },
+    { label: 'Completion', value: `${stats.totalProjects > 0 ? Math.round((stats.completedProjects / stats.totalProjects) * 100) : 0}%`, icon: 'check-circle', color: '#06b6d4', change: `${stats.completedProjects} done` },
+    { label: 'Blog Views', value: (stats.totalBlogViews || 0).toLocaleString(), icon: 'eye', color: '#ec4899', change: 'All time' },
+    { label: 'Events', value: stats.totalEvents, icon: 'calendar', color: '#8b5cf6', change: 'Hosted' },
   ] : []
 
   const surface: React.CSSProperties = {
@@ -148,7 +149,7 @@ export default function AnalyticsPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div>
             <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', letterSpacing: '-0.5px', margin: 0 }}>
-              📈 Analytics
+              <UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Analytics
             </h1>
             <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', marginTop: 2, margin: 0 }}>Platform-wide performance metrics</p>
           </div>
@@ -186,8 +187,8 @@ export default function AnalyticsPage() {
         {monthly.length > 0 && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }} className="chart-grid">
             {[
-              { title: '💰 Monthly Revenue', key: 'revenue' as const },
-              { title: '📋 Monthly Projects', key: 'projects' as const },
+              { title: 'Monthly Revenue', key: 'revenue' as const },
+              { title: 'Monthly Projects', key: 'projects' as const },
             ].map(({ title, key }) => (
               <div key={key} style={{ ...surface, padding: 24 }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}>{title}</p>
@@ -202,7 +203,7 @@ export default function AnalyticsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }} className="chart-grid">
             {/* Project Pipeline */}
             <div style={{ ...surface, padding: 24 }}>
-              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}>🔄 Project Pipeline</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}><UiIcon name="refresh" className="w-4 h-4 inline-block shrink-0" /> Project Pipeline</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {[
                   { label: 'Pending', value: stats.pendingProjects, color: '#f59e0b' },
@@ -228,7 +229,7 @@ export default function AnalyticsPage() {
 
             {/* Lead Conversion */}
             <div style={{ ...surface, padding: 24 }}>
-              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}>🎯 Lead Conversion</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}><UiIcon name="target" className="w-4 h-4 inline-block shrink-0" /> Lead Conversion</p>
               <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                 <div style={{ textAlign: 'center', flexShrink: 0 }}>
                   <p style={{ fontSize: 42, fontWeight: 800, color: '#22c55e', lineHeight: 1, fontFamily: 'var(--font-display)', letterSpacing: '-1px' }}>
@@ -272,7 +273,7 @@ export default function AnalyticsPage() {
                 width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg, #ea4335, #fbbc04, #34a853, #4285f4)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0,
               }}>
-                📊
+                <UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <div>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-ink)', margin: 0 }}>Google Analytics</p>
@@ -342,7 +343,7 @@ export default function AnalyticsPage() {
                   background: 'var(--color-surface-2)', border: '1px solid rgba(0,153,255,0.2)',
                   borderRadius: 10, padding: '12px 16px', marginBottom: 20,
                 }}>
-                  <p style={{ fontSize: 11, color: 'var(--color-accent-blue)', fontWeight: 700, margin: '0 0 6px' }}>📝 Vercel Environment Variable</p>
+                  <p style={{ fontSize: 11, color: 'var(--color-accent-blue)', fontWeight: 700, margin: '0 0 6px' }}><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> Vercel Environment Variable</p>
                   <code style={{ fontSize: 12, color: '#22c55e', fontFamily: 'monospace', wordBreak: 'break-all', display: 'block' }}>
                     LOOKER_STUDIO_URL=https://lookerstudio.google.com/embed/reporting/YOUR-ID/page/PAGE-ID
                   </code>
@@ -357,7 +358,7 @@ export default function AnalyticsPage() {
                     boxShadow: '0 4px 16px rgba(66,133,244,0.3)',
                     transition: 'opacity 0.15s',
                   }}>
-                    🚀 Open Looker Studio
+                    <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /> Open Looker Studio
                   </a>
                 </div>
               </div>

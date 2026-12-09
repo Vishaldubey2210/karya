@@ -83,7 +83,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const insertData: Record<string, unknown> = {
       project_id: Number(id),
       sender_id: user.userId,
-      content: content?.trim() || (file_type === 'image' ? '📷 Image' : '📎 File'),
+      content: content?.trim() || (file_type === 'image' ? 'Image' : 'File'),
     }
     if (attachment_url) insertData.attachment_url = attachment_url
     if (file_type) insertData.file_type = file_type
@@ -129,7 +129,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
         const projectName = projectDetails?.service_type || 'Your Project'
         const senderName = data.sender?.fullname || 'Someone'
-        const msgPreview = content?.trim() || (attachment_url ? '📎 Sent a file' : '')
+        const msgPreview = content?.trim() || (attachment_url ? 'Sent a file' : '')
 
         const recipients = [
           ...(participants || []),

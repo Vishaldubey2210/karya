@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AdminSidebar from '@/components/admin/AdminSidebar'
+import { UiIcon } from '@/components/UiIcon'
 
 interface UserData {
   id: number; fullname: string; email: string; role: string
@@ -67,11 +68,11 @@ function TopBar({ user }: { user: UserData }) {
           {user.department && <span className="text-micro" style={{ color: 'var(--color-accent-blue)', textTransform: 'capitalize' }}>· {user.department}</span>}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <button onClick={openMeetings} style={iconBtnStyle} title="Video Meetings">📹</button>
-          <button onClick={openDM}       style={iconBtnStyle} title="Direct Messages">✉️</button>
-          <button onClick={openChat}     style={iconBtnStyle} title="Group Chat">💬</button>
+          <button onClick={openMeetings} style={iconBtnStyle} title="Video Meetings"><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /></button>
+          <button onClick={openDM}       style={iconBtnStyle} title="Direct Messages"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /></button>
+          <button onClick={openChat}     style={iconBtnStyle} title="Group Chat"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></button>
           <button onClick={openNotifs}   style={{ ...iconBtnStyle, position: 'relative' }} title="Notifications">
-            🔔
+            
             {unread > 0 && (
               <span style={{ position: 'absolute', top: -4, right: -4, width: 16, height: 16, borderRadius: '50%', backgroundColor: '#ef4444', color: '#fff', fontSize: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
                 {unread > 9 ? '9+' : unread}

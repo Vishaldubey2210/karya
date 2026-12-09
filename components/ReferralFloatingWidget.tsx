@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCurrency } from '@/context/CurrencyContext'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function ReferralFloatingWidget() {
   const pathname = usePathname()
@@ -106,7 +107,7 @@ export default function ReferralFloatingWidget() {
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
 
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-extrabold text-[10px] uppercase tracking-wider mb-2 border border-emerald-400/30">
@@ -193,7 +194,7 @@ export default function ReferralFloatingWidget() {
                   onClick={handleCopyLink}
                   className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300/80 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <span>{copied ? '✓ Link Copied to Clipboard!' : 'Copy Referral Link'}</span>
+                  <span>{copied ? 'Link Copied to Clipboard!' : 'Copy Referral Link'}</span>
                 </button>
               </div>
 

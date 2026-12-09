@@ -14,7 +14,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AF",
     "name": "Afghanistan",
-    "flag": "🇦🇫",
+    "flag": "AF",
     "currency": "AFN (؋)",
     "defaultLanguage": "ur",
     "availableLanguages": [
@@ -32,7 +32,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AL",
     "name": "Albania",
-    "flag": "🇦🇱",
+    "flag": "AL",
     "currency": "ALL (L)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -48,7 +48,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DZ",
     "name": "Algeria",
-    "flag": "🇩🇿",
+    "flag": "DZ",
     "currency": "DZD (د.ج)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -66,7 +66,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AD",
     "name": "Andorra",
-    "flag": "🇦🇩",
+    "flag": "AD",
     "currency": "EUR (€)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -82,7 +82,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AO",
     "name": "Angola",
-    "flag": "🇦🇴",
+    "flag": "AO",
     "currency": "AOA (Kz)",
     "defaultLanguage": "pt",
     "availableLanguages": [
@@ -98,7 +98,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AG",
     "name": "Antigua and Barbuda",
-    "flag": "🇦🇬",
+    "flag": "AG",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -112,7 +112,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AR",
     "name": "Argentina",
-    "flag": "🇦🇷",
+    "flag": "AR",
     "currency": "ARS ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -130,7 +130,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AM",
     "name": "Armenia",
-    "flag": "🇦🇲",
+    "flag": "AM",
     "currency": "AMD (֏)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -146,7 +146,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AU",
     "name": "Australia",
-    "flag": "🇦🇺",
+    "flag": "AU",
     "currency": "AUD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -166,7 +166,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AT",
     "name": "Austria",
-    "flag": "🇦🇹",
+    "flag": "AT",
     "currency": "EUR (€)",
     "defaultLanguage": "de",
     "availableLanguages": [
@@ -185,7 +185,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AZ",
     "name": "Azerbaijan",
-    "flag": "🇦🇿",
+    "flag": "AZ",
     "currency": "AZN (₼)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -201,7 +201,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BS",
     "name": "Bahamas",
-    "flag": "🇧🇸",
+    "flag": "BS",
     "currency": "BSD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -216,7 +216,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BH",
     "name": "Bahrain",
-    "flag": "🇧🇭",
+    "flag": "BH",
     "currency": "BHD (.د.ب)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -233,7 +233,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BD",
     "name": "Bangladesh",
-    "flag": "🇧🇩",
+    "flag": "BD",
     "currency": "BDT (৳)",
     "defaultLanguage": "bn",
     "availableLanguages": [
@@ -252,7 +252,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BB",
     "name": "Barbados",
-    "flag": "🇧🇧",
+    "flag": "BB",
     "currency": "BBD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -266,7 +266,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BY",
     "name": "Belarus",
-    "flag": "🇧🇾",
+    "flag": "BY",
     "currency": "BYN (Br)",
     "defaultLanguage": "ru",
     "availableLanguages": [
@@ -283,7 +283,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BE",
     "name": "Belgium",
-    "flag": "🇧🇪",
+    "flag": "BE",
     "currency": "EUR (€)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -303,7 +303,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BZ",
     "name": "Belize",
-    "flag": "🇧🇿",
+    "flag": "BZ",
     "currency": "BZD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -319,7 +319,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BJ",
     "name": "Benin",
-    "flag": "🇧🇯",
+    "flag": "BJ",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -335,7 +335,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BT",
     "name": "Bhutan",
-    "flag": "🇧🇹",
+    "flag": "BT",
     "currency": "BTN (Nu.)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -353,7 +353,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BO",
     "name": "Bolivia",
-    "flag": "🇧🇴",
+    "flag": "BO",
     "currency": "BOB (Bs.)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -371,7 +371,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BA",
     "name": "Bosnia and Herzegovina",
-    "flag": "🇧🇦",
+    "flag": "BA",
     "currency": "BAM (KM)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -387,7 +387,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BW",
     "name": "Botswana",
-    "flag": "🇧🇼",
+    "flag": "BW",
     "currency": "BWP (P)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -402,7 +402,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BR",
     "name": "Brazil",
-    "flag": "🇧🇷",
+    "flag": "BR",
     "currency": "BRL (R$)",
     "defaultLanguage": "pt",
     "availableLanguages": [
@@ -421,7 +421,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BN",
     "name": "Brunei",
-    "flag": "🇧🇳",
+    "flag": "BN",
     "currency": "BND ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -435,7 +435,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BG",
     "name": "Bulgaria",
-    "flag": "🇧🇬",
+    "flag": "BG",
     "currency": "BGN (лв)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -452,7 +452,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BF",
     "name": "Burkina Faso",
-    "flag": "🇧🇫",
+    "flag": "BF",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -468,7 +468,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "BI",
     "name": "Burundi",
-    "flag": "🇧🇮",
+    "flag": "BI",
     "currency": "BIF (FBu)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -484,7 +484,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CV",
     "name": "Cabo Verde",
-    "flag": "🇨🇻",
+    "flag": "CV",
     "currency": "CVE ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -499,7 +499,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KH",
     "name": "Cambodia",
-    "flag": "🇰🇭",
+    "flag": "KH",
     "currency": "KHR (៛)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -515,7 +515,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CM",
     "name": "Cameroon",
-    "flag": "🇨🇲",
+    "flag": "CM",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -532,7 +532,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CA",
     "name": "Canada",
-    "flag": "🇨🇦",
+    "flag": "CA",
     "currency": "CAD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -555,7 +555,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CF",
     "name": "Central African Republic",
-    "flag": "🇨🇫",
+    "flag": "CF",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -570,7 +570,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TD",
     "name": "Chad",
-    "flag": "🇹🇩",
+    "flag": "TD",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -587,7 +587,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CL",
     "name": "Chile",
-    "flag": "🇨🇱",
+    "flag": "CL",
     "currency": "CLP ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -604,7 +604,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CN",
     "name": "China",
-    "flag": "🇨🇳",
+    "flag": "CN",
     "currency": "CNY (¥)",
     "defaultLanguage": "zh",
     "availableLanguages": [
@@ -624,7 +624,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CO",
     "name": "Colombia",
-    "flag": "🇨🇴",
+    "flag": "CO",
     "currency": "COP ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -643,7 +643,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KM",
     "name": "Comoros",
-    "flag": "🇰🇲",
+    "flag": "KM",
     "currency": "KMF (CF)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -659,7 +659,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CG",
     "name": "Congo (Republic of)",
-    "flag": "🇨🇬",
+    "flag": "CG",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -675,7 +675,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CD",
     "name": "Congo (Democratic Republic of)",
-    "flag": "🇨🇩",
+    "flag": "CD",
     "currency": "CDF (FC)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -692,7 +692,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CR",
     "name": "Costa Rica",
-    "flag": "🇨🇷",
+    "flag": "CR",
     "currency": "CRC (₡)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -709,7 +709,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CI",
     "name": "Cote d'Ivoire",
-    "flag": "🇨🇮",
+    "flag": "CI",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -725,7 +725,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "HR",
     "name": "Croatia",
-    "flag": "🇭🇷",
+    "flag": "HR",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -743,7 +743,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CU",
     "name": "Cuba",
-    "flag": "🇨🇺",
+    "flag": "CU",
     "currency": "CUP ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -759,7 +759,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CY",
     "name": "Cyprus",
-    "flag": "🇨🇾",
+    "flag": "CY",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -776,7 +776,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CZ",
     "name": "Czech Republic",
-    "flag": "🇨🇿",
+    "flag": "CZ",
     "currency": "CZK (Kč)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -794,7 +794,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DK",
     "name": "Denmark",
-    "flag": "🇩🇰",
+    "flag": "DK",
     "currency": "DKK (kr)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -812,7 +812,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DJ",
     "name": "Djibouti",
-    "flag": "🇩🇯",
+    "flag": "DJ",
     "currency": "DJF (Fdj)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -828,7 +828,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DM",
     "name": "Dominica",
-    "flag": "🇩🇲",
+    "flag": "DM",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -842,7 +842,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DO",
     "name": "Dominican Republic",
-    "flag": "🇩🇴",
+    "flag": "DO",
     "currency": "DOP (RD$)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -858,7 +858,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "EC",
     "name": "Ecuador",
-    "flag": "🇪🇨",
+    "flag": "EC",
     "currency": "USD ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -875,7 +875,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "EG",
     "name": "Egypt",
-    "flag": "🇪🇬",
+    "flag": "EG",
     "currency": "EGP (E£)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -893,7 +893,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SV",
     "name": "El Salvador",
-    "flag": "🇸🇻",
+    "flag": "SV",
     "currency": "USD ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -909,7 +909,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GQ",
     "name": "Equatorial Guinea",
-    "flag": "🇬🇶",
+    "flag": "GQ",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -926,7 +926,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ER",
     "name": "Eritrea",
-    "flag": "🇪🇷",
+    "flag": "ER",
     "currency": "ERN (Nfk)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -942,7 +942,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "EE",
     "name": "Estonia",
-    "flag": "🇪🇪",
+    "flag": "EE",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -958,7 +958,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SZ",
     "name": "Eswatini",
-    "flag": "🇸🇿",
+    "flag": "SZ",
     "currency": "SZL (E)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -973,7 +973,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ET",
     "name": "Ethiopia",
-    "flag": "🇪🇹",
+    "flag": "ET",
     "currency": "ETB (Br)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -990,7 +990,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "FJ",
     "name": "Fiji",
-    "flag": "🇫🇯",
+    "flag": "FJ",
     "currency": "FJD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1007,7 +1007,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "FI",
     "name": "Finland",
-    "flag": "🇫🇮",
+    "flag": "FI",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1025,7 +1025,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "FR",
     "name": "France",
-    "flag": "🇫🇷",
+    "flag": "FR",
     "currency": "EUR (€)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1048,7 +1048,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GA",
     "name": "Gabon",
-    "flag": "🇬🇦",
+    "flag": "GA",
     "currency": "XAF (FCFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1064,7 +1064,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GM",
     "name": "Gambia",
-    "flag": "🇬🇲",
+    "flag": "GM",
     "currency": "GMD (D)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1079,7 +1079,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GE",
     "name": "Georgia",
-    "flag": "🇬🇪",
+    "flag": "GE",
     "currency": "GEL (₾)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1095,7 +1095,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "DE",
     "name": "Germany",
-    "flag": "🇩🇪",
+    "flag": "DE",
     "currency": "EUR (€)",
     "defaultLanguage": "de",
     "availableLanguages": [
@@ -1118,7 +1118,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GH",
     "name": "Ghana",
-    "flag": "🇬🇭",
+    "flag": "GH",
     "currency": "GHS (₵)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1135,7 +1135,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GR",
     "name": "Greece",
-    "flag": "🇬🇷",
+    "flag": "GR",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1153,7 +1153,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GD",
     "name": "Grenada",
-    "flag": "🇬🇩",
+    "flag": "GD",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1167,7 +1167,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GT",
     "name": "Guatemala",
-    "flag": "🇬🇹",
+    "flag": "GT",
     "currency": "GTQ (Q)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -1184,7 +1184,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GN",
     "name": "Guinea",
-    "flag": "🇬🇳",
+    "flag": "GN",
     "currency": "GNF (FG)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1199,7 +1199,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GW",
     "name": "Guinea-Bissau",
-    "flag": "🇬🇼",
+    "flag": "GW",
     "currency": "XOF (CFA)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1213,7 +1213,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GY",
     "name": "Guyana",
-    "flag": "🇬🇾",
+    "flag": "GY",
     "currency": "GYD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1229,7 +1229,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "HT",
     "name": "Haiti",
-    "flag": "🇭🇹",
+    "flag": "HT",
     "currency": "HTG (G)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1245,7 +1245,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "HN",
     "name": "Honduras",
-    "flag": "🇭🇳",
+    "flag": "HN",
     "currency": "HNL (L)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -1261,7 +1261,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "HU",
     "name": "Hungary",
-    "flag": "🇭🇺",
+    "flag": "HU",
     "currency": "HUF (Ft)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1278,7 +1278,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IS",
     "name": "Iceland",
-    "flag": "🇮🇸",
+    "flag": "IS",
     "currency": "ISK (kr)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1294,7 +1294,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IN",
     "name": "India",
-    "flag": "🇮🇳",
+    "flag": "IN",
     "currency": "INR (₹)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1336,7 +1336,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ID",
     "name": "Indonesia",
-    "flag": "🇮🇩",
+    "flag": "ID",
     "currency": "IDR (Rp)",
     "defaultLanguage": "id",
     "availableLanguages": [
@@ -1355,7 +1355,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IR",
     "name": "Iran",
-    "flag": "🇮🇷",
+    "flag": "IR",
     "currency": "IRR (﷼)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1374,7 +1374,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IQ",
     "name": "Iraq",
-    "flag": "🇮🇶",
+    "flag": "IQ",
     "currency": "IQD (ع.د)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1392,7 +1392,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IE",
     "name": "Ireland",
-    "flag": "🇮🇪",
+    "flag": "IE",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1409,7 +1409,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IL",
     "name": "Israel",
-    "flag": "🇮🇱",
+    "flag": "IL",
     "currency": "ILS (₪)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1426,7 +1426,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "IT",
     "name": "Italy",
-    "flag": "🇮🇹",
+    "flag": "IT",
     "currency": "EUR (€)",
     "defaultLanguage": "it",
     "availableLanguages": [
@@ -1448,7 +1448,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "JM",
     "name": "Jamaica",
-    "flag": "🇯🇲",
+    "flag": "JM",
     "currency": "JMD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1463,7 +1463,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "JP",
     "name": "Japan",
-    "flag": "🇯🇵",
+    "flag": "JP",
     "currency": "JPY (¥)",
     "defaultLanguage": "ja",
     "availableLanguages": [
@@ -1483,7 +1483,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "JO",
     "name": "Jordan",
-    "flag": "🇯🇴",
+    "flag": "JO",
     "currency": "JOD (د.ا)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1501,7 +1501,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KZ",
     "name": "Kazakhstan",
-    "flag": "🇰🇿",
+    "flag": "KZ",
     "currency": "KZT (₸)",
     "defaultLanguage": "ru",
     "availableLanguages": [
@@ -1517,7 +1517,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KE",
     "name": "Kenya",
-    "flag": "🇰🇪",
+    "flag": "KE",
     "currency": "KES (KSh)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1534,7 +1534,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KI",
     "name": "Kiribati",
-    "flag": "🇰🇮",
+    "flag": "KI",
     "currency": "AUD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1548,7 +1548,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KP",
     "name": "North Korea",
-    "flag": "🇰🇵",
+    "flag": "KP",
     "currency": "KPW (₩)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1562,7 +1562,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KR",
     "name": "South Korea",
-    "flag": "🇰🇷",
+    "flag": "KR",
     "currency": "KRW (₩)",
     "defaultLanguage": "ko",
     "availableLanguages": [
@@ -1580,7 +1580,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KW",
     "name": "Kuwait",
-    "flag": "🇰🇼",
+    "flag": "KW",
     "currency": "KWD (د.ك)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1597,7 +1597,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KG",
     "name": "Kyrgyzstan",
-    "flag": "🇰🇬",
+    "flag": "KG",
     "currency": "KGS (сом)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1612,7 +1612,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LA",
     "name": "Laos",
-    "flag": "🇱🇦",
+    "flag": "LA",
     "currency": "LAK (₭)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1627,7 +1627,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LV",
     "name": "Latvia",
-    "flag": "🇱🇻",
+    "flag": "LV",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1644,7 +1644,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LB",
     "name": "Lebanon",
-    "flag": "🇱🇧",
+    "flag": "LB",
     "currency": "LBP (ل.ل)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1662,7 +1662,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LS",
     "name": "Lesotho",
-    "flag": "🇱🇸",
+    "flag": "LS",
     "currency": "LSL (L)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1676,7 +1676,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LR",
     "name": "Liberia",
-    "flag": "🇱🇷",
+    "flag": "LR",
     "currency": "LRD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1690,7 +1690,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LY",
     "name": "Libya",
-    "flag": "🇱🇾",
+    "flag": "LY",
     "currency": "LYD (ل.د)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1707,7 +1707,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LI",
     "name": "Liechtenstein",
-    "flag": "🇱🇮",
+    "flag": "LI",
     "currency": "CHF (CHF)",
     "defaultLanguage": "de",
     "availableLanguages": [
@@ -1723,7 +1723,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LT",
     "name": "Lithuania",
-    "flag": "🇱🇹",
+    "flag": "LT",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1740,7 +1740,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LU",
     "name": "Luxembourg",
-    "flag": "🇱🇺",
+    "flag": "LU",
     "currency": "EUR (€)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1756,7 +1756,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MG",
     "name": "Madagascar",
-    "flag": "🇲🇬",
+    "flag": "MG",
     "currency": "MGA (Ar)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1772,7 +1772,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MW",
     "name": "Malawi",
-    "flag": "🇲🇼",
+    "flag": "MW",
     "currency": "MWK (MK)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1787,7 +1787,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MY",
     "name": "Malaysia",
-    "flag": "🇲🇾",
+    "flag": "MY",
     "currency": "MYR (RM)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1805,7 +1805,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MV",
     "name": "Maldives",
-    "flag": "🇲🇻",
+    "flag": "MV",
     "currency": "MVR (Rf)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1822,7 +1822,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ML",
     "name": "Mali",
-    "flag": "🇲🇱",
+    "flag": "ML",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1838,7 +1838,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MT",
     "name": "Malta",
-    "flag": "🇲🇹",
+    "flag": "MT",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1854,7 +1854,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MH",
     "name": "Marshall Islands",
-    "flag": "🇲🇭",
+    "flag": "MH",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1868,7 +1868,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MR",
     "name": "Mauritania",
-    "flag": "🇲🇷",
+    "flag": "MR",
     "currency": "MRU (UM)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -1884,7 +1884,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MU",
     "name": "Mauritius",
-    "flag": "🇲🇺",
+    "flag": "MU",
     "currency": "MUR (₨)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1902,7 +1902,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MX",
     "name": "Mexico",
-    "flag": "🇲🇽",
+    "flag": "MX",
     "currency": "MXN ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -1922,7 +1922,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "FM",
     "name": "Micronesia",
-    "flag": "🇫🇲",
+    "flag": "FM",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1937,7 +1937,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MD",
     "name": "Moldova",
-    "flag": "🇲🇩",
+    "flag": "MD",
     "currency": "MDL (L)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1952,7 +1952,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MC",
     "name": "Monaco",
-    "flag": "🇲🇨",
+    "flag": "MC",
     "currency": "EUR (€)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -1968,7 +1968,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MN",
     "name": "Mongolia",
-    "flag": "🇲🇳",
+    "flag": "MN",
     "currency": "MNT (₮)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1983,7 +1983,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ME",
     "name": "Montenegro",
-    "flag": "🇲🇪",
+    "flag": "ME",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -1999,7 +1999,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MA",
     "name": "Morocco",
-    "flag": "🇲🇦",
+    "flag": "MA",
     "currency": "MAD (د.م.)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2019,7 +2019,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MZ",
     "name": "Mozambique",
-    "flag": "🇲🇿",
+    "flag": "MZ",
     "currency": "MZN (MT)",
     "defaultLanguage": "pt",
     "availableLanguages": [
@@ -2035,7 +2035,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MM",
     "name": "Myanmar",
-    "flag": "🇲🇲",
+    "flag": "MM",
     "currency": "MMK (K)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2051,7 +2051,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NA",
     "name": "Namibia",
-    "flag": "🇳🇦",
+    "flag": "NA",
     "currency": "NAD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2067,7 +2067,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NR",
     "name": "Nauru",
-    "flag": "🇳🇷",
+    "flag": "NR",
     "currency": "AUD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2081,7 +2081,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NP",
     "name": "Nepal",
-    "flag": "🇳🇵",
+    "flag": "NP",
     "currency": "NPR (₨)",
     "defaultLanguage": "ne",
     "availableLanguages": [
@@ -2103,7 +2103,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NL",
     "name": "Netherlands",
-    "flag": "🇳🇱",
+    "flag": "NL",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2123,7 +2123,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NZ",
     "name": "New Zealand",
-    "flag": "🇳🇿",
+    "flag": "NZ",
     "currency": "NZD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2142,7 +2142,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NI",
     "name": "Nicaragua",
-    "flag": "🇳🇮",
+    "flag": "NI",
     "currency": "NIO (C$)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -2159,7 +2159,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NE",
     "name": "Niger",
-    "flag": "🇳🇪",
+    "flag": "NE",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -2175,7 +2175,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NG",
     "name": "Nigeria",
-    "flag": "🇳🇬",
+    "flag": "NG",
     "currency": "NGN (₦)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2193,7 +2193,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "MK",
     "name": "North Macedonia",
-    "flag": "🇲🇰",
+    "flag": "MK",
     "currency": "MKD (ден)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2208,7 +2208,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "NO",
     "name": "Norway",
-    "flag": "🇳🇴",
+    "flag": "NO",
     "currency": "NOK (kr)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2226,7 +2226,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "OM",
     "name": "Oman",
-    "flag": "🇴🇲",
+    "flag": "OM",
     "currency": "OMR (ر.ع.)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2243,7 +2243,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PK",
     "name": "Pakistan",
-    "flag": "🇵🇰",
+    "flag": "PK",
     "currency": "PKR (₨)",
     "defaultLanguage": "ur",
     "availableLanguages": [
@@ -2265,7 +2265,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PW",
     "name": "Palau",
-    "flag": "🇵🇼",
+    "flag": "PW",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2280,7 +2280,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PS",
     "name": "Palestine",
-    "flag": "🇵🇸",
+    "flag": "PS",
     "currency": "ILS (₪)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2299,7 +2299,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PA",
     "name": "Panama",
-    "flag": "🇵🇦",
+    "flag": "PA",
     "currency": "USD ($)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -2315,7 +2315,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PG",
     "name": "Papua New Guinea",
-    "flag": "🇵🇬",
+    "flag": "PG",
     "currency": "PGK (K)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2330,7 +2330,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PY",
     "name": "Paraguay",
-    "flag": "🇵🇾",
+    "flag": "PY",
     "currency": "PYG (₲)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -2346,7 +2346,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PE",
     "name": "Peru",
-    "flag": "🇵🇪",
+    "flag": "PE",
     "currency": "PEN (S/)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -2364,7 +2364,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PH",
     "name": "Philippines",
-    "flag": "🇵🇭",
+    "flag": "PH",
     "currency": "PHP (₱)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2383,7 +2383,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PL",
     "name": "Poland",
-    "flag": "🇵🇱",
+    "flag": "PL",
     "currency": "PLN (zł)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2402,7 +2402,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "PT",
     "name": "Portugal",
-    "flag": "🇵🇹",
+    "flag": "PT",
     "currency": "EUR (€)",
     "defaultLanguage": "pt",
     "availableLanguages": [
@@ -2422,7 +2422,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "QA",
     "name": "Qatar",
-    "flag": "🇶🇦",
+    "flag": "QA",
     "currency": "QAR (ر.ق)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2440,7 +2440,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "RO",
     "name": "Romania",
-    "flag": "🇷🇴",
+    "flag": "RO",
     "currency": "RON (lei)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2459,7 +2459,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "RU",
     "name": "Russia",
-    "flag": "🇷🇺",
+    "flag": "RU",
     "currency": "RUB (₽)",
     "defaultLanguage": "ru",
     "availableLanguages": [
@@ -2477,7 +2477,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "RW",
     "name": "Rwanda",
-    "flag": "🇷🇼",
+    "flag": "RW",
     "currency": "RWF (FRw)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2493,7 +2493,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "KN",
     "name": "Saint Kitts and Nevis",
-    "flag": "🇰🇳",
+    "flag": "KN",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2507,7 +2507,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LC",
     "name": "Saint Lucia",
-    "flag": "🇱🇨",
+    "flag": "LC",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2521,7 +2521,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "VC",
     "name": "Saint Vincent and the Grenadines",
-    "flag": "🇻🇨",
+    "flag": "VC",
     "currency": "XCD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2535,7 +2535,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "WS",
     "name": "Samoa",
-    "flag": "🇼🇸",
+    "flag": "WS",
     "currency": "WST (T)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2549,7 +2549,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SM",
     "name": "San Marino",
-    "flag": "🇸🇲",
+    "flag": "SM",
     "currency": "EUR (€)",
     "defaultLanguage": "it",
     "availableLanguages": [
@@ -2564,7 +2564,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ST",
     "name": "Sao Tome and Principe",
-    "flag": "🇸🇹",
+    "flag": "ST",
     "currency": "STN (Db)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2578,7 +2578,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SA",
     "name": "Saudi Arabia",
-    "flag": "🇸🇦",
+    "flag": "SA",
     "currency": "SAR (ر.س)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2598,7 +2598,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SN",
     "name": "Senegal",
-    "flag": "🇸🇳",
+    "flag": "SN",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -2615,7 +2615,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "RS",
     "name": "Serbia",
-    "flag": "🇷🇸",
+    "flag": "RS",
     "currency": "RSD (дин.)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2632,7 +2632,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SC",
     "name": "Seychelles",
-    "flag": "🇸🇨",
+    "flag": "SC",
     "currency": "SCR (₨)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2647,7 +2647,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SL",
     "name": "Sierra Leone",
-    "flag": "🇸🇱",
+    "flag": "SL",
     "currency": "SLL (Le)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2661,7 +2661,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SG",
     "name": "Singapore",
-    "flag": "🇸🇬",
+    "flag": "SG",
     "currency": "SGD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2676,7 +2676,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SK",
     "name": "Slovakia",
-    "flag": "🇸🇰",
+    "flag": "SK",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2692,7 +2692,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SI",
     "name": "Slovenia",
-    "flag": "🇸🇮",
+    "flag": "SI",
     "currency": "EUR (€)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2708,7 +2708,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SB",
     "name": "Solomon Islands",
-    "flag": "🇸🇧",
+    "flag": "SB",
     "currency": "SBD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2722,7 +2722,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SO",
     "name": "Somalia",
-    "flag": "🇸🇴",
+    "flag": "SO",
     "currency": "SOS (Sh)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2738,7 +2738,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ZA",
     "name": "South Africa",
-    "flag": "🇿🇦",
+    "flag": "ZA",
     "currency": "ZAR (R)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2756,7 +2756,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SS",
     "name": "South Sudan",
-    "flag": "🇸🇸",
+    "flag": "SS",
     "currency": "SSP (£)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2771,7 +2771,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ES",
     "name": "Spain",
-    "flag": "🇪🇸",
+    "flag": "ES",
     "currency": "EUR (€)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -2792,7 +2792,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "LK",
     "name": "Sri Lanka",
-    "flag": "🇱🇰",
+    "flag": "LK",
     "currency": "LKR (Rs)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2810,7 +2810,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SD",
     "name": "Sudan",
-    "flag": "🇸🇩",
+    "flag": "SD",
     "currency": "SDG (ج.س.)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2826,7 +2826,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SR",
     "name": "Suriname",
-    "flag": "🇸🇷",
+    "flag": "SR",
     "currency": "SRD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2841,7 +2841,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SE",
     "name": "Sweden",
-    "flag": "🇸🇪",
+    "flag": "SE",
     "currency": "SEK (kr)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2859,7 +2859,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "CH",
     "name": "Switzerland",
-    "flag": "🇨🇭",
+    "flag": "CH",
     "currency": "CHF (CHF)",
     "defaultLanguage": "de",
     "availableLanguages": [
@@ -2880,7 +2880,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "SY",
     "name": "Syria",
-    "flag": "🇸🇾",
+    "flag": "SY",
     "currency": "SYP (£S)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -2898,7 +2898,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TJ",
     "name": "Tajikistan",
-    "flag": "🇹🇯",
+    "flag": "TJ",
     "currency": "TJS (ЅМ)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2913,7 +2913,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TZ",
     "name": "Tanzania",
-    "flag": "🇹🇿",
+    "flag": "TZ",
     "currency": "TZS (Sh)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2930,7 +2930,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TH",
     "name": "Thailand",
-    "flag": "🇹🇭",
+    "flag": "TH",
     "currency": "THB (฿)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2947,7 +2947,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TL",
     "name": "Timor-Leste",
-    "flag": "🇹🇱",
+    "flag": "TL",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2961,7 +2961,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TG",
     "name": "Togo",
-    "flag": "🇹🇬",
+    "flag": "TG",
     "currency": "XOF (CFA)",
     "defaultLanguage": "fr",
     "availableLanguages": [
@@ -2976,7 +2976,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TO",
     "name": "Tonga",
-    "flag": "🇹🇴",
+    "flag": "TO",
     "currency": "TOP (T$)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -2990,7 +2990,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TT",
     "name": "Trinidad and Tobago",
-    "flag": "🇹🇹",
+    "flag": "TT",
     "currency": "TTD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3006,7 +3006,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TN",
     "name": "Tunisia",
-    "flag": "🇹🇳",
+    "flag": "TN",
     "currency": "TND (د.ت)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -3024,7 +3024,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TR",
     "name": "Turkey",
-    "flag": "🇹🇷",
+    "flag": "TR",
     "currency": "TRY (₺)",
     "defaultLanguage": "tr",
     "availableLanguages": [
@@ -3043,7 +3043,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TM",
     "name": "Turkmenistan",
-    "flag": "🇹🇲",
+    "flag": "TM",
     "currency": "TMT (m)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3057,7 +3057,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "TV",
     "name": "Tuvalu",
-    "flag": "🇹🇻",
+    "flag": "TV",
     "currency": "AUD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3071,7 +3071,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "UG",
     "name": "Uganda",
-    "flag": "🇺🇬",
+    "flag": "UG",
     "currency": "UGX (USh)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3087,7 +3087,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "UA",
     "name": "Ukraine",
-    "flag": "🇺🇦",
+    "flag": "UA",
     "currency": "UAH (₴)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3106,7 +3106,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "AE",
     "name": "United Arab Emirates",
-    "flag": "🇦🇪",
+    "flag": "AE",
     "currency": "AED (د.إ)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -3128,7 +3128,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "GB",
     "name": "United Kingdom",
-    "flag": "🇬🇧",
+    "flag": "GB",
     "currency": "GBP (£)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3153,7 +3153,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "US",
     "name": "United States",
-    "flag": "🇺🇸",
+    "flag": "US",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3185,7 +3185,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "UY",
     "name": "Uruguay",
-    "flag": "🇺🇾",
+    "flag": "UY",
     "currency": "UYU ($U)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -3201,7 +3201,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "UZ",
     "name": "Uzbekistan",
-    "flag": "🇺🇿",
+    "flag": "UZ",
     "currency": "UZS (soʻm)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3217,7 +3217,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "VU",
     "name": "Vanuatu",
-    "flag": "🇻🇺",
+    "flag": "VU",
     "currency": "VUV (VT)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3232,7 +3232,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "VA",
     "name": "Vatican City",
-    "flag": "🇻🇦",
+    "flag": "VA",
     "currency": "EUR (€)",
     "defaultLanguage": "it",
     "availableLanguages": [
@@ -3249,7 +3249,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "VE",
     "name": "Venezuela",
-    "flag": "🇻🇪",
+    "flag": "VE",
     "currency": "VES (Bs.)",
     "defaultLanguage": "es",
     "availableLanguages": [
@@ -3266,7 +3266,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "VN",
     "name": "Vietnam",
-    "flag": "🇻🇳",
+    "flag": "VN",
     "currency": "VND (₫)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3282,7 +3282,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "YE",
     "name": "Yemen",
-    "flag": "🇾🇪",
+    "flag": "YE",
     "currency": "YER (﷼)",
     "defaultLanguage": "ar",
     "availableLanguages": [
@@ -3298,7 +3298,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ZM",
     "name": "Zambia",
-    "flag": "🇿🇲",
+    "flag": "ZM",
     "currency": "ZMW (ZK)",
     "defaultLanguage": "en",
     "availableLanguages": [
@@ -3314,7 +3314,7 @@ export const COUNTRIES_DATA: CountryInfo[] = [
   {
     "code": "ZW",
     "name": "Zimbabwe",
-    "flag": "🇿🇼",
+    "flag": "ZW",
     "currency": "USD ($)",
     "defaultLanguage": "en",
     "availableLanguages": [

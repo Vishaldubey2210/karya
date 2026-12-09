@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import DashboardSidebar from '@/components/DashboardSidebar'
 import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Profile {
   id: number
@@ -55,23 +56,23 @@ export default function CustomerProfilePage() {
       body: JSON.stringify({ fullname, phone }),
     })
     const d = await res.json()
-    if (res.ok) { setMsg('✅ Profile updated!'); setProfile(d.profile) }
-    else setMsg(`❌ ${d.error}`)
+    if (res.ok) { setMsg('Profile updated!'); setProfile(d.profile) }
+    else setMsg(`${d.error}`)
     setSaving(false)
   }
 
   const changePassword = async () => {
     setPwSaving(true); setPwMsg('')
-    if (newPw !== confirmPw) { setPwMsg('❌ Passwords do not match'); setPwSaving(false); return }
-    if (newPw.length < 6) { setPwMsg('❌ Password must be at least 6 characters'); setPwSaving(false); return }
+    if (newPw !== confirmPw) { setPwMsg('Passwords do not match'); setPwSaving(false); return }
+    if (newPw.length < 6) { setPwMsg('Password must be at least 6 characters'); setPwSaving(false); return }
     const res = await fetchWithAuth('/api/auth/change-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ currentPassword: currentPw, newPassword: newPw }),
     })
     const d = await res.json()
-    if (res.ok) { setPwMsg('✅ Password changed!'); setCurrentPw(''); setNewPw(''); setConfirmPw('') }
-    else setPwMsg(`❌ ${d.error}`)
+    if (res.ok) { setPwMsg('Password changed!'); setCurrentPw(''); setNewPw(''); setConfirmPw('') }
+    else setPwMsg(`${d.error}`)
     setPwSaving(false)
   }
 
@@ -82,7 +83,7 @@ export default function CustomerProfilePage() {
       <div style={{ maxWidth: 800 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
           <div>
-            <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 4 }}>👤 My Profile</h1>
+            <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 4 }}><UiIcon name="user" className="w-4 h-4 inline-block shrink-0" /> My Profile</h1>
             <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>Manage your account settings</p>
           </div>
         </div>
@@ -105,9 +106,9 @@ export default function CustomerProfilePage() {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
               <button onClick={saveProfile} disabled={saving} className="btn-primary" style={{ cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>
-                {saving ? 'Saving...' : '💾 Save Changes'}
+                {saving ? 'Saving...' : 'Save Changes'}
               </button>
-              {msg && <span className="text-body-sm" style={{ color: msg.includes('❌') ? '#f87171' : 'var(--color-semantic-success)' }}>{msg}</span>}
+              {msg && <span className="text-body-sm" style={{ color: msg.includes('') ? '#f87171' : 'var(--color-semantic-success)' }}>{msg}</span>}
             </div>
           </div>
         </motion.div>
@@ -117,7 +118,7 @@ export default function CustomerProfilePage() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
             <div style={{ flex: 1, minWidth: 200 }}>
               <h3 className="text-headline" style={{ color: 'var(--color-ink)', marginBottom: 4 }}>
-                <span style={{ marginRight: 8 }}>💬</span> Connect with Slack
+                <span style={{ marginRight: 8 }}><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span> Connect with Slack
               </h3>
               <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>
                 {profile?.slack_connected 
@@ -144,7 +145,7 @@ export default function CustomerProfilePage() {
 
         {/* Password Change */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card-template" style={{ padding: '24px', marginBottom: 24 }}>
-          <h3 className="text-headline" style={{ color: 'var(--color-ink)', marginBottom: 16 }}>🔐 Change Password</h3>
+          <h3 className="text-headline" style={{ color: 'var(--color-ink)', marginBottom: 16 }}><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Change Password</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
               <label className="text-body-sm" style={{ color: 'var(--color-ink-muted)', display: 'block', marginBottom: 6 }}>Current Password</label>
@@ -160,9 +161,9 @@ export default function CustomerProfilePage() {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
               <button onClick={changePassword} disabled={pwSaving} className="btn-secondary" style={{ cursor: 'pointer', opacity: pwSaving ? 0.6 : 1 }}>
-                {pwSaving ? 'Changing...' : '🔑 Change Password'}
+                {pwSaving ? 'Changing...' : 'Change Password'}
               </button>
-              {pwMsg && <span className="text-body-sm" style={{ color: pwMsg.includes('❌') ? '#f87171' : 'var(--color-semantic-success)' }}>{pwMsg}</span>}
+              {pwMsg && <span className="text-body-sm" style={{ color: pwMsg.includes('') ? '#f87171' : 'var(--color-semantic-success)' }}>{pwMsg}</span>}
             </div>
           </div>
         </motion.div>

@@ -49,7 +49,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 490,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI CHATBOT",
     "deliverables": [
@@ -84,7 +84,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 178,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GENERATIVE AI",
     "deliverables": [
@@ -119,7 +119,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 207,
-    "icon": "🧠",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LLM FINE-TUNING",
     "deliverables": [
@@ -154,7 +154,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 236,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI AUTOMATION",
     "deliverables": [
@@ -189,7 +189,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 265,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MACHINE LEARNING",
     "deliverables": [
@@ -224,7 +224,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 294,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DEEP LEARNING",
     "deliverables": [
@@ -259,7 +259,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 323,
-    "icon": "💬",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "NLP SYSTEMS",
     "deliverables": [
@@ -294,7 +294,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 352,
-    "icon": "👁️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "COMPUTER VISION",
     "deliverables": [
@@ -329,7 +329,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 381,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI ANALYTICS",
     "deliverables": [
@@ -364,7 +364,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 410,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "REINFORCEMENT LEARNING",
     "deliverables": [
@@ -399,7 +399,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 439,
-    "icon": "🕵️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI AGENTS",
     "deliverables": [
@@ -434,7 +434,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 468,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "PROMPT ENGINEERING",
     "deliverables": [
@@ -469,7 +469,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 497,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CONTENT MODERATION",
     "deliverables": [
@@ -504,7 +504,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 146,
-    "icon": "🛒",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "RECOMMENDATION ENGINE",
     "deliverables": [
@@ -539,7 +539,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 175,
-    "icon": "😊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SENTIMENT ANALYSIS",
     "deliverables": [
@@ -574,7 +574,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 204,
-    "icon": "🔮",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "PREDICTIVE ANALYTICS",
     "deliverables": [
@@ -609,7 +609,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 233,
-    "icon": "⏳",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TIME SERIES",
     "deliverables": [
@@ -644,7 +644,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 262,
-    "icon": "🚨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ANOMALY DETECTION",
     "deliverables": [
@@ -679,7 +679,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 291,
-    "icon": "🔒",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "FRAUD DETECTION",
     "deliverables": [
@@ -714,7 +714,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 320,
-    "icon": "🎧",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SUPPORT BOTS",
     "deliverables": [
@@ -749,7 +749,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 349,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "RESUME SCREENING",
     "deliverables": [
@@ -784,7 +784,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 378,
-    "icon": "🏥",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MEDICAL AI",
     "deliverables": [
@@ -819,7 +819,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 407,
-    "icon": "💊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DRUG DISCOVERY",
     "deliverables": [
@@ -854,7 +854,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 436,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LEGAL AI",
     "deliverables": [
@@ -889,7 +889,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 465,
-    "icon": "💹",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TRADING BOTS",
     "deliverables": [
@@ -924,7 +924,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 494,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "PORTFOLIO AI",
     "deliverables": [
@@ -959,7 +959,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 143,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SUPPLY CHAIN AI",
     "deliverables": [
@@ -994,7 +994,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 172,
-    "icon": "🚚",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LOGISTICS AI",
     "deliverables": [
@@ -1029,7 +1029,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 201,
-    "icon": "🏬",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "INVENTORY AI",
     "deliverables": [
@@ -1064,7 +1064,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 230,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DEMAND FORECASTING",
     "deliverables": [
@@ -1099,7 +1099,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 259,
-    "icon": "🏷️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "PRICING OPTIMIZATION",
     "deliverables": [
@@ -1134,7 +1134,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 288,
-    "icon": "💲",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DYNAMIC PRICING",
     "deliverables": [
@@ -1169,7 +1169,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 317,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CUSTOMER SEGMENTATION",
     "deliverables": [
@@ -1204,7 +1204,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 346,
-    "icon": "📉",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CHURN PREDICTION",
     "deliverables": [
@@ -1239,7 +1239,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 375,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LEAD SCORING",
     "deliverables": [
@@ -1274,7 +1274,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 404,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SALES FORECASTING",
     "deliverables": [
@@ -1309,7 +1309,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 433,
-    "icon": "📢",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MARKETING ATTRIBUTION",
     "deliverables": [
@@ -1344,7 +1344,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 462,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AD TARGETING",
     "deliverables": [
@@ -1379,7 +1379,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 491,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOCIAL AI",
     "deliverables": [
@@ -1414,7 +1414,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 140,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CONTENT PERSONALIZATION",
     "deliverables": [
@@ -1449,7 +1449,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 169,
-    "icon": "✉️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "EMAIL AI",
     "deliverables": [
@@ -1484,7 +1484,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 198,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "VOICE ASSISTANTS",
     "deliverables": [
@@ -1519,7 +1519,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 227,
-    "icon": "🗣️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SPEECH TO TEXT",
     "deliverables": [
@@ -1554,7 +1554,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 256,
-    "icon": "🔊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TEXT TO SPEECH",
     "deliverables": [
@@ -1589,7 +1589,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 285,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "IMAGE GENERATION",
     "deliverables": [
@@ -1624,7 +1624,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 314,
-    "icon": "🎬",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "VIDEO AI",
     "deliverables": [
@@ -1659,7 +1659,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 343,
-    "icon": "🎵",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MUSIC AI",
     "deliverables": [
@@ -1694,7 +1694,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 372,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CODE AI",
     "deliverables": [
@@ -1729,7 +1729,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 401,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TESTING AI",
     "deliverables": [
@@ -1764,7 +1764,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 430,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DEVOPS AI",
     "deliverables": [
@@ -1799,7 +1799,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 459,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "EXPLAINABLE AI",
     "deliverables": [
@@ -1834,7 +1834,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 488,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "RESPONSIBLE AI",
     "deliverables": [
@@ -1869,7 +1869,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 137,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI BIAS DETECTION",
     "deliverables": [
@@ -1904,7 +1904,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 166,
-    "icon": "🔎",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MODEL INTERPRETABILITY",
     "deliverables": [
@@ -1939,7 +1939,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 195,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MODEL MONITORING",
     "deliverables": [
@@ -1974,7 +1974,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 224,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MLOPS PIPELINE",
     "deliverables": [
@@ -2009,7 +2009,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 253,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "MODEL DEPLOYMENT",
     "deliverables": [
@@ -2044,7 +2044,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 282,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "FEDERATED LEARNING",
     "deliverables": [
@@ -2079,7 +2079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 311,
-    "icon": "🔁",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TRANSFER LEARNING",
     "deliverables": [
@@ -2114,7 +2114,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 340,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SEMI-SUPERVISED",
     "deliverables": [
@@ -2149,7 +2149,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 369,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "UNSUPERVISED AI",
     "deliverables": [
@@ -2184,7 +2184,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 398,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SELF-SUPERVISED",
     "deliverables": [
@@ -2219,7 +2219,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 427,
-    "icon": "🧠",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "META-LEARNING",
     "deliverables": [
@@ -2254,7 +2254,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 456,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "FEW-SHOT LEARNING",
     "deliverables": [
@@ -2289,7 +2289,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 485,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ZERO-SHOT LEARNING",
     "deliverables": [
@@ -2324,7 +2324,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 134,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GRAPH NEURAL NETS",
     "deliverables": [
@@ -2359,7 +2359,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 163,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TRANSFORMER AI",
     "deliverables": [
@@ -2394,7 +2394,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 192,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ATTENTION MECHANISM",
     "deliverables": [
@@ -2429,7 +2429,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 221,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BERT FINE-TUNING",
     "deliverables": [
@@ -2464,7 +2464,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 250,
-    "icon": "💬",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GPT FINE-TUNING",
     "deliverables": [
@@ -2499,7 +2499,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 279,
-    "icon": "🦙",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "OPEN LLM DEPLOY",
     "deliverables": [
@@ -2534,7 +2534,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 308,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "RAG SYSTEMS",
     "deliverables": [
@@ -2569,7 +2569,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 337,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "KNOWLEDGE GRAPHS",
     "deliverables": [
@@ -2604,7 +2604,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 366,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ONTOLOGY DEV",
     "deliverables": [
@@ -2639,7 +2639,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 395,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SEMANTIC WEB",
     "deliverables": [
@@ -2674,7 +2674,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 424,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI SEO ARCHITECTURE",
     "deliverables": [
@@ -2709,7 +2709,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 453,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI CONTENT STRATEGY",
     "deliverables": [
@@ -2744,7 +2744,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 482,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI TRANSLATION",
     "deliverables": [
@@ -2779,7 +2779,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 131,
-    "icon": "🗺️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI LOCALIZATION",
     "deliverables": [
@@ -2814,7 +2814,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 160,
-    "icon": "♿",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACCESSIBILITY AI",
     "deliverables": [
@@ -2849,7 +2849,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 189,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DATA SCIENCE",
     "deliverables": [
@@ -2884,7 +2884,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 218,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "DATA VISUALIZATION",
     "deliverables": [
@@ -2919,7 +2919,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 247,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BI DASHBOARDS",
     "deliverables": [
@@ -2954,7 +2954,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 276,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "POWER BI",
     "deliverables": [
@@ -2989,7 +2989,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 305,
-    "icon": "📉",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "TABLEAU",
     "deliverables": [
@@ -3024,7 +3024,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 334,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LOOKER STUDIO",
     "deliverables": [
@@ -3059,7 +3059,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 39,
-    "icon": "🐍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3094,7 +3094,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 46,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3129,7 +3129,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 53,
-    "icon": "🗄️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3164,7 +3164,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 60,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3199,7 +3199,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 67,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3234,7 +3234,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 74,
-    "icon": "🌊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3269,7 +3269,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 81,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3304,7 +3304,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 88,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3339,7 +3339,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 95,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3374,7 +3374,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 102,
-    "icon": "🧹",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3409,7 +3409,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 109,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3444,7 +3444,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 116,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3479,7 +3479,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 123,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3514,7 +3514,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 130,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3549,7 +3549,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 137,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3584,7 +3584,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 144,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3619,7 +3619,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 151,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3654,7 +3654,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 158,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3689,7 +3689,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 165,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3724,7 +3724,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 172,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3759,7 +3759,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 179,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3794,7 +3794,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 36,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3829,7 +3829,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 43,
-    "icon": "📉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3864,7 +3864,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 50,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3899,7 +3899,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 57,
-    "icon": "🌲",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3934,7 +3934,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 64,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -3969,7 +3969,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 71,
-    "icon": "📏",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4004,7 +4004,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 78,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4039,7 +4039,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 85,
-    "icon": "🌳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4074,7 +4074,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 92,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4109,7 +4109,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 99,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4144,7 +4144,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 106,
-    "icon": "⏱️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4179,7 +4179,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 113,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4214,7 +4214,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 120,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4249,7 +4249,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 127,
-    "icon": "🕷️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4284,7 +4284,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 134,
-    "icon": "🔌",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4319,7 +4319,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 141,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4354,7 +4354,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 148,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4389,7 +4389,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 155,
-    "icon": "💾",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4424,7 +4424,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 162,
-    "icon": "👑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4459,7 +4459,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 169,
-    "icon": "🧬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4494,7 +4494,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 176,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4529,7 +4529,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 33,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4564,7 +4564,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 40,
-    "icon": "🧵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4599,7 +4599,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 47,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4634,7 +4634,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 54,
-    "icon": "💰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4669,7 +4669,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 61,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4704,7 +4704,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 68,
-    "icon": "🗺️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4739,7 +4739,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 75,
-    "icon": "🛰️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4774,7 +4774,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 82,
-    "icon": "🛰️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4809,7 +4809,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 89,
-    "icon": "🛸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4844,7 +4844,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 96,
-    "icon": "📶",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4879,7 +4879,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 103,
-    "icon": "🌡️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4914,7 +4914,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 110,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -4949,7 +4949,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 117,
-    "icon": "🕵️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -4984,7 +4984,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 124,
-    "icon": "🔎",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5019,7 +5019,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 131,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5054,7 +5054,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 138,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5089,7 +5089,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 145,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5124,7 +5124,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 152,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5159,7 +5159,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 159,
-    "icon": "🔌",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5194,7 +5194,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 166,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5229,7 +5229,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 173,
-    "icon": "🎭",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5264,7 +5264,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 30,
-    "icon": "⚔️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5299,7 +5299,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 37,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5334,7 +5334,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 44,
-    "icon": "🚨",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5369,7 +5369,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 51,
-    "icon": "🧱",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5404,7 +5404,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 58,
-    "icon": "🔒",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5439,7 +5439,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 65,
-    "icon": "🔑",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5474,7 +5474,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 72,
-    "icon": "📲",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5509,7 +5509,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 79,
-    "icon": "🚪",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5544,7 +5544,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 86,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5579,7 +5579,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 93,
-    "icon": "🔐",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5614,7 +5614,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 100,
-    "icon": "🔏",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5649,7 +5649,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 107,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5684,7 +5684,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 114,
-    "icon": "🦠",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5719,7 +5719,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 121,
-    "icon": "🩹",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5754,7 +5754,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 128,
-    "icon": "🎣",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5789,7 +5789,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 135,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5824,7 +5824,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 142,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5859,7 +5859,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 149,
-    "icon": "🇪🇺",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5894,7 +5894,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 156,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5929,7 +5929,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 163,
-    "icon": "🏥",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5964,7 +5964,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 170,
-    "icon": "💳",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -5999,7 +5999,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 177,
-    "icon": "🏅",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6034,7 +6034,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 34,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6069,7 +6069,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 41,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6104,7 +6104,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 48,
-    "icon": "⚠️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6139,7 +6139,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 55,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6174,7 +6174,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 62,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6209,7 +6209,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 69,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6244,7 +6244,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 76,
-    "icon": "👁️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6279,7 +6279,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 83,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6314,7 +6314,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 90,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-slate-900 via-teal-950 to-navy",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -6349,7 +6349,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 97,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6384,7 +6384,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 104,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6419,7 +6419,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 111,
-    "icon": "🔌",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6454,7 +6454,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 118,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6489,7 +6489,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 125,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6524,7 +6524,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 132,
-    "icon": "🔢",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6559,7 +6559,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 139,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6594,7 +6594,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 146,
-    "icon": "🌊",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6629,7 +6629,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 153,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6664,7 +6664,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 160,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6699,7 +6699,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 167,
-    "icon": "🧠",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6734,7 +6734,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 174,
-    "icon": "👁️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6769,7 +6769,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 31,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6804,7 +6804,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 38,
-    "icon": "🎮",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6839,7 +6839,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 45,
-    "icon": "🗣️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6874,7 +6874,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 117,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6909,7 +6909,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 124,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6944,7 +6944,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 131,
-    "icon": "🔥",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -6979,7 +6979,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 138,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7014,7 +7014,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 145,
-    "icon": "🔐",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7049,7 +7049,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 152,
-    "icon": "🔑",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7084,7 +7084,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 159,
-    "icon": "🔒",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7119,7 +7119,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 166,
-    "icon": "🌀",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7154,7 +7154,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 173,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7189,7 +7189,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 180,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7224,7 +7224,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 27,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7259,7 +7259,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 34,
-    "icon": "💊",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7294,7 +7294,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 41,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7329,7 +7329,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 48,
-    "icon": "🚚",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7364,7 +7364,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 55,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -7399,7 +7399,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 62,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7434,7 +7434,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 69,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7469,7 +7469,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 76,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7504,7 +7504,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 83,
-    "icon": "🪙",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7539,7 +7539,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 90,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7574,7 +7574,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 97,
-    "icon": "🏦",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7609,7 +7609,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 104,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7644,7 +7644,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 111,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7679,7 +7679,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 118,
-    "icon": "🥽",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7714,7 +7714,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 125,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7749,7 +7749,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 132,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7784,7 +7784,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 139,
-    "icon": "👛",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7819,7 +7819,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 146,
-    "icon": "💱",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7854,7 +7854,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 153,
-    "icon": "🌾",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7889,7 +7889,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 160,
-    "icon": "🌉",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7924,7 +7924,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 167,
-    "icon": "🔮",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7959,7 +7959,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 174,
-    "icon": "🕵️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -7994,7 +7994,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 181,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8029,7 +8029,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 28,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8099,7 +8099,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 42,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8134,7 +8134,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 49,
-    "icon": "🏥",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8169,7 +8169,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 56,
-    "icon": "🗳️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8204,7 +8204,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 63,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8239,7 +8239,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 70,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8274,7 +8274,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 77,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8309,7 +8309,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 84,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8344,7 +8344,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 91,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8379,7 +8379,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 98,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8414,7 +8414,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 105,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8449,7 +8449,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 112,
-    "icon": "💰",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8484,7 +8484,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 119,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8519,7 +8519,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 126,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8554,7 +8554,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 133,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8589,7 +8589,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 140,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8624,7 +8624,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 147,
-    "icon": "🎮",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8659,7 +8659,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 154,
-    "icon": "🕹️",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8694,7 +8694,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 161,
-    "icon": "🎲",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8729,7 +8729,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 168,
-    "icon": "💬",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8764,7 +8764,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 175,
-    "icon": "💾",
+    "icon": "",
     "gradient": "from-slate-900 via-amber-950 to-navy",
     "coverTag": "WEB3, BLOCKCHAIN & CRYPTO",
     "deliverables": [
@@ -8799,7 +8799,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 182,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -8834,7 +8834,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 29,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -8869,7 +8869,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 36,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -8939,7 +8939,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 50,
-    "icon": "🅰️",
+    "icon": "🅰",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -8974,7 +8974,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 57,
-    "icon": "🖖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9009,7 +9009,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 64,
-    "icon": "🟢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9044,7 +9044,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 71,
-    "icon": "🐍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9079,7 +9079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 78,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9114,7 +9114,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 85,
-    "icon": "🐘",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9149,7 +9149,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 92,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9184,7 +9184,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 99,
-    "icon": "🔵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9219,7 +9219,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 106,
-    "icon": "🦀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9254,7 +9254,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 113,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9289,7 +9289,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 120,
-    "icon": "💙",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9324,7 +9324,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 127,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9359,7 +9359,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 134,
-    "icon": "📲",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9394,7 +9394,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 141,
-    "icon": "🔌",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9429,7 +9429,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 148,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9464,7 +9464,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 155,
-    "icon": "🕸️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9499,7 +9499,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 162,
-    "icon": "🧩",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9534,7 +9534,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 169,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9569,7 +9569,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 176,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9604,7 +9604,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 183,
-    "icon": "🐳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9639,7 +9639,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 30,
-    "icon": "☸️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9674,7 +9674,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 37,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9709,7 +9709,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 44,
-    "icon": "♾️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9744,7 +9744,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 51,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9779,7 +9779,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 58,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9814,7 +9814,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 65,
-    "icon": "🛒",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9849,7 +9849,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 72,
-    "icon": "🛍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9884,7 +9884,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 79,
-    "icon": "🏪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9919,7 +9919,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 86,
-    "icon": "🏬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9954,7 +9954,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 93,
-    "icon": "🛍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -9989,7 +9989,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 100,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10024,7 +10024,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 107,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10059,7 +10059,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 114,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10094,7 +10094,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 121,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10129,7 +10129,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 128,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10164,7 +10164,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 135,
-    "icon": "👔",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10199,7 +10199,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 142,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10234,7 +10234,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 149,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10269,7 +10269,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 156,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10304,7 +10304,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 163,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10339,7 +10339,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 170,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10374,7 +10374,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 177,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10409,7 +10409,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 184,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10444,7 +10444,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 31,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10479,7 +10479,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 38,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10514,7 +10514,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 45,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-cyan-950",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -10549,7 +10549,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 52,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10583,7 +10583,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 105,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10617,7 +10617,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 110,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10651,7 +10651,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 115,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10685,7 +10685,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 120,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10719,7 +10719,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 125,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10753,7 +10753,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 130,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10787,7 +10787,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 135,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10821,7 +10821,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 140,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10855,7 +10855,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 145,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10889,7 +10889,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 150,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10923,7 +10923,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 155,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10957,7 +10957,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 160,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -10991,7 +10991,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 165,
-    "icon": "📖",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11025,7 +11025,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 170,
-    "icon": "📁",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11059,7 +11059,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 175,
-    "icon": "🗣️",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11093,7 +11093,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 180,
-    "icon": "🔢",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11127,7 +11127,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 185,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11161,7 +11161,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 190,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11195,7 +11195,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 195,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11229,7 +11229,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 200,
-    "icon": "❓",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11263,7 +11263,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 205,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11297,7 +11297,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 210,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11331,7 +11331,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 35,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-teal-950 to-slate-900",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11365,7 +11365,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 95,
-    "icon": "📎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11399,7 +11399,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 102,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11433,7 +11433,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 109,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11467,7 +11467,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 116,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11501,7 +11501,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 123,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11535,7 +11535,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 130,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11569,7 +11569,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 137,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11603,7 +11603,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 144,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11637,7 +11637,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 151,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11671,7 +11671,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 158,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11705,7 +11705,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 165,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11739,7 +11739,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 172,
-    "icon": "🏭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11773,7 +11773,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 179,
-    "icon": "☀️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11807,7 +11807,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 186,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11841,7 +11841,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 193,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11875,7 +11875,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 30,
-    "icon": "📁",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11909,7 +11909,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 37,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11943,7 +11943,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 44,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -11977,7 +11977,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 51,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -12011,7 +12011,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 58,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -12045,7 +12045,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 65,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -12079,7 +12079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 72,
-    "icon": "🏆",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -12113,7 +12113,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 79,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -12147,7 +12147,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 86,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12181,7 +12181,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 93,
-    "icon": "🔌",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12215,7 +12215,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 100,
-    "icon": "🍓",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12249,7 +12249,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 107,
-    "icon": "📶",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12283,7 +12283,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 114,
-    "icon": "🎛️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12317,7 +12317,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 121,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12351,7 +12351,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 128,
-    "icon": "🛸",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12385,7 +12385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 135,
-    "icon": "🖨️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12419,7 +12419,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 142,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12453,7 +12453,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 149,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12487,7 +12487,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 156,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12521,7 +12521,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 163,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12555,7 +12555,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 170,
-    "icon": "🌊",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12589,7 +12589,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 177,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12623,7 +12623,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 184,
-    "icon": "🐍",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12657,7 +12657,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 191,
-    "icon": "☕",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12691,7 +12691,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 198,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12725,7 +12725,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 35,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12759,7 +12759,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 42,
-    "icon": "🗄️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12793,7 +12793,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 49,
-    "icon": "🐬",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12827,7 +12827,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 56,
-    "icon": "🍃",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12861,7 +12861,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 63,
-    "icon": "🔥",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12895,7 +12895,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 70,
-    "icon": "☁️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12929,7 +12929,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 77,
-    "icon": "👓",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12963,7 +12963,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 84,
-    "icon": "🥽",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -12997,7 +12997,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 91,
-    "icon": "🌌",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13031,7 +13031,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 98,
-    "icon": "🎮",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13065,7 +13065,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 105,
-    "icon": "🕹️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13099,7 +13099,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 112,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13133,7 +13133,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 119,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13167,7 +13167,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 126,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13201,7 +13201,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 133,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13235,7 +13235,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 140,
-    "icon": "🎛️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13269,7 +13269,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 147,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13303,7 +13303,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 154,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13337,7 +13337,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 161,
-    "icon": "🔋",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13371,7 +13371,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 168,
-    "icon": "🌿",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13405,7 +13405,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 175,
-    "icon": "☀️",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13439,7 +13439,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 182,
-    "icon": "💨",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13473,7 +13473,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 189,
-    "icon": "🚗",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13507,7 +13507,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 196,
-    "icon": "🔋",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13541,7 +13541,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 33,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13575,7 +13575,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 40,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13609,7 +13609,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 47,
-    "icon": "📶",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13643,7 +13643,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 54,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-cyan-950 to-slate-900",
     "coverTag": "TECHNICAL & ENGINEERING",
     "deliverables": [
@@ -13677,7 +13677,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 61,
-    "icon": "⚗️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13711,7 +13711,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 68,
-    "icon": "🧬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13745,7 +13745,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 75,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13779,7 +13779,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 82,
-    "icon": "🧫",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13813,7 +13813,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 89,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13847,7 +13847,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 96,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13881,7 +13881,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 103,
-    "icon": "🧫",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13915,7 +13915,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 110,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -13949,7 +13949,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 117,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -13983,7 +13983,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 124,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14017,7 +14017,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 131,
-    "icon": "🏪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14051,7 +14051,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 138,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14085,7 +14085,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 145,
-    "icon": "♟️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14119,7 +14119,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 152,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14153,7 +14153,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 159,
-    "icon": "💰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14187,7 +14187,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 166,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14221,7 +14221,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 173,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14255,7 +14255,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 180,
-    "icon": "🚢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14289,7 +14289,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 187,
-    "icon": "🛬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14323,7 +14323,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 194,
-    "icon": "🏬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14357,7 +14357,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 31,
-    "icon": "🛒",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14391,7 +14391,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 53,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14425,7 +14425,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 60,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14459,7 +14459,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 67,
-    "icon": "🛍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14493,7 +14493,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 74,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14527,7 +14527,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 81,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14561,7 +14561,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 88,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14595,7 +14595,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 95,
-    "icon": "👼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14629,7 +14629,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 102,
-    "icon": "📢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14663,7 +14663,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 109,
-    "icon": "🗺️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14697,7 +14697,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 116,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14731,7 +14731,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 123,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14765,7 +14765,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 130,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14799,7 +14799,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 137,
-    "icon": "⚔️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14833,7 +14833,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 144,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14867,7 +14867,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 151,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14901,7 +14901,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 158,
-    "icon": "🏭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14935,7 +14935,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 165,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -14969,7 +14969,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 172,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15003,7 +15003,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 179,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15037,7 +15037,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 186,
-    "icon": "⏱️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15071,7 +15071,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 193,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15105,7 +15105,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 200,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15139,7 +15139,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 207,
-    "icon": "💰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15173,7 +15173,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 214,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15207,7 +15207,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 41,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15241,7 +15241,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 48,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15275,7 +15275,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 55,
-    "icon": "🏷️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15309,7 +15309,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 62,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15343,7 +15343,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 69,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15377,7 +15377,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 76,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15411,7 +15411,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 83,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15445,7 +15445,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 90,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15479,7 +15479,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 97,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15513,7 +15513,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 104,
-    "icon": "✉️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15547,7 +15547,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 111,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15581,7 +15581,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 118,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15615,7 +15615,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 125,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15649,7 +15649,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 132,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15683,7 +15683,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 139,
-    "icon": "🚀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15717,7 +15717,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 146,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15751,7 +15751,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 153,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15785,7 +15785,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 160,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15819,7 +15819,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 167,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15853,7 +15853,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 174,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15887,7 +15887,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 181,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15921,7 +15921,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 188,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15955,7 +15955,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 195,
-    "icon": "🌍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -15989,7 +15989,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 202,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16024,7 +16024,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 29,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16059,7 +16059,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 36,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16094,7 +16094,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 43,
-    "icon": "🌍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16129,7 +16129,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 50,
-    "icon": "👣",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16164,7 +16164,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 57,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16199,7 +16199,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 64,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16234,7 +16234,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 71,
-    "icon": "🏅",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16269,7 +16269,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 78,
-    "icon": "🅱️",
+    "icon": "🅱",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16304,7 +16304,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 85,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "BUSINESS & CORPORATE STRATEGY",
     "deliverables": [
@@ -16339,7 +16339,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 92,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16374,7 +16374,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 99,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16409,7 +16409,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 106,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16444,7 +16444,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 113,
-    "icon": "💵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16479,7 +16479,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 120,
-    "icon": "💸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16514,7 +16514,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 127,
-    "icon": "📉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16549,7 +16549,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 134,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16584,7 +16584,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 141,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16619,7 +16619,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 148,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16653,7 +16653,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 155,
-    "icon": "💰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16687,7 +16687,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 162,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16721,7 +16721,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 169,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16755,7 +16755,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 176,
-    "icon": "📉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16789,7 +16789,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 183,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16823,7 +16823,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 190,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16857,7 +16857,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 197,
-    "icon": "🧮",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16891,7 +16891,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 204,
-    "icon": "💹",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16925,7 +16925,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 211,
-    "icon": "⏱️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16959,7 +16959,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 38,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -16993,7 +16993,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 45,
-    "icon": "⚠️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17027,7 +17027,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 52,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17061,7 +17061,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 59,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17095,7 +17095,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 66,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17129,7 +17129,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 73,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17163,7 +17163,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 80,
-    "icon": "🇮🇳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17197,7 +17197,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 87,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17231,7 +17231,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 94,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17265,7 +17265,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 101,
-    "icon": "🧾",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17299,7 +17299,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 108,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17333,7 +17333,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 115,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17367,7 +17367,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 122,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17401,7 +17401,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 129,
-    "icon": "👔",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17435,7 +17435,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 136,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17469,7 +17469,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 143,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17503,7 +17503,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 150,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17537,7 +17537,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 157,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17571,7 +17571,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 164,
-    "icon": "💳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17605,7 +17605,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 171,
-    "icon": "🏦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17639,7 +17639,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 178,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17673,7 +17673,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 185,
-    "icon": "⚠️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-emerald-950",
     "coverTag": "FINANCE, TAX & AUDIT",
     "deliverables": [
@@ -17707,7 +17707,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 192,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17741,7 +17741,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 199,
-    "icon": "📍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17775,7 +17775,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 206,
-    "icon": "🛒",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17809,7 +17809,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 213,
-    "icon": "🌍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17843,7 +17843,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 40,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17877,7 +17877,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 47,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17911,7 +17911,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 54,
-    "icon": "📘",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17945,7 +17945,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 61,
-    "icon": "📸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -17979,7 +17979,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 68,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18013,7 +18013,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 75,
-    "icon": "▶️",
+    "icon": "▶",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18047,7 +18047,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 82,
-    "icon": "📌",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18081,7 +18081,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 89,
-    "icon": "🎵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18115,7 +18115,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 96,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18149,7 +18149,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 103,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18183,7 +18183,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 110,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18217,7 +18217,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 117,
-    "icon": "📰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18251,7 +18251,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 124,
-    "icon": "🖋️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18285,7 +18285,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 131,
-    "icon": "✉️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18319,7 +18319,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 138,
-    "icon": "📬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18353,7 +18353,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 145,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18387,7 +18387,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 152,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18421,7 +18421,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 159,
-    "icon": "🌪️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18455,7 +18455,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 166,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18489,7 +18489,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 173,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18523,7 +18523,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 180,
-    "icon": "📈",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18557,7 +18557,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 187,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18591,7 +18591,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 194,
-    "icon": "🏷️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18625,7 +18625,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 201,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18659,7 +18659,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 208,
-    "icon": "📘",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18693,7 +18693,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 35,
-    "icon": "📸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18727,7 +18727,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 42,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18761,7 +18761,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 49,
-    "icon": "▶️",
+    "icon": "▶",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18795,7 +18795,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 56,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18829,7 +18829,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 63,
-    "icon": "🔄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18863,7 +18863,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 70,
-    "icon": "⭐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18897,7 +18897,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 77,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18931,7 +18931,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 84,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -18965,7 +18965,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 91,
-    "icon": "👑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19000,7 +19000,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 68,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19035,7 +19035,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 75,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19070,7 +19070,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 82,
-    "icon": "👁️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19105,7 +19105,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 89,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19140,7 +19140,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 96,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19175,7 +19175,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 103,
-    "icon": "📖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19210,7 +19210,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 110,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19245,7 +19245,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 117,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19280,7 +19280,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 124,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19315,7 +19315,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 131,
-    "icon": "🚩",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19350,7 +19350,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 138,
-    "icon": "🏙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19385,7 +19385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 145,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19420,7 +19420,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 152,
-    "icon": "🏷️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19455,7 +19455,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 159,
-    "icon": "🍽️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19490,7 +19490,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 166,
-    "icon": "💌",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19525,7 +19525,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 173,
-    "icon": "💳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19560,7 +19560,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 180,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19595,7 +19595,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 187,
-    "icon": "🎬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19630,7 +19630,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 194,
-    "icon": "📹",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19665,7 +19665,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 201,
-    "icon": "🎥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19700,7 +19700,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 208,
-    "icon": "🎞️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19735,7 +19735,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 25,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19770,7 +19770,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 32,
-    "icon": "📸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19805,7 +19805,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 39,
-    "icon": "📷",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19840,7 +19840,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 46,
-    "icon": "🎉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19875,7 +19875,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 53,
-    "icon": "✂️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19910,7 +19910,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 60,
-    "icon": "🎧",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19945,7 +19945,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 67,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -19980,7 +19980,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 74,
-    "icon": "🖥️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -20015,7 +20015,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 81,
-    "icon": "📰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -20050,7 +20050,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 88,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -20085,7 +20085,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 95,
-    "icon": "🚨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MARKETING & DIGITAL SERVICES",
     "deliverables": [
@@ -20120,7 +20120,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 102,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20155,7 +20155,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 109,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20190,7 +20190,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 116,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20225,7 +20225,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 123,
-    "icon": "👤",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20260,7 +20260,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 130,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20295,7 +20295,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 137,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20330,7 +20330,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 144,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20365,7 +20365,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 151,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20400,7 +20400,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 158,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20435,7 +20435,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 165,
-    "icon": "™️",
+    "icon": "™",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20470,7 +20470,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 172,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20505,7 +20505,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 179,
-    "icon": "©️",
+    "icon": "©",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20540,7 +20540,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 186,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20575,7 +20575,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 193,
-    "icon": "📍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20610,7 +20610,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 200,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20645,7 +20645,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 207,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20680,7 +20680,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 214,
-    "icon": "👔",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20715,7 +20715,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 31,
-    "icon": "🔒",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20750,7 +20750,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 38,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20785,7 +20785,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 45,
-    "icon": "🏬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20820,7 +20820,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 52,
-    "icon": "🔑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20855,7 +20855,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 59,
-    "icon": "🚚",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20890,7 +20890,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 66,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20925,7 +20925,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 73,
-    "icon": "🛒",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20960,7 +20960,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 80,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -20995,7 +20995,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 87,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21030,7 +21030,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 94,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21065,7 +21065,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 101,
-    "icon": "🏠",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21100,7 +21100,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 108,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21135,7 +21135,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 115,
-    "icon": "🎁",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21170,7 +21170,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 122,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21205,7 +21205,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 129,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21240,7 +21240,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 136,
-    "icon": "⚠️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21275,7 +21275,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 143,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21310,7 +21310,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 150,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21345,7 +21345,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 157,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21380,7 +21380,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 164,
-    "icon": "🤝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21415,7 +21415,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 171,
-    "icon": "🕊️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21450,7 +21450,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 178,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "LEGAL & COMPLIANCE",
     "deliverables": [
@@ -21485,7 +21485,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 185,
-    "icon": "📄",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21520,7 +21520,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 192,
-    "icon": "👔",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21555,7 +21555,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 199,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21590,7 +21590,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 206,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21625,7 +21625,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 213,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21660,7 +21660,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 30,
-    "icon": "🔗",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21695,7 +21695,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 37,
-    "icon": "✉️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21730,7 +21730,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 44,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21765,7 +21765,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 51,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21800,7 +21800,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 58,
-    "icon": "🗣️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21835,7 +21835,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 65,
-    "icon": "🎙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21870,7 +21870,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 72,
-    "icon": "🧭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21905,7 +21905,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 79,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21940,7 +21940,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 86,
-    "icon": "🧠",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -21975,7 +21975,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 93,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22010,7 +22010,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 100,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22045,7 +22045,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 107,
-    "icon": "🔍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-indigo-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22080,7 +22080,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 159,
-    "icon": "🎯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22115,7 +22115,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 166,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22150,7 +22150,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 173,
-    "icon": "📝",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22185,7 +22185,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 180,
-    "icon": "📖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22220,7 +22220,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 187,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22255,7 +22255,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 194,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22290,7 +22290,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 21,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22325,7 +22325,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 28,
-    "icon": "👥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22360,7 +22360,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 35,
-    "icon": "🚪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22395,7 +22395,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 42,
-    "icon": "✍️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22430,7 +22430,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 49,
-    "icon": "📘",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22465,7 +22465,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 56,
-    "icon": "📑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22500,7 +22500,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 63,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22535,7 +22535,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 70,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-teal-950",
     "coverTag": "HR, CAREER & PROFESSIONAL",
     "deliverables": [
@@ -22570,7 +22570,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 77,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22605,7 +22605,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 84,
-    "icon": "🖌️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22640,7 +22640,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 91,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22675,7 +22675,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 98,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22710,7 +22710,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 105,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22745,7 +22745,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 112,
-    "icon": "🔤",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22780,7 +22780,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 119,
-    "icon": "📱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22815,7 +22815,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 126,
-    "icon": "🔬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22850,7 +22850,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 133,
-    "icon": "🧪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22885,7 +22885,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 140,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22920,7 +22920,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 147,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22955,7 +22955,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 154,
-    "icon": "🎞️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -22990,7 +22990,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 161,
-    "icon": "🎬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23025,7 +23025,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 168,
-    "icon": "🧊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23060,7 +23060,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 175,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23095,7 +23095,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 182,
-    "icon": "🦸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23130,7 +23130,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 189,
-    "icon": "📋",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23165,7 +23165,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 196,
-    "icon": "🎥",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23200,7 +23200,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 23,
-    "icon": "📷",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23235,7 +23235,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 30,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23270,7 +23270,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 37,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23305,7 +23305,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 44,
-    "icon": "🗺️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23340,7 +23340,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 51,
-    "icon": "🏢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23375,7 +23375,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 58,
-    "icon": "🏙️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23410,7 +23410,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 65,
-    "icon": "🛋️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23445,7 +23445,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 72,
-    "icon": "🌳",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23480,7 +23480,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 79,
-    "icon": "🌆",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23515,7 +23515,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 86,
-    "icon": "🌱",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23550,7 +23550,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 93,
-    "icon": "🌿",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23585,7 +23585,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 100,
-    "icon": "🏅",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23620,7 +23620,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 107,
-    "icon": "📐",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23655,7 +23655,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 114,
-    "icon": "🏗️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23690,7 +23690,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 121,
-    "icon": "🌉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23725,7 +23725,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 128,
-    "icon": "🛣️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23760,7 +23760,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 135,
-    "icon": "🚰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23795,7 +23795,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 142,
-    "icon": "🌊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23830,7 +23830,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 149,
-    "icon": "🏭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23865,7 +23865,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 156,
-    "icon": "❄️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23900,7 +23900,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 163,
-    "icon": "🔧",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23935,7 +23935,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 170,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -23970,7 +23970,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 177,
-    "icon": "🧯",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24005,7 +24005,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 184,
-    "icon": "🔊",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24040,7 +24040,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 191,
-    "icon": "💡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24075,7 +24075,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 198,
-    "icon": "🪑",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24110,7 +24110,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 25,
-    "icon": "📦",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24145,7 +24145,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 32,
-    "icon": "🏭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24180,7 +24180,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 39,
-    "icon": "🎪",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24215,7 +24215,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 46,
-    "icon": "🎭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24250,7 +24250,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 53,
-    "icon": "🎬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24285,7 +24285,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 60,
-    "icon": "👗",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-sky-950",
     "coverTag": "CREATIVE & DESIGN SERVICES",
     "deliverables": [
@@ -24320,7 +24320,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 67,
-    "icon": "📜",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24355,7 +24355,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 74,
-    "icon": "🦢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24390,7 +24390,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 81,
-    "icon": "🌀",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24425,7 +24425,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 5,
     "totalOrders": 88,
-    "icon": "🎭",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24460,7 +24460,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 95,
-    "icon": "📖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24495,7 +24495,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 102,
-    "icon": "💌",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24530,7 +24530,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 109,
-    "icon": "✉️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24565,7 +24565,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 116,
-    "icon": "💍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24600,7 +24600,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 123,
-    "icon": "🎉",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24635,7 +24635,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 130,
-    "icon": "🔖",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24670,7 +24670,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 137,
-    "icon": "📔",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24705,7 +24705,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 144,
-    "icon": "📕",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24740,7 +24740,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 151,
-    "icon": "📸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24775,7 +24775,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 158,
-    "icon": "📚",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24810,7 +24810,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 165,
-    "icon": "💍",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24845,7 +24845,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 172,
-    "icon": "📿",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24880,7 +24880,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 179,
-    "icon": "➰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24915,7 +24915,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 186,
-    "icon": "📿",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24950,7 +24950,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 193,
-    "icon": "💎",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -24985,7 +24985,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 20,
-    "icon": "🧼",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25020,7 +25020,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 27,
-    "icon": "🕯️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25055,7 +25055,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 34,
-    "icon": "🕯️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25090,7 +25090,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 41,
-    "icon": "🏺",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25125,7 +25125,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 48,
-    "icon": "🗿",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25160,7 +25160,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 55,
-    "icon": "🏺",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25195,7 +25195,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 62,
-    "icon": "🪢",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25230,7 +25230,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 69,
-    "icon": "🧶",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25265,7 +25265,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 76,
-    "icon": "🪡",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25300,7 +25300,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 83,
-    "icon": "🧵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25335,7 +25335,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 90,
-    "icon": "🧣",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25370,7 +25370,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 97,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25405,7 +25405,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 104,
-    "icon": "👕",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25440,7 +25440,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 111,
-    "icon": "🪵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25475,7 +25475,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 118,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25510,7 +25510,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 125,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25545,7 +25545,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 132,
-    "icon": "🧵",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25580,7 +25580,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 139,
-    "icon": "✂️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25615,7 +25615,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 146,
-    "icon": "⭕",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25650,7 +25650,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 153,
-    "icon": "🖼️",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25685,7 +25685,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 160,
-    "icon": "🧶",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25720,7 +25720,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 167,
-    "icon": "🧣",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25755,7 +25755,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 174,
-    "icon": "🧸",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25790,7 +25790,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 181,
-    "icon": "🐰",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-amber-950",
     "coverTag": "HANDMADE & CREATIVE CRAFTS",
     "deliverables": [
@@ -25825,7 +25825,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 308,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -25860,7 +25860,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 315,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -25895,7 +25895,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 322,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -25930,7 +25930,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 329,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -25965,7 +25965,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 336,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26000,7 +26000,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 343,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26035,7 +26035,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 100,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26070,7 +26070,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 107,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26105,7 +26105,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 114,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26140,7 +26140,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 121,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -26175,7 +26175,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 128,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26210,7 +26210,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 135,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26245,7 +26245,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 142,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26280,7 +26280,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 149,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26315,7 +26315,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 156,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26350,7 +26350,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 163,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26385,7 +26385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 170,
-    "icon": "✨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "HANDMADE CRAFTS & SPECIALIZED",
     "deliverables": [
@@ -26420,7 +26420,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 177,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26455,7 +26455,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 184,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26490,7 +26490,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 191,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26525,7 +26525,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 198,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26560,7 +26560,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 205,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26595,7 +26595,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 212,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26630,7 +26630,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 219,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26665,7 +26665,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 226,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26700,7 +26700,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 233,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26735,7 +26735,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 240,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26770,7 +26770,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 247,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26805,7 +26805,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 254,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26840,7 +26840,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 261,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26875,7 +26875,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 268,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26910,7 +26910,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 275,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26945,7 +26945,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 282,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -26980,7 +26980,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 289,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27015,7 +27015,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 296,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27050,7 +27050,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 303,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27085,7 +27085,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 310,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27120,7 +27120,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 317,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27155,7 +27155,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 324,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27190,7 +27190,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 331,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27225,7 +27225,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 338,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27260,7 +27260,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 345,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27295,7 +27295,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 102,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27330,7 +27330,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 109,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27365,7 +27365,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 116,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27400,7 +27400,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 123,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27435,7 +27435,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 130,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27470,7 +27470,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 137,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27505,7 +27505,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 144,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27540,7 +27540,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 151,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27575,7 +27575,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 158,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27610,7 +27610,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 165,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27645,7 +27645,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 172,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27680,7 +27680,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 179,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27715,7 +27715,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 186,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27750,7 +27750,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 193,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27785,7 +27785,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 200,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27820,7 +27820,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 207,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27855,7 +27855,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 214,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27890,7 +27890,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 221,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27925,7 +27925,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 228,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27960,7 +27960,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 235,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -27995,7 +27995,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 242,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28030,7 +28030,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 249,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28065,7 +28065,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 256,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28100,7 +28100,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 263,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28135,7 +28135,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 270,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28170,7 +28170,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 277,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28205,7 +28205,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 284,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28240,7 +28240,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 291,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28275,7 +28275,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 298,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28310,7 +28310,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 305,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28345,7 +28345,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 312,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28380,7 +28380,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 319,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28415,7 +28415,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 326,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28450,7 +28450,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 333,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28485,7 +28485,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 340,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -28519,7 +28519,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 347,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -28553,7 +28553,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 104,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -28587,7 +28587,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 111,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -28621,7 +28621,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 118,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -28655,7 +28655,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 125,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -28689,7 +28689,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 132,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -28723,7 +28723,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 139,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -28757,7 +28757,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 146,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -28792,7 +28792,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 153,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -28827,7 +28827,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 160,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -28861,7 +28861,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 167,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -28895,7 +28895,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 174,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -28929,7 +28929,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 181,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "MARKETING & MEDIA",
     "deliverables": [
@@ -28963,7 +28963,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 188,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -28997,7 +28997,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 195,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29031,7 +29031,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 202,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29065,7 +29065,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 209,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29099,7 +29099,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 216,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29133,7 +29133,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 223,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29167,7 +29167,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 230,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -29202,7 +29202,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 237,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29237,7 +29237,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 244,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29272,7 +29272,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 251,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29307,7 +29307,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 258,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29342,7 +29342,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 265,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29377,7 +29377,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 272,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29412,7 +29412,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 279,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29447,7 +29447,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 286,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29482,7 +29482,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 293,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29516,7 +29516,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 300,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -29550,7 +29550,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 307,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -29584,7 +29584,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 314,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -29618,7 +29618,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 321,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -29652,7 +29652,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 328,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -29686,7 +29686,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 335,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -29721,7 +29721,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 342,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29756,7 +29756,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 349,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29791,7 +29791,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 106,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29826,7 +29826,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 113,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29861,7 +29861,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 120,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29896,7 +29896,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 127,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29931,7 +29931,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 134,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -29966,7 +29966,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 141,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30001,7 +30001,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 148,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30036,7 +30036,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 155,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30071,7 +30071,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 162,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30106,7 +30106,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 169,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30141,7 +30141,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 176,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30176,7 +30176,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 183,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30211,7 +30211,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 190,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30246,7 +30246,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 197,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30281,7 +30281,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 204,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30316,7 +30316,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 211,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30351,7 +30351,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 218,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30385,7 +30385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 225,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "MARKETING & MEDIA",
     "deliverables": [
@@ -30419,7 +30419,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 232,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -30453,7 +30453,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 239,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -30488,7 +30488,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 246,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30523,7 +30523,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 253,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30558,7 +30558,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 260,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30593,7 +30593,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 267,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30628,7 +30628,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 274,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30663,7 +30663,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 281,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30698,7 +30698,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 288,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30733,7 +30733,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 295,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30768,7 +30768,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 302,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30803,7 +30803,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 309,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30838,7 +30838,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 316,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30873,7 +30873,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 323,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30908,7 +30908,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 330,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -30942,7 +30942,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 337,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -30976,7 +30976,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 344,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31010,7 +31010,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 101,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31044,7 +31044,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 108,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31079,7 +31079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 115,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31113,7 +31113,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 122,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31147,7 +31147,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 129,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31181,7 +31181,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 136,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31215,7 +31215,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 143,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31249,7 +31249,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 150,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31283,7 +31283,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 157,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31317,7 +31317,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 164,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31351,7 +31351,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 171,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -31385,7 +31385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 178,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -31419,7 +31419,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 185,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -31453,7 +31453,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 192,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -31487,7 +31487,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 199,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -31521,7 +31521,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 206,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -31555,7 +31555,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 213,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -31589,7 +31589,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 220,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -31623,7 +31623,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 227,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -31658,7 +31658,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 234,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31693,7 +31693,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 241,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31728,7 +31728,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 248,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31763,7 +31763,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 255,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31798,7 +31798,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 262,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -31832,7 +31832,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 269,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31866,7 +31866,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 276,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -31900,7 +31900,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 283,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31934,7 +31934,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 290,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -31969,7 +31969,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 297,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32004,7 +32004,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 304,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32039,7 +32039,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 311,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32074,7 +32074,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 318,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32109,7 +32109,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 325,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32144,7 +32144,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 332,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32179,7 +32179,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 339,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32214,7 +32214,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 346,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32249,7 +32249,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 103,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32284,7 +32284,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 110,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -32318,7 +32318,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 117,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32352,7 +32352,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 124,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32386,7 +32386,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 131,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32420,7 +32420,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 138,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32454,7 +32454,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 145,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32488,7 +32488,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 152,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32522,7 +32522,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 159,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32556,7 +32556,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 166,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32590,7 +32590,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 173,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32624,7 +32624,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 180,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "MARKETING & MEDIA",
     "deliverables": [
@@ -32658,7 +32658,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 187,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "MARKETING & MEDIA",
     "deliverables": [
@@ -32692,7 +32692,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 194,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32726,7 +32726,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 201,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32760,7 +32760,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 208,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32794,7 +32794,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 215,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32828,7 +32828,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 222,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32862,7 +32862,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 229,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32896,7 +32896,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 236,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -32930,7 +32930,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 243,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32964,7 +32964,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 250,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -32999,7 +32999,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 257,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33034,7 +33034,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 264,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33069,7 +33069,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 271,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33103,7 +33103,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 278,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -33137,7 +33137,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 285,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -33172,7 +33172,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 292,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33207,7 +33207,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 299,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33242,7 +33242,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 306,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33277,7 +33277,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 313,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33312,7 +33312,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 320,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33346,7 +33346,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 147,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33380,7 +33380,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 154,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33414,7 +33414,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 161,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33448,7 +33448,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 168,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -33482,7 +33482,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 175,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33516,7 +33516,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 182,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33550,7 +33550,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 189,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33584,7 +33584,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 196,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -33618,7 +33618,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 203,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -33652,7 +33652,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 210,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -33686,7 +33686,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 217,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33720,7 +33720,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 224,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -33754,7 +33754,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 231,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -33789,7 +33789,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 238,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33824,7 +33824,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 245,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33859,7 +33859,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 252,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -33893,7 +33893,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 259,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33927,7 +33927,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 266,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33961,7 +33961,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 273,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -33995,7 +33995,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 280,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34029,7 +34029,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 287,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34063,7 +34063,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 294,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34097,7 +34097,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 301,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34131,7 +34131,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 308,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34165,7 +34165,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 315,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34199,7 +34199,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 322,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34233,7 +34233,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 329,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34267,7 +34267,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 336,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -34301,7 +34301,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 343,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -34336,7 +34336,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 100,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34371,7 +34371,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 107,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34405,7 +34405,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 114,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -34440,7 +34440,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 121,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34475,7 +34475,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 128,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34510,7 +34510,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 135,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34545,7 +34545,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 142,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34580,7 +34580,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 149,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34615,7 +34615,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 156,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34650,7 +34650,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 163,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34685,7 +34685,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 170,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -34719,7 +34719,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 177,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34753,7 +34753,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 184,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34787,7 +34787,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 191,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34821,7 +34821,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 198,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34855,7 +34855,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 205,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -34889,7 +34889,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 212,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34923,7 +34923,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 219,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34957,7 +34957,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 226,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -34991,7 +34991,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 233,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35025,7 +35025,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 240,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35059,7 +35059,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 247,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -35093,7 +35093,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 254,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35127,7 +35127,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 261,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -35161,7 +35161,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 268,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35195,7 +35195,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 275,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35229,7 +35229,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 282,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35263,7 +35263,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 289,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35297,7 +35297,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 296,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -35331,7 +35331,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 303,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35365,7 +35365,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 310,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35399,7 +35399,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 317,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35433,7 +35433,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 324,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35467,7 +35467,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 331,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35501,7 +35501,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 338,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -35535,7 +35535,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 345,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35569,7 +35569,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 102,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35603,7 +35603,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 109,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35637,7 +35637,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 116,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35671,7 +35671,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 123,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35705,7 +35705,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 130,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -35739,7 +35739,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 137,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35773,7 +35773,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 144,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35807,7 +35807,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 151,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35841,7 +35841,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 158,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35875,7 +35875,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 165,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35909,7 +35909,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 172,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35943,7 +35943,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 179,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -35977,7 +35977,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 186,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -36011,7 +36011,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 193,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36045,7 +36045,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 200,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "CYBERSECURITY & ETHICAL HACKING",
     "deliverables": [
@@ -36079,7 +36079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 207,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36113,7 +36113,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 214,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36147,7 +36147,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 221,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36181,7 +36181,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 228,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36215,7 +36215,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 235,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36249,7 +36249,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 242,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36283,7 +36283,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 249,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36317,7 +36317,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 256,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36351,7 +36351,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 263,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36385,7 +36385,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 270,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -36419,7 +36419,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 277,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36453,7 +36453,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 284,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36487,7 +36487,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 291,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36521,7 +36521,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 298,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36555,7 +36555,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 305,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36589,7 +36589,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 312,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36623,7 +36623,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 319,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36657,7 +36657,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 326,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36691,7 +36691,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 333,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36725,7 +36725,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 340,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36759,7 +36759,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 347,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36793,7 +36793,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 104,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36827,7 +36827,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 111,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36861,7 +36861,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 118,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -36896,7 +36896,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 155,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -36930,7 +36930,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 162,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -36964,7 +36964,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 169,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -36998,7 +36998,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 176,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37033,7 +37033,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 183,
-    "icon": "🎨",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "CREATIVE & DESIGN",
     "deliverables": [
@@ -37068,7 +37068,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 190,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -37102,7 +37102,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 197,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37136,7 +37136,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 204,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37170,7 +37170,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 211,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37204,7 +37204,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 218,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -37238,7 +37238,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 225,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37272,7 +37272,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 232,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37306,7 +37306,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 239,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37340,7 +37340,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 246,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37374,7 +37374,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 253,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37408,7 +37408,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 260,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37442,7 +37442,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 267,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37476,7 +37476,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 274,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37510,7 +37510,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 281,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37545,7 +37545,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 288,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -37579,7 +37579,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 295,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37613,7 +37613,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 302,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37647,7 +37647,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 309,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37681,7 +37681,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 316,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37715,7 +37715,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 323,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37749,7 +37749,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 330,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -37783,7 +37783,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 337,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -37817,7 +37817,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 344,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -37851,7 +37851,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 101,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37885,7 +37885,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 108,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -37920,7 +37920,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 115,
-    "icon": "🎓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ACADEMIC & RESEARCH",
     "deliverables": [
@@ -37954,7 +37954,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 122,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -37988,7 +37988,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 129,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38022,7 +38022,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 136,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38056,7 +38056,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 143,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38090,7 +38090,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 150,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38124,7 +38124,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 157,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38158,7 +38158,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 164,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38192,7 +38192,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 171,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38226,7 +38226,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 178,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38260,7 +38260,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 185,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38294,7 +38294,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 192,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38328,7 +38328,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 199,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38362,7 +38362,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 206,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38396,7 +38396,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 213,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -38430,7 +38430,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 220,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38464,7 +38464,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 227,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38498,7 +38498,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 234,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38532,7 +38532,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 241,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -38566,7 +38566,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 248,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38600,7 +38600,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 255,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38634,7 +38634,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 262,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -38668,7 +38668,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 269,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -38702,7 +38702,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 276,
-    "icon": "⚖️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "LEGAL & HR ADVISORY",
     "deliverables": [
@@ -38736,7 +38736,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 283,
-    "icon": "📣",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "MARKETING & MEDIA",
     "deliverables": [
@@ -38770,7 +38770,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 290,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -38805,7 +38805,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 297,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -38839,7 +38839,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 304,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -38873,7 +38873,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 311,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -38908,7 +38908,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 318,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -38942,7 +38942,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 325,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -38976,7 +38976,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 332,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39010,7 +39010,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 339,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39044,7 +39044,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 346,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39079,7 +39079,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 103,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -39114,7 +39114,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 110,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -39148,7 +39148,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 117,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "QUANTUM COMPUTING",
     "deliverables": [
@@ -39182,7 +39182,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 124,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -39216,7 +39216,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 131,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39250,7 +39250,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 138,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -39284,7 +39284,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 145,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -39318,7 +39318,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 152,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -39352,7 +39352,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 159,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39386,7 +39386,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 166,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39420,7 +39420,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 173,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -39454,7 +39454,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 180,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39488,7 +39488,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 187,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39522,7 +39522,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 194,
-    "icon": "💻",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "SOFTWARE & WEB DEVELOPMENT",
     "deliverables": [
@@ -39556,7 +39556,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 201,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "ENGINEERING & TECHNOLOGY",
     "deliverables": [
@@ -39591,7 +39591,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 208,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -39625,7 +39625,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 215,
-    "icon": "💼",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -39659,7 +39659,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 125,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39693,7 +39693,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 132,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39727,7 +39727,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 139,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39761,7 +39761,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 146,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39795,7 +39795,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 153,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39829,7 +39829,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 160,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39863,7 +39863,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 167,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39897,7 +39897,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 174,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39931,7 +39931,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 181,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39965,7 +39965,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 188,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -39999,7 +39999,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 195,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40033,7 +40033,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 202,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40067,7 +40067,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 209,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40101,7 +40101,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 216,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40135,7 +40135,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 223,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40169,7 +40169,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 230,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -40204,7 +40204,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 237,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40239,7 +40239,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 244,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40274,7 +40274,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 251,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40308,7 +40308,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 258,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -40343,7 +40343,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 265,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40378,7 +40378,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 272,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40412,7 +40412,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 279,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -40446,7 +40446,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 286,
-    "icon": "📊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "DATA SCIENCE & ANALYTICS",
     "deliverables": [
@@ -40481,7 +40481,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 293,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40516,7 +40516,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 300,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40551,7 +40551,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 307,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40585,7 +40585,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 314,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -40620,7 +40620,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 321,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40655,7 +40655,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 328,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40690,7 +40690,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 335,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40725,7 +40725,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 342,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40759,7 +40759,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 349,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "AI & MACHINE LEARNING",
     "deliverables": [
@@ -40794,7 +40794,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 106,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40829,7 +40829,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 113,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40864,7 +40864,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8,
     "totalOrders": 120,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#13315C] to-[#0A1F38]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40899,7 +40899,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 127,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40934,7 +40934,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 5,
     "totalOrders": 134,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0A1F38] via-[#0284C7] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -40968,7 +40968,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 141,
-    "icon": "⛓️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#334155] to-[#1E293B]",
     "coverTag": "WEB3 & BLOCKCHAIN",
     "deliverables": [
@@ -41003,7 +41003,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 148,
-    "icon": "🏛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#D97706] to-[#0B2545]",
     "coverTag": "GOVERNMENT & PUBLIC SECTOR",
     "deliverables": [
@@ -41037,7 +41037,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 110,
-    "icon": "📡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41071,7 +41071,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.9,
     "totalOrders": 119,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41105,7 +41105,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 128,
-    "icon": "🔮",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41139,7 +41139,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 137,
-    "icon": "🪪",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41173,7 +41173,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 146,
-    "icon": "🛡️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41207,7 +41207,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 155,
-    "icon": "🔒",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41241,7 +41241,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 164,
-    "icon": "🤖",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41275,7 +41275,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 173,
-    "icon": "⚛️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41309,7 +41309,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 182,
-    "icon": "🌌",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41343,7 +41343,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 191,
-    "icon": "🎭",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41378,7 +41378,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 115,
-    "icon": "🚆",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41412,7 +41412,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 124,
-    "icon": "🛸",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41446,7 +41446,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 133,
-    "icon": "👓",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41480,7 +41480,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 142,
-    "icon": "🌐",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "EMERGING TECHNOLOGIES",
     "deliverables": [
@@ -41514,7 +41514,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 151,
-    "icon": "⚙️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "BUSINESS & ENTERPRISE",
     "deliverables": [
@@ -41549,7 +41549,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": true,
     "rating": 4.8999999999999995,
     "totalOrders": 95,
-    "icon": "🚍",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "PUBLIC INFRASTRUCTURE",
     "deliverables": [
@@ -41584,7 +41584,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 106,
-    "icon": "⚡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SUSTAINABLE ENGINEERING",
     "deliverables": [
@@ -41619,7 +41619,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8999999999999995,
     "totalOrders": 117,
-    "icon": "💧",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "ENVIRONMENTAL PLANNING",
     "deliverables": [
@@ -41654,7 +41654,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 128,
-    "icon": "🚰",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SMART CITIES",
     "deliverables": [
@@ -41689,7 +41689,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8999999999999995,
     "totalOrders": 139,
-    "icon": "🌳",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "CLIMATE RESILIENCE",
     "deliverables": [
@@ -41724,7 +41724,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 150,
-    "icon": "🌊",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "COASTAL ADAPTATION",
     "deliverables": [
@@ -41759,7 +41759,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8999999999999995,
     "totalOrders": 101,
-    "icon": "🏞️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "RURAL DEVELOPMENT",
     "deliverables": [
@@ -41794,7 +41794,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8,
     "totalOrders": 112,
-    "icon": "🏡",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "SUSTAINABLE ARCHITECTURE",
     "deliverables": [
@@ -41829,7 +41829,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.8999999999999995,
     "totalOrders": 123,
-    "icon": "♻️",
+    "icon": "",
     "gradient": "from-[#0B2545] via-[#0E9E83] to-[#0B2545]",
     "coverTag": "CIRCULAR ECONOMY",
     "deliverables": [
@@ -41864,7 +41864,7 @@ export const ALL_MARKETPLACE_SERVICES: MarketplaceService[] = [
     "isFeatured": false,
     "rating": 4.9,
     "totalOrders": 87,
-    "icon": "🎬",
+    "icon": "",
     "gradient": "from-navy via-slate-900 to-rose-950",
     "coverTag": "MOTION GRAPHICS & ANIMATION",
     "deliverables": [

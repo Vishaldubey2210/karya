@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer, Legend } from 'recharts'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 /* ─── Types ─── */
 interface Ambassador {
@@ -25,14 +26,14 @@ interface ReferralUse {
   ambassador?: { fullname: string; college: string }
 }
 
-const TABS = ['🎓 Roster', '📊 Performance', '📅 Events', '📖 Training', '💰 Commission', '🔗 Referrals'] as const
+const TABS = ['Roster', 'Performance', 'Events', 'Training', 'Commission', 'Referrals'] as const
 type Tab = typeof TABS[number]
 
-const fileIcon = (t: string) => ({ pdf: '📄', doc: '📝', ppt: '📊', xls: '📈', video: '🎬', image: '🖼️' }[t] ?? '📁')
+const fileIcon = (t: string) => ({ pdf: '', doc: '', ppt: '', xls: '', video: '', image: '' }[t] ?? '')
 
 /* ─── Main Component ─── */
 export default function CampusSaarthiPage() {
-  const [activeTab, setActiveTab] = useState<Tab>('🎓 Roster')
+  const [activeTab, setActiveTab] = useState<Tab>('Roster')
   const [ambassadors, setAmbassadors] = useState<Ambassador[]>([])
   const [events, setEvents] = useState<CampusEvent[]>([])
   const [materials, setMaterials] = useState<TrainingMaterial[]>([])
@@ -240,20 +241,20 @@ export default function CampusSaarthiPage() {
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">🎓 Campus Saarthi</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" /> Campus Saarthi</h1>
         <p className="text-slate-500 text-sm">Ambassador network · Campus events · Leads · Training · Commission · Referrals</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { icon: '👤', label: 'Ambassadors', value: String(ambassadors.length) },
-          { icon: '🎯', label: 'Total Leads', value: String(totalLeads) },
-          { icon: '💰', label: 'Revenue', value: `₹${(totalRevenue / 1000).toFixed(1)}K` },
-          { icon: '💵', label: 'Commission Paid', value: `₹${totalCommission.toLocaleString('en-IN')}` },
+          { icon: 'user', label: 'Ambassadors', value: String(ambassadors.length) },
+          { icon: 'target', label: 'Total Leads', value: String(totalLeads) },
+          { icon: 'dollar', label: 'Revenue', value: `₹${(totalRevenue / 1000).toFixed(1)}K` },
+          { icon: 'dollar', label: 'Commission Paid', value: `₹${totalCommission.toLocaleString('en-IN')}` },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-2xl block mb-2">{s.icon}</span>
+            <span className="text-2xl block mb-2"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold text-navy">{s.value}</p>
             <p className="text-xs text-slate-400">{s.label}</p>
           </div>
@@ -271,7 +272,7 @@ export default function CampusSaarthiPage() {
       </div>
 
       {/* ═══ TAB: ROSTER ═══ */}
-      {activeTab === '🎓 Roster' && (
+      {activeTab === 'Roster' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <p className="text-sm text-slate-500">{ambassadors.length} ambassadors enrolled</p>
@@ -296,7 +297,7 @@ export default function CampusSaarthiPage() {
               </div>
               <div className="flex gap-3">
                 <button type="button" onClick={createAmbassador} disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer bg-navy disabled:opacity-60">
-                  {saving ? '⏳ Enrolling…' : '✅ Enroll Ambassador'}
+                  {saving ? 'Enrolling…' : 'Enroll Ambassador'}
                 </button>
                 <button type="button" onClick={() => setShowNew(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
               </div>
@@ -310,7 +311,7 @@ export default function CampusSaarthiPage() {
             </div>
           ) : ambassadors.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
-              <span className="text-4xl block mb-3">🎓</span>
+              <span className="text-4xl block mb-3"><UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" /></span>
               <p>No ambassadors yet. Add your first campus ambassador.</p>
             </div>
           ) : (
@@ -328,8 +329,8 @@ export default function CampusSaarthiPage() {
                         </div>
                         <div className="min-w-0">
                           <p className="font-bold text-navy truncate text-sm">{a.fullname}</p>
-                          <p className="text-[10px] text-slate-400 truncate">🏛️ {a.college || 'College not set'}</p>
-                          {a.city && <p className="text-[10px] text-slate-400">📍 {a.city}</p>}
+                          <p className="text-[10px] text-slate-400 truncate">{a.college || 'College not set'}</p>
+                          {a.city && <p className="text-[10px] text-slate-400">{a.city}</p>}
                         </div>
                       </div>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${a.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-400'}`}>
@@ -383,11 +384,11 @@ export default function CampusSaarthiPage() {
                       </code>
                       <div className="flex gap-1.5">
                         <button onClick={() => { setChatUser(a); setChatMsgs([]) }}
-                          className="text-xs px-2 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 cursor-pointer">💬</button>
+                          className="text-xs px-2 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 cursor-pointer"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></button>
                         <button onClick={() => { setEditId(a.id); setEditForm({}) }}
-                          className="text-xs px-2 py-1 rounded-lg bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)] cursor-pointer">✏️</button>
+                          className="text-xs px-2 py-1 rounded-lg bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)] cursor-pointer"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /></button>
                         <button onClick={() => deleteAmbassador(a.id, a.fullname)}
-                          className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 cursor-pointer">🗑️</button>
+                          className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 cursor-pointer"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </div>
                     </div>
                   </motion.div>
@@ -399,12 +400,12 @@ export default function CampusSaarthiPage() {
       )}
 
       {/* ═══ TAB: PERFORMANCE ═══ */}
-      {activeTab === '📊 Performance' && (
+      {activeTab === 'Performance' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Chart */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">📈 Monthly Target vs Achievement</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Monthly Target vs Achievement</h3>
               <div className="h-64">
                 {chartData.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
@@ -424,7 +425,7 @@ export default function CampusSaarthiPage() {
 
             {/* College Mapping */}
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col">
-              <h3 className="font-bold text-navy font-heading mb-4">🏛️ Ambassador College Mapping</h3>
+              <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /> Ambassador College Mapping</h3>
               <div className="flex-1 overflow-y-auto space-y-2">
                 {collegeMapping.map(([college, count]) => (
                   <div key={college} className="flex justify-between items-center p-3 rounded-xl bg-slate-50 border border-slate-100">
@@ -439,7 +440,7 @@ export default function CampusSaarthiPage() {
 
           {/* Leaderboard */}
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-            <h3 className="font-bold text-navy font-heading mb-5">🏆 Ambassador Leaderboard</h3>
+            <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="trophy" className="w-4 h-4 inline-block shrink-0" /> Ambassador Leaderboard</h3>
             {ambassadors.length === 0 ? <p className="text-slate-400 text-center py-8">No ambassadors yet</p> : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -454,7 +455,7 @@ export default function CampusSaarthiPage() {
                     {[...ambassadors].sort((a, b) => b.leads - a.leads).map((a, i) => (
                       <tr key={a.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                         <td className="py-3 font-bold text-slate-300">#{i + 1}</td>
-                        <td className="py-3 font-semibold text-navy">{a.fullname} {i === 0 ? '🏆' : ''}</td>
+                        <td className="py-3 font-semibold text-navy">{a.fullname} {i === 0 ? '' : ''}</td>
                         <td className="py-3 text-slate-400 text-xs">{a.college || '-'}</td>
                         <td className="py-3 font-bold text-navy">{a.leads}</td>
                         <td className="py-3 text-green-600 font-bold">₹{a.revenue.toLocaleString('en-IN')}</td>
@@ -475,7 +476,7 @@ export default function CampusSaarthiPage() {
       )}
 
       {/* ═══ TAB: EVENTS ═══ */}
-      {activeTab === '📅 Events' && (
+      {activeTab === 'Events' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-3">
             <h4 className="font-bold text-navy">Create Campus Event</h4>
@@ -486,14 +487,14 @@ export default function CampusSaarthiPage() {
               <input type="number" value={newEvent.registrations} onChange={e => setNewEvent(p => ({ ...p, registrations: e.target.value }))} placeholder="Expected registrations" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             </div>
             <button onClick={saveEvent} disabled={eventSaving || !newEvent.title} className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">
-              {eventSaving ? '⏳ Creating…' : '+ Create Event'}
+              {eventSaving ? 'Creating…' : '+ Create Event'}
             </button>
           </div>
 
           {eventsLoading ? <div className="h-24 bg-white rounded-2xl animate-pulse border border-slate-100" /> :
             events.length === 0 ? (
               <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
-                <span className="text-4xl block mb-3">📅</span><p>No campus events yet</p>
+                <span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span><p>No campus events yet</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -503,8 +504,8 @@ export default function CampusSaarthiPage() {
                     <div className="flex items-start justify-between">
                       <div>
                         <h3 className="font-bold text-navy">{ev.title}</h3>
-                        {ev.college && <p className="text-xs text-slate-400 mt-1">🏛️ {ev.college}</p>}
-                        {ev.event_date && <p className="text-xs text-slate-400">📅 {new Date(ev.event_date).toLocaleDateString('en-IN')}</p>}
+                        {ev.college && <p className="text-xs text-slate-400 mt-1">{ev.college}</p>}
+                        {ev.event_date && <p className="text-xs text-slate-400">{new Date(ev.event_date).toLocaleDateString('en-IN')}</p>}
                       </div>
                       <div className="text-right space-y-2">
                         <select value={ev.status} onChange={e => updateEventStatus(ev.id, e.target.value)}
@@ -512,7 +513,7 @@ export default function CampusSaarthiPage() {
                           {['upcoming', 'completed', 'cancelled'].map(s => <option key={s} value={s}>{s}</option>)}
                         </select>
                         <span className={`text-xs px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 ${ev.registrations > 0 ? 'text-white bg-blue-600' : 'text-slate-400 bg-slate-50'}`}>
-                          👥 {ev.registrations} Registrations
+                          {ev.registrations} Registrations
                         </span>
                       </div>
                     </div>
@@ -524,7 +525,7 @@ export default function CampusSaarthiPage() {
       )}
 
       {/* ═══ TAB: TRAINING ═══ */}
-      {activeTab === '📖 Training' && (
+      {activeTab === 'Training' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-3">
             <h3 className="font-bold text-navy">Upload Training Material</h3>
@@ -537,7 +538,7 @@ export default function CampusSaarthiPage() {
               <input type="file" ref={fileRef} onChange={handleFileUpload} className="hidden" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.mp4,.webm,.jpg,.jpeg,.png" />
               <button onClick={() => { if (!uploadTitle.trim()) { alert('Enter a title first'); return }; fileRef.current?.click() }}
                 disabled={uploading} className="px-4 py-2 bg-navy text-white text-sm font-bold rounded-xl cursor-pointer hover:bg-navy/90 disabled:opacity-60 flex items-center gap-2">
-                {uploading ? <><span className="animate-spin">⏳</span> Uploading…</> : '+ Select & Upload File'}
+                {uploading ? <><span className="animate-spin"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span> Uploading…</> : '+ Select & Upload File'}
               </button>
               {uploading && <p className="text-xs text-slate-400 animate-pulse">Uploading to storage…</p>}
             </div>
@@ -567,10 +568,10 @@ export default function CampusSaarthiPage() {
                       <td className="p-3 flex gap-2">
                         {m.file_url ? (
                           <a href={m.file_url} target="_blank" rel="noopener noreferrer"
-                            className="text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer">📥 Download</a>
+                            className="text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer"><UiIcon name="download" className="w-4 h-4 inline-block shrink-0" /> Download</a>
                         ) : <span className="text-slate-400 text-xs">No file</span>}
                         <button onClick={() => deleteMaterial(m.id)}
-                          className="text-red-400 bg-red-50 hover:bg-red-100 px-2 py-1 rounded-lg text-xs cursor-pointer">🗑️</button>
+                          className="text-red-400 bg-red-50 hover:bg-red-100 px-2 py-1 rounded-lg text-xs cursor-pointer"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                       </td>
                     </tr>
                   ))}
@@ -582,9 +583,9 @@ export default function CampusSaarthiPage() {
       )}
 
       {/* ═══ TAB: COMMISSION ═══ */}
-      {activeTab === '💰 Commission' && (
+      {activeTab === 'Commission' && (
         <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-          <h3 className="font-bold text-navy font-heading mb-5">💵 Commission &amp; Incentive Tracker</h3>
+          <h3 className="font-bold text-navy font-heading mb-5">Commission &amp; Incentive Tracker</h3>
           <p className="text-xs text-slate-400 mb-4">Commission is auto-calculated at 5% of revenue. Update leads/revenue from the Roster tab.</p>
           {ambassadors.length === 0 ? <p className="text-slate-400 text-center py-8">No ambassadors yet</p> : (
             <div className="overflow-x-auto">
@@ -635,7 +636,7 @@ export default function CampusSaarthiPage() {
       )}
 
       {/* ═══ TAB: REFERRALS ═══ */}
-      {activeTab === '🔗 Referrals' && (
+      {activeTab === 'Referrals' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <div>
@@ -678,7 +679,7 @@ export default function CampusSaarthiPage() {
               </div>
               <div className="flex gap-3">
                 <button type="button" onClick={createReferral} disabled={refSaving} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer bg-navy disabled:opacity-60">
-                  {refSaving ? '⏳' : '✅ Log Referral'}
+                  {refSaving ? '' : 'Log Referral'}
                 </button>
                 <button type="button" onClick={() => setShowNewRef(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
               </div>
@@ -741,9 +742,9 @@ export default function CampusSaarthiPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-sm">{chatUser.fullname}</h3>
-                  <p className="text-xs text-white/60 truncate">🏛️ {chatUser.college || 'Campus Ambassador'} · {chatUser.referral_code}</p>
+                  <p className="text-xs text-white/60 truncate">{chatUser.college || 'Campus Ambassador'} · {chatUser.referral_code}</p>
                 </div>
-                <button onClick={() => setChatUser(null)} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+                <button onClick={() => setChatUser(null)} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
               </div>
               <div className="flex-1 overflow-y-auto p-4 bg-slate-50 space-y-3">
                 <div className="text-center text-xs text-slate-400 my-2">Direct message with {chatUser.fullname}</div>
@@ -756,7 +757,7 @@ export default function CampusSaarthiPage() {
                 ))}
                 {chatMsgs.length === 0 && (
                   <div className="text-center text-slate-400 text-sm py-8">
-                    <p className="text-2xl mb-2">💬</p>
+                    <p className="text-2xl mb-2"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></p>
                     <p>Start a conversation with {chatUser.fullname}</p>
                   </div>
                 )}

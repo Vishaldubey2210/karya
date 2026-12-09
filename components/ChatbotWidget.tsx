@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Message {
   id: string
@@ -12,45 +13,45 @@ interface Message {
 
 const FAQ_RESPONSES: Record<string, string> = {
   // Greetings
-  'hi': '👋 Hello! Welcome to Karya Saarthi. I can help you with services, pricing, delivery, and more. What are you looking for?',
-  'hello': '👋 Hi there! I\'m the Karya Saarthi assistant. Ask me about our services, pricing, or how to get started.',
-  'hey': '👋 Hey! How can I help you today?',
+  'hi': 'Hello! Welcome to Karya Saarthi. I can help you with services, pricing, delivery, and more. What are you looking for?',
+  'hello': 'Hi there! I\'m the Karya Saarthi assistant. Ask me about our services, pricing, or how to get started.',
+  'hey': 'Hey! How can I help you today?',
 
   // Services
-  'services': '🛍️ We offer services across 4 categories:\n\n• **Academic** - Thesis, research papers, project reports\n• **Technical** - Website, app, data analysis\n• **Business** - Business plans, consulting, legal docs\n• **Government** - Tender docs, compliance, proposals\n\nVisit /services to explore all offerings!',
-  'academic': '🎓 Our academic services include:\n• Thesis & Research Paper Writing\n• MBA/BBA Project Reports\n• Assignment Help\n• Data Analysis (SPSS, Excel, Python)\n\nStarting from ₹500. [View Academic Services →](/services?category=academic)',
-  'technical': '💻 Our technical services include:\n• Website Development\n• Mobile App Development\n• Data Analysis & Dashboards\n• UI/UX Design\n\nStarting from ₹1,000. [View Technical Services →](/services?category=technical)',
-  'business': '💼 Our business services include:\n• Business Plan Writing\n• Company Registration\n• Resume & LinkedIn\n• Financial Projections\n\nStarting from ₹500. [View Business Services →](/services?category=business)',
-  'government': '🏛️ Our government services include:\n• Tender Documentation\n• Compliance Support\n• MOU/Agreement Drafting\n• Proposal Preparation\n\nStarting from ₹5,000. [View Govt Services →](/services?category=government)',
+  'services': 'We offer services across 4 categories:\n\n• **Academic** - Thesis, research papers, project reports\n• **Technical** - Website, app, data analysis\n• **Business** - Business plans, consulting, legal docs\n• **Government** - Tender docs, compliance, proposals\n\nVisit /services to explore all offerings!',
+  'academic': 'Our academic services include:\n• Thesis & Research Paper Writing\n• MBA/BBA Project Reports\n• Assignment Help\n• Data Analysis (SPSS, Excel, Python)\n\nStarting from ₹500. [View Academic Services →](/services?category=academic)',
+  'technical': 'Our technical services include:\n• Website Development\n• Mobile App Development\n• Data Analysis & Dashboards\n• UI/UX Design\n\nStarting from ₹1,000. [View Technical Services →](/services?category=technical)',
+  'business': 'Our business services include:\n• Business Plan Writing\n• Company Registration\n• Resume & LinkedIn\n• Financial Projections\n\nStarting from ₹500. [View Business Services →](/services?category=business)',
+  'government': 'Our government services include:\n• Tender Documentation\n• Compliance Support\n• MOU/Agreement Drafting\n• Proposal Preparation\n\nStarting from ₹5,000. [View Govt Services →](/services?category=government)',
 
   // Pricing
-  'price': '💰 Our pricing starts from:\n• Academic: ₹500\n• Technical: ₹1,000\n• Business: ₹500\n• Government: ₹5,000\n\nWe also offer custom quotes for large projects!',
-  'pricing': '💰 Our pricing is transparent and competitive. Prices vary by complexity. You can get a **free custom quote** at [/contact?type=quote](/contact?type=quote).',
-  'cost': '💰 Costs depend on the service and complexity. Use our [free consultation](/contact) to get an accurate estimate.',
+  'price': 'Our pricing starts from:\n• Academic: ₹500\n• Technical: ₹1,000\n• Business: ₹500\n• Government: ₹5,000\n\nWe also offer custom quotes for large projects!',
+  'pricing': 'Our pricing is transparent and competitive. Prices vary by complexity. You can get a **free custom quote** at [/contact?type=quote](/contact?type=quote).',
+  'cost': 'Costs depend on the service and complexity. Use our [free consultation](/contact) to get an accurate estimate.',
   'free': '🆓 Yes! We offer:\n• Free initial consultation\n• Free sample project download\n• Free custom quote\n\nBook a free slot at [/contact](/contact)!',
-  'discount': '🎁 Enter a referral code at checkout for discounts. Ask your campus ambassador for a code!',
+  'discount': 'Enter a referral code at checkout for discounts. Ask your campus ambassador for a code!',
 
   // Delivery
-  'delivery': '🕐 Delivery times vary:\n• Quick projects: 1-3 days\n• Standard: 5-7 days\n• Complex: 10-30 days\n\nEach service shows estimated delivery on its listing page.',
-  'deadline': '📅 We can accommodate urgent deadlines. Contact us via WhatsApp for express delivery options.',
-  'time': '⏱️ Delivery timelines are shown on each service page. Express options available - contact us!',
+  'delivery': 'Delivery times vary:\n• Quick projects: 1-3 days\n• Standard: 5-7 days\n• Complex: 10-30 days\n\nEach service shows estimated delivery on its listing page.',
+  'deadline': 'We can accommodate urgent deadlines. Contact us via WhatsApp for express delivery options.',
+  'time': 'Delivery timelines are shown on each service page. Express options available - contact us!',
 
   // Process
-  'how': '📋 Our process:\n1. Browse & select a service\n2. Submit enquiry or book instantly\n3. We match you with an expert\n4. Work begins within 24 hours\n5. Deliver to your specifications',
-  'process': '📋 It\'s simple:\n1. Choose a service → 2. Enquire or Book → 3. Expert assigned → 4. Delivery + Revisions → 5. All done!',
-  'payment': '💳 We accept secure payments via **Razorpay** - UPI, cards, net banking, EMI. 100% secure.',
+  'how': 'Our process:\n1. Browse & select a service\n2. Submit enquiry or book instantly\n3. We match you with an expert\n4. Work begins within 24 hours\n5. Deliver to your specifications',
+  'process': 'It\'s simple:\n1. Choose a service → 2. Enquire or Book → 3. Expert assigned → 4. Delivery + Revisions → 5. All done!',
+  'payment': 'We accept secure payments via **Razorpay** - UPI, cards, net banking, EMI. 100% secure.',
 
   // Contact
-  'contact': '📞 You can reach us via:\n• WhatsApp / Phone: +91-8595025753\n• Email: support@karyasaarthi.com\n• Free consultation: [Book Now →](/contact)',
-  'whatsapp': '💬 Chat with us on WhatsApp right now! Click the WhatsApp button or reach us at +91-8595025753.',
-  'phone': '📞 Call us at +91-8595025753 or book a callback. We\'re available Mon-Sat, 9am-7pm IST.',
-  'email': '📧 Email us at support@karyasaarthi.com. We reply within 2-4 hours.',
-  'support': '🛟 We\'re here to help! You can:\n• Phone / WhatsApp: +91-8595025753\n• Email: support@karyasaarthi.com\n• Chat with us here\n• Book a [free consultation](/contact)',
+  'contact': 'You can reach us via:\n• WhatsApp / Phone: +91-8595025753\n• Email: support@karyasaarthi.com\n• Free consultation: [Book Now →](/contact)',
+  'whatsapp': 'Chat with us on WhatsApp right now! Click the WhatsApp button or reach us at +91-8595025753.',
+  'phone': 'Call us at +91-8595025753 or book a callback. We\'re available Mon-Sat, 9am-7pm IST.',
+  'email': 'Email us at support@karyasaarthi.com. We reply within 2-4 hours.',
+  'support': 'We\'re here to help! You can:\n• Phone / WhatsApp: +91-8595025753\n• Email: support@karyasaarthi.com\n• Chat with us here\n• Book a [free consultation](/contact)',
 
   // Account
-  'login': '🔐 Login at [/login](/login). New user? Sign up at [/signup](/signup).',
-  'signup': '📝 Create an account at [/signup](/signup) to track orders and manage projects.',
-  'account': '👤 Manage your account at [/dashboard](/dashboard) after logging in.',
+  'login': 'Login at [/login](/login). New user? Sign up at [/signup](/signup).',
+  'signup': 'Create an account at [/signup](/signup) to track orders and manage projects.',
+  'account': 'Manage your account at [/dashboard](/dashboard) after logging in.',
 }
 
 function getResponse(input: string): string {
@@ -58,7 +59,7 @@ function getResponse(input: string): string {
   for (const [key, response] of Object.entries(FAQ_RESPONSES)) {
     if (lower.includes(key)) return response
   }
-  return '🤔 I\'m not sure about that. Let me connect you with a human agent!\n\n👉 **Options:**\n• [WhatsApp Chat](https://wa.me/918595025753)\n• Call: +91-8595025753\n• [Book Free Consultation](/contact)\n• Email: support@karyasaarthi.com'
+  return 'I\'m not sure about that. Let me connect you with a human agent!\n\n**Options:**\n• [WhatsApp Chat](https://wa.me/918595025753)\n• Call: +91-8595025753\n• [Book Free Consultation](/contact)\n• Email: support@karyasaarthi.com'
 }
 
 function now() {
@@ -68,7 +69,7 @@ function now() {
 export default function ChatbotWidget() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
-    { id: '0', type: 'bot', text: '👋 Hi! I\'m Karya, your virtual assistant. Ask me anything about our services, pricing, or delivery!', time: 'Just now' }
+    { id: '0', type: 'bot', text: 'Hi! I\'m Karya, your virtual assistant. Ask me anything about our services, pricing, or delivery!', time: 'Just now' }
   ])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
@@ -154,7 +155,7 @@ export default function ChatbotWidget() {
             {/* Header */}
             <div className="px-4 py-3 flex items-center gap-3" style={{ background: 'linear-gradient(135deg, #1B3A6B, #0f2545)' }}>
               <div className="w-9 h-9 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center text-lg flex-shrink-0">
-                🤖
+                <UiIcon name="bot" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <div className="flex-1">
                 <p className="font-bold text-white text-sm">Karya Assistant</p>
@@ -164,7 +165,7 @@ export default function ChatbotWidget() {
                 </div>
               </div>
               <button onClick={() => setOpen(false)} className="text-white/50 hover:text-white cursor-pointer text-lg">
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
 
@@ -175,7 +176,7 @@ export default function ChatbotWidget() {
                   {msg.type === 'bot' && (
                     <div className="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center text-xs mt-0.5"
                       style={{ background: '#1B3A6B0F' }}>
-                      🤖
+                      <UiIcon name="bot" className="w-4 h-4 inline-block shrink-0" />
                     </div>
                   )}
                   <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed whitespace-pre-line ${
@@ -197,7 +198,7 @@ export default function ChatbotWidget() {
               ))}
               {typing && (
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-navy/5 flex items-center justify-center text-xs">🤖</div>
+                  <div className="w-6 h-6 rounded-full bg-navy/5 flex items-center justify-center text-xs"><UiIcon name="bot" className="w-4 h-4 inline-block shrink-0" /></div>
                   <div className="bg-white rounded-2xl rounded-bl-sm px-3 py-2 shadow-sm border border-slate-100 flex gap-1">
                     {[0, 1, 2].map(i => (
                       <div key={i} className="w-1.5 h-1.5 rounded-full bg-slate-300 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -234,7 +235,7 @@ export default function ChatbotWidget() {
                 disabled={!input.trim()}
                 className="w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm cursor-pointer disabled:opacity-40 transition-all flex-shrink-0"
                 style={{ background: '#FF6B35' }}>
-                ➤
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
           </motion.div>
@@ -250,7 +251,7 @@ export default function ChatbotWidget() {
         style={{ background: 'linear-gradient(135deg, #1B3A6B, #0f2545)', width: 52, height: 52 }}>
         <AnimatePresence mode="wait">
           <motion.span key={open ? 'close' : 'open'} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-            {open ? '✕' : '🤖'}
+            {open ? '' : ''}
           </motion.span>
         </AnimatePresence>
         {!open && messages.length === 1 && (

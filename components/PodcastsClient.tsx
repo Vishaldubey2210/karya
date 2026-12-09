@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
+import { UiIcon } from '@/components/UiIcon'
 
 interface PodcastEvent {
   id: number
@@ -21,7 +22,7 @@ interface PodcastEvent {
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
   upcoming:  { label: 'Upcoming',    color: '#172B45', bg: '#EFF6FF', border: '#BFDBFE' },
-  live:      { label: '🔴 Live Now', color: '#DC2626', bg: '#FEE2E2', border: '#FECACA' },
+  live:      { label: 'Live Now', color: '#DC2626', bg: '#FEE2E2', border: '#FECACA' },
   completed: { label: 'Completed',   color: '#475569', bg: '#F1F5F9', border: '#E2E8F0' },
 }
 
@@ -89,17 +90,17 @@ function CountdownBadge({ date }: { date: string }) {
   if (dl > 30) return null
   if (dl <= 0) return (
     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-600 text-white animate-pulse shadow-2xs">
-      🔴 Today!
+      <UiIcon name="flame" className="w-4 h-4 inline-block shrink-0" /> Today!
     </span>
   )
   if (dl > 1) return (
     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-[#172B45] border border-slate-200 shadow-2xs">
-      ⏱ {dl}d left
+      {dl}d left
     </span>
   )
   return (
     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FFFBEB] text-[#9A6700] border border-[#F2A900]/40 tabular-nums shadow-2xs">
-      ⏰ {String(time.h).padStart(2, '0')}:{String(time.m).padStart(2, '0')}:{String(time.s).padStart(2, '0')}
+      {String(time.h).padStart(2, '0')}:{String(time.m).padStart(2, '0')}:{String(time.s).padStart(2, '0')}
     </span>
   )
 }
@@ -211,7 +212,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83] dark:bg-emerald-400" />
                 </span>
-                <span>🎙️ Karya Saarthi Podcasts</span>
+                <span><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /> Karya Saarthi Podcasts</span>
               </span>
 
               {/* Main Heading with Teal Highlight on "Grow" */}
@@ -253,7 +254,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 shadow-2xs">
                 <SoundWave active={liveCount > 0 || isFeaturedPlaying} color="#159B83" />
                 <span className="text-[#172B45] dark:text-slate-200 text-xs font-semibold">
-                  {liveCount > 0 ? '🔴 Live right now!' : '🎧 Watch complete official episodes on YouTube'}
+                  {liveCount > 0 ? 'Live right now!' : 'Watch complete official episodes on YouTube'}
                 </span>
               </div>
             </motion.div>
@@ -277,11 +278,11 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                   <div className="flex items-center justify-between gap-2 mb-4 pt-1">
                     {featured.status === 'live' ? (
                       <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-red-600 text-white animate-pulse shadow-2xs">
-                        🔴 LIVE NOW
+                        <UiIcon name="flame" className="w-4 h-4 inline-block shrink-0" /> LIVE NOW
                       </span>
                     ) : (
                       <span className="px-3 py-1 rounded-full text-[10.5px] font-bold bg-[#F2A900]/15 dark:bg-amber-950/60 border border-[#F2A900]/35 dark:border-amber-700/60 text-[#9A6700] dark:text-amber-300">
-                        ⭐ Featured Episode
+                        <UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured Episode
                       </span>
                     )}
                     {featured.registration_fee === 0 && (
@@ -353,7 +354,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                             : 'bg-[#159B83] hover:bg-[#117F6B]'
                         }`}
                       >
-                        <span>{isFeaturedPlaying ? '⏸' : '🎧'}</span>
+                        <span>{isFeaturedPlaying ? '' : ''}</span>
                         <span>{isFeaturedPlaying ? 'Pause Preview' : 'Listen Now'}</span>
                       </button>
                     ) : featured.meeting_link ? (
@@ -365,7 +366,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                           featured.meeting_link.includes('youtu') ? 'bg-red-600 hover:bg-red-700' : 'bg-[#159B83] hover:bg-[#117F6B]'
                         } shadow-xs transition-colors cursor-pointer`}
                       >
-                        <span>{featured.meeting_link.includes('youtu') ? '▶' : '🎧'}</span>
+                        <span>{featured.meeting_link.includes('youtu') ? '▶' : ''}</span>
                         <span>{featured.meeting_link.includes('youtu') ? 'Watch on YouTube' : featured.status === 'live' ? 'Join Live' : 'Listen Now'}</span>
                       </a>
                     ) : null}
@@ -413,7 +414,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                 s === 'all'
                   ? { label: 'All Episodes' }
                   : s === 'live'
-                  ? { label: '🔴 Live' }
+                  ? { label: 'Live' }
                   : s === 'upcoming'
                   ? { label: 'Upcoming' }
                   : { label: 'Completed' }
@@ -443,7 +444,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
         {filtered.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-[#0A1424] border border-slate-200/90 dark:border-slate-800 rounded-3xl p-8 max-w-lg mx-auto shadow-xs">
-            <span className="text-4xl block mb-3">🎙️</span>
+            <span className="text-4xl block mb-3"><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-[#172B45] dark:text-white text-lg font-bold mb-1">No episodes found</p>
             <p className="text-[#64748B] dark:text-slate-300 text-sm mb-6">
               Try adjusting your search query or switching filters.
@@ -534,7 +535,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                               aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
                             >
                               {isPlaying ? (
-                                <span className="text-white text-base">⏸</span>
+                                <span className="text-white text-base"><UiIcon name="pause" className="w-4 h-4 inline-block shrink-0" /></span>
                               ) : (
                                 <span className="text-white text-lg ml-0.5">▶</span>
                               )}
@@ -634,7 +635,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                             aria-label={isPlaying ? 'Pause episode' : 'Play episode'}
                           >
                             {isPlaying ? (
-                              <span className="text-white dark:text-slate-950 text-base">⏸</span>
+                              <span className="text-white dark:text-slate-950 text-base"><UiIcon name="pause" className="w-4 h-4 inline-block shrink-0" /></span>
                             ) : (
                               <span className="text-white dark:text-slate-950 text-lg ml-0.5">▶</span>
                             )}
@@ -740,7 +741,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                                 : 'bg-[#159B83] hover:bg-[#117F6B]'
                             } shadow-xs transition-colors cursor-pointer`}
                           >
-                            <span>{ep.meeting_link.includes('youtu') ? '▶' : '🎧'}</span>
+                            <span>{ep.meeting_link.includes('youtu') ? '▶' : ''}</span>
                             <span>{ep.meeting_link.includes('youtu') ? 'Watch on YouTube' : isLive ? 'Join Live' : 'Listen'}</span>
                           </a>
                         ) : ep.audio_url ? (
@@ -753,7 +754,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
                                 : 'bg-[#159B83] hover:bg-[#117F6B]'
                             }`}
                           >
-                            {isPlaying ? '⏸ Stop' : '▶ Play Episode'}
+                            {isPlaying ? 'Stop' : '▶ Play Episode'}
                           </button>
                         ) : (
                           <Link
@@ -806,7 +807,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
               <SoundWave active color="#159B83" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] dark:text-white mb-3 tracking-tight">
-              🔔 Never Miss an Episode
+              <UiIcon name="bell" className="w-4 h-4 inline-block shrink-0" /> Never Miss an Episode
             </h2>
             <p className="text-[#64748B] dark:text-slate-300 mb-7 text-sm sm:text-base leading-relaxed">
               Subscribe to receive instant notifications about new podcast releases, upcoming live defense workshops, and executive interviews.
@@ -814,7 +815,7 @@ export default function PodcastsClient({ initialPodcasts }: { initialPodcasts: P
 
             {subscribed ? (
               <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-bold inline-flex items-center gap-2">
-                <span>🎉</span>
+                <span><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>You&apos;re subscribed! We&apos;ll notify you when new episodes air.</span>
               </div>
             ) : (

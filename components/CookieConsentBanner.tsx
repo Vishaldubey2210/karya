@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false)
@@ -43,7 +44,7 @@ export default function CookieConsentBanner() {
     >
       <div className="flex items-start gap-3">
         <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-base shrink-0">
-          🍪
+          <UiIcon name="cookie" className="w-4 h-4 inline-block shrink-0" />
         </div>
         <div className="flex-1 text-xs leading-relaxed">
           <p className="font-bold text-slate-900 dark:text-white mb-1">
@@ -62,7 +63,7 @@ export default function CookieConsentBanner() {
           className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 text-sm font-bold"
           aria-label="Dismiss cookie notice"
         >
-          ✕
+          <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
         </button>
       </div>
 

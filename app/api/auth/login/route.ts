@@ -6,9 +6,10 @@ import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
 import { isLocalDevStoreEnabled, devFindUserByEmail } from '@/lib/dev-local-store'
 import { safeJson, sanitizeEmail, validatePassword } from '@/lib/security/sanitize'
 import crypto from 'crypto'
+import { withApiErrorHandler } from '@/lib/api-error'
+import { logger } from '@/lib/logger'
 
-export async function POST(request: Request) {
-  try {
+export const POST = withApiErrorHandler('api/auth/login:POST', async (request: Request) => {
     // ── Input validation ────────────────────────────────────────────────────
     const { data: body, error: parseError } = await safeJson(request)
     if (parseError || !body) {
@@ -168,6 +169,7 @@ export async function POST(request: Request) {
       path: '/',
     })
 
+    logger.info('api/auth/login:POST', 'User authenticated', { userId: user.id, role: user.role })
     // ── Response (never expose password hash or sensitive fields) ───────────
     return NextResponse.json({
       message: 'Login successful',
@@ -181,8 +183,4 @@ export async function POST(request: Request) {
         is_approved: user.is_approved,
       },
     })
-  } catch (err) {
-    console.error('[login] error:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+})

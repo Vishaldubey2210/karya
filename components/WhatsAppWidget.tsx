@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function WhatsAppWidget() {
   const [showTooltip, setShowTooltip] = useState(false)
@@ -26,7 +27,7 @@ export default function WhatsAppWidget() {
             className="absolute top-2 right-2 text-slate-400 hover:text-slate-600 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
             aria-label="Close tooltip"
           >
-            ✕
+            <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
           </button>
           <div className="flex items-center gap-2 mb-1.5 pr-4">
             <div className="w-6 h-6 rounded-full bg-[#25D366] flex items-center justify-center text-white text-[10px] font-bold shrink-0">

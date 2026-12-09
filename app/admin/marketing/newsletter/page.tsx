@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Subscriber {
   id: number
@@ -105,7 +106,7 @@ export default function NewsletterPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">📧 Newsletter Subscribers</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Newsletter Subscribers</h1>
           <p className="text-slate-500 text-sm mt-0.5">{total.toLocaleString()} total subscribers</p>
         </div>
         <button
@@ -113,20 +114,20 @@ export default function NewsletterPage() {
           disabled={exportLoading}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm cursor-pointer disabled:opacity-60 transition-all"
           style={{ background: '#10B981', color: 'white' }}>
-          {exportLoading ? '⏳ Exporting...' : '📥 Export CSV'}
+          {exportLoading ? 'Exporting...' : 'Export CSV'}
         </button>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Total', value: total, icon: '📧', color: '#3B82F6' },
-          { label: 'Active', value: activeCount, icon: '✅', color: '#10B981' },
-          { label: 'Unsubscribed', value: inactiveCount, icon: '🔕', color: '#EF4444' },
+          { label: 'Total', value: total, icon: 'mail', color: '#3B82F6' },
+          { label: 'Active', value: activeCount, icon: 'check-circle', color: '#10B981' },
+          { label: 'Unsubscribed', value: inactiveCount, icon: 'bell', color: '#EF4444' },
         ].map((k, i) => (
           <motion.div key={k.label} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
             className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-2xl">{k.icon}</span>
+            <span className="text-2xl"><UiIcon name={k.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold font-heading mt-2" style={{ color: k.color }}>{k.value.toLocaleString()}</p>
             <p className="text-xs text-slate-400">{k.label}</p>
           </motion.div>
@@ -136,7 +137,7 @@ export default function NewsletterPage() {
       {/* Search + Filter */}
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-[200px]">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /></span>
           <input
             value={search}
             onChange={e => handleSearch(e.target.value)}
@@ -174,7 +175,7 @@ export default function NewsletterPage() {
           </div>
         ) : displayed.length === 0 ? (
           <div className="p-12 text-center text-slate-400">
-            <span className="text-4xl block mb-3">📭</span>
+            <span className="text-4xl block mb-3"><UiIcon name="inbox" className="w-4 h-4 inline-block shrink-0" /></span>
             <p>{search ? `No subscribers matching "${search}"` : 'No subscribers yet'}</p>
           </div>
         ) : (
@@ -218,12 +219,12 @@ export default function NewsletterPage() {
                               ? 'bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)]'
                               : 'bg-[rgba(16,185,129,0.1)] text-[#34d399] hover:bg-[rgba(16,185,129,0.2)]'
                           }`}>
-                          {togglingId === sub.id ? '⏳' : sub.is_active ? '🔕 Unsub' : '✅ Resub'}
+                          {togglingId === sub.id ? '' : sub.is_active ? 'Unsub' : 'Resub'}
                         </button>
                         <button
                           onClick={() => setConfirmDelete(sub)}
                           className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-500 hover:bg-red-100 cursor-pointer">
-                          🗑
+                          <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
                         </button>
                       </div>
                     </td>
@@ -261,7 +262,7 @@ export default function NewsletterPage() {
             <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
               className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-              <h3 className="font-bold text-navy font-heading text-lg mb-2">🗑 Delete Subscriber?</h3>
+              <h3 className="font-bold text-navy font-heading text-lg mb-2"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /> Delete Subscriber?</h3>
               <p className="text-sm text-slate-500 mb-4">
                 Permanently remove <strong className="text-navy">{confirmDelete.email}</strong> from the subscriber list?
               </p>
@@ -271,7 +272,7 @@ export default function NewsletterPage() {
                   disabled={deletingId === confirmDelete.id}
                   className="flex-1 px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
                   style={{ background: '#EF4444' }}>
-                  {deletingId === confirmDelete.id ? '⏳ Deleting...' : '🗑 Delete'}
+                  {deletingId === confirmDelete.id ? 'Deleting...' : 'Delete'}
                 </button>
                 <button onClick={() => setConfirmDelete(null)}
                   className="px-4 py-2.5 rounded-xl font-medium text-slate-600 bg-slate-100 text-sm cursor-pointer hover:bg-slate-200">

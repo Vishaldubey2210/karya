@@ -1,31 +1,32 @@
 'use client'
 
 import { useReveal } from '@/hooks/useReveal'
+import { UiIcon } from '@/components/UiIcon'
 
 const steps = [
   {
     number: '01',
     title: 'Submit Your Requirement',
     desc: 'Fill out our simple form with your project details, deadline, and budget. Takes less than 2 minutes.',
-    icon: '📋',
+    icon: 'clipboard',
   },
   {
     number: '02',
     title: 'Get Matched to an Expert',
     desc: 'We assign a vetted specialist with proven experience in your exact service category.',
-    icon: '🎯',
+    icon: 'target',
   },
   {
     number: '03',
     title: 'Track Progress Live',
     desc: 'Monitor real-time progress in your dashboard, communicate directly, and approve milestones.',
-    icon: '📊',
+    icon: 'chart',
   },
   {
     number: '04',
     title: 'Receive & Review',
     desc: 'Get your deliverable, request revisions if needed, and rate your experience.',
-    icon: '✅',
+    icon: 'check-circle',
   },
 ]
 
@@ -91,7 +92,7 @@ export default function HowItWorks() {
 
               {/* Step icon circle */}
               <div className="btn-icon" style={{ width: 40, height: 40, flexShrink: 0, fontSize: 18, marginBottom: 24, cursor: 'default' }} aria-hidden="true">
-                {step.icon}
+                <UiIcon name={step.icon} className="w-4 h-4 inline-block shrink-0" />
               </div>
 
               {/* Step number */}

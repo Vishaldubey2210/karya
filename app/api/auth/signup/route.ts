@@ -6,9 +6,10 @@ import crypto from 'crypto'
 import { signAccessToken, signRefreshToken } from '@/lib/auth/jwt'
 import { isLocalDevStoreEnabled, devFindUserByEmail, devCreateUser } from '@/lib/dev-local-store'
 import { safeJson, sanitizeEmail, sanitizeName, sanitizePhone, validatePassword, truncate } from '@/lib/security/sanitize'
+import { withApiErrorHandler } from '@/lib/api-error'
+import { logger } from '@/lib/logger'
 
-export async function POST(request: Request) {
-  try {
+export const POST = withApiErrorHandler('api/auth/signup:POST', async (request: Request) => {
     // ── Input validation ─────────────────────────────────────────────────────
     const { data: body, error: parseError } = await safeJson(request)
     if (parseError || !body) {
@@ -204,7 +205,7 @@ export async function POST(request: Request) {
           path: '/',
         })
       } catch (sessionErr) {
-        console.warn('[signup] auto-login cookie notice:', sessionErr)
+        logger.warn('api/auth/signup:POST', 'Auto-login cookie notice', undefined, sessionErr)
       }
     }
 
@@ -212,6 +213,7 @@ export async function POST(request: Request) {
       ? 'Vendor account created! You can now login.'
       : 'Account created! Opening your dashboard with ₹500 Welcome Wallet Bonus.'
 
+    logger.info('api/auth/signup:POST', 'Account created', { userId: user?.id, role: user?.role })
     return NextResponse.json({
       message,
       autoLoggedIn: role === 'customer',
@@ -224,8 +226,4 @@ export async function POST(request: Request) {
         wallet_balance: walletBalance,
       },
     }, { status: 201 })
-  } catch (err) {
-    console.error('[signup] exception:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+})

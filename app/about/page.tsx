@@ -9,6 +9,7 @@ import PageCTABanner from '@/components/PageCTABanner'
 import WhyKaryaSaarthiGraphic from '@/components/WhyKaryaSaarthiGraphic'
 import TeamSection from '@/components/TeamSection'
 import FAQSection from '@/components/FAQSection'
+import { UiIcon } from '@/components/UiIcon'
 
 interface TimelineItem {
   id: number
@@ -96,37 +97,37 @@ const FALLBACK_MEMBERS: Member[] = [
 
 const CORE_PILLARS = [
   {
-    icon: '🛡️',
+    icon: 'shield',
     title: 'Zero Plagiarism Guarantee',
     desc: 'Every thesis, paper, and technical document is created from scratch with an official Turnitin similarity report (<5% guaranteed).',
     badge: 'Academic Integrity',
   },
   {
-    icon: '👨‍🏫',
+    icon: 'graduation',
     title: 'Personal Walkthrough Sessions',
     desc: 'We don’t just hand over files. Our specialists conduct 1-on-1 walkthrough sessions so you can defend your work and viva confidently.',
     badge: '1-on-1 Mentorship',
   },
   {
-    icon: '💻',
+    icon: 'code',
     title: 'Production-Grade Stacks',
     desc: 'Websites and software systems engineered using Next.js 16, TypeScript, Supabase PostgreSQL, and clean modern architectures.',
     badge: 'Modern Engineering',
   },
   {
-    icon: '⚡',
+    icon: 'zap',
     title: 'Saarthi Xpress Turnarounds',
     desc: 'Rapid-deployment sprints for urgent deadlines, backed by upfront technical feasibility checks before commitment.',
     badge: 'Rapid Turnaround',
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Strict NDA & Client Privacy',
     desc: 'Bank-level confidentiality and intellectual property isolation. Your research, ideas, and data remain 100% your property.',
     badge: 'Legal Protection',
   },
   {
-    icon: '🔄',
+    icon: 'refresh',
     title: 'Unlimited Milestone Revisions',
     desc: 'Continuous iterations based on your supervisor’s or stakeholder’s feedback until complete milestone satisfaction is achieved.',
     badge: 'Milestone Assurance',
@@ -213,12 +214,12 @@ export default function AboutPage() {
       },
     ],
     achievements: [
-      { id: 1, icon: '🏆', value: '500+', label: 'Projects Completed', sublabel: 'Across 10+ countries' },
-      { id: 2, icon: '⭐', value: '4.9/5', label: 'Client Satisfaction', sublabel: 'Verified reviews' },
-      { id: 3, icon: '🎓', value: '50+', label: 'Service Domains', sublabel: 'Tech, Thesis & Growth' },
-      { id: 4, icon: '👨‍💼', value: '100+', label: 'Vetted Specialists', sublabel: 'Domain experts' },
-      { id: 5, icon: '🔄', value: '80%', label: 'Repeat Clients', sublabel: 'Long-term trust' },
-      { id: 6, icon: '⚡', value: '24-48h', label: 'Express Turnaround', sublabel: 'Saarthi Xpress sprints' },
+      { id: 1, icon: 'trophy', value: '500+', label: 'Projects Completed', sublabel: 'Across 10+ countries' },
+      { id: 2, icon: 'star', value: '4.9/5', label: 'Client Satisfaction', sublabel: 'Verified reviews' },
+      { id: 3, icon: 'graduation', value: '50+', label: 'Service Domains', sublabel: 'Tech, Thesis & Growth' },
+      { id: 4, icon: 'briefcase', value: '100+', label: 'Vetted Specialists', sublabel: 'Domain experts' },
+      { id: 5, icon: 'refresh', value: '80%', label: 'Repeat Clients', sublabel: 'Long-term trust' },
+      { id: 6, icon: 'zap', value: '24-48h', label: 'Express Turnaround', sublabel: 'Saarthi Xpress sprints' },
     ],
     members: FALLBACK_MEMBERS,
   })
@@ -285,19 +286,19 @@ export default function AboutPage() {
             {/* Legal Credentials Ribbon */}
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-12 text-xs font-medium text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <span>🏛️</span>
+                <span><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>Entity: <strong className="text-slate-900 dark:text-white">Karyanex Private Limited</strong></span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <span>📜</span>
+                <span><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>CIN: <strong className="text-slate-900 dark:text-white font-mono">U85500BR2026PTC085054</strong></span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <span>📑</span>
+                <span><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>GSTIN: <strong className="text-slate-900 dark:text-white font-mono">10AAMCK8870B1ZN</strong></span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <span>🔒</span>
+                <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>ISO &amp; Turnitin Verified Standards</span>
               </span>
             </div>
@@ -323,7 +324,7 @@ export default function AboutPage() {
                     key={a.id}
                     className={`bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-md ${hoverBorder} transition-all`}
                   >
-                    <div className="text-2xl mb-2">{a.icon}</div>
+                    <div className="text-2xl mb-2"><UiIcon name={a.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                     <div className={`text-2xl sm:text-3xl font-extrabold ${valColor} tracking-tight`}>
                       {a.value}
                     </div>
@@ -344,7 +345,7 @@ export default function AboutPage() {
             {/* Left Story Column */}
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300">
-                <span>🚀</span>
+                <span><UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /></span>
                 <span>The Karya Saarthi Story</span>
               </div>
 
@@ -364,28 +365,28 @@ export default function AboutPage() {
               {/* 4 Feature Checklist Items */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
-                  <span className="text-emerald-600 dark:text-emerald-400 text-base font-bold">✓</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 text-base font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">100% Original Content</h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Turnitin plagiarism report included</p>
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
-                  <span className="text-[#0E9E83] dark:text-teal-400 text-base font-bold">✓</span>
+                  <span className="text-[#0E9E83] dark:text-teal-400 text-base font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">1-on-1 Walkthroughs</h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Viva &amp; technical defense prep</p>
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
-                  <span className="text-blue-600 dark:text-blue-400 text-base font-bold">✓</span>
+                  <span className="text-blue-600 dark:text-blue-400 text-base font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">Milestone Escrow</h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Pay as stages are approved</p>
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
-                  <span className="text-amber-600 dark:text-amber-400 text-base font-bold">✓</span>
+                  <span className="text-amber-600 dark:text-amber-400 text-base font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                   <div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white">Free Revisions</h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">Continuous supervisor adjustments</p>
@@ -424,7 +425,7 @@ export default function AboutPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-3xl">{pillar.icon}</span>
+                      <span className="text-3xl"><UiIcon name={pillar.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                       <span className="text-[10px] font-bold text-[#0B2545] dark:text-teal-300 bg-[#0B2545]/10 dark:bg-teal-950/60 border border-[#0B2545]/20 dark:border-teal-800 px-2.5 py-0.5 rounded-full">
                         {pillar.badge}
                       </span>
@@ -439,7 +440,7 @@ export default function AboutPage() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    <span>✓</span>
+                    <span><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>Verified Commitment</span>
                   </div>
                 </div>
@@ -469,7 +470,7 @@ export default function AboutPage() {
                 “
               </span>
               <div className="w-12 h-12 rounded-2xl bg-[#0B2545] dark:bg-slate-800 text-white dark:text-teal-300 flex items-center justify-center text-2xl mb-6 shadow-xs border border-slate-700/40">
-                🎯
+                <UiIcon name="target" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 Our Vision
@@ -500,7 +501,7 @@ export default function AboutPage() {
                 “
               </span>
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 dark:bg-emerald-500 text-white flex items-center justify-center text-2xl mb-6 shadow-xs">
-                🚀
+                <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 Our Mission
@@ -536,7 +537,7 @@ export default function AboutPage() {
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-bold">
                     <th className="p-4 sm:p-5">Feature &amp; Commitment</th>
                     <th className="p-4 sm:p-5 bg-[#0B2545]/5 dark:bg-teal-950/40 text-[#0B2545] dark:text-teal-300 border-x border-slate-200 dark:border-slate-800 font-bold">
-                      ✨ Karya Saarthi (Platform)
+                      <UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /> Karya Saarthi (Platform)
                     </th>
                     <th className="p-4 sm:p-5">Random Freelancers</th>
                     <th className="p-4 sm:p-5">Traditional Agencies</th>
@@ -548,7 +549,7 @@ export default function AboutPage() {
                       <td className="p-4 sm:p-5 font-bold text-slate-900 dark:text-white">{row.feature}</td>
                       <td className="p-4 sm:p-5 bg-[#0B2545]/5 dark:bg-teal-950/40 text-[#0B2545] dark:text-teal-300 font-semibold border-x border-slate-200 dark:border-slate-800">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                           <span>{row.karyaSaarthi}</span>
                         </span>
                       </td>
@@ -631,7 +632,7 @@ export default function AboutPage() {
             <div className="relative z-10 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0E9E83] dark:text-teal-300 uppercase tracking-wider bg-teal-50 dark:bg-teal-950/70 border border-[#0E9E83]/30 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[#0E9E83] dark:bg-teal-400" />
-                <span>🏛️ Verified Corporate Entity</span>
+                <span><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /> Verified Corporate Entity</span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#172B45] dark:text-white">
@@ -673,7 +674,7 @@ export default function AboutPage() {
         subtext="Whether you're preparing a doctoral thesis, prototyping an MVP, or scaling enterprise workflows - Karya Saarthi is your dedicated project partner."
         primaryLabel="Get Free Project Estimate →"
         primaryHref="/contact"
-        secondaryLabel="💬 Chat on WhatsApp"
+        secondaryLabel="Chat on WhatsApp"
         secondaryHref="https://wa.me/918595025753?text=Hi%20Karya%20Saarthi%2C%20I%20would%20like%20to%20discuss%20a%20project."
         variant="navy"
       />

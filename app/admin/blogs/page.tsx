@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Blog {
   id: number
@@ -52,7 +53,7 @@ export default function BlogsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">📝 Blog Management</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> Blog Management</h1>
           <p className="text-slate-500 text-sm mt-1">{blogs.length} total posts</p>
         </div>
         <Link
@@ -85,7 +86,7 @@ export default function BlogsPage() {
                 ))
               ) : blogs.length === 0 ? (
                 <tr><td colSpan={6} className="p-10 text-center text-slate-400">
-                  <span className="text-4xl block mb-2">📝</span>No blog posts yet. Create your first one!
+                  <span className="text-4xl block mb-2"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>No blog posts yet. Create your first one!
                 </td></tr>
               ) : (
                 blogs.map(blog => (

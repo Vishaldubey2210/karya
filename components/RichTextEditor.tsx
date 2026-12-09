@@ -18,6 +18,7 @@ import CharacterCount from '@tiptap/extension-character-count'
 import Typography from '@tiptap/extension-typography'
 import HorizontalRule from '@tiptap/extension-horizontal-rule'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface RichTextEditorProps {
   content: string
@@ -36,9 +37,9 @@ const HIGHLIGHT_COLORS = [
 ]
 
 const CHART_TYPES = [
-  { id: 'bar', icon: '📊', label: 'Bar Chart' },
-  { id: 'line', icon: '📈', label: 'Line Chart' },
-  { id: 'pie', icon: '🥧', label: 'Pie Chart' },
+  { id: 'bar', icon: 'chart', label: 'Bar Chart' },
+  { id: 'line', icon: 'trending', label: 'Line Chart' },
+  { id: 'pie', icon: 'pie', label: 'Pie Chart' },
 ]
 
 interface ChartData {
@@ -546,13 +547,13 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
       <ToolButton onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">≡</ToolButton>
       <ToolButton onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} title="Align Center">≡</ToolButton>
       <ToolButton onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} title="Align Right">≡</ToolButton>
-      <ToolButton onClick={() => editor.chain().focus().setTextAlign('justify').run()} active={editor.isActive({ textAlign: 'justify' })} title="Justify">☰</ToolButton>
+      <ToolButton onClick={() => editor.chain().focus().setTextAlign('justify').run()} active={editor.isActive({ textAlign: 'justify' })} title="Justify"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></ToolButton>
       <div className="w-px h-6 bg-slate-200 mx-1" />
 
       {/* Lists */}
       <ToolButton onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} title="Bullet List">•≡</ToolButton>
       <ToolButton onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} title="Numbered List">1≡</ToolButton>
-      <ToolButton onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote">❝</ToolButton>
+      <ToolButton onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} title="Blockquote"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></ToolButton>
       <ToolButton onClick={() => editor.chain().focus().toggleCodeBlock().run()} active={editor.isActive('codeBlock')} title="Code Block">{'{ }'}</ToolButton>
       <ToolButton onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">─</ToolButton>
       <div className="w-px h-6 bg-slate-200 mx-1" />
@@ -566,21 +567,21 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
             setShowLinkInput(!showLinkInput)
             setLinkUrl(editor.getAttributes('link').href || '')
           }
-        }} active={editor.isActive('link')} title="Link">🔗</ToolButton>
+        }} active={editor.isActive('link')} title="Link"><UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /></ToolButton>
         {showLinkInput && (
           <div className="absolute top-full left-0 mt-1 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-3 flex gap-2 w-[320px]">
             <input type="url" value={linkUrl} onChange={e => setLinkUrl(e.target.value)} placeholder="https://example.com"
               className="flex-1 px-3 py-1.5 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-navy"
               onKeyDown={e => e.key === 'Enter' && setLink()} />
             <button type="button" onClick={setLink} className="px-3 py-1.5 text-sm bg-navy text-white rounded-lg cursor-pointer">Set</button>
-            <button type="button" onClick={() => setShowLinkInput(false)} className="px-2 py-1.5 text-sm text-slate-500 cursor-pointer">✕</button>
+            <button type="button" onClick={() => setShowLinkInput(false)} className="px-2 py-1.5 text-sm text-slate-500 cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
           </div>
         )}
       </div>
 
       {/* Image */}
       <div className="relative">
-        <ToolButton onClick={() => setShowImageInput(!showImageInput)} title="Insert Image">🖼</ToolButton>
+        <ToolButton onClick={() => setShowImageInput(!showImageInput)} title="Insert Image"><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /></ToolButton>
         {showImageInput && (
           <div className="absolute top-full right-0 mt-1 z-50 bg-white rounded-xl shadow-xl border border-slate-200 p-3 w-[340px] space-y-2">
             <p className="text-xs font-semibold text-slate-700">Insert Image</p>
@@ -595,7 +596,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
             </div>
             <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading}
               className="w-full py-2 text-sm bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors cursor-pointer disabled:opacity-50">
-              {uploading ? '⏳ Uploading...' : '📁 Upload from Computer'}
+              {uploading ? 'Uploading...' : 'Upload from Computer'}
             </button>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden"
               onChange={e => { const f = e.target.files?.[0]; if (f) { handleImageUpload(f); setShowImageInput(false) } }} />
@@ -613,23 +614,23 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
           <ToolButton onClick={() => editor.chain().focus().addRowAfter().run()} title="Add Row">+Row</ToolButton>
           <ToolButton onClick={() => editor.chain().focus().deleteColumn().run()} title="Delete Column">-Col</ToolButton>
           <ToolButton onClick={() => editor.chain().focus().deleteRow().run()} title="Delete Row">-Row</ToolButton>
-          <ToolButton onClick={() => editor.chain().focus().deleteTable().run()} title="Delete Table">✕Tbl</ToolButton>
+          <ToolButton onClick={() => editor.chain().focus().deleteTable().run()} title="Delete Table"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />Tbl</ToolButton>
         </>
       )}
       <div className="w-px h-6 bg-slate-200 mx-1" />
 
       {/* Chart */}
       <ToolButton onClick={() => setShowChartWizard(true)} title="Insert Chart/Graph" className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50">
-        📊
+        <UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" />
       </ToolButton>
       <div className="w-px h-6 bg-slate-200 mx-1" />
 
       {/* Preview + Fullscreen */}
       <ToolButton onClick={() => setIsPreview(v => !v)} active={isPreview} title={isPreview ? 'Exit Preview' : 'Preview Mode'}>
-        {isPreview ? '✏️' : '👁️'}
+        {isPreview ? '' : ''}
       </ToolButton>
       <ToolButton onClick={() => setIsFullscreen(v => !v)} title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Fullscreen Mode'}>
-        {isFullscreen ? '⊡' : '⛶'}
+        {isFullscreen ? '⊡' : ''}
       </ToolButton>
     </div>
   )
@@ -641,8 +642,8 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}>
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
-              <h3 className="font-bold text-navy text-lg">📊 Insert Chart / Graph</h3>
-              <button type="button" onClick={() => setShowChartWizard(false)} className="text-slate-400 hover:text-slate-600 text-xl cursor-pointer">✕</button>
+              <h3 className="font-bold text-navy text-lg"><UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Insert Chart / Graph</h3>
+              <button type="button" onClick={() => setShowChartWizard(false)} className="text-slate-400 hover:text-slate-600 text-xl cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
             </div>
             <div className="p-5 space-y-4">
               {/* Chart type */}
@@ -652,7 +653,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
                   {CHART_TYPES.map(ct => (
                     <button key={ct.id} type="button" onClick={() => setChartData(d => ({ ...d, type: ct.id as 'bar' | 'line' | 'pie' }))}
                       className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer border-2 ${chartData.type === ct.id ? 'border-navy bg-navy text-white' : 'border-slate-200 text-slate-600 hover:border-navy'}`}>
-                      {ct.icon} {ct.label}
+                      <UiIcon name={ct.icon} className="w-4 h-4 inline-block shrink-0" /> {ct.label}
                     </button>
                   ))}
                 </div>
@@ -714,7 +715,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
               <div className="flex gap-3 pt-2">
                 <button type="button" onClick={insertChart}
                   className="flex-1 py-3 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: '#1B3A6B' }}>
-                  📊 Insert Chart into Blog
+                  <UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Insert Chart into Blog
                 </button>
                 <button type="button" onClick={() => setShowChartWizard(false)}
                   className="px-5 py-3 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer hover:bg-slate-200">
@@ -744,8 +745,8 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
           /* Preview mode */
           <div className={`${isFullscreen ? 'flex-1 overflow-y-auto' : ''}`}>
             <div className="px-5 py-3 bg-amber-50 border-b border-amber-200 flex items-center gap-2">
-              <span className="text-amber-600 text-xs font-bold">👁️ PREVIEW MODE</span>
-              <span className="text-amber-500 text-xs"> - This is how your blog will appear. Click ✏️ to resume editing.</span>
+              <span className="text-amber-600 text-xs font-bold"><UiIcon name="eye" className="w-4 h-4 inline-block shrink-0" /> PREVIEW MODE</span>
+              <span className="text-amber-500 text-xs"> - This is how your blog will appear. Click <UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> to resume editing.</span>
             </div>
             <div
               className="prose prose-sm sm:prose lg:prose-lg max-w-none px-8 py-6"

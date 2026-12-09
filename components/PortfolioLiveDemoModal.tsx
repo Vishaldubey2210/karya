@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 export interface CaseStudyData {
   id: string
@@ -123,7 +124,7 @@ export default function PortfolioLiveDemoModal({
         {/* ── Action Notification Banner ──────────────────────── */}
         {simulatedAction && (
           <div className="bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 text-center flex items-center justify-center gap-2 shadow-inner animate-fadeIn">
-            <span>✅</span>
+            <span><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>{simulatedAction}</span>
           </div>
         )}
@@ -140,7 +141,7 @@ export default function PortfolioLiveDemoModal({
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <span>📄</span>
+              <span><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
               <span>Verified Case Study</span>
             </button>
             <button
@@ -196,7 +197,7 @@ export default function PortfolioLiveDemoModal({
                 {/* Objective & Problem Statement */}
                 <div>
                   <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                    <span>🎯</span>
+                    <span><UiIcon name="target" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>Client Objective &amp; Challenge</span>
                   </h5>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal bg-slate-50 p-4 rounded-xl border border-slate-200/80">
@@ -207,7 +208,7 @@ export default function PortfolioLiveDemoModal({
                 {/* Solution & Implementation */}
                 <div>
                   <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                    <span>💡</span>
+                    <span><UiIcon name="lightbulb" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>Engineered Solution &amp; Execution</span>
                   </h5>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal bg-teal-50/40 p-4 rounded-xl border border-teal-200/70">
@@ -220,7 +221,7 @@ export default function PortfolioLiveDemoModal({
                   {/* Tech Stack */}
                   <div className="p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-2.5">
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>🛠️</span>
+                      <span><UiIcon name="wrench" className="w-4 h-4 inline-block shrink-0" /></span>
                       <span>Technologies &amp; Architecture</span>
                     </span>
                     <div className="flex flex-wrap gap-1.5 pt-1">
@@ -238,14 +239,14 @@ export default function PortfolioLiveDemoModal({
                   {/* Deliverables Checklist */}
                   <div className="p-4 bg-slate-50/80 rounded-xl border border-slate-200 space-y-2.5">
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span>📦</span>
+                      <span><UiIcon name="archive" className="w-4 h-4 inline-block shrink-0" /></span>
                       <span>Verified Deliverables</span>
                     </span>
                     <div className="space-y-2 pt-1">
                       {study.deliverables.map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs text-slate-700">
                           <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold shrink-0">
-                            ✓
+                            <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                           </span>
                           <span className="font-semibold text-slate-800">{item}</span>
                         </div>
@@ -257,15 +258,15 @@ export default function PortfolioLiveDemoModal({
                 {/* Key Quality Assurances */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
-                    <span className="text-xs font-bold text-slate-900 block mb-0.5">🔒 NDA Protected</span>
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5"><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> NDA Protected</span>
                     <span className="text-[11px] text-slate-500">100% Client Ownership &amp; IP Rights</span>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
-                    <span className="text-xs font-bold text-slate-900 block mb-0.5">⚡ Direct Collaboration</span>
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Direct Collaboration</span>
                     <span className="text-[11px] text-slate-500">Paired with Verified Domain Specialist</span>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-center">
-                    <span className="text-xs font-bold text-slate-900 block mb-0.5">✓ Milestone Protection</span>
+                    <span className="text-xs font-bold text-slate-900 block mb-0.5"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Milestone Protection</span>
                     <span className="text-[11px] text-slate-500">Transparent escrow &amp; review steps</span>
                   </div>
                 </div>
@@ -325,9 +326,9 @@ export default function PortfolioLiveDemoModal({
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
-                      {role === 'client' && '👤 Client View'}
-                      {role === 'admin' && '🛡️ Admin View'}
-                      {role === 'specialist' && '⚡ Specialist View'}
+                      {role === 'client' && 'Client View'}
+                      {role === 'admin' && 'Admin View'}
+                      {role === 'specialist' && 'Specialist View'}
                     </button>
                   ))}
                 </div>
@@ -363,22 +364,22 @@ export default function PortfolioLiveDemoModal({
                   <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
                     <span className="text-[10px] font-bold text-emerald-700 uppercase">Milestone 1</span>
                     <p className="text-xs font-bold text-slate-800 mt-0.5">Architecture & Blueprint</p>
-                    <span className="text-[11px] text-emerald-600 font-semibold mt-1 block">✓ Approved</span>
+                    <span className="text-[11px] text-emerald-600 font-semibold mt-1 block"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approved</span>
                   </div>
                   <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
                     <span className="text-[10px] font-bold text-emerald-700 uppercase">Milestone 2</span>
                     <p className="text-xs font-bold text-slate-800 mt-0.5">Supabase PostgreSQL & RBAC</p>
-                    <span className="text-[11px] text-emerald-600 font-semibold mt-1 block">✓ Approved</span>
+                    <span className="text-[11px] text-emerald-600 font-semibold mt-1 block"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approved</span>
                   </div>
                   <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 ring-2 ring-amber-400/40">
                     <span className="text-[10px] font-bold text-amber-700 uppercase">Milestone 3</span>
                     <p className="text-xs font-bold text-slate-800 mt-0.5">Client Portal & Gateway</p>
-                    <span className="text-[11px] text-amber-600 font-semibold mt-1 block">⏳ In Review</span>
+                    <span className="text-[11px] text-amber-600 font-semibold mt-1 block"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> In Review</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 opacity-60">
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Milestone 4</span>
                     <p className="text-xs font-bold text-slate-700 mt-0.5">Security Audit & Launch</p>
-                    <span className="text-[11px] text-slate-500 font-semibold mt-1 block">📅 Scheduled</span>
+                    <span className="text-[11px] text-slate-500 font-semibold mt-1 block"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Scheduled</span>
                   </div>
                 </div>
 
@@ -390,14 +391,14 @@ export default function PortfolioLiveDemoModal({
                       onClick={() => triggerActionSimulation('Milestone 3 Approved! Payout release notification sent to specialist.')}
                       className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                     >
-                      Approve Milestone 3 ✓
+                      Approve Milestone 3 <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                     </button>
                     <button
                       type="button"
                       onClick={() => triggerActionSimulation('Feedback note logged to specialist workspace.')}
                       className="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs transition-colors cursor-pointer"
                     >
-                      Request Revision 💬
+                      Request Revision <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" />
                     </button>
                   </div>
                   <span className="text-xs font-medium text-slate-500">
@@ -467,7 +468,7 @@ export default function PortfolioLiveDemoModal({
                     )}
                     className="text-emerald-700 hover:text-emerald-800 text-xs font-bold cursor-pointer"
                   >
-                    {copied ? '✓ Copied' : '📋 Copy Citation'}
+                    {copied ? 'Copied' : 'Copy Citation'}
                   </button>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl font-serif text-xs sm:text-sm text-slate-900 border border-slate-200 leading-relaxed">
@@ -535,7 +536,7 @@ export default function PortfolioLiveDemoModal({
                         <td className="p-2">Edge-first Serverless</td>
                         <td className="p-2">n = 2,500+</td>
                         <td className="p-2">Real-time sync achieves sub-150ms verification</td>
-                        <td className="p-2 text-emerald-700 font-bold">Gap Resolved ✓</td>
+                        <td className="p-2 text-emerald-700 font-bold">Gap Resolved <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></td>
                       </tr>
                     </tbody>
                   </table>
@@ -558,7 +559,7 @@ export default function PortfolioLiveDemoModal({
                   onClick={() => triggerActionSimulation('Sample Similarity Report (PDF) previewed.')}
                   className="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-bold text-xs transition-colors cursor-pointer"
                 >
-                  View Sample Report 📄
+                  View Sample Report <UiIcon name="file" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             </div>
@@ -599,7 +600,7 @@ export default function PortfolioLiveDemoModal({
                   <div className="flex items-center gap-2">
                     <span>Live Schema.org JSON-LD (ProfessionalService &amp; Organization)</span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">
-                      ✓ Validated 0 Errors
+                      <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Validated 0 Errors
                     </span>
                   </div>
                   <button
@@ -618,7 +619,7 @@ export default function PortfolioLiveDemoModal({
 }`)}
                     className="text-emerald-700 hover:text-emerald-800 text-xs font-bold cursor-pointer"
                   >
-                    {copied ? '✓ Copied' : '📋 Copy JSON-LD'}
+                    {copied ? 'Copied' : 'Copy JSON-LD'}
                   </button>
                 </div>
                 <pre className="p-3 bg-slate-900 text-emerald-400 rounded-xl text-[11px] sm:text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800">
@@ -681,7 +682,7 @@ export default function PortfolioLiveDemoModal({
                     </h4>
                   </div>
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                    ⚡ Guaranteed Delivery
+                    <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Guaranteed Delivery
                   </span>
                 </div>
 
@@ -724,7 +725,7 @@ export default function PortfolioLiveDemoModal({
                           : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-medium'
                       }`}
                     >
-                      <p className="text-base font-extrabold">⚡ 4 Hours Urgent</p>
+                      <p className="text-base font-extrabold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> 4 Hours Urgent</p>
                       <span className="text-[11px] opacity-80">Immediate dedicated specialist</span>
                     </button>
                     <button
@@ -736,7 +737,7 @@ export default function PortfolioLiveDemoModal({
                           : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-medium'
                       }`}
                     >
-                      <p className="text-base font-extrabold">⏱️ 24 Hours Standard</p>
+                      <p className="text-base font-extrabold"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> 24 Hours Standard</p>
                       <span className="text-[11px] opacity-80">Same-day verified delivery</span>
                     </button>
                   </div>
@@ -788,15 +789,15 @@ export default function PortfolioLiveDemoModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-xs font-bold text-slate-800 block mb-1">🏢 Enterprise Portal</span>
+                    <span className="text-xs font-bold text-slate-800 block mb-1"><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /> Enterprise Portal</span>
                     <span className="text-xs text-slate-600">Full client visibility, progress logs &amp; milestone sign-offs.</span>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-xs font-bold text-slate-800 block mb-1">🎓 Academic Research</span>
+                    <span className="text-xs font-bold text-slate-800 block mb-1"><UiIcon name="graduation" className="w-4 h-4 inline-block shrink-0" /> Academic Research</span>
                     <span className="text-xs text-slate-600">Thesis defense, literature synthesis, and formatting.</span>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                    <span className="text-xs font-bold text-slate-800 block mb-1">⚡ Saarthi Xpress</span>
+                    <span className="text-xs font-bold text-slate-800 block mb-1"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Saarthi Xpress</span>
                     <span className="text-xs text-slate-600">120+ quick-turnaround services delivered in 1-24 hours.</span>
                   </div>
                 </div>
@@ -816,7 +817,7 @@ export default function PortfolioLiveDemoModal({
                       onClick={onClose}
                       className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors cursor-pointer"
                     >
-                      Explore Saarthi Xpress ⚡
+                      Explore Saarthi Xpress <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -830,7 +831,7 @@ export default function PortfolioLiveDemoModal({
         {/* ── Modal Footer ────────────────────────────────────── */}
         <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-            🔒 Anonymized Client Data Protected Under Non-Disclosure Agreement
+            <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Anonymized Client Data Protected Under Non-Disclosure Agreement
           </div>
           <div className="flex items-center gap-2">
             <button

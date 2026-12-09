@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from '@/lib/motion'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface DashboardData {
   stats: {
@@ -31,12 +32,12 @@ interface DashboardData {
 }
 
 const statCards = [
-  { key: 'totalUsers', icon: '👥', label: 'Total Users', color: '#3B82F6' },
-  { key: 'totalAdmins', icon: '🛡️', label: 'Admins', color: '#A855F7' },
-  { key: 'totalVendors', icon: '🏪', label: 'Vendors', color: '#06B6D4' },
-  { key: 'totalProjects', icon: '📋', label: 'Projects', color: '#F59E0B' },
-  { key: 'pendingRequests', icon: '📩', label: 'Pending Requests', color: '#EF4444' },
-  { key: 'totalBlogs', icon: '📝', label: 'Blogs', color: '#22C55E' },
+  { key: 'totalUsers', icon: 'users', label: 'Total Users', color: '#3B82F6' },
+  { key: 'totalAdmins', icon: 'shield', label: 'Admins', color: '#A855F7' },
+  { key: 'totalVendors', icon: 'store', label: 'Vendors', color: '#06B6D4' },
+  { key: 'totalProjects', icon: 'clipboard', label: 'Projects', color: '#F59E0B' },
+  { key: 'pendingRequests', icon: 'mail', label: 'Pending Requests', color: '#EF4444' },
+  { key: 'totalBlogs', icon: 'file', label: 'Blogs', color: '#22C55E' },
 ]
 
 export default function AdminDashboard() {
@@ -71,7 +72,7 @@ export default function AdminDashboard() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}>
-            {data.userRole === 'super_admin' ? '👑 Super Admin' : '📊'} Dashboard
+            {data.userRole === 'super_admin' ? 'Super Admin' : ''} Dashboard
           </h1>
           <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', marginTop: 4 }}>Overview of your platform performance</p>
         </div>
@@ -93,7 +94,7 @@ export default function AdminDashboard() {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
               <span style={{ width: 40, height: 40, borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
-                {card.icon}
+                <UiIcon name={card.icon} className="w-4 h-4 inline-block shrink-0" />
               </span>
               {card.key === 'pendingRequests' && data.stats.pendingRequests > 0 && (
                 <span style={{ padding: '2px 8px', borderRadius: 'var(--radius-pill)', backgroundColor: 'rgba(239, 68, 68, 0.15)', color: '#fc8181', fontSize: 10, fontWeight: 700 }}>
@@ -129,7 +130,7 @@ export default function AdminDashboard() {
             ₹{data.stats.totalRevenue.toLocaleString('en-IN')}
           </h2>
         </div>
-        <span style={{ fontSize: 48, opacity: 0.3 }}>💰</span>
+        <span style={{ fontSize: 48, opacity: 0.3 }}><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /></span>
       </motion.div>
 
       {/* Project Status + Quick Actions */}
@@ -164,12 +165,12 @@ export default function AdminDashboard() {
           <h3 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700, marginBottom: 16 }}>Quick Actions</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
             {[
-              { icon: '📩', label: 'Staff Requests', href: '/admin/staff-requests', count: data.stats.pendingRequests },
-              { icon: '👥', label: 'Manage Users', href: '/admin/users' },
-              { icon: '📝', label: 'New Blog Post', href: '/admin/blogs/new' },
-              { icon: '📋', label: 'All Projects', href: '/admin/projects' },
-              { icon: '🏪', label: 'Vendors', href: '/admin/vendors' },
-              { icon: '📈', label: 'Analytics', href: '/admin/analytics' },
+              { icon: 'mail', label: 'Staff Requests', href: '/admin/staff-requests', count: data.stats.pendingRequests },
+              { icon: 'users', label: 'Manage Users', href: '/admin/users' },
+              { icon: 'file', label: 'New Blog Post', href: '/admin/blogs/new' },
+              { icon: 'clipboard', label: 'All Projects', href: '/admin/projects' },
+              { icon: 'store', label: 'Vendors', href: '/admin/vendors' },
+              { icon: 'trending', label: 'Analytics', href: '/admin/analytics' },
             ].map(action => (
               <Link
                 key={action.href}
@@ -180,7 +181,7 @@ export default function AdminDashboard() {
                   borderRadius: 'var(--radius-md)', textDecoration: 'none', transition: 'background-color var(--dur-fast)'
                 }}
               >
-                <span style={{ fontSize: 20 }}>{action.icon}</span>
+                <span style={{ fontSize: 20 }}><UiIcon name={action.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <div>
                   <span className="text-body-sm" style={{ fontWeight: 600, color: 'var(--color-ink)' }}>{action.label}</span>
                   {action.count !== undefined && action.count > 0 && (
@@ -200,7 +201,7 @@ export default function AdminDashboard() {
         <h3 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700, marginBottom: 16 }}>Recent Activity</h3>
         {data.recentActivity.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--color-ink-muted)' }}>
-            <span style={{ fontSize: 40, display: 'block', marginBottom: 8 }}>📭</span>
+            <span style={{ fontSize: 40, display: 'block', marginBottom: 8 }}><UiIcon name="inbox" className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-body-sm">No recent activity</p>
           </div>
         ) : (

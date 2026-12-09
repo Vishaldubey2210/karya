@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState, useEffect } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function CompanyVideoSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -104,7 +105,7 @@ export default function CompanyVideoSection() {
                 <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e] inline-block shadow-2xs cursor-pointer shrink-0" />
                 <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f] inline-block shadow-2xs cursor-pointer shrink-0" />
                 <div className="hidden sm:flex items-center gap-1.5 ml-2.5 px-3 py-1 rounded-md bg-white border border-slate-200 text-[11px] text-slate-600 font-mono w-64 truncate">
-                  <span className="text-emerald-600 text-xs">🔒</span>
+                  <span className="text-emerald-600 text-xs"><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
                   <span>https://karyasaarthi.com/workflow</span>
                 </div>
               </div>
@@ -115,7 +116,7 @@ export default function CompanyVideoSection() {
                   onClick={togglePlay}
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors text-[11px] sm:text-xs font-semibold cursor-pointer shadow-xs"
                 >
-                  {isPlaying ? '⏸️ Pause' : '▶️ Play'}
+                  {isPlaying ? 'Pause' : '▶Play'}
                 </button>
                 <button
                   type="button"
@@ -123,7 +124,7 @@ export default function CompanyVideoSection() {
                   className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-teal-50 border border-teal-200/80 text-teal-800 hover:bg-teal-100 transition-colors text-[11px] sm:text-xs font-semibold cursor-pointer shadow-xs"
                   aria-label={isMuted ? 'Unmute video' : 'Mute video'}
                 >
-                  {isMuted ? '🔇 Muted' : '🔊 Sound'}
+                  {isMuted ? 'Muted' : 'Sound'}
                 </button>
               </div>
             </div>

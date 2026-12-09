@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Group {
   id: number
@@ -34,7 +35,7 @@ interface GroupChatPanelProps {
   onClose: () => void
 }
 
-const TYPE_ICONS: Record<string, string> = { general: '💬', team: '👥', project: '📋', announcement: '📣' }
+const TYPE_ICONS: Record<string, string> = { general: '', team: '', project: '', announcement: '' }
 
 export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: GroupChatPanelProps) {
   const [groups, setGroups] = useState<Group[]>([])
@@ -206,7 +207,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
         {/* Sidebar - Groups list */}
         <div className="w-64 flex-shrink-0 border-r border-hairline flex flex-col">
           <div className="p-4 border-b border-hairline flex items-center justify-between">
-            <h3 className="font-bold text-ink text-sm font-heading">💬 Group Chat</h3>
+            <h3 className="font-bold text-ink text-sm font-heading"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Group Chat</h3>
             <div className="flex gap-1.5">
               {isAdmin && (
                 <button onClick={() => setShowCreate(v => !v)}
@@ -216,7 +217,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
               )}
               <button onClick={onClose}
                 className="w-7 h-7 rounded-full bg-surface-2 text-ink-muted flex items-center justify-center text-sm cursor-pointer hover:bg-surface-2">
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
           </div>
@@ -258,7 +259,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                         >
                           <span className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-black font-bold text-[8px] ${
                             selectedMembers.includes(u.id) ? 'bg-white' : 'bg-slate-300'
-                          }`}>{selectedMembers.includes(u.id) ? '✓' : ''}</span>
+                          }`}>{selectedMembers.includes(u.id) ? '' : ''}</span>
                           {u.fullname} <span className="text-ink-muted capitalize">({u.role})</span>
                         </button>
                       ))}
@@ -278,7 +279,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
               </div>
             ) : groups.length === 0 ? (
               <div className="p-6 text-center text-ink-muted">
-                <span className="text-3xl block mb-2">💬</span>
+                <span className="text-3xl block mb-2"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-xs">No groups yet</p>
               </div>
             ) : (
@@ -286,7 +287,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                 <div key={group.id} className={`flex items-center border-b border-hairline-soft group/item ${activeGroup?.id === group.id ? 'bg-surface-2/5 border-l-2 border-l-navy' : 'hover:bg-surface-2'}`}>
                   <button onClick={() => setActiveGroup(group)} className="flex-1 flex items-center gap-3 px-4 py-3 text-left cursor-pointer">
                     <div className="w-9 h-9 rounded-xl bg-[rgba(0,153,255,0.12)] flex items-center justify-center text-lg flex-shrink-0">
-                      {TYPE_ICONS[group.type] || '💬'}
+                      {TYPE_ICONS[group.type] || ''}
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-ink truncate">{group.name}</p>
@@ -297,7 +298,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                   <div className="px-2 opacity-0 group-hover/item:opacity-100 transition-opacity flex gap-1">
                     {isAdmin ? (
                       <button onClick={() => setConfirmDelete(group)} title="Delete Group"
-                        className="w-6 h-6 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-[10px] cursor-pointer hover:bg-red-200">🗑</button>
+                        className="w-6 h-6 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-[10px] cursor-pointer hover:bg-red-200"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                     ) : (
                       <button onClick={() => setConfirmLeave(group)} title="Leave Group"
                         className="w-6 h-6 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-[10px] cursor-pointer hover:bg-amber-200">↩</button>
@@ -314,7 +315,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
           {!activeGroup ? (
             <div className="flex-1 flex items-center justify-center text-ink-muted">
               <div className="text-center">
-                <span className="text-5xl block mb-3">💬</span>
+                <span className="text-5xl block mb-3"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-sm">Select a group to start chatting</p>
               </div>
             </div>
@@ -324,7 +325,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between bg-surface-1">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-[rgba(0,153,255,0.12)] flex items-center justify-center text-lg">
-                    {TYPE_ICONS[activeGroup.type] || '💬'}
+                    {TYPE_ICONS[activeGroup.type] || ''}
                   </div>
                   <div>
                     <p className="font-bold text-ink text-sm">{activeGroup.name}</p>
@@ -334,11 +335,11 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                 <div className="flex items-center gap-2">
                   <button onClick={() => setShowMembers(v => !v)}
                     className="text-xs text-ink-muted hover:text-ink cursor-pointer px-2 py-1 rounded-lg hover:bg-surface-2">
-                    👥 {members.length}
+                    {members.length}
                   </button>
                   {isAdmin ? (
                     <button onClick={() => setConfirmDelete(activeGroup)}
-                      className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 cursor-pointer font-bold">🗑 Delete</button>
+                      className="text-xs px-2 py-1 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 cursor-pointer font-bold"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /> Delete</button>
                   ) : (
                     <button onClick={() => setConfirmLeave(activeGroup)}
                       className="text-xs px-2 py-1 rounded-lg bg-[rgba(245,158,11,0.1)] text-[#fbbf24] hover:bg-[rgba(245,158,11,0.2)] cursor-pointer font-bold">↩ Leave</button>
@@ -358,7 +359,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                             {m.user?.fullname?.charAt(0) || '?'}
                           </div>
                           <span className="text-ink font-medium">{m.user?.fullname}</span>
-                          {m.role === 'admin' && <span className="text-amber-500">★</span>}
+                          {m.role === 'admin' && <span className="text-amber-500"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>}
                         </div>
                       ))}
                     </div>
@@ -398,7 +399,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                                   ) : (
                                     <a href={msg.attachment_url} target="_blank" rel="noopener noreferrer"
                                       className={`flex items-center gap-1 text-xs underline ${isOwn ? 'text-black/80' : 'text-accent'}`}>
-                                      📎 Attachment
+                                      <UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /> Attachment
                                     </a>
                                   )}
                                 </div>
@@ -410,12 +411,12 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                           <span className="text-[9px] text-ink-muted">
                             {new Date(msg.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                           </span>
-                          {isOwn && readCount > 1 && <span className="text-[9px] text-blue-400">✓✓ {readCount}</span>}
+                          {isOwn && readCount > 1 && <span className="text-[9px] text-blue-400">{readCount}</span>}
                         </div>
                         {isOwn && !isDeleted && (
                           <button onClick={() => deleteMessage(msg.id)}
                             className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-[9px] opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
-                            ✕
+                            <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                           </button>
                         )}
                       </div>
@@ -436,7 +437,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                   accept="image/*,.pdf,.doc,.docx,.txt,.xls,.xlsx,.zip" />
                 <button onClick={() => fileRef.current?.click()} disabled={uploading}
                   className="p-2.5 rounded-xl bg-surface-2 text-ink-muted hover:bg-surface-2 cursor-pointer text-base flex-shrink-0 transition-colors">
-                  {uploading ? '⏳' : '📎'}
+                  {uploading ? '' : ''}
                 </button>
                 <input value={newMsg} onChange={e => setNewMsg(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), sendMessage())}
@@ -445,7 +446,7 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
                 <button onClick={() => sendMessage()} disabled={!newMsg.trim() || sending}
                   className="px-4 py-2.5 rounded-xl text-black text-sm font-bold cursor-pointer disabled:opacity-50 transition-all flex-shrink-0"
                   style={{ background: '#ff7a3d' }}>
-                  {sending ? '⏳' : '→'}
+                  {sending ? '' : '→'}
                 </button>
               </div>
             </>
@@ -459,14 +460,14 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
             <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="bg-surface-1 rounded-2xl p-6 w-80 shadow-2xl shadow-black/50">
-              <p className="text-2xl mb-3">🗑️</p>
+              <p className="text-2xl mb-3"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></p>
               <h3 className="font-bold text-ink text-lg mb-1">Delete Group?</h3>
               <p className="text-sm text-ink-muted mb-5">Delete <strong>"{confirmDelete.name}"</strong>? All messages will be lost.</p>
               <div className="flex gap-3">
                 <button onClick={() => setConfirmDelete(null)} className="flex-1 py-2.5 rounded-xl bg-surface-2 text-ink text-sm font-bold cursor-pointer">Cancel</button>
                 <button onClick={() => deleteGroup(confirmDelete)} disabled={actioning}
                   className="flex-1 py-2.5 rounded-xl bg-red-500 text-black text-sm font-bold cursor-pointer disabled:opacity-60">
-                  {actioning ? '⏳' : 'Delete'}
+                  {actioning ? '' : 'Delete'}
                 </button>
               </div>
             </motion.div>
@@ -480,14 +481,14 @@ export default function GroupChatPanel({ currentUserId, isAdmin, onClose }: Grou
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
             <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="bg-surface-1 rounded-2xl p-6 w-80 shadow-2xl shadow-black/50">
-              <p className="text-2xl mb-3">↩️</p>
+              <p className="text-2xl mb-3">↩<UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></p>
               <h3 className="font-bold text-ink text-lg mb-1">Leave Group?</h3>
               <p className="text-sm text-ink-muted mb-5">You will leave <strong>"{confirmLeave.name}"</strong> and won't see new messages.</p>
               <div className="flex gap-3">
                 <button onClick={() => setConfirmLeave(null)} className="flex-1 py-2.5 rounded-xl bg-surface-2 text-ink text-sm font-bold cursor-pointer">Cancel</button>
                 <button onClick={() => leaveGroup(confirmLeave)} disabled={actioning}
                   className="flex-1 py-2.5 rounded-xl bg-amber-500 text-black text-sm font-bold cursor-pointer disabled:opacity-60">
-                  {actioning ? '⏳' : 'Leave'}
+                  {actioning ? '' : 'Leave'}
                 </button>
               </div>
             </motion.div>

@@ -4,6 +4,7 @@ import React, { useState, useCallback, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/Navbar'
+import { UiIcon } from '@/components/UiIcon'
 
 interface WorkSample {
   url: string
@@ -271,7 +272,7 @@ function VendorApplyContent() {
                         boxShadow: isCurrent ? '0 0 16px rgba(56, 189, 248, 0.3)' : 'none',
                         transition: 'all 0.3s ease',
                       }}>
-                        {typeof currentStep === 'number' && currentStep > s.num ? '✓' : s.num}
+                        {typeof currentStep === 'number' && currentStep > s.num ? '' : s.num}
                       </div>
                       <span style={{
                         fontSize: 14,
@@ -298,12 +299,12 @@ function VendorApplyContent() {
         {/* Alerts */}
         {error && (
           <div style={{ backgroundColor: '#1a0808', border: '1px solid #7f1d1d', borderRadius: 'var(--radius-md)', padding: '14px 18px', marginBottom: 24 }}>
-            <p className="text-body-sm" style={{ color: '#fca5a5', margin: 0 }}>⚠ {error}</p>
+            <p className="text-body-sm" style={{ color: '#fca5a5', margin: 0 }}>{error}</p>
           </div>
         )}
         {successMsg && currentStep !== 'success' && (
           <div style={{ backgroundColor: '#061a12', border: '1px solid #065f46', borderRadius: 'var(--radius-md)', padding: '14px 18px', marginBottom: 24 }}>
-            <p className="text-body-sm" style={{ color: '#6ee7b7', margin: 0 }}>✓ {successMsg}</p>
+            <p className="text-body-sm" style={{ color: '#6ee7b7', margin: 0 }}>{successMsg}</p>
           </div>
         )}
 
@@ -325,7 +326,7 @@ function VendorApplyContent() {
 
               <div style={{ backgroundColor: 'rgba(56, 189, 248, 0.08)', borderLeft: '3px solid var(--color-accent-blue)', padding: '12px 16px', borderRadius: 6 }}>
                 <p style={{ fontSize: 13, color: '#38bdf8', margin: 0 }}>
-                  ℹ️ We check your details carefully: Name, phone, educational qualifications, experience, and verified CV/Resume.
+                  ℹ<UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> We check your details carefully: Name, phone, educational qualifications, experience, and verified CV/Resume.
                 </p>
               </div>
 
@@ -380,7 +381,7 @@ function VendorApplyContent() {
               {/* Password section */}
               <div style={{ borderTop: '1px solid var(--color-hairline)', paddingTop: 20 }}>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: 'var(--color-ink)' }}>
-                  🔐 Set Your Login Password
+                  <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Set Your Login Password
                 </h3>
                 <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', margin: '0 0 14px' }}>
                   You'll use this password to login once your application is approved by our team.
@@ -403,7 +404,7 @@ function VendorApplyContent() {
                         onClick={() => setShowPassword(v => !v)}
                         style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-ink-muted)', fontSize: 14 }}
                       >
-                        {showPassword ? '🙈' : '👁️'}
+                        {showPassword ? '' : ''}
                       </button>
                     </div>
                   </div>
@@ -438,7 +439,7 @@ function VendorApplyContent() {
 
               <div style={{ backgroundColor: 'rgba(56, 189, 248, 0.08)', borderLeft: '3px solid var(--color-accent-blue)', padding: '12px 16px', borderRadius: 6 }}>
                 <p style={{ fontSize: 13, color: '#38bdf8', margin: 0 }}>
-                  ℹ️ Please provide direct viewable links (Drive, GitHub, Figma, Behance, live site). Minimum 3 work samples are required.
+                  ℹ<UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Please provide direct viewable links (Drive, GitHub, Figma, Behance, live site). Minimum 3 work samples are required.
                 </p>
               </div>
 
@@ -461,7 +462,7 @@ function VendorApplyContent() {
                           onClick={() => removeSample(idx)}
                           style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: 13, fontWeight: 500 }}
                         >
-                          ✕ Remove
+                          <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Remove
                         </button>
                       )}
                     </div>
@@ -631,7 +632,7 @@ function VendorApplyContent() {
                   className="btn-primary"
                   style={{ flex: 2, justifyContent: 'center', padding: '14px', opacity: loading ? 0.6 : 1 }}
                 >
-                  {loading ? 'Submitting Application...' : 'Submit Application 🎉'}
+                  {loading ? 'Submitting Application...' : 'Submit Application'}
                 </button>
               </div>
             </form>
@@ -649,7 +650,7 @@ function VendorApplyContent() {
                 margin: '0 auto 20px',
                 border: '2px solid rgba(34, 197, 94, 0.4)',
               }}>
-                ✓
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, margin: '0 0 12px' }}>Application Submitted!</h1>
               <p style={{ color: 'var(--color-ink-muted)', fontSize: 15, maxWidth: 460, margin: '0 auto 32px', lineHeight: 1.6 }}>

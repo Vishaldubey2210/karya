@@ -6,13 +6,14 @@ import Link from 'next/link'
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Navbar from '@/components/Navbar'
+import { UiIcon } from '@/components/UiIcon'
 
 const PILLAR_CONFIG: Record<string, { title: string; subtitle: string; icon: string; accentColor: string }> = {
-  campus:     { title: 'Campus Saarthi',     subtitle: 'Empowering Students',        icon: '🎓', accentColor: '#286A9B' },
-  digital:    { title: 'Digital Saarthi',    subtitle: 'Content & Presence',          icon: '💻', accentColor: '#159B83' },
-  calling:    { title: 'Calling Saarthi',    subtitle: 'Voice-First Outreach',         icon: '📞', accentColor: '#F2A900' },
-  government: { title: 'Govt Saarthi',       subtitle: 'Public Sector Excellence',     icon: '🏛️', accentColor: '#159B83' },
-  market:     { title: 'Market Saarthi',     subtitle: 'On-Ground Presence',           icon: '🗺️', accentColor: '#F2A900' },
+  campus:     { title: 'Campus Saarthi',     subtitle: 'Empowering Students',        icon: 'graduation', accentColor: '#286A9B' },
+  digital:    { title: 'Digital Saarthi',    subtitle: 'Content & Presence',          icon: 'code', accentColor: '#159B83' },
+  calling:    { title: 'Calling Saarthi',    subtitle: 'Voice-First Outreach',         icon: 'phone', accentColor: '#F2A900' },
+  government: { title: 'Govt Saarthi',       subtitle: 'Public Sector Excellence',     icon: 'building', accentColor: '#159B83' },
+  market:     { title: 'Market Saarthi',     subtitle: 'On-Ground Presence',           icon: 'pin', accentColor: '#F2A900' },
 }
 
 /* ── Minimal Crisp Outline Icons ─────────────────────────────── */
@@ -302,7 +303,7 @@ function LoginContent() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#159B83] dark:bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#159B83] dark:bg-emerald-400" />
               </span>
-              <span>{cfg ? `${cfg.icon} ${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
+              <span>{cfg ? `${cfg.title} Portal` : 'Client & Specialist Workspace'}</span>
             </div>
 
             {/* Headline with Color-Changing Word Shimmer */}
@@ -353,7 +354,7 @@ function LoginContent() {
               <div className="space-y-2.5 text-xs">
                 <div className="ks-milestone-item flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700 transition-all duration-200">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-5 h-5 rounded-full bg-[#159B83]/15 dark:bg-emerald-950/80 text-[#159B83] dark:text-emerald-400 font-bold flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span className="w-5 h-5 rounded-full bg-[#159B83]/15 dark:bg-emerald-950/80 text-[#159B83] dark:text-emerald-400 font-bold flex items-center justify-center text-[11px] shrink-0"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span className="text-[#172B45] dark:text-slate-100 font-semibold truncate">1. Project Architecture &amp; Scope</span>
                   </div>
                   <span className="text-[11px] text-[#159B83] dark:text-emerald-300 bg-teal-50 dark:bg-teal-950/70 border border-[#159B83]/25 dark:border-teal-800 px-2 py-0.5 rounded-md font-bold shrink-0">Approved</span>
@@ -361,7 +362,7 @@ function LoginContent() {
 
                 <div className="ks-milestone-item flex items-center justify-between gap-2 p-2.5 sm:px-3 rounded-xl bg-teal-50/60 dark:bg-teal-950/40 border border-[#159B83]/35 dark:border-teal-700/60 shadow-[0_2px_8px_rgba(21,155,131,0.06)] transition-all duration-200">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-5 h-5 rounded-full bg-[#F2A900]/20 text-[#C88800] dark:text-amber-400 font-bold flex items-center justify-center text-[11px] shrink-0">⚡</span>
+                    <span className="w-5 h-5 rounded-full bg-[#F2A900]/20 text-[#C88800] dark:text-amber-400 font-bold flex items-center justify-center text-[11px] shrink-0"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span className="text-[#172B45] dark:text-slate-100 font-bold truncate">2. Implementation &amp; Code Quality Audit</span>
                   </div>
                   <span className="text-[11px] text-[#286A9B] dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-[#286A9B]/25 dark:border-sky-800 px-2 py-0.5 rounded-md font-bold shrink-0">In Sprint</span>
@@ -456,7 +457,7 @@ function LoginContent() {
             {/* Error Banner */}
             {(error || urlError) && (
               <div className="bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5 animate-shake">
-                <span className="text-rose-600 font-bold text-sm">⚠</span>
+                <span className="text-rose-600 font-bold text-sm"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-xs font-medium text-rose-700">{error || urlError}</p>
               </div>
             )}
@@ -473,7 +474,7 @@ function LoginContent() {
             {searchParams.get('logged_out') === '1' && (
               <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 mb-5 flex items-start gap-3 shadow-md shadow-emerald-500/10 animate-in fade-in duration-300">
                 <div className="w-8 h-8 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center shrink-0 text-sm shadow-sm">
-                  ✓
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </div>
                 <div>
                   <h4 className="text-xs sm:text-sm font-bold text-emerald-950">
@@ -489,7 +490,7 @@ function LoginContent() {
             {/* Pending Approval Banner */}
             {pending && (
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-5 flex items-start gap-2.5">
-                <span className="text-amber-600 font-bold text-sm">⏳</span>
+                <span className="text-amber-600 font-bold text-sm"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span>
                 <p className="text-xs font-medium text-amber-800">
                   Your registration is pending administrator approval. You will receive an email once approved.
                 </p>
@@ -649,7 +650,7 @@ function LoginContent() {
 
                 {waError && (
                   <div className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-700 rounded-xl p-3 mb-4 flex items-start gap-2">
-                    <span className="text-rose-600 font-bold text-sm">⚠</span>
+                    <span className="text-rose-600 font-bold text-sm"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                     <p className="text-xs font-medium text-rose-700 dark:text-rose-300">{waError}</p>
                   </div>
                 )}
@@ -661,7 +662,7 @@ function LoginContent() {
                         WhatsApp Mobile Number
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 select-none">🇮🇳 +91</span>
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 select-none">IN +91</span>
                         <input
                           type="tel"
                           value={waPhone}
@@ -688,7 +689,7 @@ function LoginContent() {
                 ) : (
                   <form onSubmit={handleWaOtpSubmit} className="space-y-4">
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      OTP sent to your {waChannel === 'whatsapp' ? '🟢 WhatsApp' : '📱 SMS'} (+91 {waPhone.slice(0,5)}XXXXX). Enter the 6-digit code below:
+                      OTP sent to your {waChannel === 'whatsapp' ? 'WhatsApp' : 'SMS'} (+91 {waPhone.slice(0,5)}XXXXX). Enter the 6-digit code below:
                     </p>
                     <div className="flex gap-2 justify-center">
                       {waOtp.map((digit, idx) => (
@@ -713,7 +714,7 @@ function LoginContent() {
                       {waLoading ? (
                         <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /><span>Verifying…</span></>
                       ) : (
-                        '✓ Verify & Sign In'
+                        'Verify & Sign In'
                       )}
                     </button>
                     <div className="text-center">

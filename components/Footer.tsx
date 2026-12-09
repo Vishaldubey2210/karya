@@ -4,9 +4,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { Palette, Zap } from 'lucide-react'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
-import { ShieldCheck, Scale, Lock, X, MessageCircle, ExternalLink, Users, Sparkles } from 'lucide-react'
+import { X, MessageCircle, ExternalLink, Users, Sparkles } from 'lucide-react'
 
 /* ── Consistent Minimal Outline Icons ─────────────────────────── */
 function LinkedInOutlineIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -278,7 +279,10 @@ export default function Footer() {
                   href="/services?tab=solution"
                   className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span className="truncate">⚡ Saarthi Solution Services</span>
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <Zap className="w-3.5 h-3.5 text-[#159B83] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Saarthi Solution Services</span>
+                  </span>
                 </Link>
               </li>
               <li>
@@ -310,7 +314,10 @@ export default function Footer() {
                   href="/saarthi-xpress"
                   className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span className="truncate">⚡ Saarthi Xpress Fast Track</span>
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <Zap className="w-3.5 h-3.5 text-[#F2A900] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Saarthi Xpress Fast Track</span>
+                  </span>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-[#F2A900]/15 dark:bg-amber-950/80 text-[#9A6700] dark:text-amber-300 border border-[#F2A900]/35 dark:border-amber-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
                     Fast Track
                   </span>
@@ -321,7 +328,10 @@ export default function Footer() {
                   href="/services?tab=craft"
                   className="text-[#172B45] dark:text-slate-100 hover:text-[#159B83] dark:hover:text-teal-300 font-semibold transition-colors duration-150 flex items-center justify-between gap-1.5 group"
                 >
-                  <span className="truncate">🎨 Saarthi Craft (Models &amp; Files)</span>
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <Palette className="w-3.5 h-3.5 text-[#159B83] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Saarthi Craft (Models &amp; Files)</span>
+                  </span>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#0E9E83] dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0">
                     500+ Items
                   </span>
@@ -469,50 +479,6 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* ── Official Legal Governance & Advisory Framework (3-Column Grid) ── */}
-        <div className="pt-8 pb-10 border-t border-slate-200/90 dark:border-slate-800">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {/* Pillar 1: Scope of Guidance */}
-            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
-                  <ShieldCheck className="w-4 h-4 text-[#159B83] shrink-0" />
-                  <span>Scope of Guidance</span>
-                </div>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
-                  Karya Saarthi (operated by Karyanex Private Limited) delivers specialized academic methodology advisory, research support, and custom software engineering strictly for legitimate educational, prototype, and enterprise implementation.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 2: Service Feasibility */}
-            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
-                  <Scale className="w-4 h-4 text-[#159B83] shrink-0" />
-                  <span>Service Feasibility</span>
-                </div>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
-                  Saarthi Xpress rapid deliverables are subject to technical feasibility evaluation and domain specialist availability. All project quotes are fixed and transparent with zero undisclosed charges.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 3: Confidentiality & IP */}
-            <div className="rounded-xl p-4 sm:p-5 bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/80 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2.5 text-[#172B45] dark:text-slate-100 font-semibold text-xs sm:text-[13px]">
-                  <Lock className="w-4 h-4 text-[#159B83] shrink-0" />
-                  <span>Confidentiality &amp; IP</span>
-                </div>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 font-normal">
-                  All client intellectual property, repository code, datasets, and proprietary project materials remain 100% confidential and client-owned under binding mutual non-disclosure commitments.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 

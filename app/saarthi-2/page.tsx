@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 const SAARTHI_CSS = `/* Saarthi 2.0 Enterprise High-Contrast CSS */
 /* ==========================================================================
@@ -2147,7 +2148,7 @@ export default function Saarthi2Page() {
                   <strong style={{ fontSize: '0.85rem' }}>Notifications</strong>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <button className="btn btn-outline" style={{ padding: '2px 8px', fontSize: '0.7rem' }} onClick={() => showToast('Notifications cleared.')}>Clear All</button>
-                    <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '2px 4px' }} onClick={() => setNotifOpen(false)} title="Close">✕</button>
+                    <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '2px 4px' }} onClick={() => setNotifOpen(false)} title="Close"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>

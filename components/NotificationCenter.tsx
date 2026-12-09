@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Notification {
   id: number
@@ -22,12 +23,12 @@ interface NotificationCenterProps {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; color: string; bg: string }> = {
-  project_update: { icon: '📋', color: '#3B82F6', bg: '#DBEAFE' },
-  payment: { icon: '💰', color: '#10B981', bg: '#D1FAE5' },
-  message: { icon: '💬', color: '#8B5CF6', bg: '#EDE9FE' },
-  system: { icon: '🔔', color: '#6B7280', bg: '#F3F4F6' },
-  lead: { icon: '🎯', color: '#FF6B35', bg: '#FFF0EB' },
-  announcement: { icon: '📣', color: '#F59E0B', bg: '#FEF3C7' },
+  project_update: { icon: 'clipboard', color: '#3B82F6', bg: '#DBEAFE' },
+  payment: { icon: 'dollar', color: '#10B981', bg: '#D1FAE5' },
+  message: { icon: 'message', color: '#8B5CF6', bg: '#EDE9FE' },
+  system: { icon: 'bell', color: '#6B7280', bg: '#F3F4F6' },
+  lead: { icon: 'target', color: '#FF6B35', bg: '#FFF0EB' },
+  announcement: { icon: 'megaphone', color: '#F59E0B', bg: '#FEF3C7' },
 }
 
 export default function NotificationCenter({ userId, onClose }: NotificationCenterProps) {
@@ -90,7 +91,7 @@ export default function NotificationCenter({ userId, onClose }: NotificationCent
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-navy font-heading">🔔 Notifications</h3>
+            <h3 className="font-bold text-navy font-heading"><UiIcon name="bell" className="w-4 h-4 inline-block shrink-0" /> Notifications</h3>
             {unreadCount > 0 && <p className="text-xs text-accent mt-0.5">{unreadCount} unread</p>}
           </div>
           <div className="flex items-center gap-2">
@@ -100,7 +101,7 @@ export default function NotificationCenter({ userId, onClose }: NotificationCent
               </button>
             )}
             <button onClick={onClose} className="w-7 h-7 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center hover:bg-slate-200 cursor-pointer text-sm">
-              ✕
+              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
             </button>
           </div>
         </div>
@@ -130,7 +131,7 @@ export default function NotificationCenter({ userId, onClose }: NotificationCent
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-slate-400 py-10">
-              <span className="text-5xl mb-3">🎉</span>
+              <span className="text-5xl mb-3"><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-sm font-medium">{filter === 'unread' ? 'No unread notifications' : 'All caught up!'}</p>
             </div>
           ) : (
@@ -144,7 +145,7 @@ export default function NotificationCenter({ userId, onClose }: NotificationCent
                     {/* Icon */}
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0 mt-0.5"
                       style={{ background: cfg.bg }}>
-                      {cfg.icon}
+                      <UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" />
                     </div>
                     {/* Content */}
                     <div className="flex-1 min-w-0">

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCurrency } from '@/context/CurrencyContext'
 import { useLanguage } from '@/context/LanguageContext'
+import { UiIcon } from '@/components/UiIcon'
 
 interface EstimateModalProps {
   isOpen: boolean
@@ -28,16 +29,16 @@ const TIMELINE_OPTIONS = [
 ]
 
 const CURRENCIES = [
-  { code: 'INR', symbol: '₹', label: '🇮🇳 INR (₹) - Indian Rupee' },
-  { code: 'USD', symbol: '$', label: '🇺🇸 USD ($) - US Dollar' },
-  { code: 'GBP', symbol: '£', label: '🇬🇧 GBP (£) - British Pound' },
-  { code: 'EUR', symbol: '€', label: '🇪🇺 EUR (€) - Euro' },
-  { code: 'CAD', symbol: 'C$', label: '🇨🇦 CAD (C$) - Canadian Dollar' },
-  { code: 'AUD', symbol: 'A$', label: '🇦🇺 AUD (A$) - Australian Dollar' },
-  { code: 'AED', symbol: 'AED', label: '🇦🇪 AED - UAE Dirham' },
-  { code: 'SAR', symbol: 'SAR', label: '🇸🇦 SAR - Saudi Riyal' },
-  { code: 'SGD', symbol: 'S$', label: '🇸🇬 SGD (S$) - Singapore Dollar' },
-  { code: 'JPY', symbol: '¥', label: '🇯🇵 JPY (¥) - Japanese Yen' },
+  { code: 'INR', symbol: '₹', label: 'IN INR (₹) - Indian Rupee' },
+  { code: 'USD', symbol: '$', label: 'US USD ($) - US Dollar' },
+  { code: 'GBP', symbol: '£', label: 'GB GBP (£) - British Pound' },
+  { code: 'EUR', symbol: '€', label: 'EU EUR (€) - Euro' },
+  { code: 'CAD', symbol: 'C$', label: 'CA CAD (C$) - Canadian Dollar' },
+  { code: 'AUD', symbol: 'A$', label: 'AU AUD (A$) - Australian Dollar' },
+  { code: 'AED', symbol: 'AED', label: 'AE AED - UAE Dirham' },
+  { code: 'SAR', symbol: 'SAR', label: 'SA SAR - Saudi Riyal' },
+  { code: 'SGD', symbol: 'S$', label: 'SG SGD (S$) - Singapore Dollar' },
+  { code: 'JPY', symbol: '¥', label: 'JP JPY (¥) - Japanese Yen' },
 ]
 
 export default function EstimateModal({ isOpen, onClose, preselectedService, initialTab = 'inquiry' }: EstimateModalProps) {
@@ -192,7 +193,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
           className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer z-10"
           aria-label="Close dialog"
         >
-          ✕
+          <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
         </button>
 
         {/* ── Global 195 Country & Regional Currency Indicator ──────────────────────── */}
@@ -212,7 +213,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#0E9E83] dark:text-teal-400 hover:text-[#0B856E] font-bold hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors cursor-pointer text-[11px] shrink-0"
             title="Switch country and local currency"
           >
-            <span>🌐</span>
+            <span><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>195 Countries / Currencies ▾</span>
           </button>
         </div>
@@ -231,7 +232,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <span>📝</span>
+            <span><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>Process Inquiry</span>
           </button>
           <button
@@ -246,7 +247,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <span>🔐</span>
+            <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
             <span>Client Sign In</span>
           </button>
         </div>
@@ -259,7 +260,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
             {isSubmitted ? (
               <div className="text-center py-6 sm:py-8">
                 <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold mb-4 shadow-sm border border-emerald-200">
-                  ✓
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                   Inquiry ID: {inquiryId || 'KS-INQ-ACTIVE'}
@@ -286,7 +287,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                     }}
                     className="px-6 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>🔐</span>
+                    <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>Sign In to Customer Workspace →</span>
                   </button>
                   <button
@@ -440,7 +441,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                     </label>
                     {referralCode && (
                       <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                        ✓ Up to 20% OFF Applied
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Up to 20% OFF Applied
                       </span>
                     )}
                   </div>
@@ -477,7 +478,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                 {/* Submit Row */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                   <p className="text-[11px] text-slate-500 order-2 sm:order-1 text-center sm:text-left">
-                    🔒 Strict NDA &amp; confidentiality guaranteed. Zero spam.
+                    Strict NDA &amp; confidentiality guaranteed. Zero spam.
                   </p>
                   <div className="flex w-full sm:w-auto gap-2 order-1 sm:order-2">
                     <button
@@ -492,7 +493,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                       disabled={isSubmitting}
                       className="flex-1 sm:flex-none px-6 py-2.5 sm:py-2 rounded-xl bg-[#0B2545] text-white text-xs font-bold hover:bg-[#13315C] transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
                     >
-                      {isSubmitting ? 'Processing...' : '⚡ Submit Project Inquiry →'}
+                      {isSubmitting ? 'Processing...' : 'Submit Project Inquiry →'}
                     </button>
                   </div>
                 </div>
@@ -568,7 +569,7 @@ export default function EstimateModal({ isOpen, onClose, preselectedService, ini
                   disabled={loginLoading}
                   className="flex-1 py-3 px-5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                 >
-                  <span>🔐</span>
+                  <span><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /></span>
                   <span>{loginLoading ? 'Signing In...' : 'Sign In to Workspace →'}</span>
                 </button>
                 <Link

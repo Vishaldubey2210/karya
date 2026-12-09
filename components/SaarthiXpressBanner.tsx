@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 const QUICK_LINKS = [
   'PPTs', 'Reels', 'Designs', 'Resumes', 'Research Support',
@@ -80,7 +81,7 @@ export default function SaarthiXpressBanner() {
                 fontSize: 26, flexShrink: 0,
                 boxShadow: '0 0 24px rgba(255,122,61,0.5)',
               }}>
-                ⚡
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4, flexWrap: 'wrap' }}>
@@ -100,7 +101,7 @@ export default function SaarthiXpressBanner() {
                     border: '1px solid rgba(245,158,11,0.35)',
                     whiteSpace: 'nowrap',
                   }}>
-                    ⚡ QUICK SERVICES
+                    <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> QUICK SERVICES
                   </span>
                 </div>
                 <p style={{ fontSize: 18, fontWeight: 700, color: '#fff', margin: 0, marginBottom: 2, letterSpacing: '-0.3px' }}>
@@ -141,7 +142,7 @@ export default function SaarthiXpressBanner() {
               background: 'linear-gradient(135deg, rgba(255,122,61,0.2), rgba(245,158,11,0.15))',
               border: '1px solid rgba(255,122,61,0.35)',
             }}>
-              <span style={{ fontSize: 28 }}>⏱️</span>
+              <span style={{ fontSize: 28 }}><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span>
               <div>
                 <p style={{ fontSize: 22, fontWeight: 800, color: '#f59e0b', margin: 0, letterSpacing: '-0.5px', lineHeight: 1 }}>
                   1–24 Hours

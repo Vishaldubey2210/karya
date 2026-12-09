@@ -115,7 +115,7 @@ export async function sendWhatsAppOtp(phone: string, otp: string): Promise<Whats
         To: `whatsapp:${e164}`,
         From: process.env.TWILIO_WHATSAPP_FROM,
         Body:
-          `🔐 *Karya Saarthi Verification*\n\nYour OTP is: *${otp}*\n\nValid for 10 minutes. Do not share this with anyone.`,
+          `*Karya Saarthi Verification*\n\nYour OTP is: *${otp}*\n\nValid for 10 minutes. Do not share this with anyone.`,
       })
       const res = await fetch(
         `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`,

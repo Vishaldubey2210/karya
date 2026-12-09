@@ -1,13 +1,27 @@
 'use client'
 
 import { useState, useMemo, useEffect, useRef, Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock,
+  FolderOpen,
+  Heart,
+  Palette,
+  Search,
+  SlidersHorizontal,
+  Star,
+  X,
+  Zap,
+} from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import EstimateModal from '@/components/EstimateModal'
 import SaarthiCraftCatalog from '@/components/SaarthiCraftCatalog'
 import DivisionGuidelinesCard from '@/components/DivisionGuidelinesCard'
+import { CategoryIcon } from '@/components/CategoryIcon'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ALL_MARKETPLACE_SERVICES, MarketplaceService } from '@/lib/servicesData'
@@ -16,29 +30,29 @@ import { ALL_SAARTHI_CRAFT_ITEMS } from '@/lib/saarthiCraftData'
 export type { MarketplaceService }
 
 const SIDEBAR_CATEGORIES = [
-  { key: 'all', label: 'All Services', icon: '🏷️' },
-  { key: 'ai', label: 'AI & Machine Learning', icon: '🤖' },
-  { key: 'datascience', label: 'Data Science & Analytics', icon: '📊' },
-  { key: 'cybersecurity', label: 'Cybersecurity & Ethical Hacking', icon: '🛡️' },
-  { key: 'quantum', label: 'Quantum Computing', icon: '⚛️' },
-  { key: 'web3', label: 'Web3 & Blockchain', icon: '⛓️' },
-  { key: 'software', label: 'Software & Web Development', icon: '💻' },
-  { key: 'academic', label: 'Academic & Research', icon: '🎓' },
-  { key: 'technical', label: 'Engineering & Technology', icon: '⚙️' },
-  { key: 'business', label: 'Business & Enterprise', icon: '💼' },
-  { key: 'marketing', label: 'Marketing & Media', icon: '📣' },
-  { key: 'legal', label: 'Legal & HR Advisory', icon: '⚖️' },
-  { key: 'design', label: 'Creative & Design', icon: '🎨' },
-  { key: 'government', label: 'Government & Public Sector', icon: '🏛️' },
-  { key: 'other', label: 'Handmade Crafts & Specialized', icon: '✨' },
+  { key: 'all', label: 'All Services', icon: '' },
+  { key: 'ai', label: 'AI & Machine Learning', icon: '' },
+  { key: 'datascience', label: 'Data Science & Analytics', icon: '' },
+  { key: 'cybersecurity', label: 'Cybersecurity & Ethical Hacking', icon: '' },
+  { key: 'quantum', label: 'Quantum Computing', icon: '' },
+  { key: 'web3', label: 'Web3 & Blockchain', icon: '' },
+  { key: 'software', label: 'Software & Web Development', icon: '' },
+  { key: 'academic', label: 'Academic & Research', icon: '' },
+  { key: 'technical', label: 'Engineering & Technology', icon: '' },
+  { key: 'business', label: 'Business & Enterprise', icon: '' },
+  { key: 'marketing', label: 'Marketing & Media', icon: '' },
+  { key: 'legal', label: 'Legal & HR Advisory', icon: '' },
+  { key: 'design', label: 'Creative & Design', icon: '' },
+  { key: 'government', label: 'Government & Public Sector', icon: '' },
+  { key: 'other', label: 'Handmade Crafts & Specialized', icon: '' },
 ]
 
 const AUDIENCE_FILTERS = [
-  { key: 'all', label: 'All Services', icon: '🏷️' },
-  { key: 'students', label: 'For Students', icon: '🎓' },
-  { key: 'professionals', label: 'For Professionals', icon: '👨‍💼' },
-  { key: 'businesses', label: 'For Businesses', icon: '🏢' },
-  { key: 'government', label: 'For Government', icon: '🏛️' },
+  { key: 'all', label: 'All Services', icon: '' },
+  { key: 'students', label: 'For Students', icon: '' },
+  { key: 'professionals', label: 'For Professionals', icon: '' },
+  { key: 'businesses', label: 'For Businesses', icon: '' },
+  { key: 'government', label: 'For Government', icon: '' },
 ]
 
 const SORT_OPTIONS = [
@@ -52,8 +66,8 @@ const SORT_OPTIONS = [
 
 const DELIVERY_OPTIONS = [
   { key: 'all', label: 'All Timelines' },
-  { key: 'urgent', label: '⚡ Urgent (≤ 48h)' },
-  { key: 'standard', label: 'Standard (3 – 5d)' },
+  { key: 'urgent', label: 'Urgent (<= 48h)' },
+  { key: 'standard', label: 'Standard (3 - 5d)' },
   { key: 'extended', label: 'Comprehensive (7d+)' },
 ]
 
@@ -81,6 +95,7 @@ function ServicesMarketplace() {
   const { t } = useLanguage()
   const { formatPrice, currencyCode, currencySymbol } = useCurrency()
   const searchParams = useSearchParams()
+  const router = useRouter()
 
   const [activeDivision, setActiveDivision] = useState<'solution' | 'craft'>(() =>
     searchParams.get('tab') === 'craft' ? 'craft' : 'solution'
@@ -94,8 +109,6 @@ function ServicesMarketplace() {
   const [deliveryFilter, setDeliveryFilter] = useState<string>('all')
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false)
   const [wishlist, setWishlist] = useState<Record<string, boolean>>({})
-  const [estimateOpen, setEstimateOpen] = useState(false)
-  const [selectedServiceForQuote, setSelectedServiceForQuote] = useState<string>('')
 
   // Pagination state (Compact 3-column responsive: 6, 9, or 12 cards per page)
   const [currentPage, setCurrentPage] = useState<number>(1)
@@ -162,7 +175,7 @@ function ServicesMarketplace() {
               isFeatured: !!s.is_featured,
               rating: s.rating || 4.9,
               totalOrders: s.total_orders || 160,
-              icon: '⚡',
+              icon: s.category || 'ai',
               gradient: 'from-[#0B2545] via-[#13315C] to-[#0A1F38]',
               coverTag: (s.category || 'OFFICIAL SERVICE').toUpperCase(),
               deliverables: ['Milestone project planning', 'Verified source artifacts & deliverables', 'Expert peer review & testing', 'Revision & walkthrough support'],
@@ -383,8 +396,7 @@ function ServicesMarketplace() {
     searchQuery.trim().length > 0
 
   const openQuoteForService = (serviceTitle: string) => {
-    setSelectedServiceForQuote(serviceTitle)
-    setEstimateOpen(true)
+    router.push(`/estimate?service=${encodeURIComponent(serviceTitle)}`)
   }
 
   const renderSidebarFilters = () => (
@@ -423,7 +435,7 @@ function ServicesMarketplace() {
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-base">{cat.icon}</span>
+                  <CategoryIcon category={cat.key} className="w-4 h-4 shrink-0" />
                   <span>{cat.label}</span>
                 </div>
                 <span
@@ -493,7 +505,7 @@ function ServicesMarketplace() {
                 }`}
               >
                 <span>{opt.label}</span>
-                {isSelected && <span className="text-amber-300 text-xs font-bold">✓</span>}
+                {isSelected && <Check className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />}
               </button>
             )
           })}
@@ -507,7 +519,7 @@ function ServicesMarketplace() {
           onClick={resetAllFilters}
           className="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 font-semibold text-xs border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
         >
-          <span>✕</span>
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Reset All Active Filters</span>
         </button>
       )}
@@ -515,8 +527,8 @@ function ServicesMarketplace() {
       {/* Pinned Need a Custom Quote Card */}
       <div className="bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0B2545] border border-amber-400/35 rounded-2xl p-5 shadow-md text-center relative overflow-hidden group text-white">
         <div className="absolute top-0 right-0 w-28 h-28 bg-[#0E9E83]/15 rounded-full blur-2xl pointer-events-none" />
-        <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-[#FFB828] border border-amber-400/35 flex items-center justify-center text-xl mx-auto mb-3 shadow-2xs">
-          ⚡
+        <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-[#FFB828] border border-amber-400/35 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+          <Zap className="w-5 h-5" aria-hidden="true" />
         </div>
         <h4 className="text-sm font-bold text-white mb-1.5">
           Need a Custom Quote?
@@ -524,13 +536,13 @@ function ServicesMarketplace() {
         <p className="text-xs text-slate-200 leading-relaxed mb-4">
           Have unique or cross-disciplinary requirements? Get a transparent milestone quote in hours.
         </p>
-        <button
-          type="button"
-          onClick={() => openQuoteForService('Custom Requirement')}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#FFB828] hover:bg-[#F59E0B] text-slate-950 font-bold text-xs shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+        <Link
+          href="/estimate?service=Custom%20Requirement"
+          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl bg-[#FFB828] hover:bg-[#F59E0B] text-slate-950 font-bold text-xs shadow-md transition-all hover:scale-[1.02]"
         >
-          Get Free Quote →
-        </button>
+          <span>Get Free Quote</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   )
@@ -564,11 +576,12 @@ function ServicesMarketplace() {
                 href="/dashboard"
                 className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#172B45] dark:text-white bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 shadow-[0_2px_10px_rgba(23,43,69,0.06)] hover:bg-[#159B83] hover:text-white hover:border-[#159B83] hover:shadow-[0_4px_16px_rgba(21,155,131,0.28)] transition-all duration-200 group cursor-pointer"
               >
-                <span className="text-base font-bold transition-transform duration-200 group-hover:-translate-x-1">←</span>
+                <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                 <span>Back to Dashboard</span>
               </Link>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#159B83] dark:text-emerald-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 px-3.5 py-1.5 rounded-full">
-                📁 Client Workspace Active
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#159B83] dark:text-emerald-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 px-3.5 py-1.5 rounded-full">
+                <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Client Workspace Active</span>
               </span>
             </div>
           )}
@@ -602,7 +615,7 @@ function ServicesMarketplace() {
                     : 'bg-transparent text-[#172B45] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#159B83] dark:hover:text-emerald-400'
                 }`}
               >
-                <span>⚡</span>
+                <Zap className="w-4 h-4" aria-hidden="true" />
                 <span>Saarthi Solution</span>
               </button>
 
@@ -615,7 +628,7 @@ function ServicesMarketplace() {
                     : 'bg-transparent text-[#172B45] dark:text-slate-200 hover:bg-teal-50/70 dark:hover:bg-slate-800 hover:text-[#159B83] dark:hover:text-emerald-400'
                 }`}
               >
-                <span>🎨</span>
+                <Palette className="w-4 h-4" aria-hidden="true" />
                 <span>Saarthi Craft</span>
               </button>
             </div>
@@ -643,8 +656,8 @@ function ServicesMarketplace() {
                 placeholder="Search across 1,209+ services, technologies, models, or deliverables..."
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 dark:bg-slate-900/90 dark:text-slate-100 dark:placeholder:text-slate-400 dark:border-slate-700 text-sm focus:outline-none focus:border-[#0E9E83] dark:focus:border-emerald-500 focus:ring-2 focus:ring-[#0E9E83]/15 transition-all shadow-2xs"
               />
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-base">
-                🔍
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
+                <Search className="w-4 h-4" aria-hidden="true" />
               </span>
             </div>
 
@@ -656,7 +669,7 @@ function ServicesMarketplace() {
                 onClick={() => setMobileFilterOpen(true)}
                 className="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#172B45] hover:bg-[#159B83] text-white text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
               >
-                <span>⚙️</span>
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Filters &amp; Budget</span>
                 {hasActiveFilters && (
                   <span className="w-2 h-2 rounded-full bg-[#F2A900] animate-pulse" />
@@ -721,7 +734,7 @@ function ServicesMarketplace() {
                       className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#0B2545] text-white cursor-pointer hover:bg-slate-800 transition-colors"
                     >
                       <span className="capitalize">{activeCategory}</span>
-                      <span>✕</span>
+                      <X className="w-3 h-3" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -811,7 +824,7 @@ function ServicesMarketplace() {
                             : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
-                        <span>{cat.icon}</span>
+                        <CategoryIcon category={cat.key} className="w-3.5 h-3.5 shrink-0" />
                         <span>{cat.label}</span>
                         <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'}`}>
                           {count}
@@ -838,7 +851,9 @@ function ServicesMarketplace() {
               {/* Empty State */}
               {displayedServices.length === 0 ? (
                 <div className="text-center py-20 bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 max-w-lg mx-auto shadow-xs">
-                  <span className="text-4xl block mb-3">🔍</span>
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <Search className="w-6 h-6" aria-hidden="true" />
+                  </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">No matching services found</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
                     Try adjusting your category, price range, or search terms. We also create bespoke solutions for specific technical requirements.
@@ -863,44 +878,51 @@ function ServicesMarketplace() {
                           key={svc.id}
                           className="group relative rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-[#0E9E83]/80 dark:hover:border-emerald-500/80 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-200/60 dark:hover:shadow-black/50 transition-all duration-300 hover:-translate-y-1 w-full text-left"
                         >
-                        {/* 1:1 Aspect Ratio Square Image Container with Graceful Fallback */}
+                        {/* 1:1 Aspect Ratio Square Image Container linking to Service Detail Page */}
                         <div className="relative w-full aspect-square bg-slate-900 overflow-hidden border-b border-slate-100 dark:border-slate-800 group-hover:border-[#0E9E83]/40 transition-colors">
-                          {/* Graceful brand poster fallback (shown immediately while loading or if poster unavailable) */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
-                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-3xl mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
-                              {svc.icon || '⚡'}
+                          <Link
+                            href={`/services/${svc.slug}`}
+                            aria-label={`View full details for ${svc.title}`}
+                            className="block w-full h-full relative"
+                          >
+                            {/* Graceful brand poster fallback (shown immediately while loading or if poster unavailable) */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#0A1F38] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none">
+                              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white mb-2.5 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                                <CategoryIcon category={svc.category} className="w-7 h-7" />
+                              </div>
+                              <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-widest text-teal-300/90 font-semibold mb-1">
+                                KARYA SAARTHI • OFFICIAL
+                              </span>
+                              <h4 className="text-xs sm:text-sm font-black text-white leading-tight drop-shadow-sm line-clamp-2 px-2">
+                                {svc.coverTag || svc.title}
+                              </h4>
+                              <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
                             </div>
-                            <span className="text-[8px] sm:text-[9px] uppercase font-mono tracking-widest text-teal-300/90 font-semibold mb-1">
-                              KARYA SAARTHI • OFFICIAL
-                            </span>
-                            <h4 className="text-xs sm:text-sm font-black text-white leading-tight drop-shadow-sm line-clamp-2 px-2">
-                              {svc.coverTag || svc.title}
-                            </h4>
-                            <div className="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/10 rounded-full blur-2xl" />
-                          </div>
 
-                          {/* 1:1 Square Image (object-cover prevents stretching; no-referrer ensures Google Drive CDN loads reliably) */}
-                          {svc.featuredImage && (
-                            <img
-                              src={svc.featuredImage}
-                              alt={svc.title}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                              className="relative z-[1] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              onError={(e) => { e.currentTarget.style.display = 'none' }}
-                            />
-                          )}
+                            {/* 1:1 Square Image (object-cover prevents stretching; no-referrer ensures Google Drive CDN loads reliably) */}
+                            {svc.featuredImage && (
+                              <img
+                                src={svc.featuredImage}
+                                alt={svc.title}
+                                loading="lazy"
+                                referrerPolicy="no-referrer"
+                                className="relative z-[1] w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onError={(e) => { e.currentTarget.style.display = 'none' }}
+                              />
+                            )}
+                          </Link>
 
                           {/* Top row: Featured badge + Heart wishlist toggle */}
-                          <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between z-10 pointer-events-auto">
+                          <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between z-10 pointer-events-none">
                             {svc.isFeatured ? (
                               <span className="inline-flex items-center gap-1 bg-[#FFB828] text-slate-950 font-extrabold text-[9px] tracking-wide uppercase px-2 py-0.5 rounded-sm shadow-md">
-                                <span>★</span>
+                                <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
                                 <span>Featured</span>
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 bg-black/60 backdrop-blur-md text-white/95 text-[9px] font-semibold px-2 py-0.5 rounded-sm border border-white/15">
-                                {svc.icon} {svc.categoryLabel}
+                                <CategoryIcon category={svc.category} className="w-2.5 h-2.5" />
+                                <span>{svc.categoryLabel}</span>
                               </span>
                             )}
 
@@ -908,7 +930,7 @@ function ServicesMarketplace() {
                             <button
                               type="button"
                               onClick={(e) => toggleWishlist(svc.id, e)}
-                              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
+                              className={`pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
                                 isFavorited
                                   ? 'bg-rose-500 text-white scale-110'
                                   : 'bg-black/55 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-md border border-white/15'
@@ -916,7 +938,7 @@ function ServicesMarketplace() {
                               title={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
                               aria-label="Wishlist"
                             >
-                              <span className="text-xs">{isFavorited ? '❤️' : '🤍'}</span>
+                              <Heart className={`w-3.5 h-3.5 ${isFavorited ? 'fill-current' : ''}`} aria-hidden="true" />
                             </button>
                           </div>
                         </div>
@@ -927,7 +949,7 @@ function ServicesMarketplace() {
                             {/* Rating and Price Header */}
                             <div className="flex items-center justify-between text-xs mb-2">
                               <span className="flex items-center gap-1 font-bold text-slate-800 dark:text-slate-200">
-                                <span className="text-amber-500">★</span> {svc.rating} <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">({svc.totalOrders})</span>
+                                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" aria-hidden="true" /> {svc.rating} <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">({svc.totalOrders})</span>
                               </span>
                               <span className="font-extrabold text-[#0E9E83] dark:text-emerald-400 text-xs">
                                 {currencyCode === 'INR'
@@ -936,9 +958,11 @@ function ServicesMarketplace() {
                               </span>
                             </div>
 
-                            <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-emerald-400 transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
-                              {svc.title}
-                            </h3>
+                            <Link href={`/services/${svc.slug}`} className="block group/title">
+                              <h3 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] group-hover/title:text-[#0E9E83] dark:group-hover:text-emerald-400 transition-colors mb-1.5 leading-snug line-clamp-2 min-h-[2.1rem]" title={svc.title}>
+                                {svc.title}
+                              </h3>
+                            </Link>
 
                             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-2.5 line-clamp-2">
                               {svc.shortDescription}
@@ -948,33 +972,32 @@ function ServicesMarketplace() {
                             <div className="space-y-1 mb-3">
                               {svc.deliverables.slice(0, 2).map((del, i) => (
                                 <div key={i} className="flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-slate-300 truncate">
-                                  <span className="text-[#0E9E83] dark:text-emerald-400 font-bold shrink-0">✓</span>
+                                  <Check className="w-3 h-3 text-[#0E9E83] dark:text-emerald-400 shrink-0" aria-hidden="true" />
                                   <span className="truncate">{del}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          {/* Card Footer: Category pill + delivery badge + CTA button */}
+                          {/* Card Footer: Category pill + delivery badge + Detailed View CTA */}
                           <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1.5">
                             <div className="flex items-center gap-1.5 min-w-0">
                               <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded capitalize truncate max-w-[95px] sm:max-w-[110px]">
                                 {svc.categoryLabel}
                               </span>
                               <span className="text-[9px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-0.5 shrink-0">
-                                <span>⏱️</span>
+                                <Clock className="w-3 h-3" aria-hidden="true" />
                                 <span>{svc.deliveryDays}</span>
                               </span>
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={() => openQuoteForService(svc.title)}
-                              className="group/btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ff7a3d] hover:bg-[#159B83] active:bg-[#172B45] text-white font-bold text-xs shadow-2xs hover:shadow-md hover:shadow-[#159B83]/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap shrink-0"
+                            <Link
+                              href={`/services/${svc.slug}`}
+                              className="group/btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ff7a3d] hover:bg-[#159B83] active:bg-[#172B45] text-white font-bold text-xs shadow-2xs hover:shadow-md hover:shadow-[#159B83]/25 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
                             >
-                              <span>Get Started</span>
-                              <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">→</span>
-                            </button>
+                              <span>View Details</span>
+                              <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true" />
+                            </Link>
                           </div>
                         </div>
                       </div>
@@ -1121,7 +1144,7 @@ function ServicesMarketplace() {
           >
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
               <h2 className="text-base font-bold text-[#172B45] dark:text-white flex items-center gap-2">
-                <span>⚙️</span>
+                <SlidersHorizontal className="w-4 h-4 text-[#159B83]" aria-hidden="true" />
                 <span>Filters &amp; Budget</span>
               </h2>
               <button
@@ -1130,7 +1153,7 @@ function ServicesMarketplace() {
                 className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-sm cursor-pointer"
                 aria-label="Close filters"
               >
-                ✕
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -1159,13 +1182,6 @@ function ServicesMarketplace() {
       )}
 
       <Footer />
-
-      {/* Estimate Modal with Pre-selected service */}
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-        preselectedService={selectedServiceForQuote}
-      />
     </>
   )
 }

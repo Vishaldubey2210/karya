@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import { DEPARTMENT_HUBS, STAFF_ROLE_CONFIGS } from '@/lib/org'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Message {
   role: 'bot' | 'user'
@@ -21,7 +22,7 @@ export default function ChatbotPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'bot',
-      text: `Welcome to the **Karya Saarthi Internal Assistant** 🤖\n\nI can help you locate departments, find responsible heads, verify standard operating procedures (SOPs), or understand inter-departmental routes.\n\nWhat can I assist you with today?`,
+      text: `Welcome to the **Karya Saarthi Internal Assistant** \n\nI can help you locate departments, find responsible heads, verify standard operating procedures (SOPs), or understand inter-departmental routes.\n\nWhat can I assist you with today?`,
     },
   ])
   const [input, setInput] = useState('')
@@ -69,7 +70,7 @@ export default function ChatbotPage() {
         ...prev,
         {
           role: 'bot',
-          text: `⚠️ **Connection Error**\nCould not reach the chatbot service. Please try again later or contact the Tech department.`,
+          text: `**Connection Error**\nCould not reach the chatbot service. Please try again later or contact the Tech department.`,
         },
       ])
     } finally {
@@ -98,7 +99,7 @@ export default function ChatbotPage() {
               activeTab === 'chat' ? 'bg-white text-navy shadow-sm' : 'text-slate-500'
             }`}
           >
-            💬 Chatbot
+            <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Chatbot
           </button>
           <button
             onClick={() => setActiveTab('directory')}
@@ -106,7 +107,7 @@ export default function ChatbotPage() {
               activeTab === 'directory' ? 'bg-white text-navy shadow-sm' : 'text-slate-500'
             }`}
           >
-            📋 Org Directory
+            <UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Org Directory
           </button>
         </div>
       </div>
@@ -121,7 +122,7 @@ export default function ChatbotPage() {
         >
           <div className="p-4 border-b border-slate-100 bg-slate-50/50">
             <h3 className="font-bold text-navy text-sm font-heading flex items-center gap-2">
-              <span>🏢</span> Department Directory
+              <span><UiIcon name="building" className="w-4 h-4 inline-block shrink-0" /></span> Department Directory
             </h3>
             <p className="text-xs text-slate-400 mt-1">Quick links to active hubs and meeting rooms.</p>
           </div>
@@ -138,7 +139,7 @@ export default function ChatbotPage() {
                       <h4 className="font-bold text-navy text-xs leading-none">{hub.name}</h4>
                       <p className="text-[10px] text-slate-400 mt-1 capitalize">Dept: {hub.key}</p>
                     </div>
-                    <span className="text-xs">💼</span>
+                    <span className="text-xs"><UiIcon name="briefcase" className="w-4 h-4 inline-block shrink-0" /></span>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
@@ -146,13 +147,13 @@ export default function ChatbotPage() {
                       href={hub.route}
                       className="px-2.5 py-1 rounded-lg bg-navy/5 text-navy hover:bg-[rgba(0,153,255,0.12)] text-[10px] font-bold transition-all"
                     >
-                      Dashboard ➡️
+                      Dashboard <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                     </Link>
                     <Link
                       href={hub.meetingRoute}
                       className="px-2.5 py-1 rounded-lg bg-accent/10 text-accent hover:bg-accent/20 text-[10px] font-bold transition-all"
                     >
-                      Meetings 🎥
+                      Meetings <UiIcon name="video" className="w-4 h-4 inline-block shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -171,7 +172,7 @@ export default function ChatbotPage() {
           <div className="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-navy/5 text-navy border border-navy/10 flex items-center justify-center text-lg font-bold">
-                🤖
+                <UiIcon name="bot" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <div>
                 <h4 className="font-bold text-navy text-sm font-heading">Saarthi AI</h4>
@@ -281,7 +282,7 @@ export default function ChatbotPage() {
               onClick={() => send(input)}
               className="px-5 py-3 rounded-xl bg-accent text-white font-bold text-sm shadow-md hover:bg-accent-dark transition-colors cursor-pointer flex items-center gap-1.5"
             >
-              Send 🚀
+              Send <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" />
             </button>
           </div>
         </div>

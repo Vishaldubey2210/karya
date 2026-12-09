@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, Suspense } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import { useSearchParams, useRouter } from 'next/navigation'
 import DepartmentHubs from '@/components/admin/DepartmentHubs'
+import { UiIcon } from '@/components/UiIcon'
 
 interface StaffMember {
   id: number
@@ -49,10 +50,10 @@ interface AppraisalRecord {
 }
 
 const TABS = [
-  { key: 'directory', label: '👥 Team Directory' },
-  { key: 'payroll', label: '💰 Payroll' },
-  { key: 'appraisals', label: '⭐ Appraisals' },
-  { key: 'leaves', label: '🏖️ Leaves' }
+  { key: 'directory', label: 'Team Directory' },
+  { key: 'payroll', label: 'Payroll' },
+  { key: 'appraisals', label: 'Appraisals' },
+  { key: 'leaves', label: 'Leaves' }
 ] as const
 
 type TabKey = typeof TABS[number]['key']
@@ -155,12 +156,12 @@ function StaffContent() {
         setPayrolls(p => [record, ...p])
         setShowPayrollForm(false)
         setPayForm({ user_id: '', month: 'January', year: new Date().getFullYear(), base: '0', bonus: '0', ded: '0' })
-        showToast('✅ Salary slip generated successfully!')
+        showToast('Salary slip generated successfully!')
       } else {
         const { error } = await res.json()
-        showToast(`❌ Error: ${error}`)
+        showToast(`Error: ${error}`)
       }
-    } catch { showToast('❌ Failed to save payroll') } finally { setSavingPay(false) }
+    } catch { showToast('Failed to save payroll') } finally { setSavingPay(false) }
   }
 
   const saveAppraisal = async (e: React.FormEvent) => {
@@ -184,18 +185,18 @@ function StaffContent() {
         setAppraisals(p => [record, ...p])
         setShowApprForm(false)
         setApprForm({ user_id: '', period: 'Q1 ' + new Date().getFullYear(), score: '8', feedback: '', goals: '', areas: '', salary_increment: '0', new_salary: '0' })
-        showToast('✅ Appraisal submitted!')
+        showToast('Appraisal submitted!')
       } else {
-        showToast('❌ Failed to submit appraisal')
+        showToast('Failed to submit appraisal')
       }
-    } catch { showToast('❌ Error occurred') } finally { setSavingAppr(false) }
+    } catch { showToast('Error occurred') } finally { setSavingAppr(false) }
   }
 
   const markPaid = async (id: number) => {
     const res = await fetch('/api/admin/staff?type=payroll', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status: 'paid' }) })
     if (res.ok) {
       setPayrolls(p => p.map(r => r.id === id ? { ...r, status: 'paid', payment_date: new Date().toISOString() } : r))
-      showToast('✅ Marked as paid')
+      showToast('Marked as paid')
     }
   }
 
@@ -246,11 +247,11 @@ function StaffContent() {
         const { record } = await res.json()
         setAppraisals(p => [record, ...p])
         setUpraisalTarget(null)
-        showToast('✅ Upraisal submitted successfully!')
+        showToast('Upraisal submitted successfully!')
       } else {
-        showToast('❌ Failed to submit upraisal')
+        showToast('Failed to submit upraisal')
       }
-    } catch { showToast('❌ Error submitting upraisal') } finally { setSavingUpraisal(false) }
+    } catch { showToast('Error submitting upraisal') } finally { setSavingUpraisal(false) }
   }
 
   const filteredStaff = staff.filter(s =>
@@ -283,7 +284,7 @@ function StaffContent() {
         {toast && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="fixed top-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-bold"
-            style={{ background: toast.startsWith('✅') ? '#10B981' : '#EF4444' }}>
+            style={{ background: toast.startsWith('') ? '#10B981' : '#EF4444' }}>
             {toast}
           </motion.div>
         )}
@@ -304,7 +305,7 @@ function StaffContent() {
                   {upraisalTarget.fullname.charAt(0)}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-navy font-heading">📈 Salary Upraisal</h3>
+                  <h3 className="text-xl font-bold text-navy font-heading"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Salary Upraisal</h3>
                   <p className="text-sm text-slate-500">{upraisalTarget.fullname} · {upraisalTarget.role.replace(/_/g, ' ')}</p>
                 </div>
               </div>
@@ -363,7 +364,7 @@ function StaffContent() {
                   <button type="submit" disabled={savingUpraisal}
                     className="px-6 py-2.5 text-white font-bold rounded-xl cursor-pointer disabled:opacity-50 shadow-lg hover:shadow-xl transition-all"
                     style={{ background: 'linear-gradient(135deg, #10B981, #059669)' }}>
-                    {savingUpraisal ? '⏳ Processing...' : '📈 Approve Upraisal'}
+                    {savingUpraisal ? 'Processing...' : 'Approve Upraisal'}
                   </button>
                 </div>
               </form>
@@ -400,7 +401,7 @@ function StaffContent() {
             <div className="space-y-4">
               {/* Search */}
               <div className="relative max-w-xs">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /></span>
                 <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search team members..."
                   className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-navy" />
               </div>
@@ -429,11 +430,11 @@ function StaffContent() {
                           : <span className="w-3 h-3 rounded-full bg-amber-400 shadow-sm flex-shrink-0" title="Pending" />}
                       </div>
                       <div className="space-y-1.5 text-xs text-slate-500">
-                        <p className="flex items-center gap-2 truncate">✉️ {s.email}</p>
-                        {s.phone && <p className="flex items-center gap-2">📞 {s.phone}</p>}
-                        <p className="flex items-center gap-2 capitalize">🏢 {s.department || s.pillar_role || 'General'}</p>
-                        {s.designation && <p className="flex items-center gap-2">🎖️ {s.designation}</p>}
-                        <p className="flex items-center gap-2">📅 Joined {new Date(s.created_at).toLocaleDateString('en-IN')}</p>
+                        <p className="flex items-center gap-2 truncate">{s.email}</p>
+                        {s.phone && <p className="flex items-center gap-2">{s.phone}</p>}
+                        <p className="flex items-center gap-2 capitalize">{s.department || s.pillar_role || 'General'}</p>
+                        {s.designation && <p className="flex items-center gap-2">{s.designation}</p>}
+                        <p className="flex items-center gap-2">Joined {new Date(s.created_at).toLocaleDateString('en-IN')}</p>
                       </div>
                       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${s.is_approved ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
@@ -441,7 +442,7 @@ function StaffContent() {
                         </span>
                         <button onClick={() => openUpraisal(s)}
                           className="px-3 py-1.5 rounded-lg text-[10px] font-bold text-green-700 bg-green-50 hover:bg-green-100 cursor-pointer transition-colors opacity-0 group-hover:opacity-100">
-                          📈 Upraisal
+                          <UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Upraisal
                         </button>
                       </div>
                     </motion.div>
@@ -450,7 +451,7 @@ function StaffContent() {
               </div>
               {filteredStaff.length === 0 && (
                 <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-                  <span className="text-5xl block mb-3">👥</span>
+                  <span className="text-5xl block mb-3"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p className="text-slate-400 text-sm">No staff records found</p>
                 </div>
               )}
@@ -486,7 +487,7 @@ function StaffContent() {
               {showPayrollForm && (
                 <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                  <h3 className="font-bold text-navy font-heading mb-4">💰 Generate Salary Slip</h3>
+                  <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Generate Salary Slip</h3>
                   <form onSubmit={savePayroll} className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <select required value={payForm.user_id} onChange={e => setPayForm(p => ({ ...p, user_id: e.target.value }))}
@@ -533,7 +534,7 @@ function StaffContent() {
               {/* Salary Overview by Team Member */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <div className="p-5 border-b border-slate-100">
-                  <h3 className="font-bold text-navy font-heading">👥 Team Salary Overview</h3>
+                  <h3 className="font-bold text-navy font-heading"><UiIcon name="users" className="w-4 h-4 inline-block shrink-0" /> Team Salary Overview</h3>
                   <p className="text-xs text-slate-400 mt-0.5">Latest salary details for each team member</p>
                 </div>
                 <div className="overflow-x-auto">
@@ -590,7 +591,7 @@ function StaffContent() {
                           <td className="p-4">
                             <button onClick={() => openUpraisal(s)}
                               className="text-xs bg-green-500/10 text-green-700 font-bold px-3 py-1.5 rounded-lg hover:bg-green-500 hover:text-white transition-colors cursor-pointer">
-                              📈 Upraisal
+                              <UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Upraisal
                             </button>
                           </td>
                         </tr>
@@ -603,11 +604,11 @@ function StaffContent() {
               {/* Payroll History */}
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <div className="p-5 border-b border-slate-100">
-                  <h3 className="font-bold text-navy font-heading">📋 Payroll History</h3>
+                  <h3 className="font-bold text-navy font-heading"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Payroll History</h3>
                 </div>
                 {payrolls.length === 0 ? (
                   <div className="text-center py-16">
-                    <span className="text-5xl block mb-3">💰</span>
+                    <span className="text-5xl block mb-3"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /></span>
                     <p className="text-slate-400 text-sm mb-3">No payroll records yet</p>
                     <button onClick={() => setShowPayrollForm(true)}
                       className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-navy cursor-pointer">
@@ -677,7 +678,7 @@ function StaffContent() {
               {showApprForm && (
                 <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                  <h3 className="font-bold text-navy font-heading mb-4">⭐ Performance Appraisal</h3>
+                  <h3 className="font-bold text-navy font-heading mb-4"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Performance Appraisal</h3>
                   <form onSubmit={saveAppraisal} className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <select required value={apprForm.user_id} onChange={e => setApprForm(p => ({ ...p, user_id: e.target.value }))}
@@ -692,7 +693,7 @@ function StaffContent() {
                         <input type="number" min="1" max="10" placeholder="Rating (1–10)" required value={apprForm.score}
                           onChange={e => setApprForm(p => ({ ...p, score: e.target.value }))}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />
-                        {apprForm.score && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-amber-500 font-bold text-sm">{'⭐'.repeat(Math.min(Number(apprForm.score), 10))}</span>}
+                        {apprForm.score && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-amber-500 font-bold text-sm">{''.repeat(Math.min(Number(apprForm.score), 10))}</span>}
                       </div>
                     </div>
                     <textarea required rows={2} placeholder="General Feedback" value={apprForm.feedback}
@@ -706,13 +707,13 @@ function StaffContent() {
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none resize-none" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold text-slate-500 mb-1 block">💰 Salary Increment (₹) - optional</label>
+                        <label className="text-xs font-bold text-slate-500 mb-1 block"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Salary Increment (₹) - optional</label>
                         <input type="number" placeholder="e.g., 5000" value={apprForm.salary_increment}
                           onChange={e => setApprForm(p => ({ ...p, salary_increment: e.target.value }))}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-slate-500 mb-1 block">📈 New Salary (₹) - optional</label>
+                        <label className="text-xs font-bold text-slate-500 mb-1 block"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> New Salary (₹) - optional</label>
                         <input type="number" placeholder="e.g., 55000" value={apprForm.new_salary}
                           onChange={e => setApprForm(p => ({ ...p, new_salary: e.target.value }))}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none" />
@@ -732,7 +733,7 @@ function StaffContent() {
               <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <div className="p-5 border-b border-slate-100 flex items-center justify-between">
                   <div>
-                    <h3 className="font-bold text-navy font-heading">📈 Quick Upraisal</h3>
+                    <h3 className="font-bold text-navy font-heading"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Quick Upraisal</h3>
                     <p className="text-xs text-slate-400 mt-0.5">Select a team member to process salary upraisal</p>
                   </div>
                 </div>
@@ -753,7 +754,7 @@ function StaffContent() {
                           </div>
                         </div>
                         {latestPay && <p className="text-[10px] text-slate-500">Current: ₹{Number(latestPay.base_salary).toLocaleString('en-IN')}</p>}
-                        <p className="text-[10px] text-green-600 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">📈 Click to upraise</p>
+                        <p className="text-[10px] text-green-600 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Click to upraise</p>
                       </button>
                     )
                   })}
@@ -762,7 +763,7 @@ function StaffContent() {
 
               {appraisals.length === 0 ? (
                 <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-                  <span className="text-5xl block mb-3">⭐</span>
+                  <span className="text-5xl block mb-3"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p className="text-slate-400 text-sm mb-3">No appraisals submitted yet</p>
                   <button onClick={() => setShowApprForm(true)} className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-500 cursor-pointer">+ Create First Appraisal</button>
                 </div>
@@ -790,7 +791,7 @@ function StaffContent() {
                           <div className="mb-3 p-3 rounded-xl border border-green-200" style={{ background: '#ECFDF5' }}>
                             <div className="flex items-center justify-between">
                               {a.salary_increment ? (
-                                <span className="text-xs font-bold text-green-700">📈 Increment: +₹{Number(a.salary_increment).toLocaleString('en-IN')}</span>
+                                <span className="text-xs font-bold text-green-700">Increment: +₹{Number(a.salary_increment).toLocaleString('en-IN')}</span>
                               ) : null}
                               {a.new_salary ? (
                                 <span className="text-xs font-bold text-green-800">New: ₹{Number(a.new_salary).toLocaleString('en-IN')}</span>
@@ -800,7 +801,7 @@ function StaffContent() {
                         ) : null}
                         <div className="space-y-2 text-sm">
                           {a.feedback && <div><strong className="text-xs text-navy">Feedback:</strong><p className="text-slate-600 line-clamp-2">{a.feedback}</p></div>}
-                          {a.goals_achieved && <div><strong className="text-xs text-green-600">✓ Goals:</strong><p className="text-slate-600 line-clamp-1">{a.goals_achieved}</p></div>}
+                          {a.goals_achieved && <div><strong className="text-xs text-green-600"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Goals:</strong><p className="text-slate-600 line-clamp-1">{a.goals_achieved}</p></div>}
                           {a.areas_of_improvement && <div><strong className="text-xs text-red-500">↑ Improve:</strong><p className="text-slate-600 line-clamp-1">{a.areas_of_improvement}</p></div>}
                         </div>
                       </div>
@@ -865,14 +866,14 @@ function LeavesAdminTab() {
 
       {leaves.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-          <span className="text-5xl block mb-3">🏖️</span>
+          <span className="text-5xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="text-slate-400 text-sm">No leave requests submitted yet</p>
         </div>
       ) : (
         <div className="space-y-4">
           {pending.length > 0 && (
             <div>
-              <h3 className="text-xs font-bold text-amber-600 uppercase tracking-wider mb-3">🕐 Pending Approval ({pending.length})</h3>
+              <h3 className="text-xs font-bold text-amber-600 uppercase tracking-wider mb-3">Pending Approval ({pending.length})</h3>
               <div className="space-y-3">
                 {pending.map(l => (
                   <div key={l.id} className="bg-white rounded-2xl p-5 border border-amber-200/60 shadow-sm flex flex-wrap gap-4 items-start justify-between">
@@ -887,11 +888,11 @@ function LeavesAdminTab() {
                     <div className="flex gap-2">
                       <button onClick={() => updateLeave(l.id, 'approved')}
                         className="px-4 py-2 text-xs font-bold bg-green-500 text-white rounded-xl hover:bg-green-600 cursor-pointer transition-colors">
-                        ✓ Approve
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approve
                       </button>
                       <button onClick={() => updateLeave(l.id, 'rejected')}
                         className="px-4 py-2 text-xs font-bold bg-red-500 text-white rounded-xl hover:bg-red-600 cursor-pointer transition-colors">
-                        ✕ Reject
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject
                       </button>
                     </div>
                   </div>

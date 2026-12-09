@@ -8,6 +8,7 @@ import ReferralWalletSection from '@/components/ReferralWalletSection'
 import { useCurrency } from '@/context/CurrencyContext'
 import { ArrowLeft, CheckCircle } from 'lucide-react'
 import { generateStudentCode } from '@/lib/referralCodeGenerator'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function ReferralPage() {
   const { currencyCode } = useCurrency()
@@ -262,7 +263,7 @@ export default function ReferralPage() {
                       onClick={() => copyToClipboard(referralCode, 'code')}
                       className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold text-xs shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
-                      {copiedCode ? '✓ Copied!' : 'Copy Code'}
+                      {copiedCode ? 'Copied!' : 'Copy Code'}
                     </button>
                   </div>
 
@@ -274,7 +275,7 @@ export default function ReferralPage() {
                       onClick={() => copyToClipboard(shareLink, 'link')}
                       className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] shrink-0 transition-colors cursor-pointer"
                     >
-                      {copiedLink ? '✓ Copied Link' : 'Copy Link'}
+                      {copiedLink ? 'Copied Link' : 'Copy Link'}
                     </button>
                   </div>
 
@@ -324,7 +325,7 @@ export default function ReferralPage() {
 
                   {/* Confirmation text */}
                   <div className="pt-4 border-t border-emerald-200/60 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-bold"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span>
                     <span>
                       Registered to <strong>{email}</strong> &amp; WhatsApp <strong>{phone}</strong>.
                     </span>
@@ -534,7 +535,7 @@ export default function ReferralPage() {
                 className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition-colors cursor-pointer"
                 aria-label="Close"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
 

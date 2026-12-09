@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Meeting {
   id: number
@@ -90,8 +91,8 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
   const pastMeetings = meetings.filter(m => m.scheduled_at && new Date(m.scheduled_at) < now)
 
   const TABS = [
-    { key: 'upcoming', label: '📅 Upcoming', count: upcomingMeetings.length },
-    { key: 'past', label: '🕐 Past', count: pastMeetings.length },
+    { key: 'upcoming', label: 'Upcoming', count: upcomingMeetings.length },
+    { key: 'past', label: 'Past', count: pastMeetings.length },
     { key: 'create', label: '+ New Meeting', count: null },
   ] as const
 
@@ -118,29 +119,29 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-blue-600 text-black text-xs font-bold hover:bg-blue-700 cursor-pointer"
             >
-              🔗 Open in New Tab
+              <UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> Open in New Tab
             </a>
             <button
               onClick={() => setActiveMeeting(null)}
               className="px-4 py-2 rounded-xl bg-red-600 text-black text-xs font-bold hover:bg-red-700 cursor-pointer"
             >
-              ✕ End / Leave
+              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> End / Leave
             </button>
           </div>
         </div>
 
         {/* Jitsi meeting launch card */}
         <div className="flex-1 w-full bg-slate-900 flex flex-col items-center justify-center p-8 text-center">
-          <span className="text-6xl mb-4">🎥</span>
+          <span className="text-6xl mb-4"><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /></span>
           <h3 className="text-xl font-bold text-black font-heading mb-2">Ready to join &ldquo;{activeMeeting.title}&rdquo;?</h3>
           {activeMeeting.creator && (
-            <p className="text-xs text-accent font-bold mb-2">👑 Host/Owner: {activeMeeting.creator.fullname}</p>
+            <p className="text-xs text-accent font-bold mb-2">Host/Owner: {activeMeeting.creator.fullname}</p>
           )}
           <p className="text-ink-muted text-xs max-w-md mb-6 leading-relaxed">
             To guarantee microphone and camera access with full security, Jitsi meetings must be launched in a secure external tab.
             <br />
             <span className="text-amber-500 font-semibold mt-2.5 block">
-              ⚠️ Host Note: The meeting host should join the room first to obtain Jitsi moderator privileges. Guests joining before the host may gain moderator status automatically.
+              <UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Host Note: The meeting host should join the room first to obtain Jitsi moderator privileges. Guests joining before the host may gain moderator status automatically.
             </span>
           </p>
           <a
@@ -150,7 +151,7 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
             onClick={() => setActiveMeeting(null)}
             className="px-8 py-3.5 bg-green-500 hover:bg-green-600 text-black font-bold text-sm rounded-xl transition-all  shadow-green-500/20"
           >
-            🚀 Launch Jitsi Meeting Room
+            <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /> Launch Jitsi Meeting Room
           </a>
         </div>
       </motion.div>
@@ -177,13 +178,13 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
         <div className="px-6 py-5 border-b border-hairline flex items-center justify-between flex-shrink-0"
           style={{ background: 'linear-gradient(135deg, #1B3A6B 0%, #0d1829 100%)' }}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-surface-1/10 flex items-center justify-center text-xl">📹</div>
+            <div className="w-10 h-10 rounded-xl bg-surface-1/10 flex items-center justify-center text-xl"><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /></div>
             <div>
               <h2 className="font-bold text-black font-heading">Video Meetings</h2>
               <p className="text-black/40 text-xs">Schedule & join team meetings</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center text-black text-sm cursor-pointer">✕</button>
+          <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-1/10 hover:bg-surface-1/20 flex items-center justify-center text-black text-sm cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
         </div>
 
         {/* Tabs */}
@@ -219,7 +220,7 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
                 ))
               ) : upcomingMeetings.length === 0 ? (
                 <div className="text-center py-12">
-                  <span className="text-5xl block mb-3">📅</span>
+                  <span className="text-5xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p className="text-ink-muted font-semibold">No upcoming meetings</p>
                   <p className="text-ink-muted text-sm mt-1">Create one to get started</p>
                   <button
@@ -249,7 +250,7 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
             <div className="space-y-3">
               {pastMeetings.length === 0 ? (
                 <div className="text-center py-12 text-ink-muted">
-                  <span className="text-4xl block mb-3">🕐</span>
+                  <span className="text-4xl block mb-3"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p>No past meetings</p>
                 </div>
               ) : (
@@ -317,7 +318,7 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
               {/* Preview */}
               {form.title && (
                 <div className="p-4 rounded-xl bg-surface-2 border border-blue-100">
-                  <p className="text-xs text-[#0099ff] font-semibold mb-1">📋 Meeting Room Preview</p>
+                  <p className="text-xs text-[#0099ff] font-semibold mb-1"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Meeting Room Preview</p>
                   <p className="text-sm text-ink font-mono truncate">
                     meet.jit.si/{generateRoomName(form.title)}
                   </p>
@@ -332,7 +333,7 @@ export default function MeetingPanel({ currentUserId, onClose }: Props) {
                   className="flex-1 py-3 rounded-xl text-black font-bold text-sm cursor-pointer disabled:opacity-50  transition-all hover:shadow-xl"
                   style={{ background: 'var(--color-accent-blue)' }}
                 >
-                  {saving ? '⏳ Creating...' : '🚀 Create Meeting'}
+                  {saving ? 'Creating...' : 'Create Meeting'}
                 </button>
                 <button
                   type="button"
@@ -367,7 +368,7 @@ function MeetingCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 ${isPast ? 'bg-surface-2' : 'bg-surface-2'}`}>
-            📹
+            <UiIcon name="video" className="w-4 h-4 inline-block shrink-0" />
           </div>
           <div className="min-w-0">
             <h4 className="font-bold text-ink text-sm truncate">{meeting.title}</h4>
@@ -376,12 +377,12 @@ function MeetingCard({
             )}
             <div className="flex items-center gap-3 mt-1.5 text-[10px] text-ink-muted flex-wrap">
               {scheduledDate && (
-                <span>📅 {scheduledDate.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                <span>{scheduledDate.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
               )}
-              <span>⏱ {meeting.duration_min} min</span>
-              <span className="font-mono truncate max-w-[140px]">🔗 {meeting.jitsi_room}</span>
+              <span>{meeting.duration_min} min</span>
+              <span className="font-mono truncate max-w-[140px]">{meeting.jitsi_room}</span>
               {meeting.creator?.fullname && (
-                <span className="text-accent font-semibold">👑 Host: {meeting.creator.fullname}</span>
+                <span className="text-accent font-semibold">Host: {meeting.creator.fullname}</span>
               )}
             </div>
           </div>
@@ -403,7 +404,7 @@ function MeetingCard({
               onClick={onDelete}
               className="w-7 h-7 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 flex items-center justify-center text-xs cursor-pointer"
             >
-              🗑
+              <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
             </button>
           )}
         </div>

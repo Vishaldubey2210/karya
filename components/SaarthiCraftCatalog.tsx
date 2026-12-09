@@ -2,6 +2,8 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { useCurrency } from '@/context/CurrencyContext'
+import { Check, Clock, Palette, Search, SlidersHorizontal, Wrench, X } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 import {
   ALL_SAARTHI_CRAFT_ITEMS,
   CRAFT_CATEGORIES,
@@ -205,7 +207,7 @@ export default function SaarthiCraftCatalog({
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-base shrink-0">{cat.icon}</span>
+                  <UiIcon name={cat.icon} className="w-4 h-4 shrink-0" />
                   <span className="truncate">{cat.shortLabel}</span>
                 </div>
                 <span
@@ -246,7 +248,7 @@ export default function SaarthiCraftCatalog({
                 }`}
               >
                 <span>{opt.label}</span>
-                {isSelected && <span className="text-[#F2A900] text-xs font-bold">✓</span>}
+                {isSelected && <Check className="w-3.5 h-3.5 text-[#F2A900] shrink-0" aria-hidden="true" />}
               </button>
             )
           })}
@@ -259,7 +261,7 @@ export default function SaarthiCraftCatalog({
           onClick={resetFilters}
           className="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 font-semibold text-xs border border-slate-200 dark:border-slate-700 hover:border-rose-200 dark:hover:border-rose-800 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
-          <span>✕</span>
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Reset Craft Filters</span>
         </button>
       )}
@@ -267,8 +269,8 @@ export default function SaarthiCraftCatalog({
       {/* Custom Model / Bulk Order Card */}
       <div className="bg-gradient-to-br from-[#172B45] via-[#1E3A5F] to-[#172B45] border border-[#F2A900]/35 rounded-2xl p-5 shadow-md text-center relative overflow-hidden text-white">
         <div className="absolute top-0 right-0 w-28 h-28 bg-[#159B83]/20 rounded-full blur-2xl pointer-events-none" />
-        <div className="w-10 h-10 rounded-xl bg-[#F2A900]/20 text-[#F2A900] border border-[#F2A900]/35 flex items-center justify-center text-xl mx-auto mb-3">
-          🛠️
+        <div className="w-10 h-10 rounded-xl bg-[#F2A900]/20 text-[#F2A900] border border-[#F2A900]/35 flex items-center justify-center mx-auto mb-3">
+          <Wrench className="w-5 h-5" aria-hidden="true" />
         </div>
         <h4 className="text-sm font-bold text-white mb-1.5">
           Need a Custom Handmade Model?
@@ -300,8 +302,8 @@ export default function SaarthiCraftCatalog({
       {/* Search Bar & Mobile Filter Trigger */}
       <div className="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm mb-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none">
-            🔍
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none">
+            <Search className="w-4 h-4" aria-hidden="true" />
           </span>
           <input
             type="text"
@@ -317,7 +319,7 @@ export default function SaarthiCraftCatalog({
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
               aria-label="Clear search"
             >
-              ✕
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -327,7 +329,7 @@ export default function SaarthiCraftCatalog({
           onClick={() => setMobileFilterOpen((v) => !v)}
           className="lg:hidden inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#172B45] text-white text-xs font-bold cursor-pointer"
         >
-          <span>🎛️</span>
+          <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{mobileFilterOpen ? 'Hide Filters' : 'Filters & Categories'}</span>
         </button>
       </div>
@@ -442,7 +444,7 @@ export default function SaarthiCraftCatalog({
                         : 'bg-white dark:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#159B83]/50 hover:text-[#159B83] dark:hover:text-white'
                     }`}
                   >
-                    <span>{cat.icon}</span>
+                    <UiIcon name={cat.icon} className="w-3.5 h-3.5 shrink-0" />
                     <span>{cat.shortLabel}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
@@ -473,7 +475,9 @@ export default function SaarthiCraftCatalog({
           {/* 3-Column Branded Saarthi Craft Cards */}
           {paginatedItems.length === 0 ? (
             <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center shadow-xs">
-              <p className="text-3xl mb-3">🎨</p>
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-[#159B83] flex items-center justify-center mx-auto mb-3">
+                <Palette className="w-6 h-6" aria-hidden="true" />
+              </div>
               <h3 className="text-base font-bold text-[#172B45] dark:text-white mb-1">
                 No matching Saarthi Craft items found
               </h3>
@@ -538,11 +542,11 @@ export default function SaarthiCraftCatalog({
                         {/* Craft Highlights */}
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
-                            <span className="text-[#159B83] dark:text-emerald-400 font-bold shrink-0">✓</span>
+                            <Check className="w-3.5 h-3.5 text-[#159B83] dark:text-emerald-400 shrink-0" aria-hidden="true" />
                             <span className="truncate">100% handcrafted &amp; syllabus-aligned</span>
                           </div>
                           <div className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
-                            <span className="text-[#159B83] dark:text-emerald-400 font-bold shrink-0">✓</span>
+                            <Check className="w-3.5 h-3.5 text-[#159B83] dark:text-emerald-400 shrink-0" aria-hidden="true" />
                             <span className="truncate">Protective packaging &amp; custom labelling</span>
                           </div>
                         </div>
@@ -555,7 +559,7 @@ export default function SaarthiCraftCatalog({
                             {item.categoryLabel}
                           </span>
                           <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-0.5 shrink-0">
-                            <span>⏱️</span>
+                            <Clock className="w-3 h-3" aria-hidden="true" />
                             <span>{item.deliveryDays}</span>
                           </span>
                         </div>

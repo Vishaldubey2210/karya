@@ -1,11 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import EstimateModal from './EstimateModal'
+import { Zap } from 'lucide-react'
 
 export default function SaarthiXpressHighlight() {
-  const [estimateOpen, setEstimateOpen] = useState(false)
 
   return (
     <>
@@ -39,16 +37,6 @@ export default function SaarthiXpressHighlight() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Heading, Context & Direct Action */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-teal-50/90 border border-teal-200 text-teal-800 text-xs font-semibold mb-6 shadow-2xs backdrop-blur-md">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0E9E83]" />
-                </span>
-                <span>⚡ Saarthi Xpress Fast Track</span>
-                <span className="text-teal-300">•</span>
-                <span className="text-[11px] text-teal-700 font-medium">Feasibility Verified First</span>
-              </div>
-
               <h2
                 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-[1.14] text-slate-900 dark:text-white"
                 style={{
@@ -67,15 +55,14 @@ export default function SaarthiXpressHighlight() {
                 Explore our available quick-turnaround services and tell us what you need. We confirm feasibility, milestone scope, and delivery timing within hours before taking on your project with zero compromise on quality.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
-                <button
-                  type="button"
-                  onClick={() => setEstimateOpen(true)}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  href="/estimate?service=Saarthi%20Xpress%20Urgent%20Sprint"
                   className="px-7 py-3.5 rounded-xl bg-[#0E9E83] hover:bg-[#0B826B] text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-[#0E9E83]/25 cursor-pointer text-center flex items-center justify-center gap-2 group"
                 >
                   <span>Request Urgent Support</span>
                   <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-200">→</span>
-                </button>
+                </Link>
 
                 <Link
                   href="/saarthi-xpress"
@@ -83,27 +70,6 @@ export default function SaarthiXpressHighlight() {
                 >
                   View Eligible Express Services
                 </Link>
-              </div>
-
-              <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700 dark:text-slate-300 font-semibold">
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 font-bold flex items-center justify-center text-[11px] shrink-0 shadow-2xs">
-                    ✓
-                  </span>
-                  <span>Immediate feasibility evaluation</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 font-bold flex items-center justify-center text-[11px] shrink-0 shadow-2xs">
-                    ✓
-                  </span>
-                  <span>Vetted sprint engineers &amp; researchers</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 font-bold flex items-center justify-center text-[11px] shrink-0 shadow-2xs">
-                    ✓
-                  </span>
-                  <span>Zero compromise on work quality</span>
-                </div>
               </div>
             </div>
 
@@ -113,8 +79,8 @@ export default function SaarthiXpressHighlight() {
                 {/* Header of card */}
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700/60 mb-5">
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-200/80 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 flex items-center justify-center text-sm shrink-0">
-                      ⚡
+                    <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-200/80 dark:border-teal-800 text-[#0E9E83] dark:text-teal-300 flex items-center justify-center shrink-0">
+                      <Zap className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <h3
                       className="text-sm font-bold text-[#1E293B] dark:text-[#E2E8F0] tracking-wide uppercase"
@@ -190,11 +156,6 @@ export default function SaarthiXpressHighlight() {
           </div>
         </div>
       </section>
-
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-      />
     </>
   )
 }

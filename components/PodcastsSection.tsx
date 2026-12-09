@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface PodcastEvent {
   id: number; title: string; short_description: string
@@ -50,7 +51,7 @@ export default function PodcastsSection() {
               padding: '4px 12px', borderRadius: 'var(--radius-pill)',
               backgroundColor: `${ACCENT}14`, color: ACCENT,
               border: `1px solid ${ACCENT}30`, marginBottom: 14,
-            }}>🎤 Podcasts</span>
+            }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Podcasts</span>
             <Link href="/podcasts" style={{ display: 'block', textDecoration: 'none' }}>
               <h2 style={{
                 fontFamily: 'var(--font-display)',
@@ -106,7 +107,7 @@ export default function PodcastsSection() {
                   position: 'relative',
                   background: `linear-gradient(135deg, ${ACCENT}14, rgba(0,153,255,0.06))`,
                 }}>
-                  <span style={{ fontSize: 44 }}>🎙️</span>
+                  <span style={{ fontSize: 44 }}><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /></span>
                   {ep.registration_fee === 0 && (
                     <div style={{
                       position: 'absolute', top: 10, right: 10,
@@ -119,7 +120,7 @@ export default function PodcastsSection() {
                 {/* Content */}
                 <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                   <p style={{ fontSize: 11, color: ACCENT, fontWeight: 600, marginBottom: 6 }}>
-                    📅 {new Date(ep.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    {new Date(ep.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
                   <h3 style={{
                     fontSize: 13, fontWeight: 700, color: 'var(--color-ink)',
@@ -136,7 +137,7 @@ export default function PodcastsSection() {
                     fontSize: 12, fontWeight: 700, color: '#fff',
                     backgroundColor: ACCENT, textDecoration: 'none',
                   }}>
-                    🎧 Listen Now
+                    <UiIcon name="headphones" className="w-4 h-4 inline-block shrink-0" /> Listen Now
                   </Link>
                 </div>
               </div>

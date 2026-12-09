@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar'
 import PaymentButton from '@/components/PaymentButton'
 import DashboardSidebar from '@/components/DashboardSidebar'
 import { fetchWithAuth } from '@/lib/auth/fetchWithAuth'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Invoice {
   id: number
@@ -21,10 +22,10 @@ interface Invoice {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: string }> = {
-  sent:     { label: 'Pending',  color: '#F59E0B', bg: '#FEF3C7', icon: '⏳' },
-  paid:     { label: 'Paid',     color: '#10B981', bg: '#D1FAE5', icon: '✅' },
-  overdue:  { label: 'Overdue',  color: '#EF4444', bg: '#FEE2E2', icon: '⚠️' },
-  cancelled:{ label: 'Cancelled',color: '#6B7280', bg: '#F3F4F6', icon: '✕'  },
+  sent:     { label: 'Pending',  color: '#F59E0B', bg: '#FEF3C7', icon: 'clock' },
+  paid:     { label: 'Paid',     color: '#10B981', bg: '#D1FAE5', icon: 'check-circle' },
+  overdue:  { label: 'Overdue',  color: '#EF4444', bg: '#FEE2E2', icon: 'alert' },
+  cancelled:{ label: 'Cancelled',color: '#6B7280', bg: '#F3F4F6', icon: 'zap'  },
 }
 
 function handlePrint(inv: Invoice) {
@@ -57,7 +58,7 @@ function handlePrint(inv: Invoice) {
       <div class="row"><span class="label">Date</span><span class="value">${new Date(inv.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
       ${inv.due_date ? `<div class="row"><span class="label">Due Date</span><span class="value">${new Date(inv.due_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>` : ''}
       ${inv.paid_at ? `<div class="row"><span class="label">Paid On</span><span class="value">${new Date(inv.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>` : ''}
-      <div class="row"><span class="label">Status</span><span class="badge">${STATUS_CONFIG[inv.status]?.icon} ${STATUS_CONFIG[inv.status]?.label || inv.status}</span></div>
+      <div class="row"><span class="label">Status</span><span class="badge">${STATUS_CONFIG[inv.status]?.label || inv.status}</span></div>
       <div class="total">Total: ₹${inv.total.toLocaleString('en-IN')}</div>
       <div class="footer">
         <p>Karya Saarthi Enterprise · Delhi, India</p>
@@ -105,21 +106,21 @@ export default function InvoicesPage() {
       </div>
 
       <div style={{ marginBottom: 24 }}>
-        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 4 }}>🧾 My Invoices</h1>
+        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 4 }}><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /> My Invoices</h1>
         <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>View, pay, and download your invoices</p>
       </div>
 
       {/* Summary KPIs */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 24 }} className="dash-stats-grid">
         {[
-          { label: 'Total Invoices', value: invoices.length, icon: '🧾', color: '#3B82F6' },
-          { label: 'Amount Paid',   value: `₹${totalPaid.toLocaleString('en-IN')}`,    icon: '✅', color: '#10B981' },
-          { label: 'Pending',       value: `₹${totalPending.toLocaleString('en-IN')}`, icon: '⏳', color: '#F59E0B' },
-          { label: 'Overdue',       value: `₹${totalOverdue.toLocaleString('en-IN')}`, icon: '⚠️', color: '#EF4444' },
+          { label: 'Total Invoices', value: invoices.length, icon: 'receipt', color: '#3B82F6' },
+          { label: 'Amount Paid',   value: `₹${totalPaid.toLocaleString('en-IN')}`,    icon: 'check-circle', color: '#10B981' },
+          { label: 'Pending',       value: `₹${totalPending.toLocaleString('en-IN')}`, icon: 'clock', color: '#F59E0B' },
+          { label: 'Overdue',       value: `₹${totalOverdue.toLocaleString('en-IN')}`, icon: 'alert', color: '#EF4444' },
         ].map((k, i) => (
           <motion.div key={k.label} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
             className="card-template" style={{ padding: '20px' }}>
-            <span style={{ fontSize: 24 }}>{k.icon}</span>
+            <span style={{ fontSize: 24 }}><UiIcon name={k.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-headline" style={{ color: k.color, marginTop: 8, fontFamily: 'var(--font-display)' }}>{k.value}</p>
             <p className="text-caption" style={{ color: 'var(--color-ink-muted)', marginTop: 2 }}>{k.label}</p>
           </motion.div>
@@ -140,7 +141,7 @@ export default function InvoicesPage() {
                 padding: '6px 12px',
                 cursor: 'pointer'
               }}>
-              {STATUS_CONFIG[f]?.icon || '📋'} {f === 'all' ? 'All' : STATUS_CONFIG[f]?.label} ({count})
+              {STATUS_CONFIG[f]?.icon || ''} {f === 'all' ? 'All' : STATUS_CONFIG[f]?.label} ({count})
             </button>
           )
         })}
@@ -156,7 +157,7 @@ export default function InvoicesPage() {
           </div>
         ) : filtered.length === 0 ? (
           <div style={{ padding: '48px 24px', textAlign: 'center' }}>
-            <span style={{ fontSize: 48, display: 'block', marginBottom: 16 }}>🧾</span>
+            <span style={{ fontSize: 48, display: 'block', marginBottom: 16 }}><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></span>
             <h3 className="text-headline" style={{ color: 'var(--color-ink)', marginBottom: 8 }}>
               {filter === 'all' ? 'No invoices yet' : `No ${filter} invoices`}
             </h3>
@@ -189,7 +190,7 @@ export default function InvoicesPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
                         <span style={{ fontFamily: 'monospace', fontWeight: 700, color: 'var(--color-ink)', fontSize: 14, whiteSpace: 'nowrap' }}>{inv.invoice_number}</span>
                         <span style={{ padding: '2px 8px', borderRadius: 'var(--radius-pill)', fontSize: 10, fontWeight: 700, background: inv.status === 'paid' ? '#0d1f17' : inv.status === 'overdue' ? '#1a0808' : '#1a1200', color: inv.status === 'paid' ? '#22c55e' : inv.status === 'overdue' ? '#f87171' : '#fde68a' }}>
-                          {cfg.icon} {cfg.label}
+                          <UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /> {cfg.label}
                         </span>
                         {isOverdue && (
                           <span style={{ fontSize: 10, fontWeight: 700, color: '#ef4444' }}>
@@ -199,12 +200,12 @@ export default function InvoicesPage() {
                       </div>
                       <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>{inv.project?.service_type || 'Service'}</p>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6, fontSize: 11, color: 'var(--color-ink-muted)', flexWrap: 'wrap' }}>
-                        <span>🗓 Created {new Date(inv.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                        <span>Created {new Date(inv.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                         {inv.due_date && inv.status !== 'paid' && (
-                          <span>📅 Due {new Date(inv.due_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                          <span>Due {new Date(inv.due_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                         )}
                         {inv.paid_at && (
-                          <span style={{ color: '#22c55e', fontWeight: 500 }}>✅ Paid {new Date(inv.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                          <span style={{ color: '#22c55e', fontWeight: 500 }}>Paid {new Date(inv.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                         )}
                       </div>
                     </div>
@@ -217,7 +218,7 @@ export default function InvoicesPage() {
                         onClick={() => handlePrint(inv)}
                         className="btn-secondary" style={{ padding: '6px 12px', fontSize: 12, cursor: 'pointer' }}
                         title="Download Invoice">
-                        📥 PDF
+                        <UiIcon name="download" className="w-4 h-4 inline-block shrink-0" /> PDF
                       </button>
                       {(isPending || isOverdue) && (
                         <PaymentButton
@@ -240,7 +241,7 @@ export default function InvoicesPage() {
       {/* Footer note */}
       {!loading && invoices.length > 0 && (
         <p className="text-micro" style={{ color: 'var(--color-ink-muted)', textAlign: 'center', marginTop: 20 }}>
-          🔒 All payments are secured by Razorpay. For disputes, contact{' '}
+          All payments are secured by Razorpay. For disputes, contact{' '}
           <a href="mailto:support@karyasaarthi.com" style={{ color: 'var(--color-accent-blue)', textDecoration: 'none' }} className="hover:underline">support@karyasaarthi.com</a>
         </p>
       )}

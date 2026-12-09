@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 const TICKER_HEIGHT = 36
 
@@ -125,7 +126,7 @@ export default function TickerBanner({
           onMouseEnter={e => (e.currentTarget.style.backgroundColor = `${color}18`)}
           onMouseLeave={e => (e.currentTarget.style.backgroundColor = bg)}
         >
-          ✕
+          <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
         </button>
       </div>
 

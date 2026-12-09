@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function NewsletterSection() {
   const [email,   setEmail]   = useState('')
@@ -20,7 +21,7 @@ export default function NewsletterSection() {
       const data = await res.json()
       if (res.ok) {
         setStatus('success')
-        setMessage("You're subscribed! Welcome to the Karya Saarthi community 🎉")
+        setMessage("You're subscribed! Welcome to the Karya Saarthi community")
         setEmail('')
       } else {
         setStatus('error')
@@ -62,7 +63,7 @@ export default function NewsletterSection() {
           border: '1px solid var(--color-hairline)',
           animation: 'nl-icon-bounce 3s ease-in-out infinite',
         }}>
-          ✉️
+          <UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" />
         </div>
 
         <h2 style={{
@@ -118,7 +119,7 @@ export default function NewsletterSection() {
                 className="btn-primary"
                 style={{ flexShrink: 0, opacity: status === 'loading' ? 0.6 : 1 }}
               >
-                {status === 'loading' ? '⏳ Subscribing…' : 'Subscribe →'}
+                {status === 'loading' ? 'Subscribing…' : 'Subscribe →'}
               </button>
             </div>
           ) : (
@@ -130,8 +131,8 @@ export default function NewsletterSection() {
               border: '1px solid rgba(34,197,94,0.2)',
               maxWidth: 500, margin: '0 auto',
             }}>
-              <span style={{ fontSize: 20 }}>✅</span>
-              <p style={{ fontSize: 13, color: '#22c55e', fontWeight: 600 }}>You&apos;re subscribed! Welcome aboard 🎉</p>
+              <span style={{ fontSize: 20 }}><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
+              <p style={{ fontSize: 13, color: '#22c55e', fontWeight: 600 }}>You&apos;re subscribed! Welcome aboard</p>
             </div>
           )}
         </form>
@@ -141,7 +142,7 @@ export default function NewsletterSection() {
         )}
 
         <p style={{ color: 'var(--color-ink-muted)', fontSize: 11, marginTop: 20, opacity: 0.6 }}>
-          No spam. <a href="/unsubscribe" style={{ color: 'var(--color-accent-blue)', textDecoration: 'underline' }}>Unsubscribe anytime</a>. Your data is safe with us. 🔒
+          No spam. <a href="/unsubscribe" style={{ color: 'var(--color-accent-blue)', textDecoration: 'underline' }}>Unsubscribe anytime</a>. Your data is safe with us. <UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" />
         </p>
       </div>
 

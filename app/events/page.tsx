@@ -124,7 +124,7 @@ export default async function EventsPage() {
         subtext="Are you an educator, speaker, or tech leader? Partner with us to host impactful hackathons, podcasts, and masterclasses."
         primaryLabel="Partner with Us →"
         primaryHref="/contact"
-        secondaryLabel="💬 WhatsApp Team"
+        secondaryLabel="WhatsApp Team"
         secondaryHref="https://wa.me/918595025753"
         variant="violet"
       />

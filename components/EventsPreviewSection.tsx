@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Event {
   id: number
@@ -21,12 +22,12 @@ interface Event {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; color: string; bg: string; grad: string }> = {
-  podcast:   { icon: '🎙️', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-[#0B2545] to-[#13315C]' },
-  hackathon: { icon: '💻', color: '#FF6B35', bg: 'rgba(255,107,53,0.1)',  grad: 'from-orange-500 to-red-600' },
-  seminar:   { icon: '🎓', color: '#10B981', bg: 'rgba(16,185,129,0.1)',  grad: 'from-emerald-500 to-teal-700' },
-  webinar:   { icon: '🌐', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-blue-600 to-[#0B2545]' },
-  workshop:  { icon: '🔧', color: '#F59E0B', bg: 'rgba(245,158,11,0.1)',  grad: 'from-amber-500 to-orange-600' },
-  other:     { icon: '🎉', color: '#6B7280', bg: 'rgba(107,114,128,0.1)', grad: 'from-slate-400 to-slate-600' },
+  podcast:   { icon: 'mic', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-[#0B2545] to-[#13315C]' },
+  hackathon: { icon: 'code', color: '#FF6B35', bg: 'rgba(255,107,53,0.1)',  grad: 'from-orange-500 to-red-600' },
+  seminar:   { icon: 'graduation', color: '#10B981', bg: 'rgba(16,185,129,0.1)',  grad: 'from-emerald-500 to-teal-700' },
+  webinar:   { icon: 'globe', color: '#0E9E83', bg: 'rgba(14, 158, 131, 0.1)', grad: 'from-blue-600 to-[#0B2545]' },
+  workshop:  { icon: 'wrench', color: '#F59E0B', bg: 'rgba(245,158,11,0.1)',  grad: 'from-amber-500 to-orange-600' },
+  other:     { icon: 'sparkles', color: '#6B7280', bg: 'rgba(107,114,128,0.1)', grad: 'from-slate-400 to-slate-600' },
 }
 
 const daysLeft = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000)
@@ -58,7 +59,7 @@ export default function EventsPreviewSection() {
           <div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
               style={{ background: 'rgba(255,107,53,0.1)', color: '#FF6B35', border: '1px solid rgba(255,107,53,0.2)' }}>
-              📅 Events &amp; Programs
+              Events &amp; Programs
             </span>
             <Link href="/events" className="group block">
               <h2 className="text-4xl font-extrabold text-navy font-heading group-hover:text-accent transition-colors">
@@ -68,8 +69,8 @@ export default function EventsPreviewSection() {
             <p className="text-slate-500 mt-2">Podcasts, hackathons, seminars - all in one place</p>
           </div>
           <div className="flex gap-3 flex-wrap">
-            <Link href="/podcasts" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-[#0E9E83] border-teal-200 hover:bg-[#0E9E83] hover:text-white transition-all">🎙️ Podcasts</Link>
-            <Link href="/hackathons" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-orange-500 border-orange-200 hover:bg-orange-500 hover:text-white transition-all">💻 Hackathons</Link>
+            <Link href="/podcasts" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-[#0E9E83] border-teal-200 hover:bg-[#0E9E83] hover:text-white transition-all"><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /> Podcasts</Link>
+            <Link href="/hackathons" className="px-4 py-2 rounded-xl text-xs font-bold border-2 text-orange-500 border-orange-200 hover:bg-orange-500 hover:text-white transition-all"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathons</Link>
             <Link href="/events" className="px-4 py-2 rounded-xl text-xs font-bold border-2 border-navy text-navy hover:bg-navy hover:text-white transition-all">All Events →</Link>
           </div>
         </motion.div>
@@ -97,21 +98,21 @@ export default function EventsPreviewSection() {
                     <div className={`h-44 flex items-center justify-center relative overflow-hidden bg-gradient-to-br ${config.grad}`}>
                       <div className="absolute inset-0 opacity-10"
                         style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '18px 18px' }} />
-                      <span className="text-6xl drop-shadow-lg group-hover:scale-110 transition-transform duration-300">{config.icon}</span>
+                      <span className="text-6xl drop-shadow-lg group-hover:scale-110 transition-transform duration-300"><UiIcon name={config.icon} className="w-4 h-4 inline-block shrink-0" /></span>
 
                       {/* Badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-1">
                         <span className="px-2.5 py-1 rounded-full text-[10px] font-bold capitalize bg-white/20 backdrop-blur-sm text-white border border-white/20">
-                          {config.icon} {event.type}
+                          <UiIcon name={config.icon} className="w-4 h-4 inline-block shrink-0" /> {event.type}
                         </span>
                         {event.status === 'live' && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500 text-white animate-pulse">🔴 LIVE</span>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500 text-white animate-pulse"><UiIcon name="flame" className="w-4 h-4 inline-block shrink-0" /> LIVE</span>
                         )}
                       </div>
 
                       <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
                         {event.prize_pool && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>🏆 {event.prize_pool}</span>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>{event.prize_pool}</span>
                         )}
                         {event.registration_fee === 0 ? (
                           <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-500 text-white">FREE</span>
@@ -122,7 +123,7 @@ export default function EventsPreviewSection() {
 
                       {!isPast && days > 0 && days <= 14 && (
                         <div className="absolute bottom-0 inset-x-0 text-center py-1.5 text-[10px] font-bold text-white bg-black/30 backdrop-blur-sm">
-                          ⏰ {days} {days === 1 ? 'day' : 'days'} left
+                          {days} {days === 1 ? 'day' : 'days'} left
                         </div>
                       )}
                     </div>
@@ -130,9 +131,9 @@ export default function EventsPreviewSection() {
 
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-2 mb-2 text-xs text-slate-400">
-                      <span>📅 {formatDate(event.event_date)}</span>
-                      {event.is_online && !event.venue && <span className="text-green-500 ml-auto">🌐 Online</span>}
-                      {event.venue && <span className="text-slate-400 ml-auto truncate max-w-[120px]">📍 {event.venue}</span>}
+                      <span>{formatDate(event.event_date)}</span>
+                      {event.is_online && !event.venue && <span className="text-green-500 ml-auto"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
+                      {event.venue && <span className="text-slate-400 ml-auto truncate max-w-[120px]">{event.venue}</span>}
                     </div>
 
                     <Link href={`/events/${event.id}`}>

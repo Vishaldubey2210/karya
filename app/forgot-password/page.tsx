@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect, useCallback, Suspense } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 type Step = 'email' | 'otp' | 'reset' | 'success'
 
@@ -290,7 +291,7 @@ function ForgotPasswordContent() {
           )}
           {step === 'success' && (
             <>
-              <div style={{ fontSize: 48, marginBottom: 12 }}>🎉</div>
+              <div style={{ fontSize: 48, marginBottom: 12 }}><UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" /></div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, margin: '0 0 6px', color: 'var(--color-ink)' }}>
                 Password Reset!
               </h2>
@@ -325,7 +326,7 @@ function ForgotPasswordContent() {
                     border: `1px solid ${isCurrent ? 'var(--color-accent-blue)' : isDone ? '#22c55e' : 'var(--color-hairline)'}`,
                     transition: 'all 0.3s ease',
                   }}>
-                    {isDone ? '✓' : i + 1}
+                    {isDone ? '' : i + 1}
                   </div>
                   {i < 2 && (
                     <div style={{
@@ -353,7 +354,7 @@ function ForgotPasswordContent() {
             alignItems: 'center',
             gap: 8,
           }}>
-            <span style={{ color: '#fca5a5', fontSize: 14 }}>⚠ {error}</span>
+            <span style={{ color: '#fca5a5', fontSize: 14 }}>{error}</span>
           </div>
         )}
 
@@ -483,7 +484,7 @@ function ForgotPasswordContent() {
                     fontSize: 16,
                   }}
                 >
-                  {showPassword ? '🙈' : '👁️'}
+                  {showPassword ? '' : ''}
                 </button>
               </div>
 
@@ -528,7 +529,7 @@ function ForgotPasswordContent() {
               className="btn-primary"
               style={{ justifyContent: 'center', width: '100%', padding: '14px', fontSize: 15, opacity: loading ? 0.6 : 1 }}
             >
-              {loading ? 'Resetting Password...' : '🔐 Reset Password'}
+              {loading ? 'Resetting Password...' : 'Reset Password'}
             </button>
           </form>
         )}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FALLBACK_BLOGS, BlogPost } from '@/lib/blogData'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function BlogSection() {
   const [blogs, setBlogs] = useState<BlogPost[]>(FALLBACK_BLOGS)
@@ -62,12 +63,8 @@ export default function BlogSection() {
       <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-3.5 py-1.5 rounded-full shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
-              <span>Editorial Insights &amp; Podcasts</span>
-            </span>
             <h2
-              className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#E2E8F0] mt-3 tracking-tight"
+              className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#E2E8F0] tracking-tight"
             >
               Insights &amp; Podcasts
             </h2>
@@ -83,7 +80,7 @@ export default function BlogSection() {
               href="/podcasts"
               className="text-xs sm:text-sm font-semibold bg-amber-100 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40 hover:bg-amber-200 dark:hover:bg-amber-500/25 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
             >
-              <span>🎙️</span>
+              <span><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /></span>
               <span>Podcasts</span>
             </Link>
             <Link
@@ -167,7 +164,7 @@ export default function BlogSection() {
             {recentPosts.map((post, idx) => {
               const isPodcast = idx === 2 || (post.category && post.category.name.toLowerCase().includes('podcast'))
               const targetHref = isPodcast ? '/podcasts' : `/blogs/${post.slug}`
-              const displayCategory = isPodcast ? '🎙️ PODCAST • YouTube Series' : post.category.name
+              const displayCategory = isPodcast ? 'PODCAST • YouTube Series' : post.category.name
               const ctaText = isPodcast ? 'Watch' : 'Read'
               const authorText = isPodcast ? 'Huma Sheikh (The Sheikh Consulting)' : post.author.fullname
               const postImage = isPodcast

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 /* ─────────────────────────── Types ─────────────────────────── */
 interface HeroStat  { value: string; label: string }
@@ -72,7 +73,7 @@ function SaveBtn({ saving, onClick }: { saving: boolean; onClick: () => void }) 
         gap: 8,
       }}
     >
-      {saving ? '⏳ Saving…' : '💾 Save Changes'}
+      {saving ? 'Saving…' : 'Save Changes'}
     </button>
   )
 }
@@ -135,10 +136,10 @@ export default function HomepageStylingPage() {
 
   /* ── Tab definitions ── */
   const tabs: { key: typeof activeTab; label: string; icon: string }[] = [
-    { key: 'ticker',  label: 'Ticker Banner',         icon: '📢' },
-    { key: 'hero',    label: 'Hero Stats',             icon: '🏠' },
-    { key: 'numbers', label: 'Numbers That Speak',     icon: '📊' },
-    { key: 'tiles',   label: 'Service Tiles',          icon: '🛍️' },
+    { key: 'ticker',  label: 'Ticker Banner',         icon: 'megaphone' },
+    { key: 'hero',    label: 'Hero Stats',             icon: 'home' },
+    { key: 'numbers', label: 'Numbers That Speak',     icon: 'chart' },
+    { key: 'tiles',   label: 'Service Tiles',          icon: 'bag' },
   ]
 
   return (
@@ -148,7 +149,7 @@ export default function HomepageStylingPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)', marginBottom: 4 }}>
-            🏠 Homepage Styling
+            <UiIcon name="home" className="w-4 h-4 inline-block shrink-0" /> Homepage Styling
           </h1>
           <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)' }}>
             Edit ticker banner, hero stats, Numbers That Speak, and service tiles.
@@ -157,7 +158,7 @@ export default function HomepageStylingPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           {saved && (
             <span style={{ fontSize: 13, color: '#22c55e', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-              ✅ Saved!
+              <UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Saved!
             </span>
           )}
           {error && <span style={{ fontSize: 12, color: '#ef4444' }}>{error}</span>}
@@ -180,7 +181,7 @@ export default function HomepageStylingPage() {
               transition: 'all 0.18s',
             }}
           >
-            <span>{t.icon}</span>
+            <span><UiIcon name={t.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <span style={{ display: 'none' }} className="tab-label">{t.label}</span>
           </button>
         ))}
@@ -190,7 +191,7 @@ export default function HomepageStylingPage() {
       {activeTab === 'ticker' && (
         <div style={cardStyle}>
           <h2 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700, marginBottom: 20 }}>
-            📢 Ticker / News Banner
+            <UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Ticker / News Banner
           </h2>
 
           {/* Preview */}
@@ -228,7 +229,7 @@ export default function HomepageStylingPage() {
                 }} />
               </button>
               <label className="text-body-sm" style={{ color: 'var(--color-ink)', fontWeight: 600 }}>
-                {settings.ticker_enabled ? '✅ Ticker is enabled on homepage' : '❌ Ticker is disabled'}
+                {settings.ticker_enabled ? 'Ticker is enabled on homepage' : 'Ticker is disabled'}
               </label>
             </div>
 
@@ -295,7 +296,7 @@ export default function HomepageStylingPage() {
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
             <h2 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700 }}>
-              🏠 Hero Section Stats
+              <UiIcon name="home" className="w-4 h-4 inline-block shrink-0" /> Hero Section Stats
             </h2>
             <span style={{ fontSize: 11, color: 'var(--color-ink-muted)' }}>These appear below the main CTA in the hero</span>
           </div>
@@ -339,7 +340,7 @@ export default function HomepageStylingPage() {
                   style={{ width: 32, height: 32, borderRadius: 'var(--radius-sm)', border: '1px solid #7f1d1d', backgroundColor: '#1a0808', color: '#f87171', cursor: 'pointer', fontSize: 14 }}
                   title="Remove stat"
                 >
-                  ✕
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             ))}
@@ -361,7 +362,7 @@ export default function HomepageStylingPage() {
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
             <h2 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700 }}>
-              📊 Numbers That Speak
+              <UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Numbers That Speak
             </h2>
             <span style={{ fontSize: 11, color: 'var(--color-ink-muted)' }}>Animated counters in the stats section</span>
           </div>
@@ -380,7 +381,7 @@ export default function HomepageStylingPage() {
                       update({ stats_section: updated })
                     }}
                     style={{ ...inputStyle, textAlign: 'center', fontSize: 18 }}
-                    placeholder="🏆"
+                    placeholder=""
                   />
                 </div>
                 <div>
@@ -430,7 +431,7 @@ export default function HomepageStylingPage() {
                   style={{ width: 32, height: 32, borderRadius: 'var(--radius-sm)', border: '1px solid #7f1d1d', backgroundColor: '#1a0808', color: '#f87171', cursor: 'pointer', fontSize: 14 }}
                   title="Remove stat"
                 >
-                  ✕
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             ))}
@@ -438,7 +439,7 @@ export default function HomepageStylingPage() {
 
           {settings.stats_section.length < 8 && (
             <button
-              onClick={() => update({ stats_section: [...settings.stats_section, { icon: '🌟', value: 100, suffix: '+', label: 'New Metric' }] })}
+              onClick={() => update({ stats_section: [...settings.stats_section, { icon: 'star', value: 100, suffix: '+', label: 'New Metric' }] })}
               style={{ marginTop: 14, width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--color-hairline)', backgroundColor: 'transparent', color: 'var(--color-ink-muted)', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
             >
               + Add Stat Counter
@@ -452,7 +453,7 @@ export default function HomepageStylingPage() {
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
             <h2 className="text-headline" style={{ color: 'var(--color-ink)', fontWeight: 700 }}>
-              🛍️ Homepage Service Tiles
+              <UiIcon name="bag" className="w-4 h-4 inline-block shrink-0" /> Homepage Service Tiles
             </h2>
             <span style={{ fontSize: 11, color: 'var(--color-ink-muted)' }}>Service categories shown on homepage with audience filters</span>
           </div>
@@ -542,7 +543,7 @@ export default function HomepageStylingPage() {
                             cursor: 'pointer', textTransform: 'capitalize',
                           }}
                         >
-                          {active ? '✓ ' : ''}
+                          {active ? '' : ''}
                           {aud}
                         </button>
                       )
@@ -556,7 +557,7 @@ export default function HomepageStylingPage() {
                   style={{ position: 'absolute', top: 12, right: 12, width: 26, height: 26, borderRadius: 'var(--radius-sm)', border: '1px solid #7f1d1d', backgroundColor: '#1a0808', color: '#f87171', cursor: 'pointer', fontSize: 12 }}
                   title="Remove tile"
                 >
-                  ✕
+                  <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             ))}
@@ -564,7 +565,7 @@ export default function HomepageStylingPage() {
 
           {settings.service_tiles.length < 12 && (
             <button
-              onClick={() => update({ service_tiles: [...settings.service_tiles, { title: 'New Service', icon: '⭐', color: '#6a4cf5', audience: ['all'] }] })}
+              onClick={() => update({ service_tiles: [...settings.service_tiles, { title: 'New Service', icon: 'star', color: '#6a4cf5', audience: ['all'] }] })}
               style={{ marginTop: 16, width: '100%', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--color-hairline)', backgroundColor: 'transparent', color: 'var(--color-ink-muted)', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
             >
               + Add Service Tile
@@ -575,7 +576,7 @@ export default function HomepageStylingPage() {
 
       {/* ── Bottom Save ── */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, paddingBottom: 40 }}>
-        {saved && <span style={{ fontSize: 13, color: '#22c55e', fontWeight: 600, alignSelf: 'center' }}>✅ All changes saved!</span>}
+        {saved && <span style={{ fontSize: 13, color: '#22c55e', fontWeight: 600, alignSelf: 'center' }}><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> All changes saved!</span>}
         {error && <span style={{ fontSize: 12, color: '#ef4444', alignSelf: 'center' }}>{error}</span>}
         <SaveBtn saving={saving} onClick={save} />
       </div>

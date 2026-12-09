@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import FestiveLogo from './FestiveLogo'
+import { UiIcon } from '@/components/UiIcon'
 
 type SignupStep = 'form' | 'otp'
 
@@ -89,15 +90,20 @@ export default function AutoSignupPopup() {
       pathname === '/login' ||
       pathname === '/staff-login' ||
       pathname === '/forgot-password' ||
+      pathname === '/saarthi-2' ||
       pathname.startsWith('/admin') ||
       pathname.startsWith('/dashboard') ||
+      pathname.startsWith('/vendor') ||
       pathname.startsWith('/career')
 
     if (isExcludedRoute) return
 
     // Check if dismissed in this session
     const hasSeenInSession = sessionStorage.getItem('ks_signup_modal_seen')
-    if (hasSeenInSession === '1') return
+    if (hasSeenInSession === '1') {
+      window.dispatchEvent(new CustomEvent('ks:signup-popup-skipped'))
+      return
+    }
 
     // Verify if user is already authenticated
     let isCancelled = false
@@ -109,6 +115,7 @@ export default function AutoSignupPopup() {
           if (user && user.id) {
             // User is already logged in, do not show popup
             sessionStorage.setItem('ks_signup_modal_seen', '1')
+            window.dispatchEvent(new CustomEvent('ks:signup-popup-skipped'))
             return
           }
         }
@@ -172,6 +179,8 @@ export default function AutoSignupPopup() {
     setIsOpen(false)
     if (typeof window !== 'undefined') {
       sessionStorage.setItem('ks_signup_modal_seen', '1')
+      sessionStorage.setItem('ks_signup_closed_at', String(Date.now()))
+      window.dispatchEvent(new CustomEvent('ks:signup-popup-closed'))
     }
   }
 
@@ -447,7 +456,7 @@ export default function AutoSignupPopup() {
                       className="p-2 sm:p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/75 flex items-start gap-2 sm:gap-2.5"
                     >
                       <span className="w-5 h-5 rounded-full bg-[#159B83]/12 text-[#159B83] font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
-                        ✓
+                        <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                       </span>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-[#172B45] leading-snug">{item.title}</p>
@@ -510,7 +519,7 @@ export default function AutoSignupPopup() {
                   {/* Error Alert */}
                   {error && (
                     <div role="alert" className="mb-3 sm:mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 sm:py-2.5 flex items-start gap-2">
-                      <span className="text-rose-600 font-bold text-xs mt-0.5">⚠</span>
+                      <span className="text-rose-600 font-bold text-xs mt-0.5"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                       <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
                     </div>
                   )}
@@ -769,7 +778,7 @@ export default function AutoSignupPopup() {
 
                   {error && (
                     <div role="alert" className="mb-3 sm:mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 flex items-start gap-2">
-                      <span className="text-rose-600 font-bold text-xs mt-0.5">⚠</span>
+                      <span className="text-rose-600 font-bold text-xs mt-0.5"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                       <p className="text-xs font-medium text-rose-700 leading-relaxed">{error}</p>
                     </div>
                   )}

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface HackathonEvent {
   id: number
@@ -44,7 +45,7 @@ export default function HackathonsSection() {
           <div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
               style={{ background: 'rgba(255,107,53,0.1)', color: '#FF6B35', border: '1px solid rgba(255,107,53,0.2)' }}>
-              💻 Hackathons
+              <UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathons
             </span>
             <Link href="/hackathons" className="group block">
               <h2 className="text-4xl font-extrabold text-navy font-heading group-hover:text-orange-500 transition-colors">
@@ -76,13 +77,13 @@ export default function HackathonsSection() {
                   <div className="flex items-start justify-between mb-3 gap-3">
                     <div>
                       <div className="flex flex-wrap gap-2 mb-2">
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.1)', color: '#FF6B35' }}>💻 Hackathon</span>
+                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.1)', color: '#FF6B35' }}><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathon</span>
                         {h.registration_fee === 0 && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-100 text-green-600">FREE Entry</span>}
-                        {h.is_online && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-600">🌐 Online</span>}
+                        {h.is_online && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-600"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
                       </div>
                       <h3 className="font-bold text-navy text-base font-heading line-clamp-2">{h.title}</h3>
                     </div>
-                    <span className="text-3xl flex-shrink-0">💻</span>
+                    <span className="text-3xl flex-shrink-0"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></span>
                   </div>
                   <p className="text-slate-500 text-sm mb-4 line-clamp-2 flex-1">{h.short_description}</p>
                   <div className="grid grid-cols-3 gap-2 mb-4">

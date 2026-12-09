@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Meeting {
   id: number
@@ -106,7 +107,7 @@ export default function DepartmentMeetings() {
       {/* Meetings Section Header */}
       <div className="flex items-center justify-between">
         <h3 className="font-bold text-navy font-heading text-base flex items-center gap-2">
-          <span>📹 Video Meetings</span>
+          <span><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /> Video Meetings</span>
           <span className="bg-[rgba(0,153,255,0.12)] text-navy text-[10px] px-2 py-0.5 rounded-full font-bold">
             {meetings.length} Total
           </span>
@@ -129,7 +130,7 @@ export default function DepartmentMeetings() {
             onSubmit={handleSchedule}
             className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3"
           >
-            <h4 className="text-xs font-bold text-navy font-heading">🗓 Schedule New Jitsi Call</h4>
+            <h4 className="text-xs font-bold text-navy font-heading"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Schedule New Jitsi Call</h4>
             <input
               type="text"
               placeholder="Meeting Title"
@@ -178,7 +179,7 @@ export default function DepartmentMeetings() {
               disabled={submitting}
               className="w-full py-2 bg-accent text-white text-xs font-bold rounded-xl disabled:opacity-50 cursor-pointer"
             >
-              {submitting ? '⏳ Scheduling...' : '🚀 Create Meeting'}
+              {submitting ? 'Scheduling...' : 'Create Meeting'}
             </button>
           </motion.form>
         )}
@@ -214,7 +215,7 @@ export default function DepartmentMeetings() {
                   <h4 className="font-bold text-navy truncate" title={m.title}>{m.title}</h4>
                   {m.description && <p className="text-slate-400 text-[10px] truncate">{m.description}</p>}
                   <div className="flex gap-2 items-center text-[10px] text-slate-500 mt-1">
-                    <span>📅 {timeStr}</span>
+                    <span>{timeStr}</span>
                     <span>• {m.duration_min} min</span>
                     {m.creator && <span className="text-accent">by {m.creator.fullname}</span>}
                   </div>
@@ -231,7 +232,7 @@ export default function DepartmentMeetings() {
                     className="p-1.5 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition-colors cursor-pointer"
                     title="Cancel meeting"
                   >
-                    🗑
+                    <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
                   </button>
                 </div>
               </div>
@@ -267,22 +268,22 @@ export default function DepartmentMeetings() {
                   onClick={() => setActiveCall(null)}
                   className="px-3 py-1.5 bg-red-600 text-white font-bold text-xs rounded-xl hover:bg-red-700 transition-all cursor-pointer"
                 >
-                  Disconnect ✕
+                  Disconnect <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                 </button>
               </div>
             </div>
 
             <div className="flex-1 w-full bg-slate-900 rounded-2xl flex flex-col items-center justify-center p-8 text-center border border-white/10">
-              <span className="text-6xl mb-4">🎥</span>
+              <span className="text-6xl mb-4"><UiIcon name="video" className="w-4 h-4 inline-block shrink-0" /></span>
               <h3 className="text-xl font-bold text-white font-heading mb-2">Ready to join &ldquo;{activeCall.title}&rdquo;?</h3>
               {activeCall.creator && (
-                <p className="text-xs text-accent font-bold mb-2">👑 Host/Owner: {activeCall.creator.fullname}</p>
+                <p className="text-xs text-accent font-bold mb-2">Host/Owner: {activeCall.creator.fullname}</p>
               )}
               <p className="text-slate-400 text-xs max-w-md mb-6 leading-relaxed">
                 To guarantee microphone and camera access with full security, Jitsi meetings must be launched in a secure external tab.
                 <br />
                 <span className="text-amber-500 font-semibold mt-2.5 block">
-                  ⚠️ Host Note: The meeting host should join the room first to obtain Jitsi moderator privileges. Guests joining before the host may gain moderator status automatically.
+                  <UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Host Note: The meeting host should join the room first to obtain Jitsi moderator privileges. Guests joining before the host may gain moderator status automatically.
                 </span>
               </p>
               <a
@@ -292,7 +293,7 @@ export default function DepartmentMeetings() {
                 onClick={() => setActiveCall(null)}
                 className="px-8 py-3.5 bg-green-500 hover:bg-green-600 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-green-500/20"
               >
-                🚀 Launch Jitsi Meeting Room
+                <UiIcon name="rocket" className="w-4 h-4 inline-block shrink-0" /> Launch Jitsi Meeting Room
               </a>
             </div>
           </motion.div>

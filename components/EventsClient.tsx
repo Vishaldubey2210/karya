@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Event {
   id: number
@@ -22,17 +23,17 @@ interface Event {
 }
 
 const TYPE_CONFIG: Record<string, { icon: string; label: string; color: string; bg: string; grad: string }> = {
-  podcast:   { icon: '🎙️', label: 'Podcast',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-[#0B2545] to-[#13315C]' },
-  hackathon: { icon: '💻', label: 'Hackathon', color: '#FF6B35', bg: '#FFF0EB', grad: 'from-orange-500 to-red-700' },
-  seminar:   { icon: '🎓', label: 'Seminar',   color: '#10B981', bg: '#D1FAE5', grad: 'from-emerald-500 to-teal-700' },
-  webinar:   { icon: '🌐', label: 'Webinar',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-blue-600 to-[#0B2545]' },
-  workshop:  { icon: '🔧', label: 'Workshop',  color: '#F59E0B', bg: '#FEF3C7', grad: 'from-amber-500 to-orange-700' },
-  other:     { icon: '🎉', label: 'Event',     color: '#6B7280', bg: '#F3F4F6', grad: 'from-slate-500 to-slate-700' },
+  podcast:   { icon: 'mic', label: 'Podcast',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-[#0B2545] to-[#13315C]' },
+  hackathon: { icon: 'code', label: 'Hackathon', color: '#FF6B35', bg: '#FFF0EB', grad: 'from-orange-500 to-red-700' },
+  seminar:   { icon: 'graduation', label: 'Seminar',   color: '#10B981', bg: '#D1FAE5', grad: 'from-emerald-500 to-teal-700' },
+  webinar:   { icon: 'globe', label: 'Webinar',   color: '#0E9E83', bg: '#E6F9F5', grad: 'from-blue-600 to-[#0B2545]' },
+  workshop:  { icon: 'wrench', label: 'Workshop',  color: '#F59E0B', bg: '#FEF3C7', grad: 'from-amber-500 to-orange-700' },
+  other:     { icon: 'sparkles', label: 'Event',     color: '#6B7280', bg: '#F3F4F6', grad: 'from-slate-500 to-slate-700' },
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
   upcoming:  { label: 'Upcoming',  color: '#3B82F6', bg: '#DBEAFE' },
-  live:      { label: '🔴 Live',   color: '#EF4444', bg: '#FEE2E2' },
+  live:      { label: 'Live',   color: '#EF4444', bg: '#FEE2E2' },
   completed: { label: 'Completed', color: '#6B7280', bg: '#F3F4F6' },
   cancelled: { label: 'Cancelled', color: '#EF4444', bg: '#FEE2E2' },
 }
@@ -87,7 +88,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-4"
               style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35', border: '1px solid rgba(255,107,53,0.3)' }}>
-              📅 Events &amp; Programs
+              Events &amp; Programs
             </span>
             <h1 className="text-4xl md:text-6xl font-extrabold text-white font-heading mb-4">
               Learn, Compete &amp; <span style={{ color: '#FF6B35' }}>Grow</span>
@@ -106,7 +107,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                 <button key={type} onClick={() => { setTypeFilter(type as EventType); setStatusFilter('upcoming') }}
                   className={`rounded-2xl p-3 text-center cursor-pointer transition-all border-2 ${typeFilter === type ? 'border-white/60 scale-105' : 'border-white/10 hover:border-white/30'}`}
                   style={{ background: typeFilter === type ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.05)' }}>
-                  <div className="text-2xl mb-1">{cfg.icon}</div>
+                  <div className="text-2xl mb-1"><UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                   <div className="text-white text-xs font-semibold">{cfg.label}</div>
                   <div className="text-white/40 text-[10px]">{count} upcoming</div>
                 </button>
@@ -118,7 +119,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="max-w-lg mx-auto relative">
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search events, hackathons, podcasts..."
               className="w-full px-5 py-3.5 rounded-2xl bg-[var(--color-surface-1)]/10 border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-white/50 text-sm backdrop-blur-sm" />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30">🔍</span>
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /></span>
           </motion.div>
         </div>
       </div>
@@ -133,11 +134,11 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
             <div className="p-8 md:flex items-center gap-8">
               <div className="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-3xl flex items-center justify-center text-6xl mb-4 md:mb-0"
                 style={{ background: TYPE_CONFIG[featured.type]?.bg || '#F3F4F6' }}>
-                {TYPE_CONFIG[featured.type]?.icon || '🎉'}
+                {TYPE_CONFIG[featured.type]?.icon || ''}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}>⭐ Featured Event</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured Event</span>
                   <span className="px-3 py-1 rounded-full text-xs font-bold capitalize"
                     style={{ background: TYPE_CONFIG[featured.type]?.bg, color: TYPE_CONFIG[featured.type]?.color }}>
                     {TYPE_CONFIG[featured.type]?.label}
@@ -147,16 +148,16 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                 <h2 className="text-2xl md:text-3xl font-extrabold text-white font-heading mb-2 line-clamp-2">{featured.title}</h2>
                 <p className="text-white/50 text-sm mb-4 line-clamp-2">{featured.short_description}</p>
                 <div className="flex flex-wrap gap-4 text-xs text-white/40 mb-5">
-                  <span>📅 {fmt(featured.event_date)}</span>
-                  {featured.prize_pool && <span>🏆 {featured.prize_pool}</span>}
-                  {featured.venue && <span>📍 {featured.venue}</span>}
-                  {!featured.venue && <span className="text-green-400">🌐 Online</span>}
+                  <span>{fmt(featured.event_date)}</span>
+                  {featured.prize_pool && <span>{featured.prize_pool}</span>}
+                  {featured.venue && <span>{featured.venue}</span>}
+                  {!featured.venue && <span className="text-green-400"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
                 </div>
                 <div className="flex gap-3">
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white text-sm transition-all hover:opacity-90"
                     style={{ background: '#FF6B35' }}>
-                    🚀 Register Now {featured.registration_fee > 0 ? ` - ₹${featured.registration_fee}` : '(Free)'}
+                    Register Now {featured.registration_fee > 0 ? ` - ₹${featured.registration_fee}` : '(Free)'}
                   </Link>
                   <Link href={`/events/${featured.id}`}
                     className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-white/60 text-sm hover:text-white transition-colors">
@@ -178,12 +179,12 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
         <div className="flex flex-wrap gap-3 mb-8 items-center">
           <div className="flex gap-2 flex-wrap">
             {TYPES.map(t => {
-              const cfg = t === 'all' ? { icon: '🏷️', label: 'All Types' } : TYPE_CONFIG[t]
+              const cfg = t === 'all' ? { icon: 'tag', label: 'All Types' } : TYPE_CONFIG[t]
               return (
                 <button key={t} onClick={() => setTypeFilter(t)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer capitalize ${typeFilter === t ? 'text-white shadow-md' : 'bg-[var(--color-surface-1)] text-[var(--color-ink)] border border-[var(--color-hairline)] hover:border-[var(--color-accent-blue)]'}`}
                   style={typeFilter === t ? { background: t === 'all' ? '#1B3A6B' : TYPE_CONFIG[t]?.color } : {}}>
-                  {cfg.icon} {cfg.label}
+                  <UiIcon name={cfg.icon} className="w-4 h-4 inline-block shrink-0" /> {cfg.label}
                 </button>
               )
             })}
@@ -202,13 +203,13 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
         {initialEvents.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
             {[
-              { label: 'Upcoming', n: initialEvents.filter(e => e.status === 'upcoming').length, icon: '📅', c: '#3B82F6' },
-              { label: 'Live Now', n: initialEvents.filter(e => e.status === 'live').length, icon: '🔴', c: '#EF4444' },
-              { label: 'Free Events', n: initialEvents.filter(e => e.registration_fee === 0 && e.status === 'upcoming').length, icon: '🎁', c: '#10B981' },
-              { label: 'Online', n: initialEvents.filter(e => e.is_online && e.status === 'upcoming').length, icon: '🌐', c: '#8B5CF6' },
+              { label: 'Upcoming', n: initialEvents.filter(e => e.status === 'upcoming').length, icon: 'calendar', c: '#3B82F6' },
+              { label: 'Live Now', n: initialEvents.filter(e => e.status === 'live').length, icon: 'flame', c: '#EF4444' },
+              { label: 'Free Events', n: initialEvents.filter(e => e.registration_fee === 0 && e.status === 'upcoming').length, icon: 'gift', c: '#10B981' },
+              { label: 'Online', n: initialEvents.filter(e => e.is_online && e.status === 'upcoming').length, icon: 'globe', c: '#8B5CF6' },
             ].map(s => (
               <div key={s.label} className="bg-[var(--color-surface-1)] rounded-2xl p-4 border border-[var(--color-hairline-soft)] shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{ background: `${s.c}15` }}>{s.icon}</div>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{ background: `${s.c}15` }}><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                 <div>
                   <p className="text-xl font-extrabold" style={{ color: s.c }}>{s.n}</p>
                   <p className="text-xs text-[var(--color-ink-muted)]">{s.label}</p>
@@ -221,7 +222,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
         {/* Event Grid */}
         {events.length === 0 ? (
           <div className="text-center py-20 bg-[var(--color-surface-1)] rounded-2xl border border-[var(--color-hairline-soft)] shadow-sm">
-            <span className="text-5xl block mb-4">🗓️</span>
+            <span className="text-5xl block mb-4"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-[var(--color-ink-muted)] font-semibold mb-1">No events found</p>
             <p className="text-[var(--color-ink-muted)] text-sm">Try adjusting your filters or search term</p>
             <button onClick={() => { setTypeFilter('all'); setStatusFilter('upcoming'); setSearch('') }}
@@ -246,7 +247,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                     {/* Card header */}
                     <div className={`h-44 flex items-center justify-center relative overflow-hidden bg-gradient-to-br ${typeCfg.grad}`}>
                       <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
-                      <span className="text-6xl drop-shadow-lg">{typeCfg.icon}</span>
+                      <span className="text-6xl drop-shadow-lg"><UiIcon name={typeCfg.icon} className="w-4 h-4 inline-block shrink-0" /></span>
 
                       {/* Top-left badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-1.5">
@@ -254,14 +255,14 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                           {typeCfg.label}
                         </span>
                         {event.status === 'live' && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500 text-white animate-pulse">🔴 LIVE</span>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500 text-white animate-pulse"><UiIcon name="flame" className="w-4 h-4 inline-block shrink-0" /> LIVE</span>
                         )}
                       </div>
 
                       {/* Top-right */}
                       <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
                         {event.prize_pool && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>🏆 {event.prize_pool}</span>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>{event.prize_pool}</span>
                         )}
                         {event.registration_fee === 0 ? (
                           <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-500 text-white">FREE</span>
@@ -273,12 +274,12 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                       {/* Countdown ribbon */}
                       {!isPast && days > 0 && days <= 30 && (
                         <div className="absolute bottom-0 left-0 right-0 text-center py-1.5 text-[10px] font-bold text-white/80 bg-black/30 backdrop-blur-sm">
-                          ⏰ {days} {days === 1 ? 'day' : 'days'} left
+                          {days} {days === 1 ? 'day' : 'days'} left
                         </div>
                       )}
                       {!isPast && days === 0 && (
                         <div className="absolute bottom-0 left-0 right-0 text-center py-1.5 text-[10px] font-bold text-white bg-red-500/70 backdrop-blur-sm animate-pulse">
-                          🔴 Happening Today!
+                          <UiIcon name="flame" className="w-4 h-4 inline-block shrink-0" /> Happening Today!
                         </div>
                       )}
                     </div>
@@ -286,13 +287,13 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                     <div className="p-5 flex flex-col flex-1">
                       {/* Date + location */}
                       <div className="flex items-center gap-3 text-xs text-[var(--color-ink-muted)] mb-2">
-                        <span>📅 {fmt(event.event_date)}</span>
-                        <span>🕐 {fmtTime(event.event_date)}</span>
+                        <span>{fmt(event.event_date)}</span>
+                        <span>{fmtTime(event.event_date)}</span>
                       </div>
                       {event.venue ? (
-                        <p className="text-xs text-[var(--color-ink-muted)] mb-2">📍 {event.venue}</p>
+                        <p className="text-xs text-[var(--color-ink-muted)] mb-2">{event.venue}</p>
                       ) : (
-                        <p className="text-xs text-green-500 mb-2">🌐 Online Event</p>
+                        <p className="text-xs text-green-500 mb-2"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online Event</p>
                       )}
 
                       <h3 className="font-bold text-[var(--color-ink)] text-sm font-heading mb-2 line-clamp-2 group-hover:text-[var(--color-accent-blue)] transition-colors flex-1">
@@ -313,7 +314,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
                       <div className="flex items-center justify-between pt-3 border-t border-[var(--color-hairline-soft)] mt-auto">
                         <div>
                           {event.max_participants && (
-                            <p className="text-[10px] text-[var(--color-ink-muted)]">👥 Max {event.max_participants} seats</p>
+                            <p className="text-[10px] text-[var(--color-ink-muted)]">Max {event.max_participants} seats</p>
                           )}
                           <span className={`text-sm font-bold ${event.registration_fee === 0 ? 'text-green-600' : 'text-[var(--color-ink)]'}`}>
                             {event.registration_fee === 0 ? 'FREE' : `₹${event.registration_fee}`}
@@ -342,14 +343,14 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { href: '/podcasts', icon: '🎙️', label: 'All Podcasts', desc: 'Expert conversations & industry insights', color: '#8B5CF6' },
-              { href: '/hackathons', icon: '💻', label: 'All Hackathons', desc: 'Compete, build & win exciting prizes', color: '#FF6B35' },
-              { href: '/events?type=seminar', icon: '🎓', label: 'Seminars & Webinars', desc: 'Knowledge sessions with industry leaders', color: '#10B981' },
+              { href: '/podcasts', icon: 'mic', label: 'All Podcasts', desc: 'Expert conversations & industry insights', color: '#8B5CF6' },
+              { href: '/hackathons', icon: 'code', label: 'All Hackathons', desc: 'Compete, build & win exciting prizes', color: '#FF6B35' },
+              { href: '/events?type=seminar', icon: 'graduation', label: 'Seminars & Webinars', desc: 'Knowledge sessions with industry leaders', color: '#10B981' },
             ].map(item => (
               <Link key={item.href} href={item.href}
                 className="rounded-2xl p-6 flex items-center gap-4 border-2 border-transparent hover:border-current transition-all group"
                 style={{ background: `${item.color}10`, color: item.color }}>
-                <span className="text-4xl">{item.icon}</span>
+                <span className="text-4xl"><UiIcon name={item.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 <div>
                   <p className="font-bold text-[var(--color-ink)] group-hover:text-current transition-colors">{item.label}</p>
                   <p className="text-[var(--color-ink-muted)] text-xs">{item.desc}</p>
@@ -364,7 +365,7 @@ export default function EventsClient({ initialEvents }: { initialEvents: Event[]
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="mt-14 rounded-3xl p-10 text-center"
           style={{ background: 'linear-gradient(135deg, #1B3A6B 0%, #0f2545 100%)' }}>
-          <h2 className="text-3xl font-extrabold text-white font-heading mb-3">🔔 Never Miss an Event</h2>
+          <h2 className="text-3xl font-extrabold text-white font-heading mb-3"><UiIcon name="bell" className="w-4 h-4 inline-block shrink-0" /> Never Miss an Event</h2>
           <p className="text-white/50 mb-7 max-w-md mx-auto">Subscribe to get notified about upcoming hackathons, seminars &amp; podcasts directly in your inbox</p>
           <Link href="/#newsletter"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white text-sm hover:opacity-90 transition-all"

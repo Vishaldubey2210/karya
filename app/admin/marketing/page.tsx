@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from '@/lib/motion'
 import InterdeptTaskInbox from '@/components/admin/InterdeptTaskInbox'
 import dynamic from 'next/dynamic'
 import DepartmentMeetings from '@/components/admin/DepartmentMeetings'
+import { UiIcon } from '@/components/UiIcon'
 
 const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), { ssr: false, loading: () => <div className="h-64 rounded-xl animate-pulse border flex items-center justify-center text-sm" style={{ background: 'var(--color-surface-2)', borderColor: 'var(--color-hairline)', color: 'var(--color-ink-muted)' }}>Loading editor...</div> })
 
@@ -13,19 +14,19 @@ const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), { ss
 interface Campaign { id: number; name: string; type: string; channel: string; status: string; budget: number | null; start_date: string | null; end_date: string | null; leads_generated: number | null; created_at: string }
 
 const TABS = [
-  { key: 'saarthi_xpress', label: '⚡ Saarthi Xpress' },
-  { key: 'campaigns', label: '📢 Campaigns' },
-  { key: 'blog', label: '📝 Blog' },
-  { key: 'podcast', label: '🎙️ Podcasts' },
-  { key: 'hackathon', label: '💻 Hackathons' },
-  { key: 'schedule', label: '📅 Schedule Event' },
-  { key: 'leads', label: '📊 Lead Sources' },
-  { key: 'calendar', label: '🗓️ Content Calendar' },
-  { key: 'referral', label: '🤝 Referrals' },
-  { key: 'events', label: '🎪 All Events' },
-  { key: 'competitor', label: '🔍 Competitor Intel' },
-  { key: 'brand', label: '🎨 Brand Assets' },
-  { key: 'partners', label: '🤝 Partnered Companies' },
+  { key: 'saarthi_xpress', label: 'Saarthi Xpress' },
+  { key: 'campaigns', label: 'Campaigns' },
+  { key: 'blog', label: 'Blog' },
+  { key: 'podcast', label: 'Podcasts' },
+  { key: 'hackathon', label: 'Hackathons' },
+  { key: 'schedule', label: 'Schedule Event' },
+  { key: 'leads', label: 'Lead Sources' },
+  { key: 'calendar', label: 'Content Calendar' },
+  { key: 'referral', label: 'Referrals' },
+  { key: 'events', label: 'All Events' },
+  { key: 'competitor', label: 'Competitor Intel' },
+  { key: 'brand', label: 'Brand Assets' },
+  { key: 'partners', label: 'Partnered Companies' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
@@ -457,7 +458,7 @@ export default function MarketingPage() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl">
       <div className="lg:col-span-8 xl:col-span-9 space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-navy font-heading">📢 Marketing Head</h1>
+        <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /> Marketing Head</h1>
         <p className="text-slate-500 text-sm">Campaigns · Lead analytics · Content calendar · Referrals · Events · Brand</p>
       </div>
 
@@ -476,7 +477,7 @@ export default function MarketingPage() {
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-xl font-bold" style={{ color: '#f59e0b' }}>⚡ Saarthi Xpress Services</h2>
+              <h2 className="text-xl font-bold" style={{ color: '#f59e0b' }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Saarthi Xpress Services</h2>
               <p className="text-sm text-slate-500">Manage quick-delivery service cards shown on the Saarthi Xpress page</p>
             </div>
             <button onClick={() => setShowXForm(v => !v)} className="px-4 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer hover:opacity-90" style={{ background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)' }}>
@@ -486,7 +487,7 @@ export default function MarketingPage() {
 
           {showXForm && (
             <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm" style={{ borderColor: 'rgba(245,158,11,0.3)' }}>
-              <h4 className="font-bold mb-4" style={{ color: '#f59e0b' }}>⚡ {xEditing ? 'Edit' : 'New'} Express Service</h4>
+              <h4 className="font-bold mb-4" style={{ color: '#f59e0b' }}>{xEditing ? 'Edit' : 'New'} Express Service</h4>
               <form onSubmit={saveXService} className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <input required value={xForm.title} onChange={e => setXForm(p => ({ ...p, title: e.target.value }))} placeholder="Service title *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -508,7 +509,7 @@ export default function MarketingPage() {
                     setXForm(p => ({ ...p, featured_image: converted }))
                   }} placeholder="Featured image URL or Google Drive share link" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   {xForm.featured_image && xForm.featured_image.includes('lh3.googleusercontent.com') && (
-                    <p className="col-span-2 text-[10px] text-green-600 font-medium">✅ Google Drive link auto-converted</p>
+                    <p className="col-span-2 text-[10px] text-green-600 font-medium"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Google Drive link auto-converted</p>
                   )}
                   {xForm.featured_image && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -522,7 +523,7 @@ export default function MarketingPage() {
                 </div>
                 <div className="flex gap-3">
                   <button type="submit" disabled={xSaving} className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-50" style={{ background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)' }}>
-                    {xSaving ? '⏳ Saving...' : xEditing ? '✏️ Update Service' : '⚡ Create Service'}
+                    {xSaving ? 'Saving...' : xEditing ? 'Update Service' : 'Create Service'}
                   </button>
                   <button type="button" onClick={() => { setShowXForm(false); setXEditing(null); setXForm({ title: '', category: 'express', short_description: '', delivery_hours: 24, price_min: '', price_max: '', featured_image: '', is_featured: false, is_active: true, sort_order: 0 }) }} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
                 </div>
@@ -532,9 +533,9 @@ export default function MarketingPage() {
 
           <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
             {xLoading ? (
-              <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3">⚡</span><p>Loading...</p></div>
+              <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span><p>Loading...</p></div>
             ) : xServices.length === 0 ? (
-              <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3">⚡</span><p>No Saarthi Xpress services yet. Click &ldquo;+ New Express Service&rdquo; to get started.</p></div>
+              <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></span><p>No Saarthi Xpress services yet. Click &ldquo;+ New Express Service&rdquo; to get started.</p></div>
             ) : (
               <table className="w-full text-xs">
                 <thead><tr className="bg-slate-50 border-b border-slate-100">{['Title', 'Category', 'Price', 'Status', 'Actions'].map(h => <th key={h} className="px-4 py-3 text-left font-bold text-slate-400 uppercase text-[10px]">{h}</th>)}</tr></thead>
@@ -543,15 +544,15 @@ export default function MarketingPage() {
                     <tr key={s.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="px-4 py-3 font-semibold" style={{ color: '#1a1a2e' }}>
                         <div className="truncate max-w-xs">{s.title}</div>
-                        {s.is_featured && <span className="text-[9px] text-orange-500 font-bold">⭐ Featured</span>}
+                        {s.is_featured && <span className="text-[9px] text-orange-500 font-bold"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured</span>}
                       </td>
                       <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold capitalize">{s.category}</span></td>
                       <td className="px-4 py-3 text-slate-600">{s.price_min ? `₹${s.price_min}+` : '-'}</td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${s.is_active ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'}`}>{s.is_active ? 'Active' : 'Hidden'}</span></td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <button onClick={() => startEditX(s)} className="text-blue-500 hover:text-blue-700 font-bold cursor-pointer">✏️ Edit</button>
-                          <button onClick={() => deleteXService(s.id)} className="text-slate-300 hover:text-red-500 transition-colors cursor-pointer">🗑️</button>
+                          <button onClick={() => startEditX(s)} className="text-blue-500 hover:text-blue-700 font-bold cursor-pointer"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> Edit</button>
+                          <button onClick={() => deleteXService(s.id)} className="text-slate-300 hover:text-red-500 transition-colors cursor-pointer"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                         </div>
                       </td>
                     </tr>
@@ -564,7 +565,7 @@ export default function MarketingPage() {
           {/* ── Xpress Banner Poster Management ── */}
           {xPressBannerLoaded && (
             <div className="bg-white rounded-2xl p-5 border shadow-sm" style={{ borderColor: 'rgba(245,158,11,0.3)' }}>
-              <h4 className="font-bold mb-1" style={{ color: '#f59e0b' }}>🖼️ Xpress Banner Poster</h4>
+              <h4 className="font-bold mb-1" style={{ color: '#f59e0b' }}><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /> Xpress Banner Poster</h4>
               <p className="text-xs text-slate-500 mb-4">This image appears on the Saarthi Xpress promotional banner wherever it is displayed on the site. Paste a direct image URL or a Google Drive share link.</p>
               <div className="flex gap-3 items-start">
                 <input
@@ -579,11 +580,11 @@ export default function MarketingPage() {
                   className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   style={{ background: 'linear-gradient(135deg, #ff7a3d, #f59e0b)' }}
                 >
-                  {xPressBannerSaving ? '⏳ Saving...' : '💾 Save Poster'}
+                  {xPressBannerSaving ? 'Saving...' : 'Save Poster'}
                 </button>
               </div>
               {xPressBannerUrl && xPressBannerUrl.includes('drive.google.com') && (
-                <p className="text-[10px] text-amber-600 font-medium mt-1">⚠️ Drive link will be auto-converted to a direct image URL on save.</p>
+                <p className="text-[10px] text-amber-600 font-medium mt-1"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /> Drive link will be auto-converted to a direct image URL on save.</p>
               )}
               {xPressBannerUrl && (
                 <div className="mt-3">
@@ -620,7 +621,7 @@ export default function MarketingPage() {
             {showBlogForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
                 <h4 className="font-bold text-navy mb-4 text-base flex items-center gap-2">
-                  {editingBlogId ? '✏️ Edit Blog Post' : 'âœï¸ Create Blog Post'}
+                  {editingBlogId ? 'Edit Blog Post' : 'âœï¸ Create Blog Post'}
                   <span className="text-xs font-normal text-slate-400 ml-2">Rich Text Editor - headings, tables, images, charts, links, code blocks &amp; more</span>
                 </h4>
                 <form onSubmit={saveBlog} className="space-y-3">
@@ -636,7 +637,7 @@ export default function MarketingPage() {
                         <input value={blogForm.featured_image} onChange={e => setBlogForm(p => ({ ...p, featured_image: e.target.value }))} placeholder="Featured image URL (paste or upload →)" className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                         <button type="button" onClick={() => blogFeaturedImgRef.current?.click()} disabled={uploadingBlogImg}
                           className="px-3 py-2.5 rounded-xl bg-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-300 cursor-pointer disabled:opacity-50 whitespace-nowrap">
-                          {uploadingBlogImg ? '⏳' : '📁 Upload'}
+                          {uploadingBlogImg ? '' : 'Upload'}
                         </button>
                       </div>
                       <input ref={blogFeaturedImgRef} type="file" accept="image/*" className="hidden"
@@ -645,7 +646,7 @@ export default function MarketingPage() {
                         <div className="relative inline-block">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={blogForm.featured_image} alt="preview" className="h-16 rounded-lg object-cover border border-slate-200" onError={e => (e.currentTarget.style.display='none')} />
-                          <button type="button" onClick={() => setBlogForm(p => ({ ...p, featured_image: '' }))} className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer">✕</button>
+                          <button type="button" onClick={() => setBlogForm(p => ({ ...p, featured_image: '' }))} className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                         </div>
                       )}
                     </div>
@@ -653,7 +654,7 @@ export default function MarketingPage() {
                   <textarea required value={blogForm.excerpt} onChange={e => setBlogForm(p => ({ ...p, excerpt: e.target.value }))} placeholder="Short excerpt / meta description *" rows={2} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                   {/* Rich Text Editor */}
                   <div>
-                    <p className="text-xs font-semibold text-slate-500 mb-1.5">Blog Content * <span className="text-slate-400 font-normal">(supports charts 📊, images 🖼, tables ▦, links 🔗, code blocks and more)</span></p>
+                    <p className="text-xs font-semibold text-slate-500 mb-1.5">Blog Content * <span className="text-slate-400 font-normal">(supports charts <UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" />, images <UiIcon name="image" className="w-4 h-4 inline-block shrink-0" />, tables ▦, links <UiIcon name="link" className="w-4 h-4 inline-block shrink-0" />, code blocks and more)</span></p>
                     <RichTextEditor
                       content={blogForm.content}
                       onChange={html => setBlogForm(p => ({ ...p, content: html }))}
@@ -666,7 +667,7 @@ export default function MarketingPage() {
                   </div>
                   <div className="flex gap-3 pt-1">
                     <button type="submit" disabled={savingBlog || !blogForm.content || blogForm.content === '<p></p>'} className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-50 transition-all hover:opacity-90" style={{ background: 'var(--color-accent-blue)' }}>
-                      {savingBlog ? '⏳ Saving...' : editingBlogId ? '✏️ Update Blog Post' : '📝 Publish Blog Post'}
+                      {savingBlog ? 'Saving...' : editingBlogId ? 'Update Blog Post' : 'Publish Blog Post'}
                     </button>
                     <button type="button" onClick={() => { setShowBlogForm(false); setEditingBlogId(null); setBlogForm({ title: '', excerpt: '', content: '', category_id: '', is_published: false, is_featured: false, featured_image: '' }) }} className="px-4 py-2.5 rounded-xl bg-[rgba(255,255,255,0.06)] text-[var(--color-ink-muted)] text-sm cursor-pointer hover:bg-[rgba(255,255,255,0.1)]">Cancel</button>
                   </div>
@@ -678,21 +679,21 @@ export default function MarketingPage() {
             <table className="w-full text-xs">
               <thead><tr className="bg-slate-50 border-b border-slate-100">{['Title', 'Category', 'Status', 'Views', 'Actions'].map(h => <th key={h} className="px-4 py-3 text-left font-bold text-slate-400 uppercase text-[10px]">{h}</th>)}</tr></thead>
               <tbody>
-                {blogs.length === 0 ? <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-400"><span className="text-3xl block mb-2">📝</span>No blog posts yet. Click &ldquo;+ New Blog Post&rdquo; to get started.</td></tr> :
+                {blogs.length === 0 ? <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-400"><span className="text-3xl block mb-2"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /></span>No blog posts yet. Click &ldquo;+ New Blog Post&rdquo; to get started.</td></tr> :
                   blogs.map(b => (
                     <tr key={b.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                       <td className="px-4 py-3 font-semibold text-navy max-w-xs">
                         <div className="truncate">{b.title}</div>
-                        {b.is_featured && <span className="text-[9px] text-orange-500 font-bold">⭐ Featured</span>}
+                        {b.is_featured && <span className="text-[9px] text-orange-500 font-bold"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured</span>}
                       </td>
                       <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-[10px] font-bold">{b.category?.name || '-'}</span></td>
                       <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${b.is_published ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>{b.is_published ? 'Published' : 'Draft'}</span></td>
                       <td className="px-4 py-3 text-slate-500">{b.views || 0}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <button onClick={() => startEditBlog(b)} className="text-blue-500 hover:text-blue-700 font-bold cursor-pointer transition-colors">✏️ Edit</button>
-                          {b.slug && <a href={`/blogs/${b.slug}`} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-navy font-bold transition-colors">👁</a>}
-                          <button onClick={() => deleteBlog(b.id)} disabled={deletingBlogId === b.id} className="text-slate-300 hover:text-red-500 transition-colors cursor-pointer disabled:opacity-40">🗑️</button>
+                          <button onClick={() => startEditBlog(b)} className="text-blue-500 hover:text-blue-700 font-bold cursor-pointer transition-colors"><UiIcon name="pen" className="w-4 h-4 inline-block shrink-0" /> Edit</button>
+                          {b.slug && <a href={`/blogs/${b.slug}`} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-navy font-bold transition-colors"><UiIcon name="eye" className="w-4 h-4 inline-block shrink-0" /></a>}
+                          <button onClick={() => deleteBlog(b.id)} disabled={deletingBlogId === b.id} className="text-slate-300 hover:text-red-500 transition-colors cursor-pointer disabled:opacity-40"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                         </div>
                       </td>
                     </tr>
@@ -707,7 +708,7 @@ export default function MarketingPage() {
       {activeTab === 'podcast' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">🎙️ Create New Podcast Episode</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /> Create New Podcast Episode</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
               <input value={podForm.episode} onChange={e => setPodForm(p => ({ ...p, episode: e.target.value }))} placeholder="Episode # (e.g. 12)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={podForm.guest} onChange={e => setPodForm(p => ({ ...p, guest: e.target.value }))} placeholder="Guest name" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -717,16 +718,16 @@ export default function MarketingPage() {
             <input required value={podForm.title} onChange={e => setPodForm(p => ({ ...p, title: e.target.value }))} placeholder="Episode title *" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none mb-3" />
             <textarea value={podForm.short_desc} onChange={e => setPodForm(p => ({ ...p, short_desc: e.target.value }))} placeholder="Episode description / summary" rows={2} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none mb-3" />
             <input value={podForm.audio_url} onChange={e => setPodForm(p => ({ ...p, audio_url: e.target.value }))} placeholder="Audio / video URL (optional)" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none mb-3" />
-            <button onClick={savePodcast} disabled={savingPod} className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{savingPod ? '⏳ Saving...' : '🎙️ Publish Episode'}</button>
+            <button onClick={savePodcast} disabled={savingPod} className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{savingPod ? 'Saving...' : 'Publish Episode'}</button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {podcasts.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🎙️</span><p>No podcast episodes yet</p></div> :
+            {podcasts.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /></span><p>No podcast episodes yet</p></div> :
               podcasts.map((ep, i) => (
                 <motion.div key={ep.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="bg-white rounded-2xl p-5 shadow-sm border border-purple-100 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl shrink-0">🎙️</div>
+                        <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl shrink-0"><UiIcon name="mic" className="w-4 h-4 inline-block shrink-0" /></div>
                         <div className="flex-1 min-w-0"><p className="font-bold text-navy truncate text-sm">{ep.title}</p><p className="text-[10px] text-slate-400">{new Date(ep.event_date).toLocaleDateString('en-IN')}</p></div>
                       </div>
                       <button
@@ -735,7 +736,7 @@ export default function MarketingPage() {
                         className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
                         title="Delete episode"
                       >
-                        🗑️
+                        <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
                       </button>
                     </div>
                     <p className="text-xs text-slate-500 line-clamp-2">{ep.short_description}</p>
@@ -750,7 +751,7 @@ export default function MarketingPage() {
       {activeTab === 'hackathon' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">💻 Create Hackathon</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Create Hackathon</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
               <input value={hackForm.title} onChange={e => setHackForm(p => ({ ...p, title: e.target.value }))} placeholder="Hackathon title *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <div><label className="text-[10px] text-slate-400 mb-1 block">Start Date *</label><input type="date" value={hackForm.date} onChange={e => setHackForm(p => ({ ...p, date: e.target.value }))} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" /></div>
@@ -767,23 +768,23 @@ export default function MarketingPage() {
             </div>
             <textarea value={hackForm.short_desc} onChange={e => setHackForm(p => ({ ...p, short_desc: e.target.value }))} placeholder="Short description" rows={2} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none mb-3" />
             <textarea value={hackForm.problem} onChange={e => setHackForm(p => ({ ...p, problem: e.target.value }))} placeholder="Problem statement (optional)" rows={2} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none mb-3" />
-            <button onClick={saveHackathon} disabled={savingHack} className="px-4 py-2 rounded-xl text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60" style={{ background: '#ff7a3d' }}>{savingHack ? '⏳ Creating...' : '💻 Launch Hackathon'}</button>
+            <button onClick={saveHackathon} disabled={savingHack} className="px-4 py-2 rounded-xl text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60" style={{ background: '#ff7a3d' }}>{savingHack ? 'Creating...' : 'Launch Hackathon'}</button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {hackathons.length === 0 ? <div className="col-span-2 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">💻</span><p>No hackathons yet</p></div> :
+            {hackathons.length === 0 ? <div className="col-span-2 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></span><p>No hackathons yet</p></div> :
               hackathons.map((h, i) => (
                 <motion.div key={h.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="bg-white rounded-2xl p-5 shadow-sm border border-orange-100">
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="font-bold text-navy truncate flex-1 mr-2">{h.title}</h3>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold">💻 Hackathon</span>
+                      <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-600 text-[10px] font-bold"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathon</span>
                       <button
                         type="button"
                         onClick={() => deleteItem('events', h.id)}
                         className="p-1 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
                         title="Delete hackathon"
                       >
-                        🗑️
+                        <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
                       </button>
                     </div>
                   </div>
@@ -802,7 +803,7 @@ export default function MarketingPage() {
       {activeTab === 'schedule' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <h4 className="font-bold text-navy mb-4">📅 Schedule Event (Seminar / Webinar / Workshop)</h4>
+            <h4 className="font-bold text-navy mb-4"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Schedule Event (Seminar / Webinar / Workshop)</h4>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               <input value={schedForm.title} onChange={e => setSchedForm(p => ({ ...p, title: e.target.value }))} placeholder="Event title *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <select value={schedForm.type} onChange={e => setSchedForm(p => ({ ...p, type: e.target.value }))} className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
@@ -814,10 +815,10 @@ export default function MarketingPage() {
               <input type="number" value={schedForm.fee} onChange={e => setSchedForm(p => ({ ...p, fee: e.target.value }))} placeholder="Fee ₹ (0=free)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <textarea value={schedForm.short_desc} onChange={e => setSchedForm(p => ({ ...p, short_desc: e.target.value }))} placeholder="Short description" rows={2} className="col-span-5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
             </div>
-            <button onClick={saveScheduledEvent} disabled={savingSched} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{savingSched ? '⏳ Scheduling...' : '📅 Schedule Event'}</button>
+            <button onClick={saveScheduledEvent} disabled={savingSched} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90 disabled:opacity-60">{savingSched ? 'Scheduling...' : 'Schedule Event'}</button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {schedEvents.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📅</span><p>No scheduled events yet</p></div> :
+            {schedEvents.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span><p>No scheduled events yet</p></div> :
               schedEvents.map((ev, i) => (
                 <motion.div key={ev.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                   <div className="flex items-start justify-between mb-2">
@@ -826,9 +827,9 @@ export default function MarketingPage() {
                   </div>
                   <p className="text-xs text-slate-500 mb-2 line-clamp-2">{ev.short_description}</p>
                   <div className="flex gap-2 text-[10px] text-slate-400">
-                    <span>📅 {new Date(ev.event_date).toLocaleDateString('en-IN')}</span>
-                    {ev.venue && <span>📍 {ev.venue}</span>}
-                    {!ev.venue && <span className="text-green-500">🌐 Online</span>}
+                    <span>{new Date(ev.event_date).toLocaleDateString('en-IN')}</span>
+                    {ev.venue && <span>{ev.venue}</span>}
+                    {!ev.venue && <span className="text-green-500"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
                   </div>
                 </motion.div>
               ))}
@@ -870,7 +871,7 @@ export default function MarketingPage() {
                     <div><label className="text-xs text-slate-400 mb-1 block">End Date</label><input type="date" value={campForm.end_date} onChange={e => setCampForm(p => ({ ...p, end_date: e.target.value }))} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" /></div>
                   </div>
                   <div className="flex gap-3">
-                    <button type="submit" disabled={savingCamp} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{savingCamp ? '⏳' : '📢 Launch Campaign'}</button>
+                    <button type="submit" disabled={savingCamp} className="px-5 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60" style={{ background: 'var(--color-accent-blue)' }}>{savingCamp ? '' : 'Launch Campaign'}</button>
                     <button type="button" onClick={() => setShowNewCamp(false)} className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -880,7 +881,7 @@ export default function MarketingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {loading ? Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-40 bg-white rounded-2xl animate-pulse border border-slate-100" />) :
-              campaigns.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📢</span><p>No campaigns yet. Create your first campaign above.</p></div> :
+              campaigns.length === 0 ? <div className="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="megaphone" className="w-4 h-4 inline-block shrink-0" /></span><p>No campaigns yet. Create your first campaign above.</p></div> :
                 campaigns.map((c, i) => {
                   const sc = CAMPAIGN_STATUS[c.status] || CAMPAIGN_STATUS.draft
                   return (
@@ -890,7 +891,7 @@ export default function MarketingPage() {
                         <h3 className="font-bold text-navy truncate pr-2">{c.name}</h3>
                         <div className="flex items-center gap-2 flex-shrink-0">
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
-                          <button onClick={() => deleteCampaign(c.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                          <button onClick={() => deleteCampaign(c.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                         </div>
                       </div>
                       <div className="flex gap-2 mb-3">
@@ -901,7 +902,7 @@ export default function MarketingPage() {
                         {c.budget && <div className="p-2 rounded-xl bg-slate-50"><p className="text-[10px] text-slate-400">Budget</p><p className="font-bold text-navy">₹{Number(c.budget).toLocaleString('en-IN')}</p></div>}
                         {c.leads_generated !== null && <div className="p-2 rounded-xl bg-green-50"><p className="text-[10px] text-slate-400">Leads</p><p className="font-bold text-green-600">{c.leads_generated}</p></div>}
                       </div>
-                      {c.start_date && <p className="text-[10px] text-slate-400 mt-2">📅 {new Date(c.start_date).toLocaleDateString('en-IN')} {c.end_date && `â†’ ${new Date(c.end_date).toLocaleDateString('en-IN')}`}</p>}
+                      {c.start_date && <p className="text-[10px] text-slate-400 mt-2">{new Date(c.start_date).toLocaleDateString('en-IN')} {c.end_date && `â†’ ${new Date(c.end_date).toLocaleDateString('en-IN')}`}</p>}
                     </motion.div>
                   )
                 })}
@@ -914,7 +915,7 @@ export default function MarketingPage() {
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">📊 Lead Source Analytics</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Lead Source Analytics</h3>
               <div className="space-y-4">
                 {leadSources.map((s: { source: string; count: number; pct: number; color: string }, i: number) => (
                   <motion.div key={s.source} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}>
@@ -931,7 +932,7 @@ export default function MarketingPage() {
               </div>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-              <h3 className="font-bold text-navy font-heading mb-5">🏆 Top Performing Channels</h3>
+              <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="trophy" className="w-4 h-4 inline-block shrink-0" /> Top Performing Channels</h3>
               <div className="space-y-3">
                 {leadSources.sort((a, b) => b.count - a.count).map((s: { source: string; count: number; pct: number; color: string }, i: number) => (
                   <div key={s.source} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
@@ -966,7 +967,7 @@ export default function MarketingPage() {
             <button onClick={saveCalItem} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">+ Add to Calendar</button>
           </div>
           {calItems.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">📅</span><p>No content scheduled yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span><p>No content scheduled yet</p></div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               <table className="w-full text-xs">
@@ -983,7 +984,7 @@ export default function MarketingPage() {
                         <td className="px-4 py-3 text-slate-500">{item.platform}</td>
                         <td className="px-4 py-3 text-slate-500">{item.date ? new Date(item.date).toLocaleDateString('en-IN') : '-'}</td>
                         <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isPast ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>{isPast ? 'Published' : 'Scheduled'}</span></td>
-                        <td className="px-4 py-3"><button onClick={() => deleteItem('calendar', item.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button></td>
+                        <td className="px-4 py-3"><button onClick={() => deleteItem('calendar', item.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button></td>
                       </tr>
                     )
                   })}
@@ -1006,7 +1007,7 @@ export default function MarketingPage() {
             </div>
           </div>
           {referrals.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🤝</span><p>No referral partners yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /></span><p>No referral partners yet</p></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {referrals.map((r, i) => (
@@ -1015,7 +1016,7 @@ export default function MarketingPage() {
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center font-bold text-purple-600">{r.name.charAt(0)}</div>
                     <div className="flex-1"><p className="font-bold text-navy">{r.name}</p><p className="text-[10px] text-slate-400">Code: <span className="font-mono font-bold text-accent">{r.code}</span></p></div>
-                    <button onClick={() => deleteItem('referrals', r.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                    <button onClick={() => deleteItem('referrals', r.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-lg font-bold text-navy">{r.referrals}</p><p className="text-[10px] text-slate-400">Referrals</p></div>
@@ -1045,10 +1046,10 @@ export default function MarketingPage() {
               <input type="number" value={newEvent.fee} onChange={e => setNewEvent(p => ({ ...p, fee: e.target.value }))} placeholder="Reg. Fee (₹)" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={newEvent.prize} onChange={e => setNewEvent(p => ({ ...p, prize: e.target.value }))} placeholder="Prize Pool (e.g. ₹5,000)" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             </div>
-            <button onClick={saveEvent} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">🎪 Create Event</button>
+            <button onClick={saveEvent} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /> Create Event</button>
           </div>
           {events.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🎪</span><p>No events yet</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /></span><p>No events yet</p></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {events.map((ev, i) => (
@@ -1057,16 +1058,16 @@ export default function MarketingPage() {
                     <h3 className="font-bold text-navy">{ev.title}</h3>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-600 text-[10px] font-bold">{ev.type}</span>
-                      <button onClick={() => deleteItem('events', ev.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                      <button onClick={() => deleteItem('events', ev.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 mb-3">
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-sm font-bold text-navy">{ev.max_participants || 'Unlimited'}</p><p className="text-[10px] text-slate-400">Capacity</p></div>
                     <div className="p-2 rounded-xl bg-slate-50 text-center"><p className="text-sm font-bold text-navy">₹{ev.registration_fee || '0'}</p><p className="text-[10px] text-slate-400">Fee</p></div>
                   </div>
-                  {ev.prize_pool && <p className="text-xs text-orange-600 font-bold mb-2">🏆 {ev.prize_pool}</p>}
-                  {ev.venue && <p className="text-xs text-slate-500 line-clamp-1">📍 {ev.venue}</p>}
-                  {ev.event_date && <p className="text-xs text-slate-500 mt-0.5">📅 {new Date(ev.event_date).toLocaleDateString('en-IN')}</p>}
+                  {ev.prize_pool && <p className="text-xs text-orange-600 font-bold mb-2">{ev.prize_pool}</p>}
+                  {ev.venue && <p className="text-xs text-slate-500 line-clamp-1">{ev.venue}</p>}
+                  {ev.event_date && <p className="text-xs text-slate-500 mt-0.5">{new Date(ev.event_date).toLocaleDateString('en-IN')}</p>}
                 </motion.div>
               ))}
             </div>
@@ -1087,13 +1088,13 @@ export default function MarketingPage() {
             </div>
             <button onClick={saveCompNote} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">+ Add Analysis</button>
           </div>
-          {compNotes.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🔍</span><p>No competitor notes yet</p></div> :
+          {compNotes.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /></span><p>No competitor notes yet</p></div> :
             <div className="space-y-3">
               {compNotes.map(c => (
                 <div key={c.id} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="font-bold text-navy">{c.competitor}</h3>
-                    <button onClick={() => deleteItem('competitor', c.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                    <button onClick={() => deleteItem('competitor', c.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                   <div className="grid grid-cols-2 gap-3 mb-3">
                     {c.strength && <div className="p-3 rounded-xl bg-green-50"><p className="text-[10px] font-bold text-green-600 mb-1">âœ… STRENGTHS</p><p className="text-xs text-slate-600">{c.strength}</p></div>}
@@ -1119,23 +1120,23 @@ export default function MarketingPage() {
               <input value={newAsset.url} onChange={e => setNewAsset(p => ({ ...p, url: e.target.value }))} placeholder="Asset URL / Drive link *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
               <input value={newAsset.description} onChange={e => setNewAsset(p => ({ ...p, description: e.target.value }))} placeholder="Description" className="col-span-4 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
             </div>
-            <button onClick={saveBrandAsset} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90">🎨 Add Asset</button>
+            <button onClick={saveBrandAsset} className="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer hover:opacity-90"><UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" /> Add Asset</button>
           </div>
-          {brandAssets.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3">🎨</span><p>No brand assets yet</p></div> :
+          {brandAssets.length === 0 ? <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" /></span><p>No brand assets yet</p></div> :
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {brandAssets.map((a, i) => (
                 <motion.div key={a.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.05 }}
                   className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
                   <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl">🎨</div>
+                    <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl"><UiIcon name="palette" className="w-4 h-4 inline-block shrink-0" /></div>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-navy truncate">{a.name}</p>
                       <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">{a.type}</span>
                     </div>
-                    <button onClick={() => deleteItem('brand', a.id)} className="text-slate-300 hover:text-red-500 transition-colors">🗑️</button>
+                    <button onClick={() => deleteItem('brand', a.id)} className="text-slate-300 hover:text-red-500 transition-colors"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                   {a.description && <p className="text-xs text-slate-400 mb-3">{a.description}</p>}
-                  <a href={a.url} target="_blank" rel="noreferrer" className="block w-full text-center py-2 rounded-xl bg-blue-50 text-blue-600 text-xs font-bold hover:bg-blue-100 cursor-pointer transition-colors">📥 Access Asset</a>
+                  <a href={a.url} target="_blank" rel="noreferrer" className="block w-full text-center py-2 rounded-xl bg-blue-50 text-blue-600 text-xs font-bold hover:bg-blue-100 cursor-pointer transition-colors"><UiIcon name="download" className="w-4 h-4 inline-block shrink-0" /> Access Asset</a>
                 </motion.div>
               ))}
             </div>}
@@ -1194,7 +1195,7 @@ export default function MarketingPage() {
           </div>
           {partners.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-100 text-slate-400">
-              <span className="text-5xl block mb-3">🤝</span>
+              <span className="text-5xl block mb-3"><UiIcon name="handshake" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="font-semibold">No partnered companies added yet.</p>
               <p className="text-xs mt-1">Add above - logos will scroll on the homepage marquee.</p>
             </div>
@@ -1217,7 +1218,7 @@ export default function MarketingPage() {
                       if (!confirm(`Remove "${p.name}" from the homepage?`)) return
                       const res = await fetch('/api/admin/marketing/sub', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ routeType: 'partners', id: p.id }) })
                       if (res.ok) setPartners(prev => prev.filter(x => x.id !== p.id))
-                    }} title="Remove" className="shrink-0 w-7 h-7 flex items-center justify-center rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all text-sm">🗑️</button>
+                    }} title="Remove" className="shrink-0 w-7 h-7 flex items-center justify-center rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all text-sm"><UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" /></button>
                   </div>
                 </motion.div>
               ))}

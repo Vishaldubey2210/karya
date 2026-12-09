@@ -74,7 +74,7 @@ export default function PageCTABanner({
 
   // Strip raw speech emoji if present so we display the clean vector WhatsApp icon
   const cleanSecondaryLabel = isWhatsApp
-    ? secondaryLabel.replace(/💬\s*/g, '').trim()
+    ? secondaryLabel.replace(/\s*/g, '').trim()
     : secondaryLabel
 
   // Split trailing arrow from primaryLabel for smooth animated hover shift

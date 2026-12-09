@@ -28,7 +28,7 @@ export async function GET(request: Request) {
           const mention = task.assignee?.slack_user_id ? `<@${task.assignee.slack_user_id}>` : task.assignee?.fullname || 'Unassigned';
           await sendSlackMessage(
             task.project.slack_channel_id,
-            `⚠️ *Overdue Task Alert*\nTask: _${task.title}_\nAssignee: ${mention}\nPriority: ${task.priority}`
+            `*Overdue Task Alert*\nTask: _${task.title}_\nAssignee: ${mention}\nPriority: ${task.priority}`
           );
         }
       }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Profile {
   id: number
@@ -47,23 +48,23 @@ export default function VendorSettingsPage() {
       body: JSON.stringify({ fullname, phone }),
     })
     const d = await res.json()
-    if (res.ok) { setMsg('✅ Profile updated!'); setProfile(d.profile) }
-    else setMsg(`❌ ${d.error}`)
+    if (res.ok) { setMsg('Profile updated!'); setProfile(d.profile) }
+    else setMsg(`${d.error}`)
     setSaving(false)
   }
 
   const changePassword = async () => {
     setPwSaving(true); setPwMsg('')
-    if (newPw !== confirmPw) { setPwMsg('❌ Passwords do not match'); setPwSaving(false); return }
-    if (newPw.length < 6) { setPwMsg('❌ Password must be at least 6 characters'); setPwSaving(false); return }
+    if (newPw !== confirmPw) { setPwMsg('Passwords do not match'); setPwSaving(false); return }
+    if (newPw.length < 6) { setPwMsg('Password must be at least 6 characters'); setPwSaving(false); return }
     const res = await fetch('/api/auth/change-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ currentPassword: currentPw, newPassword: newPw }),
     })
     const d = await res.json()
-    if (res.ok) { setPwMsg('✅ Password changed!'); setCurrentPw(''); setNewPw(''); setConfirmPw('') }
-    else setPwMsg(`❌ ${d.error}`)
+    if (res.ok) { setPwMsg('Password changed!'); setCurrentPw(''); setNewPw(''); setConfirmPw('') }
+    else setPwMsg(`${d.error}`)
     setPwSaving(false)
   }
 
@@ -72,13 +73,13 @@ export default function VendorSettingsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 672 }}>
       <div>
-        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}>⚙️ Settings</h1>
+        <h1 className="text-display-md" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}><UiIcon name="settings" className="w-4 h-4 inline-block shrink-0" /> Settings</h1>
         <p className="text-body-sm" style={{ color: 'var(--color-ink-muted)', marginTop: 4 }}>Manage your profile and password</p>
       </div>
 
       {/* Profile Card */}
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="card-template" style={{ padding: 24 }}>
-        <h3 className="text-headline" style={{ fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}>👤 Profile Information</h3>
+        <h3 className="text-headline" style={{ fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}><UiIcon name="user" className="w-4 h-4 inline-block shrink-0" /> Profile Information</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <label style={{ display: 'block', fontSize: 14, fontWeight: 500, color: 'var(--color-ink-muted)', marginBottom: 6 }}>Full Name</label>
@@ -94,7 +95,7 @@ export default function VendorSettingsPage() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
             <button onClick={saveProfile} disabled={saving} className="btn-primary" style={{ cursor: 'pointer', opacity: saving ? 0.5 : 1 }}>
-              {saving ? 'Saving...' : '💾 Save Changes'}
+              {saving ? 'Saving...' : 'Save Changes'}
             </button>
             {msg && <span style={{ fontSize: 14, color: 'var(--color-ink)' }}>{msg}</span>}
           </div>
@@ -103,7 +104,7 @@ export default function VendorSettingsPage() {
 
       {/* Password Change */}
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card-template" style={{ padding: 24 }}>
-        <h3 className="text-headline" style={{ fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}>🔐 Change Password</h3>
+        <h3 className="text-headline" style={{ fontWeight: 700, color: 'var(--color-ink)', marginBottom: 20 }}><UiIcon name="lock" className="w-4 h-4 inline-block shrink-0" /> Change Password</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <label style={{ display: 'block', fontSize: 14, fontWeight: 500, color: 'var(--color-ink-muted)', marginBottom: 6 }}>Current Password</label>
@@ -119,7 +120,7 @@ export default function VendorSettingsPage() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 8 }}>
             <button onClick={changePassword} disabled={pwSaving} className="btn-secondary" style={{ cursor: 'pointer', opacity: pwSaving ? 0.5 : 1 }}>
-              {pwSaving ? 'Changing...' : '🔑 Change Password'}
+              {pwSaving ? 'Changing...' : 'Change Password'}
             </button>
             {pwMsg && <span style={{ fontSize: 14, color: 'var(--color-ink)' }}>{pwMsg}</span>}
           </div>

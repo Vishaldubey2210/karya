@@ -104,61 +104,61 @@ ${companyStructureDetails}`
   let text = '';
 
   if (msgLower.includes('campus')) {
-    text = `🎓 **Campus Saarthi Department**
+    text = `**Campus Saarthi Department**
 - **Head/Role:** Campus Saarthi Head (Route: [\`/admin/pillars/campus\`](/admin/pillars/campus))
 - **Primary SOP:** Manages the college ambassador network, coordinate college workshops, and process student referrals.
 - **Meetings:** Managed at [\`Board Meetings\`](/admin/board/meetings).`;
   } else if (msgLower.includes('digital') || msgLower.includes('website') || msgLower.includes('seo')) {
-    text = `💻 **Digital Saarthi Department**
+    text = `**Digital Saarthi Department**
 - **Heads/Roles:** 
   - Digital Saarthi Head (Route: [\`/admin/digital\`](/admin/digital))
   - Digital Marketing Head (Route: [\`/admin/digital\`](/admin/digital))
 - **Primary SOP:** Core web & mobile app development, SEO optimization, brand building, and social media management.
 - **Meetings:** Accessible in [\`Board Meetings\`](/admin/board/meetings).`;
   } else if (msgLower.includes('calling') || msgLower.includes('phone') || msgLower.includes('call')) {
-    text = `📞 **Calling Saarthi Department**
+    text = `**Calling Saarthi Department**
 - **Head/Role:** Calling Saarthi Head (Route: [\`/admin/pillars/calling\`](/admin/pillars/calling))
 - **Primary SOP:** Operates the outbound voice outreach, lead generation follow-ups, client surveys, and appointment scheduling.`;
   } else if (msgLower.includes('government') || msgLower.includes('govt') || msgLower.includes('tender')) {
-    text = `🏛️ **Government Saarthi Department**
+    text = `**Government Saarthi Department**
 - **Head/Role:** Government Saarthi Head (Route: [\`/admin/pillars/government\`](/admin/pillars/government))
 - **Primary SOP:** Coordinates public sector tender preparation, checks regulatory compliances, and advises on government schemes.`;
   } else if (msgLower.includes('market') || msgLower.includes('field') || msgLower.includes('ground')) {
-    text = `🗺️ **Market Saarthi Department**
+    text = `**Market Saarthi Department**
 - **Head/Role:** Operation/Field Management (Route: [\`/admin/pillars/market\`](/admin/pillars/market))
 - **Primary SOP:** Handles hyperlocal field sales, offline lead capture, on-ground activations, and territory management.`;
   } else if (msgLower.includes('finance') || msgLower.includes('invoice') || msgLower.includes('payment') || msgLower.includes('salary')) {
-    text = `💵 **Finance Department**
+    text = `**Finance Department**
 - **Head/Role:** Finance Department Head (Route: [\`/admin/finance\`](/admin/finance))
 - **Primary SOP:** Manages the platform's incoming revenues, client invoicing, pending payment alerts, and team payroll audits.`;
   } else if (msgLower.includes('legal') || msgLower.includes('mou') || msgLower.includes('policy')) {
-    text = `⚖️ **Legal Department**
+    text = `**Legal Department**
 - **Head/Role:** Legal Head (Route: [\`/admin/board/legal\`](/admin/board/legal))
 - **Primary SOP:** Reviews corporate partnerships, compiles MOUs, handles client arbitration, and maintains legal terms.`;
   } else if (msgLower.includes('analytics') || msgLower.includes('kpi') || msgLower.includes('report')) {
-    text = `📊 **Data Analytics Department**
+    text = `**Data Analytics Department**
 - **Head/Role:** Data Analytics Head (Route: [\`/admin/analytics\`](/admin/analytics))
 - **Primary SOP:** Tracks performance KPIs across all 5 Saarthi pillars, compiles investor metrics, and prepares data scorecards.`;
   } else if (msgLower.includes('tech') || msgLower.includes('code') || msgLower.includes('system') || msgLower.includes('database')) {
-    text = `⚙️ **Tech Department**
+    text = `**Tech Department**
 - **Head/Role:** Tech Department Head (Route: [\`/admin/workspace\`](/admin/workspace))
 - **Primary SOP:** Integrates internal software, manages collaborative workspace folders, handles database scripts, and maintains the Jitsi video widgets.`;
   } else if (msgLower.includes('customer') || msgLower.includes('service') || msgLower.includes('crm') || msgLower.includes('client')) {
-    text = `👤 **Customer Service Department**
+    text = `**Customer Service Department**
 - **Head/Role:** Customer Service Head (Route: [\`/admin/crm\`](/admin/crm))
 - **Primary SOP:** Manages CRM lead pipelines, client onboarding, support ticket resolution, and tracks overall project delivery satisfaction.`;
   } else if (msgLower.includes('rnd') || msgLower.includes('research') || msgLower.includes('development')) {
-    text = `🚀 **Research & Development (R&D)**
+    text = `**Research & Development (R&D)**
 - **Head/Role:** R&D Head (Route: [\`/admin/workspace\`](/admin/workspace))
 - **Primary SOP:** Identifies emerging SaaS trends, executes optimization tasks (e.g. video rendering speedups), and runs experimental AI modules.`;
   } else if (msgLower.includes('operation') || msgLower.includes('project') || msgLower.includes('manager')) {
-    text = `⚙️ **Operations & Projects**
+    text = `**Operations & Projects**
 - **Heads/Roles:**
   - Operation Head (Route: [\`/admin/operations\`](/admin/operations))
   - Project Manager (Route: [\`/admin/projects\`](/admin/projects))
 - **Primary SOP:** Monitored workflow delivery, assigns tasks to vendors, and oversees milestone progression.`;
   } else {
-    text = `👋 **Karya Saarthi Internal Assistant**
+    text = `**Karya Saarthi Internal Assistant**
 *(Note: Meta AI Llama API is currently unconfigured or unreachable. Using the local directory knowledge base.)*
 
 I am here to guide you through Karya Saarthi's company structure, standard operating procedures, and routes. 
@@ -169,11 +169,11 @@ Try asking me about:
 - **Heads & Dashboards:** Ask "Who is the head of Campus Saarthi?" or "Where is the Legal dashboard?"
 
 **Quick Directory Summary:**
-- **Campus Saarthi Head** ➡️ [\`/admin/pillars/campus\`](/admin/pillars/campus)
-- **Digital Saarthi Head** ➡️ [\`/admin/digital\`](/admin/digital)
-- **Calling Saarthi Head** ➡️ [\`/admin/pillars/calling\`](/admin/pillars/calling)
-- **Government Saarthi Head** ➡️ [\`/admin/pillars/government\`](/admin/pillars/government)
-- **Management Head (Board)** ➡️ [\`/admin/board\`](/admin/board)`;
+- **Campus Saarthi Head** [\`/admin/pillars/campus\`](/admin/pillars/campus)
+- **Digital Saarthi Head** [\`/admin/digital\`](/admin/digital)
+- **Calling Saarthi Head** [\`/admin/pillars/calling\`](/admin/pillars/calling)
+- **Government Saarthi Head** [\`/admin/pillars/government\`](/admin/pillars/government)
+- **Management Head (Board)** [\`/admin/board\`](/admin/board)`;
   }
 
   return NextResponse.json({ text })

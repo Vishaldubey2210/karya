@@ -2,10 +2,11 @@
 
 import Link from 'next/link'
 import { useReveal } from '@/hooks/useReveal'
+import { UiIcon } from '@/components/UiIcon'
 
 const reasons = [
   {
-    icon: '🎓',
+    icon: 'graduation',
     title: 'Learn While We Deliver',
     description: 'We don\'t just complete your project - we teach you the concepts behind it, so you grow with every service.',
     accent: '#6a4cf5',
@@ -14,7 +15,7 @@ const reasons = [
     gradient: 'linear-gradient(135deg, rgba(106,76,245,0.15) 0%, rgba(106,76,245,0.03) 100%)',
   },
   {
-    icon: '⚡',
+    icon: 'zap',
     title: 'Fast Turnaround',
     description: 'Our Saarthi Express team handles urgent tasks within 1–24 hours without compromising on quality.',
     accent: '#ff7a3d',
@@ -23,7 +24,7 @@ const reasons = [
     gradient: 'linear-gradient(135deg, rgba(255,122,61,0.15) 0%, rgba(255,122,61,0.03) 100%)',
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Secure & Confidential',
     description: 'Your data, projects, and submissions remain strictly confidential. We sign NDAs upon request.',
     accent: '#22c55e',
@@ -32,7 +33,7 @@ const reasons = [
     gradient: 'linear-gradient(135deg, rgba(34,197,94,0.15) 0%, rgba(34,197,94,0.03) 100%)',
   },
   {
-    icon: '👨‍💼',
+    icon: 'briefcase',
     title: 'Expert Professionals',
     description: 'Every project is handled by domain experts - engineers, researchers, designers, and digital marketers.',
     accent: '#0099ff',
@@ -41,7 +42,7 @@ const reasons = [
     gradient: 'linear-gradient(135deg, rgba(0,153,255,0.15) 0%, rgba(0,153,255,0.03) 100%)',
   },
   {
-    icon: '💰',
+    icon: 'dollar',
     title: 'Transparent Pricing',
     description: 'No hidden fees. Get clear quotes upfront with flexible payment options and student-friendly plans.',
     accent: '#f59e0b',
@@ -50,7 +51,7 @@ const reasons = [
     gradient: 'linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(245,158,11,0.03) 100%)',
   },
   {
-    icon: '🌍',
+    icon: 'globe',
     title: 'All-in-One Platform',
     description: 'From academics to business - web development, research, SEO, video editing, and more under one roof.',
     accent: '#e11d48',
@@ -123,7 +124,7 @@ export default function PillarsSection() {
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}>
                 {/* Icon */}
                 <div className="why-card__icon">
-                  <span style={{ fontSize: 22 }}>{r.icon}</span>
+                  <span style={{ fontSize: 22 }}><UiIcon name={r.icon} className="w-4 h-4 inline-block shrink-0" /></span>
                 </div>
 
                 {/* Stat badge */}

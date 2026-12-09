@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import DirectChatPanel from '@/components/admin/DirectChatPanel'
+import { UiIcon } from '@/components/UiIcon'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface FieldAgent {
@@ -32,12 +33,12 @@ interface Stats {
 
 // ── Tabs ──────────────────────────────────────────────────────────────────────
 const TABS = [
-  { key: 'agents',   label: '🧑‍💼 Field Agents' },
-  { key: 'walkin',   label: '🚶 Walk-in Leads' },
-  { key: 'visits',   label: '📍 Visit Reports' },
-  { key: 'stalls',   label: '🎪 Stalls & Events' },
-  { key: 'coverage', label: '📊 Coverage Map' },
-  { key: 'chat',     label: '💬 Team Chat' },
+  { key: 'agents',   label: 'Field Agents' },
+  { key: 'walkin',   label: 'Walk-in Leads' },
+  { key: 'visits',   label: 'Visit Reports' },
+  { key: 'stalls',   label: 'Stalls & Events' },
+  { key: 'coverage', label: 'Coverage Map' },
+  { key: 'chat',     label: 'Team Chat' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
@@ -173,24 +174,24 @@ export default function MarketSaarthiPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">🛒 Market Saarthi</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="cart" className="w-4 h-4 inline-block shrink-0" /> Market Saarthi</h1>
           <p className="text-slate-500 text-sm">Field agents · Walk-in leads · Visit reports · On-ground events</p>
         </div>
         <button onClick={() => setShowChat(v => !v)}
           className="px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer"
-          style={{ background: '#ff7a3d' }}>💬 Team Chat</button>
+          style={{ background: '#ff7a3d' }}><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Team Chat</button>
       </div>
 
       {/* KPIs */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-          <KPI icon="🧑‍💼" label="Total Agents" value={stats.totalAgents} color="#3B82F6" />
-          <KPI icon="✅" label="Active Agents" value={stats.activeAgents} color="#10B981" />
-          <KPI icon="📞" label="Total Leads" value={stats.totalLeads} color="#8B5CF6" />
-          <KPI icon="🚶" label="Walk-in Leads" value={stats.walkInLeads} color="#F59E0B" />
-          <KPI icon="📍" label="Field Visits" value={stats.totalVisits} color="#0EA5E9" />
-          <KPI icon="🎪" label="Stall Leads" value={stats.stallLeads} color="#EC4899" />
-          <KPI icon="💰" label="Revenue ₹" value={`₹${(stats.totalRevenue / 1000).toFixed(0)}K`} color="#10B981" />
+          <KPI icon="" label="Total Agents" value={stats.totalAgents} color="#3B82F6" />
+          <KPI icon="" label="Active Agents" value={stats.activeAgents} color="#10B981" />
+          <KPI icon="" label="Total Leads" value={stats.totalLeads} color="#8B5CF6" />
+          <KPI icon="" label="Walk-in Leads" value={stats.walkInLeads} color="#F59E0B" />
+          <KPI icon="" label="Field Visits" value={stats.totalVisits} color="#0EA5E9" />
+          <KPI icon="" label="Stall Leads" value={stats.stallLeads} color="#EC4899" />
+          <KPI icon="" label="Revenue ₹" value={`₹${(stats.totalRevenue / 1000).toFixed(0)}K`} color="#10B981" />
         </div>
       )}
 
@@ -218,7 +219,7 @@ export default function MarketSaarthiPage() {
             {showAgentForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">📋 Register Field Agent</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="clipboard" className="w-4 h-4 inline-block shrink-0" /> Register Field Agent</h4>
                 <form onSubmit={saveAgent} className="grid grid-cols-2 gap-3">
                   <input required value={agentForm.fullname} onChange={e => setAgentForm(p => ({ ...p, fullname: e.target.value }))}
                     placeholder="Full Name *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-navy" />
@@ -235,7 +236,7 @@ export default function MarketSaarthiPage() {
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingAgent}
                       className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60 hover:opacity-90">
-                      {savingAgent ? '⏳ Saving...' : '💾 Register Agent'}
+                      {savingAgent ? 'Saving...' : 'Register Agent'}
                     </button>
                     <button type="button" onClick={() => setShowAgentForm(false)} className="px-3 py-2 text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
@@ -249,7 +250,7 @@ export default function MarketSaarthiPage() {
               {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-44 bg-white rounded-2xl animate-pulse border border-slate-100" />)}
             </div>
           ) : agents.length === 0 ? (
-            <EmptyState icon="🧑‍💼" label="No field agents registered yet. Add your first agent above." />
+            <EmptyState icon="" label="No field agents registered yet. Add your first agent above." />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {agents.map((a, i) => {
@@ -294,12 +295,12 @@ export default function MarketSaarthiPage() {
                       {a.phone && (
                         <a href={`https://wa.me/${a.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"
                           className="flex-1 text-center py-1.5 rounded-lg bg-green-50 text-green-600 text-xs font-bold hover:bg-green-100 transition-colors">
-                          💬 WhatsApp
+                          <UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> WhatsApp
                         </a>
                       )}
                       <button onClick={() => deleteAgent(a.id)}
                         className="w-8 h-8 rounded-lg bg-red-50 text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer text-xs flex-shrink-0">
-                        🗑
+                        <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
                       </button>
                     </div>
                   </motion.div>
@@ -320,14 +321,14 @@ export default function MarketSaarthiPage() {
               style={{ background: '#ff7a3d' }}>+ Capture Walk-in Lead</button>
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-700">
-            📱 Walk-in leads are <strong>automatically added to the CRM</strong> with source = "field" and assigned to Market Saarthi pillar.
+            <UiIcon name="smartphone" className="w-4 h-4 inline-block shrink-0" /> Walk-in leads are <strong>automatically added to the CRM</strong> with source = "field" and assigned to Market Saarthi pillar.
           </div>
 
           <AnimatePresence>
             {showWalkinForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">🚶 Capture Walk-in Lead</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="user" className="w-4 h-4 inline-block shrink-0" /> Capture Walk-in Lead</h4>
                 <form onSubmit={saveWalkin} className="grid grid-cols-2 gap-3">
                   <select value={walkinForm.agent_id} onChange={e => {
                     const ag = agents.find(a => String(a.id) === e.target.value)
@@ -354,7 +355,7 @@ export default function MarketSaarthiPage() {
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingWalkin}
                       className="px-4 py-2 rounded-xl bg-accent text-white text-xs font-bold cursor-pointer disabled:opacity-60 hover:opacity-90">
-                      {savingWalkin ? '⏳' : '📝 Capture Lead → CRM'}
+                      {savingWalkin ? '' : 'Capture Lead → CRM'}
                     </button>
                     <button type="button" onClick={() => setShowWalkinForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
@@ -364,7 +365,7 @@ export default function MarketSaarthiPage() {
           </AnimatePresence>
 
           {walkins.length === 0 ? (
-            <EmptyState icon="🚶" label="No walk-in leads captured yet." />
+            <EmptyState icon="" label="No walk-in leads captured yet." />
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               <table className="w-full text-xs">
@@ -410,7 +411,7 @@ export default function MarketSaarthiPage() {
             {showVisitForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">📍 Log Field Visit</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="pin" className="w-4 h-4 inline-block shrink-0" /> Log Field Visit</h4>
                 <form onSubmit={saveVisit} className="grid grid-cols-2 gap-3">
                   <select value={visitForm.agent_id} onChange={e => {
                     const ag = agents.find(a => String(a.id) === e.target.value)
@@ -437,7 +438,7 @@ export default function MarketSaarthiPage() {
                     placeholder="Visit notes..." rows={2} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingVisit}
-                      className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingVisit ? '⏳' : '📍 Save Visit'}</button>
+                      className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingVisit ? '' : 'Save Visit'}</button>
                     <button type="button" onClick={() => setShowVisitForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -445,7 +446,7 @@ export default function MarketSaarthiPage() {
             )}
           </AnimatePresence>
 
-          {visits.length === 0 ? <EmptyState icon="📍" label="No visit reports yet." /> : (
+          {visits.length === 0 ? <EmptyState icon="" label="No visit reports yet." /> : (
             <div className="space-y-3">
               {visits.map((v, i) => {
                 const cfg = OUTCOME_COLORS[v.outcome] || { bg: 'rgba(255,255,255,0.08)', text: '#6B7280' }
@@ -454,7 +455,7 @@ export default function MarketSaarthiPage() {
                     className="bg-white rounded-xl p-4 border border-slate-100 hover:shadow-sm transition-shadow">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3 flex-1">
-                        <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: cfg.bg }}>📍</div>
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0" style={{ background: cfg.bg }}><UiIcon name="pin" className="w-4 h-4 inline-block shrink-0" /></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-bold text-navy">{v.area}{v.city ? `, ${v.city}` : ''}</p>
                           <p className="text-xs text-slate-500 mt-0.5">Agent: {v.agent_name || '-'} · {new Date(v.visit_date).toLocaleDateString('en-IN')}</p>
@@ -488,7 +489,7 @@ export default function MarketSaarthiPage() {
             {showStallForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">🎪 Log Stall / Event Activity</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /> Log Stall / Event Activity</h4>
                 <form onSubmit={saveStall} className="grid grid-cols-2 gap-3">
                   <select value={stallForm.agent_id} onChange={e => {
                     const ag = agents.find(a => String(a.id) === e.target.value)
@@ -513,7 +514,7 @@ export default function MarketSaarthiPage() {
                     placeholder="Notes..." rows={2} className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none resize-none" />
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingStall}
-                      className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingStall ? '⏳' : '🎪 Save Activity'}</button>
+                      className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingStall ? '' : 'Save Activity'}</button>
                     <button type="button" onClick={() => setShowStallForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -521,13 +522,13 @@ export default function MarketSaarthiPage() {
             )}
           </AnimatePresence>
 
-          {stalls.length === 0 ? <EmptyState icon="🎪" label="No stall activities logged yet." /> : (
+          {stalls.length === 0 ? <EmptyState icon="" label="No stall activities logged yet." /> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {stalls.map((st, i) => (
                 <motion.div key={st.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                   className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
                   <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">🎪</div>
+                    <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl"><UiIcon name="store" className="w-4 h-4 inline-block shrink-0" /></div>
                     <div>
                       <p className="font-bold text-navy text-sm">{st.event_name}</p>
                       <p className="text-[10px] text-slate-400">{st.location || '-'} · {st.city || '-'}</p>
@@ -556,7 +557,7 @@ export default function MarketSaarthiPage() {
       {activeTab === 'coverage' && (
         <div className="space-y-4">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-5">📊 Market Coverage by City</h3>
+            <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Market Coverage by City</h3>
             {coverageEntries.length === 0 ? (
               <p className="text-center text-slate-400 py-8">No visit data yet. Log visits to see coverage.</p>
             ) : (
@@ -606,7 +607,7 @@ export default function MarketSaarthiPage() {
       {/* ── TEAM CHAT TAB ── */}
       {activeTab === 'chat' && (
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center py-16">
-          <span className="text-5xl block mb-3">💬</span>
+          <span className="text-5xl block mb-3"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="font-bold text-navy mb-2">Direct Chat with Field Team</p>
           <p className="text-slate-400 text-sm mb-4">Open the direct message panel to chat with any field agent or team member.</p>
           <button onClick={() => setShowChat(true)}

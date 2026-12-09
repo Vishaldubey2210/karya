@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, useMemo } from 'react'
+import { Check, Coins, Globe, MapPin, Search, X } from 'lucide-react'
 import { CountryInfo, searchCountries, CountrySearchResult, COUNTRIES_DATA } from '@/lib/countriesData'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCurrency } from '@/context/CurrencyContext'
@@ -66,7 +67,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
 
   const regionTabs = [
     { id: 'All', label: 'All 195 Countries' },
-    { id: 'Popular', label: '⭐ Popular' },
+    { id: 'Popular', label: 'Popular' },
     { id: 'Asia', label: 'Asia' },
     { id: 'Europe', label: 'Europe' },
     { id: 'Americas', label: 'Americas' },
@@ -91,7 +92,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/95">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">🌐</span>
+              <Globe className="w-5 h-5 text-[#0E9E83] shrink-0" aria-hidden="true" />
               <h3 id="country-modal-title" className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 {t('modal.selectCountry', 'Select Country & Currency (195 Countries Supported)')}
               </h3>
@@ -111,7 +112,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
               className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
               aria-label={t('modal.close', 'Close')}
             >
-              ✕
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -120,7 +121,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         <div className="px-4 sm:px-6 py-2.5 bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center justify-between mb-1.5 px-0.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-              <span>💱</span>
+              <Coins className="w-3 h-3 text-[#0E9E83]" aria-hidden="true" />
               <span>Quick Currency:</span>
             </span>
             <span className="text-[10.5px] font-mono text-emerald-800 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-700/50 px-2 py-0.5 rounded">
@@ -153,8 +154,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
         {/* Search Input Bar */}
         <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a]">
           <div className="relative">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm pointer-events-none">
-              🔍
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none">
+              <Search className="w-4 h-4" aria-hidden="true" />
             </span>
             <input
               ref={inputRef}
@@ -170,7 +171,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-bold cursor-pointer"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -235,7 +236,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
 
           {searchResults.length === 0 ? (
             <div className="text-center py-12 px-4">
-              <span className="text-4xl block mb-2">🌍</span>
+              <Globe className="w-10 h-10 text-slate-400 mx-auto mb-2" aria-hidden="true" />
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                 {t('modal.noResults', 'No matching countries or cities found')}
               </p>
@@ -259,7 +260,7 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-300 border border-slate-200 dark:border-slate-700 shrink-0">
                         {country.flag}
                       </span>
                       <div className="min-w-0">
@@ -267,8 +268,9 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                           {country.name}
                         </span>
                         {matchedCity && (
-                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block truncate font-medium">
-                            📍 {matchedCity}
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 truncate font-medium">
+                            <MapPin className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                            <span>{matchedCity}</span>
                           </span>
                         )}
                       </div>
@@ -279,8 +281,8 @@ export default function CountrySelectorModal({ isOpen, onClose }: CountrySelecto
                         {country.currency}
                       </span>
                       {isSelected ? (
-                        <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center text-[10px] font-bold">
-                          ✓
+                        <span className="w-4 h-4 rounded-full bg-[#0E9E83] dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center">
+                          <Check className="w-2.5 h-2.5" aria-hidden="true" />
                         </span>
                       ) : (
                         <span className="text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 font-mono">

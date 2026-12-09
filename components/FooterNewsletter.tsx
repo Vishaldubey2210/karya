@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { UiIcon } from '@/components/UiIcon'
 
 export default function FooterNewsletter() {
   const [email, setEmail] = useState('')
@@ -30,7 +31,7 @@ export default function FooterNewsletter() {
   if (status === 'success') {
     return (
       <div style={{ display: 'flex', gap: 8, flex: 1, minWidth: 240, maxWidth: 400, alignItems: 'center', padding: '10px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)' }}>
-        <span style={{ fontSize: 16 }}>✅</span>
+        <span style={{ fontSize: 16 }}><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></span>
         <span style={{ fontSize: 13, color: '#22c55e', fontWeight: 600 }}>Subscribed successfully!</span>
       </div>
     )

@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import DirectChatPanel from '@/components/admin/DirectChatPanel'
+import { UiIcon } from '@/components/UiIcon'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface ContentSubmission {
@@ -31,14 +32,14 @@ interface Creative {
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 const TABS = [
-  { key: 'creators', label: '👤 Creators' },
-  { key: 'submissions', label: '📤 Submissions' },
-  { key: 'analytics', label: '📊 Analytics' },
-  { key: 'leadgen', label: '📡 Lead Gen' },
-  { key: 'revenue', label: '💰 Revenue' },
-  { key: 'calendar', label: '🗓️ Content Calendar' },
-  { key: 'library', label: '🖼️ Ad Library' },
-  { key: 'chat', label: '💬 Creator Chat' },
+  { key: 'creators', label: 'Creators' },
+  { key: 'submissions', label: 'Submissions' },
+  { key: 'analytics', label: 'Analytics' },
+  { key: 'leadgen', label: 'Lead Gen' },
+  { key: 'revenue', label: 'Revenue' },
+  { key: 'calendar', label: 'Content Calendar' },
+  { key: 'library', label: 'Ad Library' },
+  { key: 'chat', label: 'Creator Chat' },
 ] as const
 type Tab = typeof TABS[number]['key']
 
@@ -57,7 +58,7 @@ const CAL_STATUS_CFG: Record<string, { color: string; bg: string }> = {
   cancelled: { bg: '#FEF2F2', color: '#EF4444' },
 }
 
-const PLATFORM_ICON: Record<string, string> = { instagram: '📸', facebook: '👥', linkedin: '💼', youtube: '▶️', twitter: '🐦', blog: '📝', other: '🌐' }
+const PLATFORM_ICON: Record<string, string> = { instagram: '', facebook: '', linkedin: '', youtube: '▶', twitter: '', blog: '', other: '' }
 const PLATFORMS = ['instagram', 'youtube', 'linkedin', 'twitter', 'facebook', 'blog', 'other']
 const CHANNEL_COLORS: Record<string, string> = { instagram: '#E1306C', youtube: '#FF0000', linkedin: '#0A66C2', twitter: '#1DA1F2', facebook: '#1877F2', blog: '#6B7280', other: '#94A3B8' }
 
@@ -178,7 +179,7 @@ export default function DigitalSaarthiPage() {
   return (
     <div className="space-y-6 max-w-7xl">
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl">💻</div>
+        <div className="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></div>
         <div>
           <h1 className="text-2xl font-bold text-navy font-heading">Digital Saarthi</h1>
           <p className="text-slate-500 text-sm">Content creators · Analytics · Revenue · Ad library · Content calendar</p>
@@ -188,14 +189,14 @@ export default function DigitalSaarthiPage() {
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Creators', value: members.length, icon: '👤', color: '#8B5CF6' },
-          { label: 'Total Posts', value: submissions.length, icon: '📤', color: '#3B82F6' },
-          { label: 'Total Views', value: totalViews.toLocaleString('en-IN'), icon: '👁️', color: '#F59E0B' },
-          { label: 'Campaign Revenue', value: `₹${(totalRevenue / 1000).toFixed(0)}K`, icon: '💰', color: '#10B981' },
+          { label: 'Creators', value: members.length, icon: 'user', color: '#8B5CF6' },
+          { label: 'Total Posts', value: submissions.length, icon: 'upload', color: '#3B82F6' },
+          { label: 'Total Views', value: totalViews.toLocaleString('en-IN'), icon: 'eye', color: '#F59E0B' },
+          { label: 'Campaign Revenue', value: `₹${(totalRevenue / 1000).toFixed(0)}K`, icon: 'dollar', color: '#10B981' },
         ].map((k, i) => (
           <motion.div key={k.label} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
             className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-2xl">{k.icon}</span>
+            <span className="text-2xl"><UiIcon name={k.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold font-heading mt-2" style={{ color: k.color }}>{k.value}</p>
             <p className="text-xs text-slate-400">{k.label}</p>
           </motion.div>
@@ -216,7 +217,7 @@ export default function DigitalSaarthiPage() {
       {activeTab === 'creators' && (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           {loading ? <div className="p-6 space-y-3">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-14 bg-slate-50 rounded-xl animate-pulse" />)}</div>
-            : members.length === 0 ? <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3">💻</span><p>No digital team members yet</p></div> : (
+            : members.length === 0 ? <div className="p-12 text-center text-slate-400"><span className="text-4xl block mb-3"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></span><p>No digital team members yet</p></div> : (
               <table className="w-full">
                 <thead><tr className="border-b border-slate-100">{['Creator', 'Platforms', 'Posts', 'Views', 'Likes', 'Status', 'Chat'].map(h => <th key={h} className="px-4 py-3 text-left text-xs font-bold text-slate-400 uppercase">{h}</th>)}</tr></thead>
                 <tbody>
@@ -230,15 +231,15 @@ export default function DigitalSaarthiPage() {
                         <td className="px-4 py-3">
                           <div className="flex gap-1 flex-wrap">
                             {(m.platform_assignment || 'Not assigned').split(',').map(p => (
-                              <span key={p} className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[10px] font-bold">{PLATFORM_ICON[p.trim()] || '🌐'} {p.trim()}</span>
+                              <span key={p} className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[10px] font-bold">{PLATFORM_ICON[p.trim()] || ''} {p.trim()}</span>
                             ))}
                           </div>
                         </td>
                         <td className="px-4 py-3 text-sm font-bold text-navy">{mySubs.length}</td>
                         <td className="px-4 py-3 text-sm font-bold text-amber-600">{views.toLocaleString()}</td>
-                        <td className="px-4 py-3 text-sm font-bold text-red-500">❤️ {likes.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-sm font-bold text-red-500">{likes.toLocaleString()}</td>
                         <td className="px-4 py-3"><span className={`px-2 py-1 rounded-full text-[10px] font-bold ${m.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-500'}`}>{m.status}</span></td>
-                        <td className="px-4 py-3"><button onClick={() => setChatUserId(m.user_id === chatUserId ? null : m.user_id)} className="px-2.5 py-1.5 rounded-lg bg-navy/5 text-navy text-xs font-bold hover:bg-[rgba(0,153,255,0.12)] cursor-pointer">💬</button></td>
+                        <td className="px-4 py-3"><button onClick={() => setChatUserId(m.user_id === chatUserId ? null : m.user_id)} className="px-2.5 py-1.5 rounded-lg bg-navy/5 text-navy text-xs font-bold hover:bg-[rgba(0,153,255,0.12)] cursor-pointer"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></button></td>
                       </tr>
                     )
                   })}
@@ -270,19 +271,19 @@ export default function DigitalSaarthiPage() {
                       <tr key={s.id} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
                         <td className="px-4 py-3"><p className="text-sm font-semibold text-navy max-w-[150px] truncate">{s.title}</p><p className="text-[10px] text-slate-400">{s.submitted_at ? new Date(s.submitted_at).toLocaleDateString('en-IN') : '-'}</p></td>
                         <td className="px-4 py-3 text-xs text-slate-500">{s.creator?.user?.fullname || '-'}</td>
-                        <td className="px-4 py-3"><span className="text-base">{PLATFORM_ICON[s.platform || 'other'] || '🌐'}</span></td>
+                        <td className="px-4 py-3"><span className="text-base">{PLATFORM_ICON[s.platform || 'other'] || ''}</span></td>
                         <td className="px-4 py-3 text-sm font-bold text-navy">{s.views.toLocaleString()}</td>
-                        <td className="px-4 py-3 text-sm font-bold text-red-500">❤️ {s.likes.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-sm font-bold text-red-500">{s.likes.toLocaleString()}</td>
                         <td className="px-4 py-3"><span className="px-2 py-1 rounded-full text-[10px] font-bold" style={{ background: cfg.bg, color: cfg.color }}>{cfg.label}</span></td>
                         <td className="px-4 py-3">
                           {s.status === 'submitted' && (
                             <div className="flex gap-1">
-                              <button onClick={() => updateStatus(s.id, 'approved')} className="px-2.5 py-1 rounded-lg bg-green-50 text-green-600 text-[10px] font-bold hover:bg-green-100 cursor-pointer">✓ Approve</button>
-                              <button onClick={() => updateStatus(s.id, 'rejected')} className="px-2.5 py-1 rounded-lg bg-red-50 text-red-500 text-[10px] font-bold hover:bg-red-100 cursor-pointer">✕ Reject</button>
+                              <button onClick={() => updateStatus(s.id, 'approved')} className="px-2.5 py-1 rounded-lg bg-green-50 text-green-600 text-[10px] font-bold hover:bg-green-100 cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Approve</button>
+                              <button onClick={() => updateStatus(s.id, 'rejected')} className="px-2.5 py-1 rounded-lg bg-red-50 text-red-500 text-[10px] font-bold hover:bg-red-100 cursor-pointer"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Reject</button>
                             </div>
                           )}
                           {s.status === 'approved' && (
-                            <button onClick={() => updateStatus(s.id, 'published')} className="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-600 text-[10px] font-bold hover:bg-purple-100 cursor-pointer">📤 Publish</button>
+                            <button onClick={() => updateStatus(s.id, 'published')} className="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-600 text-[10px] font-bold hover:bg-purple-100 cursor-pointer"><UiIcon name="upload" className="w-4 h-4 inline-block shrink-0" /> Publish</button>
                           )}
                         </td>
                       </tr>
@@ -299,7 +300,7 @@ export default function DigitalSaarthiPage() {
       {activeTab === 'analytics' && (
         <div className="space-y-5">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-5">📊 Post Performance Per Creator</h3>
+            <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="chart" className="w-4 h-4 inline-block shrink-0" /> Post Performance Per Creator</h3>
             {creatorStats.length === 0 ? <p className="text-center text-slate-400 py-8">No creator data yet.</p> : (
               <div className="space-y-4">
                 {creatorStats.map((c, i) => (
@@ -309,7 +310,7 @@ export default function DigitalSaarthiPage() {
                       <div className="flex-1">
                         <p className="font-bold text-navy text-sm">{c.name}</p>
                         <div className="flex gap-1 mt-0.5 flex-wrap">
-                          {c.platforms.map(p => <span key={p} className="px-1.5 py-0.5 text-[9px] rounded-full bg-purple-50 text-purple-600 font-bold">{PLATFORM_ICON[p.trim()] || '🌐'} {p.trim()}</span>)}
+                          {c.platforms.map(p => <span key={p} className="px-1.5 py-0.5 text-[9px] rounded-full bg-purple-50 text-purple-600 font-bold">{PLATFORM_ICON[p.trim()] || ''} {p.trim()}</span>)}
                         </div>
                       </div>
                       <div className="text-right">
@@ -341,7 +342,7 @@ export default function DigitalSaarthiPage() {
       {activeTab === 'leadgen' && (
         <div className="space-y-5">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-2">📡 Lead Generation by Digital Channel</h3>
+            <h3 className="font-bold text-navy font-heading mb-2"><UiIcon name="radio" className="w-4 h-4 inline-block shrink-0" /> Lead Generation by Digital Channel</h3>
             <p className="text-xs text-slate-400 mb-5">Estimated leads based on post performance (1% of views per platform). Connect CRM for accurate tracking.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div className="p-4 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-100">
@@ -361,7 +362,7 @@ export default function DigitalSaarthiPage() {
                   return (
                     <div key={platform}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-semibold text-navy capitalize">{PLATFORM_ICON[platform] || '🌐'} {platform}</span>
+                        <span className="text-sm font-semibold text-navy capitalize">{PLATFORM_ICON[platform] || ''} {platform}</span>
                         <span className="text-xs font-bold" style={{ color }}>~{count} leads</span>
                       </div>
                       <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -395,7 +396,7 @@ export default function DigitalSaarthiPage() {
             {showRevForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">💰 Log Campaign Revenue</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Log Campaign Revenue</h4>
                 <form onSubmit={saveRevenue} className="grid grid-cols-2 gap-3">
                   <input required value={revForm.campaign_name} onChange={e => setRevForm(p => ({ ...p, campaign_name: e.target.value }))}
                     placeholder="Campaign Name *" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -415,7 +416,7 @@ export default function DigitalSaarthiPage() {
                     className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingRev}
-                      className="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingRev ? '⏳' : '💾 Save'}</button>
+                      className="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingRev ? '' : 'Save'}</button>
                     <button type="button" onClick={() => setShowRevForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -424,7 +425,7 @@ export default function DigitalSaarthiPage() {
           </AnimatePresence>
 
           {revenues.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3">💰</span><p className="text-slate-400 text-sm">No campaign revenue logged yet.</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /></span><p className="text-slate-400 text-sm">No campaign revenue logged yet.</p></div>
           ) : (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
               <table className="w-full text-xs">
@@ -466,7 +467,7 @@ export default function DigitalSaarthiPage() {
             {showCalForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">🗓️ Schedule Content</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Schedule Content</h4>
                 <form onSubmit={saveCalEntry} className="grid grid-cols-2 gap-3">
                   <input value={calForm.title} onChange={e => setCalForm(p => ({ ...p, title: e.target.value }))}
                     placeholder="Content Title" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -488,7 +489,7 @@ export default function DigitalSaarthiPage() {
                   </select>
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingCal}
-                      className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingCal ? '⏳' : '📅 Schedule'}</button>
+                      className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingCal ? '' : 'Schedule'}</button>
                     <button type="button" onClick={() => setShowCalForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -497,12 +498,12 @@ export default function DigitalSaarthiPage() {
           </AnimatePresence>
 
           {calEntries.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3">🗓️</span><p className="text-slate-400 text-sm">No content scheduled yet.</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span><p className="text-slate-400 text-sm">No content scheduled yet.</p></div>
           ) : (
             <div className="space-y-5">
               {upcoming.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-bold text-slate-500 uppercase mb-3">📅 Upcoming ({upcoming.length})</h3>
+                  <h3 className="text-sm font-bold text-slate-500 uppercase mb-3">Upcoming ({upcoming.length})</h3>
                   <div className="space-y-2">
                     {upcoming.map((e, i) => {
                       const cfg = CAL_STATUS_CFG[e.status] || { bg: 'rgba(255,255,255,0.08)', color: '#6B7280' }
@@ -515,7 +516,7 @@ export default function DigitalSaarthiPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-bold text-navy truncate">{e.title || 'Untitled content'}</p>
-                            <p className="text-[10px] text-slate-400">{e.creator_name || '-'} · {PLATFORM_ICON[e.platform] || '🌐'} {e.platform} · {e.content_type}</p>
+                            <p className="text-[10px] text-slate-400">{e.creator_name || '-'} · {PLATFORM_ICON[e.platform] || ''} {e.platform} · {e.content_type}</p>
                           </div>
                           <span className="px-2 py-1 rounded-full text-[10px] font-bold capitalize flex-shrink-0" style={{ background: cfg.bg, color: cfg.color }}>
                             {e.status.replace('_', ' ')}
@@ -528,7 +529,7 @@ export default function DigitalSaarthiPage() {
               )}
               {past.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-bold text-slate-400 uppercase mb-3">📂 Past ({past.length})</h3>
+                  <h3 className="text-sm font-bold text-slate-400 uppercase mb-3">Past ({past.length})</h3>
                   <div className="space-y-2 opacity-60">
                     {past.map(e => {
                       const cfg = CAL_STATUS_CFG[e.status] || { bg: 'rgba(255,255,255,0.08)', color: '#6B7280' }
@@ -567,7 +568,7 @@ export default function DigitalSaarthiPage() {
             {showCreativeForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy mb-3">🖼️ Add Ad Creative</h4>
+                <h4 className="font-bold text-navy mb-3"><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /> Add Ad Creative</h4>
                 <form onSubmit={saveCreative} className="grid grid-cols-2 gap-3">
                   <input required value={creativeForm.title} onChange={e => setCreativeForm(p => ({ ...p, title: e.target.value }))}
                     placeholder="Creative Title *" className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
@@ -587,7 +588,7 @@ export default function DigitalSaarthiPage() {
                     placeholder="Campaign Name" className="col-span-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none" />
                   <div className="flex gap-3 col-span-2">
                     <button type="submit" disabled={savingCreative}
-                      className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingCreative ? '⏳' : '📤 Upload'}</button>
+                      className="px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold cursor-pointer disabled:opacity-60">{savingCreative ? '' : 'Upload'}</button>
                     <button type="button" onClick={() => setShowCreativeForm(false)} className="text-sm text-slate-400 cursor-pointer">Cancel</button>
                   </div>
                 </form>
@@ -596,7 +597,7 @@ export default function DigitalSaarthiPage() {
           </AnimatePresence>
 
           {creatives.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3">🖼️</span><p className="text-slate-400 text-sm">No ad creatives uploaded yet.</p></div>
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-100"><span className="text-4xl block mb-3"><UiIcon name="image" className="w-4 h-4 inline-block shrink-0" /></span><p className="text-slate-400 text-sm">No ad creatives uploaded yet.</p></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {creatives.map((c, i) => (
@@ -610,11 +611,11 @@ export default function DigitalSaarthiPage() {
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${c.status === 'active' ? 'bg-green-100 text-green-600' : 'bg-slate-100 text-slate-500'}`}>{c.status}</span>
                   </div>
                   {c.campaign && <p className="text-xs text-slate-500 mb-2">Campaign: {c.campaign}</p>}
-                  {c.dimensions && <p className="text-xs text-slate-400 mb-2">📐 {c.dimensions}</p>}
+                  {c.dimensions && <p className="text-xs text-slate-400 mb-2">{c.dimensions}</p>}
                   {c.notes && <p className="text-xs text-slate-500 italic bg-slate-50 rounded-lg px-2 py-1 mb-3">{c.notes}</p>}
                   <a href={c.asset_url} target="_blank" rel="noreferrer"
                     className="block w-full text-center py-2 bg-navy/5 text-navy text-xs font-bold rounded-xl hover:bg-[rgba(0,153,255,0.12)] transition-colors">
-                    🔗 Open Creative
+                    <UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> Open Creative
                   </a>
                 </motion.div>
               ))}
@@ -626,7 +627,7 @@ export default function DigitalSaarthiPage() {
       {/* ── CREATOR CHAT ── */}
       {activeTab === 'chat' && (
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center py-16">
-          <span className="text-5xl block mb-3">💬</span>
+          <span className="text-5xl block mb-3"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /></span>
           <p className="font-bold text-navy mb-2">Direct Chat with Creators</p>
           <p className="text-slate-400 text-sm mb-4">Open messages to chat with any content creator or team member.</p>
           <button onClick={() => setChatUserId(-1)}

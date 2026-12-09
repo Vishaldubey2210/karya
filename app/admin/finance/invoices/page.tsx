@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface InvoiceItem {
   description: string
@@ -115,7 +116,7 @@ export default function InvoicesPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-navy font-heading">🧾 Invoices</h1>
+          <h1 className="text-2xl font-bold text-navy font-heading"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /> Invoices</h1>
           <p className="text-slate-500 text-sm mt-0.5">{invoices.length} total invoices</p>
         </div>
         <button onClick={() => setShowCreate(v => !v)}
@@ -128,13 +129,13 @@ export default function InvoicesPage() {
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Total Invoiced', value: `₹${invoices.reduce((a, v) => a + v.total, 0).toLocaleString('en-IN')}`, icon: '🧾', color: '#6B7280' },
-          { label: 'Paid', value: `₹${totalPaid.toLocaleString('en-IN')}`, icon: '✅', color: '#10B981' },
-          { label: 'Outstanding', value: `₹${totalPending.toLocaleString('en-IN')}`, icon: '⏳', color: '#F59E0B' },
-          { label: 'Overdue', value: invoices.filter(v => v.status === 'overdue').length, icon: '⚠️', color: '#EF4444' },
+          { label: 'Total Invoiced', value: `₹${invoices.reduce((a, v) => a + v.total, 0).toLocaleString('en-IN')}`, icon: 'receipt', color: '#6B7280' },
+          { label: 'Paid', value: `₹${totalPaid.toLocaleString('en-IN')}`, icon: 'check-circle', color: '#10B981' },
+          { label: 'Outstanding', value: `₹${totalPending.toLocaleString('en-IN')}`, icon: 'clock', color: '#F59E0B' },
+          { label: 'Overdue', value: invoices.filter(v => v.status === 'overdue').length, icon: 'alert', color: '#EF4444' },
         ].map(k => (
           <div key={k.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <span className="text-xl">{k.icon}</span>
+            <span className="text-xl"><UiIcon name={k.icon} className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-2xl font-extrabold font-heading mt-2" style={{ color: k.color }}>{k.value}</p>
             <p className="text-xs text-slate-400">{k.label}</p>
           </div>
@@ -146,7 +147,7 @@ export default function InvoicesPage() {
         {showCreate && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
             className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 className="font-bold text-navy font-heading mb-5">📝 New Invoice</h3>
+            <h3 className="font-bold text-navy font-heading mb-5"><UiIcon name="file" className="w-4 h-4 inline-block shrink-0" /> New Invoice</h3>
             <form onSubmit={createInvoice} className="space-y-5">
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -187,7 +188,7 @@ export default function InvoicesPage() {
                       </div>
                       {items.length > 1 && (
                         <button type="button" onClick={() => removeItem(i)}
-                          className="p-2.5 rounded-xl bg-red-50 text-red-400 hover:bg-red-100 cursor-pointer text-xs">✕</button>
+                          className="p-2.5 rounded-xl bg-red-50 text-red-400 hover:bg-red-100 cursor-pointer text-xs"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                       )}
                     </div>
                   ))}
@@ -209,7 +210,7 @@ export default function InvoicesPage() {
                 <button type="submit" disabled={saving}
                   className="px-6 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
                   style={{ background: '#ff7a3d' }}>
-                  {saving ? '⏳ Creating...' : '🧾 Create Invoice'}
+                  {saving ? 'Creating...' : 'Create Invoice'}
                 </button>
                 <button type="button" onClick={() => setShowCreate(false)}
                   className="px-6 py-2.5 rounded-xl font-medium text-slate-600 bg-slate-100 text-sm cursor-pointer hover:bg-slate-200">
@@ -239,7 +240,7 @@ export default function InvoicesPage() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-slate-400">
-            <span className="text-4xl block mb-3">🧾</span>
+            <span className="text-4xl block mb-3"><UiIcon name="receipt" className="w-4 h-4 inline-block shrink-0" /></span>
             <p>No invoices found</p>
           </div>
         ) : (

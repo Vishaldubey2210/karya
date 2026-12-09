@@ -27,6 +27,7 @@ import {
   X,
   ChevronRight,
 } from 'lucide-react'
+import { UiIcon } from '@/components/UiIcon'
 
 // ── Types ─────────────────────────────────────────────────────────────
 export interface LeadRecord {
@@ -234,9 +235,9 @@ export default function ReferralDashboard() {
 
   // ── Promotional Messages ─────────────────────────────────────────────
   const promoMessages = {
-    whatsapp: `Hey friends! 🚀 If you need professional assistance for software development, final year engineering projects, or M.Tech/PhD thesis research, check out Karya Saarthi.\n\nGet an instant 20% discount on any service using my personal partner link:\n👉 ${referralLink}\n\nOr enter code *${affiliateCode}* at checkout!`,
-    linkedin: `Excited to be an Official Partner with Karya Saarthi — empowering students, researchers, and enterprises with end-to-end technical execution, web/cloud development, and thesis guidance across 195+ countries.\n\nLooking to build or scale your tech project? Use my exclusive community referral link for an instant 20% fee waiver:\n🔗 ${referralLink}\n\n#SoftwareDevelopment #TechSolutions #ResearchGuidance #KaryaSaarthi`,
-    instagram: `Working on a big college project or building your dream software startup? 💻✨ I've partnered with Karya Saarthi to give my followers an exclusive 20% discount!\n\nTap the link in my bio or visit ${referralLink} and quote code ${affiliateCode}!`,
+    whatsapp: `Hey friends! If you need professional assistance for software development, final year engineering projects, or M.Tech/PhD thesis research, check out Karya Saarthi.\n\nGet an instant 20% discount on any service using my personal partner link:\n${referralLink}\n\nOr enter code *${affiliateCode}* at checkout!`,
+    linkedin: `Excited to be an Official Partner with Karya Saarthi — empowering students, researchers, and enterprises with end-to-end technical execution, web/cloud development, and thesis guidance across 195+ countries.\n\nLooking to build or scale your tech project? Use my exclusive community referral link for an instant 20% fee waiver:\n${referralLink}\n\n#SoftwareDevelopment #TechSolutions #ResearchGuidance #KaryaSaarthi`,
+    instagram: `Working on a big college project or building your dream software startup? I've partnered with Karya Saarthi to give my followers an exclusive 20% discount!\n\nTap the link in my bio or visit ${referralLink} and quote code ${affiliateCode}!`,
   }
 
   const handleCopyPromo = () => {
@@ -619,7 +620,7 @@ export default function ReferralDashboard() {
                       {/* Payout */}
                       <td className="py-4 px-6 text-center whitespace-nowrap">
                         {lead.payoutStatus === 'Paid' && (
-                          <span className="text-[11px] font-bold text-emerald-600">✓ Transferred</span>
+                          <span className="text-[11px] font-bold text-emerald-600"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Transferred</span>
                         )}
                         {lead.payoutStatus === 'Processing' && (
                           <span className="text-[11px] font-bold text-amber-600">Processing</span>
@@ -846,7 +847,7 @@ export default function ReferralDashboard() {
                 }}
                 className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition-colors cursor-pointer"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
 
@@ -936,7 +937,7 @@ export default function ReferralDashboard() {
                 onClick={() => setShowEditPayoutModal(false)}
                 className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm transition-colors cursor-pointer"
               >
-                ✕
+                <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
               </button>
             </div>
 

@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       userId: project.assigned_to,
       type: 'new_rating',
       title: 'New Rating Received',
-      message: `You received a ${rating}⭐ rating for "${project.service_type}"`,
+      message: `You received a ${rating}rating for "${project.service_type}"`,
       projectId: project_id,
     })
 

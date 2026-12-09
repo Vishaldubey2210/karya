@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import { UiIcon } from '@/components/UiIcon'
 
 interface HackathonEvent {
   id: number
@@ -115,7 +116,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-6"
               style={{ background: 'rgba(255,107,53,0.15)', color: '#FCA572', border: '1px solid rgba(255,107,53,0.3)' }}>
               <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
-              💻 Karya Saarthi Hackathons
+              <UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Karya Saarthi Hackathons
             </span>
             <h1 className="text-5xl md:text-7xl font-extrabold text-white font-heading mb-5 leading-tight">
               Build, Compete<br />& <span style={{ color: '#FF6B35', textShadow: '0 0 40px rgba(255,107,53,0.4)' }}>Win Big</span>
@@ -129,13 +130,13 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-12">
             {[
-              { icon: '💻', n: initialHackathons.length, label: 'Total Hackathons' },
-              { icon: '🚀', n: upcomingCount, label: 'Upcoming' },
-              { icon: '✅', n: completedCount, label: 'Completed' },
-              { icon: '🏆', n: totalPrize > 0 ? `₹${(totalPrize / 1000).toFixed(0)}K+` : 'TBA', label: 'Prize Pool' },
+              { icon: 'code', n: initialHackathons.length, label: 'Total Hackathons' },
+              { icon: 'rocket', n: upcomingCount, label: 'Upcoming' },
+              { icon: 'check-circle', n: completedCount, label: 'Completed' },
+              { icon: 'trophy', n: totalPrize > 0 ? `₹${(totalPrize / 1000).toFixed(0)}K+` : 'TBA', label: 'Prize Pool' },
             ].map(s => (
               <div key={s.label} className="text-center p-4 rounded-2xl" style={{ background: 'rgba(255,107,53,0.08)', border: '1px solid rgba(255,107,53,0.15)' }}>
-                <div className="text-2xl mb-1">{s.icon}</div>
+                <div className="text-2xl mb-1"><UiIcon name={s.icon} className="w-4 h-4 inline-block shrink-0" /></div>
                 <div className="text-xl font-extrabold text-white">{s.n}</div>
                 <div className="text-xs text-white/30">{s.label}</div>
               </div>
@@ -149,10 +150,10 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
               style={{ background: 'linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,149,0,0.08))', border: '1px solid rgba(255,107,53,0.25)' }}>
               <div className="p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
                 <div className="w-20 h-20 rounded-3xl flex items-center justify-center text-5xl flex-shrink-0"
-                  style={{ background: 'rgba(255,107,53,0.15)' }}>💻</div>
+                  style={{ background: 'rgba(255,107,53,0.15)' }}><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></div>
                 <div className="flex-1 text-center md:text-left">
                   <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-2">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}>⭐ Featured Hackathon</span>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /> Featured Hackathon</span>
                     {featured.registration_fee === 0 && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-500/20 text-green-400">FREE ENTRY</span>}
                   </div>
                   <h2 className="text-xl md:text-2xl font-extrabold text-white font-heading mb-1">{featured.title}</h2>
@@ -160,7 +161,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
                   <div className="flex flex-wrap justify-center md:justify-start gap-4">
                     <Countdown date={featured.event_date} />
                     {featured.prize_pool && (
-                      <span className="text-xs text-orange-400 font-bold">🏆 {featured.prize_pool}</span>
+                      <span className="text-xs text-orange-400 font-bold">{featured.prize_pool}</span>
                     )}
                   </div>
                 </div>
@@ -184,7 +185,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
               placeholder="Search hackathons, themes, problem statements..."
               className="w-full pl-10 pr-4 py-3 rounded-2xl text-sm focus:outline-none"
               style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }} />
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30">🔍</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"><UiIcon name="search" className="w-4 h-4 inline-block shrink-0" /></span>
           </div>
           <div className="flex gap-2 items-center">
             {(['all', 'upcoming', 'completed'] as const).map(f => (
@@ -206,7 +207,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
             <button onClick={() => setView('list')} title="List View"
               className="p-2.5 rounded-xl text-sm transition-all cursor-pointer"
               style={view === 'list' ? { background: '#FF6B35', color: '#fff' } : { background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.4)' }}>
-              ☰
+              <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
             </button>
           </div>
         </div>
@@ -215,7 +216,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
 
         {filtered.length === 0 ? (
           <div className="text-center py-24">
-            <span className="text-6xl block mb-4">💻</span>
+            <span className="text-6xl block mb-4"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></span>
             <p className="text-white/40 text-lg font-semibold mb-2">No hackathons found</p>
             <p className="text-white/20 text-sm mb-6">Try adjusting your search or filter</p>
             <button onClick={() => { setFilter('all'); setSearch('') }}
@@ -250,22 +251,22 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
                       <div className="relative h-40 flex items-center justify-center overflow-hidden"
                         style={{ background: isPast ? 'linear-gradient(135deg, #1a1a1a, #2a2a2a)' : 'linear-gradient(135deg, #1a0800, #2d1500)' }}>
                         <CodeGrid />
-                        <span className="text-6xl relative z-10">💻</span>
+                        <span className="text-6xl relative z-10"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></span>
 
                         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                           {isPast ? (
                             <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-700/80 text-slate-300">Ended</span>
                           ) : (
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.3)', color: '#FF6B35' }}>💻 Hackathon</span>
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.3)', color: '#FF6B35' }}><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathon</span>
                           )}
                         </div>
                         <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
-                          {h.prize_pool && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>🏆 {h.prize_pool}</span>}
+                          {h.prize_pool && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style={{ background: '#FF6B35' }}>{h.prize_pool}</span>}
                           {h.registration_fee === 0 && <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-green-500 text-white">FREE</span>}
                         </div>
                         {isUpcoming && daysLeft > 0 && daysLeft <= 14 && (
                           <div className="absolute bottom-0 left-0 right-0 text-center py-1.5 text-[10px] font-bold text-white/80" style={{ background: 'rgba(255,107,53,0.5)', backdropFilter: 'blur(4px)' }}>
-                            ⏰ {daysLeft} days left
+                            {daysLeft} days left
                           </div>
                         )}
                       </div>
@@ -278,10 +279,10 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
                           {isPast ? (
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700/80 text-slate-300">Ended</span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}>💻 Hackathon</span>
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: 'rgba(255,107,53,0.2)', color: '#FF6B35' }}><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /> Hackathon</span>
                           )}
                           {h.registration_fee === 0 && <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-600">FREE</span>}
-                          {h.is_online && <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100/20 text-blue-400">🌐 Online</span>}
+                          {h.is_online && <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100/20 text-blue-400"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
                         </div>
                       )}
 
@@ -308,10 +309,10 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
 
                       {/* Date info */}
                       <div className="flex flex-wrap items-center gap-3 text-xs text-white/30 mb-4">
-                        <span>📅 {formatDate(h.event_date)}</span>
+                        <span>{formatDate(h.event_date)}</span>
                         {h.end_date && <span>→ {formatDate(h.end_date)}</span>}
-                        {h.venue && <span>📍 {h.venue}</span>}
-                        {!h.venue && <span className="text-green-400">🌐 Online</span>}
+                        {h.venue && <span>{h.venue}</span>}
+                        {!h.venue && <span className="text-green-400"><UiIcon name="globe" className="w-4 h-4 inline-block shrink-0" /> Online</span>}
                       </div>
 
                       {/* Countdown */}
@@ -359,7 +360,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
             style={{ background: 'linear-gradient(135deg, #FF6B35 0%, #e85520 100%)' }}>
             <div className="absolute top-0 right-0 w-40 h-40 rounded-full blur-2xl opacity-20" style={{ background: '#fff' }} />
             <div className="relative z-10">
-              <div className="text-4xl mb-4">💻</div>
+              <div className="text-4xl mb-4"><UiIcon name="code" className="w-4 h-4 inline-block shrink-0" /></div>
               <h3 className="text-2xl font-extrabold text-white font-heading mb-2">Host a Hackathon</h3>
               <p className="text-white/70 text-sm mb-6">Partner with Karya Saarthi to run your hackathon and reach thousands of developers</p>
               <Link href="/contact"
@@ -374,7 +375,7 @@ export default function HackathonsClient({ initialHackathons }: { initialHackath
             style={{ background: 'linear-gradient(135deg, #1a1200, #2d1a00)', border: '1px solid rgba(255,107,53,0.2)' }}>
             <div className="absolute top-0 left-0 w-40 h-40 rounded-full blur-2xl opacity-10" style={{ background: '#FF6B35' }} />
             <div className="relative z-10">
-              <div className="text-4xl mb-4">🔔</div>
+              <div className="text-4xl mb-4"><UiIcon name="bell" className="w-4 h-4 inline-block shrink-0" /></div>
               <h3 className="text-2xl font-extrabold text-white font-heading mb-2">Stay Updated</h3>
               <p className="text-white/40 text-sm mb-6">Get notified when new hackathons are announced - never miss registration deadlines</p>
               <Link href="/#newsletter"

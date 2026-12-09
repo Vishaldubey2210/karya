@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { UiIcon } from '@/components/UiIcon'
 
 interface ConsultationBookingProps {
   triggerLabel?: string
@@ -32,7 +33,7 @@ function getNextDays(n: number) {
 
 const AVAILABLE_DAYS = getNextDays(14)
 
-export default function ConsultationBooking({ triggerLabel = '📞 Book Free Consultation', serviceInterest }: ConsultationBookingProps) {
+export default function ConsultationBooking({ triggerLabel = 'Book Free Consultation', serviceInterest }: ConsultationBookingProps) {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
@@ -79,10 +80,10 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
               <div className="px-6 py-5 border-b border-slate-100" style={{ background: 'linear-gradient(135deg, #1B3A6B0A, #1B3A6B04)' }}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-bold text-navy font-heading text-lg">📞 Free Consultation</h2>
+                    <h2 className="font-bold text-navy font-heading text-lg"><UiIcon name="phone" className="w-4 h-4 inline-block shrink-0" /> Free Consultation</h2>
                     <p className="text-slate-400 text-xs mt-0.5">30-min call with our expert • Zero cost</p>
                   </div>
-                  <button onClick={() => setOpen(false)} className="text-slate-300 hover:text-slate-500 cursor-pointer text-xl">✕</button>
+                  <button onClick={() => setOpen(false)} className="text-slate-300 hover:text-slate-500 cursor-pointer text-xl"><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /></button>
                 </div>
                 {/* Step indicator */}
                 {!done && (
@@ -101,11 +102,11 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
               <div className="p-6">
                 {done ? (
                   <div className="text-center py-6">
-                    <div className="text-5xl mb-4">✅</div>
+                    <div className="text-5xl mb-4"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /></div>
                     <h3 className="font-bold text-navy font-heading text-xl mb-2">Consultation Booked!</h3>
                     <p className="text-slate-500 text-sm mb-1">We'll confirm your slot within 2 hours.</p>
-                    <p className="text-slate-400 text-xs">📅 {selectedDate} at {selectedTime}</p>
-                    <p className="text-slate-400 text-xs mt-0.5">📧 Check your email for confirmation</p>
+                    <p className="text-slate-400 text-xs">{selectedDate} at {selectedTime}</p>
+                    <p className="text-slate-400 text-xs mt-0.5"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /> Check your email for confirmation</p>
                     <button onClick={() => setOpen(false)}
                       className="mt-6 px-6 py-2.5 rounded-xl bg-navy text-white font-bold text-sm cursor-pointer">
                       Done
@@ -113,7 +114,7 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
                   </div>
                 ) : step === 1 ? (
                   <div className="space-y-4">
-                    <p className="text-sm font-bold text-navy">📅 Pick a date</p>
+                    <p className="text-sm font-bold text-navy"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Pick a date</p>
                     <div className="grid grid-cols-3 gap-2">
                       {AVAILABLE_DAYS.map(d => (
                         <button key={d.date} onClick={() => setSelectedDate(d.date)}
@@ -124,7 +125,7 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
                     </div>
                     {selectedDate && (
                       <>
-                        <p className="text-sm font-bold text-navy mt-4">🕐 Pick a time</p>
+                        <p className="text-sm font-bold text-navy mt-4"><UiIcon name="clock" className="w-4 h-4 inline-block shrink-0" /> Pick a time</p>
                         <div className="grid grid-cols-4 gap-2">
                           {TIME_SLOTS.map(t => (
                             <button key={t} onClick={() => setSelectedTime(t)}
@@ -143,7 +144,7 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
                   </div>
                 ) : step === 2 ? (
                   <div className="space-y-3">
-                    <p className="text-sm font-bold text-navy">👤 Your details</p>
+                    <p className="text-sm font-bold text-navy"><UiIcon name="user" className="w-4 h-4 inline-block shrink-0" /> Your details</p>
                     {[
                       { key: 'name', label: 'Full Name *', type: 'text', placeholder: 'Your full name' },
                       { key: 'email', label: 'Email *', type: 'email', placeholder: 'you@example.com' },
@@ -175,7 +176,7 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    <p className="text-sm font-bold text-navy">✅ Confirm your booking</p>
+                    <p className="text-sm font-bold text-navy"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Confirm your booking</p>
                     <div className="bg-slate-50 rounded-xl p-4 space-y-2 text-sm">
                       <div className="flex justify-between"><span className="text-slate-400">Date</span><span className="font-medium text-navy">{selectedDate}</span></div>
                       <div className="flex justify-between"><span className="text-slate-400">Time</span><span className="font-medium text-navy">{selectedTime}</span></div>
@@ -195,7 +196,7 @@ export default function ConsultationBooking({ triggerLabel = '📞 Book Free Con
                       <button onClick={submit} disabled={sending}
                         className="flex-1 py-2.5 rounded-xl font-bold text-white text-sm cursor-pointer disabled:opacity-60"
                         style={{ background: '#1B3A6B' }}>
-                        {sending ? '⏳ Booking...' : '📅 Confirm Booking'}
+                        {sending ? 'Booking...' : 'Confirm Booking'}
                       </button>
                     </div>
                   </div>

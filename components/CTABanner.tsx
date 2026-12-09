@@ -1,35 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import EstimateModal from './EstimateModal'
-
-function CheckDotIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-    </svg>
-  )
-}
-
-const TRUST_ITEMS = [
-  'Transparent Milestone Pricing',
-  'NDA Protected',
-  'Global Delivery Capabilities',
-]
 
 export default function CTABanner() {
-  const [estimateOpen, setEstimateOpen] = useState(false)
-
   return (
     <>
       <section
@@ -71,15 +44,9 @@ export default function CTABanner() {
 
         <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
-            {/* Eyebrow Pill Badge - Subtle Light Teal + Brand Teal Green */}
-            <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#159B83] bg-[#159B83]/[0.08] border border-[#159B83]/25 px-4 py-1.5 rounded-full shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#159B83]" />
-              <span>Begin Your Journey</span>
-            </span>
-
             {/* Main Heading - Deep Navy (#172B45) with Professional Blue (#286A9B) highlight */}
             <h2
-              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mt-5 mb-4 leading-[1.15] text-[#172B45] dark:text-[#E2E8F0]"
+              className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight mb-4 leading-[1.15] text-[#172B45] dark:text-[#E2E8F0]"
             >
               Ready to Move Your{' '}
               <span className="text-[#159B83] dark:text-[#13C6A4]">
@@ -97,9 +64,8 @@ export default function CTABanner() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
               {/* Primary CTA */}
-              <button
-                type="button"
-                onClick={() => setEstimateOpen(true)}
+              <Link
+                href="/estimate"
                 className="ks-cta-start-btn w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-[#13C6A4] dark:hover:bg-[#10B981] dark:text-[#0B2545] font-semibold dark:font-extrabold shadow-lg shadow-emerald-500/20 dark:shadow-[0_4px_20px_rgba(19,198,164,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 group"
               >
                 <span>Start Your Project Now</span>
@@ -109,7 +75,7 @@ export default function CTABanner() {
                 >
                   →
                 </span>
-              </button>
+              </Link>
 
               {/* Secondary CTA */}
               <Link
@@ -119,32 +85,9 @@ export default function CTABanner() {
                 <span>Contact Our Team</span>
               </Link>
             </div>
-
-            {/* Trust Indicators - Clean Teal Icons, Subtle Gold Accent Divider & Crisp Slate Text */}
-            <div className="mt-11 pt-6 border-t border-[#286A9B]/15 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-3 text-xs sm:text-[13px] font-medium text-[#64748B] dark:text-slate-400">
-              {TRUST_ITEMS.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full bg-[#159B83]/12 dark:bg-teal-950/70 border border-[#159B83]/25 dark:border-teal-800 text-[#159B83] dark:text-teal-400 flex items-center justify-center shrink-0">
-                    <CheckDotIcon className="w-2.5 h-2.5" />
-                  </span>
-                  <span className="text-[#475569] dark:text-slate-300">{item}</span>
-                  {idx < TRUST_ITEMS.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden sm:inline-block w-1 h-1 rounded-full bg-[#F2A900]/75 ml-4"
-                    />
-                  )}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </section>
-
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-      />
 
       <style jsx>{`
         :global(html.dark) .ks-cta-start-btn,

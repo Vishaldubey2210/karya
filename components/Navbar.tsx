@@ -11,14 +11,26 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect, useRef } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import EstimateModal from './EstimateModal'
 import { useLanguage } from '@/context/LanguageContext'
-import ScrollingAnnouncementBar from './ScrollingAnnouncementBar'
 import CountrySelectorModal from './CountrySelectorModal'
 import CountryDropdownMenu from './CountryDropdownMenu'
 import FestiveLogo from './FestiveLogo'
 import { useTheme } from '@/context/ThemeContext'
-import { Sun, Moon, ChevronDown } from 'lucide-react'
+import {
+  Check,
+  ChevronDown,
+  FileText,
+  Gift,
+  Globe,
+  HelpCircle,
+  Mic,
+  Moon,
+  Palette,
+  Rocket,
+  Sun,
+  Zap,
+} from 'lucide-react'
+import NavHoverDropdown from './NavHoverDropdown'
 
 interface AuthUser {
   id: number
@@ -31,7 +43,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [resourcesOpen, setResourcesOpen] = useState(false)
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(true)
-  const [estimateOpen, setEstimateOpen] = useState(false)
   const { country, language, setLanguage, t, availableLanguages, isCountryModalOpen, setIsCountryModalOpen } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
@@ -109,7 +120,6 @@ export default function Navbar() {
       if (e.key === 'Escape') {
         setMobileOpen(false)
         setResourcesOpen(false)
-        setEstimateOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
@@ -269,10 +279,7 @@ export default function Navbar() {
   return (
     <>
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50">
-        {/* ── Tier 1: Top Promotional Announcement Bar ─────────── */}
-        <ScrollingAnnouncementBar onOfferClick={() => setEstimateOpen(true)} />
-
-        {/* ── Tier 2: Contact Information & Utility Bar ─────────── */}
+        {/* ── Contact Information & Utility Bar ────────────────── */}
         <div className="bg-[#050C18] dark:bg-[#07192F] text-slate-300 text-[10px] sm:text-xs py-1 sm:py-1.5 px-2.5 sm:px-6 border-b border-slate-800/80 dark:border-slate-700/60 transition-colors">
           <div className="w-full max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 min-w-0">
             {/* Left: Clickable Contact Phone & Email (Always 100% visible across ALL mobile screens, tablets & desktops) */}
@@ -313,8 +320,8 @@ export default function Navbar() {
             {/* Right: 195 Sovereign Countries & Currency Selector + Language Selector */}
             <div className="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
               {/* Multi-Language Selector Dropdown */}
-              <div className="hidden xs:flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-0.5 text-[10px] sm:text-[11px] text-slate-300">
-                <span className="text-xs">🌐</span>
+              <div className="hidden xs:flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-0.5 text-[10px] sm:text-[11px] text-slate-300">
+                <Globe className="w-3 h-3 text-teal-400 shrink-0" aria-hidden="true" />
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as any)}
@@ -374,81 +381,95 @@ export default function Navbar() {
               </Link>
 
               {/* 2. About Us */}
-              <Link
+              <NavHoverDropdown
+                label={t('nav.about', 'About Us')}
                 href="/about"
-                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
-                  isActive('/about')
-                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
-                }`}
-              >
-                <span>{t('nav.about', 'About Us')}</span>
-                <span
-                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
-                    isActive('/about') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
-                  }`}
-                />
-              </Link>
+                active={isActive('/about')}
+                items={[
+                  { label: 'About Karya Saarthi', href: '/about', description: 'Our mission, vision & story' },
+                  { label: 'Core Guidelines', href: '/guidelines', description: 'Quality & execution standards' },
+                  {
+                    label: 'Policies & Governance',
+                    href: '/policies',
+                    description: 'Legal, privacy & compliance',
+                    subOptions: [
+                      { label: 'Privacy Policy', href: '/privacy-policy' },
+                      { label: 'Terms of Service', href: '/terms-of-service' },
+                      { label: 'Academic Integrity', href: '/academic-integrity' },
+                      { label: 'Refund Policy', href: '/refund-policy' },
+                    ],
+                  },
+                ]}
+              />
 
               {/* 3. Services */}
-              <Link
+              <NavHoverDropdown
+                label={t('nav.services', 'Services')}
                 href="/services"
-                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
-                  isActive('/services')
-                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
-                }`}
-              >
-                <span>{t('nav.services', 'Services')}</span>
-                <span
-                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
-                    isActive('/services') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
-                  }`}
-                />
-              </Link>
+                active={isActive('/services')}
+                items={[
+                  {
+                    label: 'All Marketplace Services',
+                    href: '/services',
+                    description: 'Browse full project catalog',
+                    subOptions: [
+                      { label: 'AI & Machine Learning', href: '/services?category=ai' },
+                      { label: 'Software & Web Development', href: '/services?category=software' },
+                      { label: 'Cybersecurity & Pentesting', href: '/services?category=cybersecurity' },
+                      { label: 'Data Science & Analytics', href: '/services?category=datascience' },
+                      { label: 'Academic & Research', href: '/services?category=academic' },
+                      { label: 'Marketing & SEO', href: '/services?category=marketing' },
+                    ],
+                  },
+                  { label: 'Compare Services', href: '/services/compare', description: 'Side-by-side plan comparison' },
+                  { label: 'Saarthi Craft Division', href: '/services?tab=craft', description: 'Handmade & specialized crafts' },
+                  { label: 'Saarthi Xpress', href: '/saarthi-xpress', description: 'Fast-track 48h delivery' },
+                ]}
+              />
 
               {/* 4. How It Works */}
-              <Link
-                href="/#workflow"
-                className="desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80 transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group"
-              >
-                <span>{t('nav.howItWorks', 'How It Works')}</span>
-                <span className="absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100" />
-              </Link>
+              <NavHoverDropdown
+                label={t('nav.howItWorks', 'How It Works')}
+                href="/how-it-works"
+                active={isActive('/how-it-works')}
+                items={[
+                  { label: 'Execution Workflow', href: '/how-it-works', description: 'Step-by-step delivery model' },
+                  { label: 'Project Workflow', href: '/workflow', description: 'Milestones & quality gates' },
+                  { label: 'FAQs', href: '/faqs', description: 'Common questions answered' },
+                ]}
+              />
 
               {/* 5. Portfolio */}
-              <Link
+              <NavHoverDropdown
+                label={t('nav.portfolio', 'Portfolio')}
                 href="/portfolio"
-                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out inline-flex items-center hover:-translate-y-0.5 hover:text-[#10b981] dark:hover:text-teal-300 group ${
-                  isActive('/portfolio')
-                    ? 'active text-[#0E9E83] dark:text-teal-400 font-bold bg-teal-50/80 dark:bg-teal-950/70 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
-                }`}
-              >
-                <span>{t('nav.portfolio', 'Portfolio')}</span>
-                <span
-                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
-                    isActive('/portfolio') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
-                  }`}
-                />
-              </Link>
+                active={isActive('/portfolio')}
+                items={[
+                  { label: 'All Case Studies', href: '/portfolio', description: 'Verified client & student projects' },
+                  { label: 'Events & Hackathons', href: '/events', description: 'Workshops & live cohorts' },
+                  { label: 'Podcasts', href: '/podcasts', description: 'Expert talks & discussions' },
+                ]}
+              />
 
               {/* 6. Enterprise */}
-              <Link
+              <NavHoverDropdown
+                label={t('nav.enterprise', 'Enterprise')}
                 href="/enterprise"
-                className={`desktop-nav-link relative px-1.5 xl:px-1.5 2xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13.5px] 2xl:text-[14px] font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center group ${
-                  isActive('/enterprise')
-                    ? 'active text-[#10b981] dark:text-teal-400 bg-emerald-50/80 dark:bg-teal-950/70 font-semibold'
-                    : 'text-slate-700 dark:text-slate-200 hover:text-[#10b981] dark:hover:text-teal-300 hover:bg-emerald-50/70 dark:hover:bg-slate-800/80'
-                }`}
-              >
-                <span>{t('nav.enterprise', 'Enterprise')}</span>
-                <span
-                  className={`absolute bottom-0.5 left-1.5 right-1.5 xl:left-2.5 xl:right-2.5 h-[2px] bg-[#10b981] dark:bg-teal-400 rounded-full transition-all duration-300 transform origin-left ${
-                    isActive('/enterprise') ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
-                  }`}
-                />
-              </Link>
+                active={isActive('/enterprise')}
+                items={[
+                  { label: 'Enterprise Solutions', href: '/enterprise', description: 'Custom B2B & institutional delivery' },
+                  { label: 'MoU & Campus Partnerships', href: '/mou', description: 'University & college collaborations' },
+                  {
+                    label: 'Vendor & Partner Portal',
+                    href: '/vendor',
+                    description: 'Collaborate with Karya Saarthi',
+                    subOptions: [
+                      { label: 'Apply as Vendor', href: '/vendor-apply' },
+                      { label: 'Referral Program', href: '/referral' },
+                    ],
+                  },
+                ]}
+              />
 
               {/* 7. Resources Dropdown */}
               <div
@@ -498,8 +519,8 @@ export default function Navbar() {
                         onClick={handleDirectNav('/services?tab=solution')}
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          ⚡
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Zap className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
@@ -518,8 +539,8 @@ export default function Navbar() {
                         onClick={handleDirectNav('/saarthi-xpress')}
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-amber-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-200/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          🚀
+                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-200/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Rocket className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
@@ -539,8 +560,8 @@ export default function Navbar() {
                         onClick={handleDirectNav('/services?tab=craft')}
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          🎨
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Palette className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug flex items-center gap-1.5">
@@ -581,8 +602,8 @@ export default function Navbar() {
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          📝
+                        <span className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/80 border border-teal-100/80 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <FileText className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
@@ -599,8 +620,8 @@ export default function Navbar() {
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-100/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          🎙️
+                        <span className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-100/80 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Mic className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
@@ -617,8 +638,8 @@ export default function Navbar() {
                         className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                         onClick={() => setResourcesOpen(false)}
                       >
-                        <span className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-100/80 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform">
-                          🎁
+                        <span className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-100/80 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Gift className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="flex flex-col">
                           <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E9E83] dark:group-hover:text-teal-300 leading-snug">
@@ -636,8 +657,8 @@ export default function Navbar() {
                           className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#0E9E83] dark:hover:text-teal-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                           onClick={() => setResourcesOpen(false)}
                         >
-                          <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center text-xs shrink-0">
-                            ❓
+                          <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0">
+                            <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
                           </span>
                           <span className="font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#0E9E83] dark:group-hover:text-teal-300">
                             Frequently Asked Questions
@@ -1096,7 +1117,7 @@ export default function Navbar() {
                       className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
                     >
                       <span className="flex items-center gap-2">
-                        <span>⚡</span>
+                        <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Saarthi Solution Services</span>
                       </span>
                     </Link>
@@ -1111,7 +1132,7 @@ export default function Navbar() {
                       className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/60 hover:bg-amber-100/70 dark:hover:bg-amber-900/60 rounded-lg transition-colors mb-1"
                     >
                       <span className="flex items-center gap-2">
-                        <span>🚀</span>
+                        <Rocket className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Saarthi Xpress (Fast Track)</span>
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-950 dark:text-amber-200 font-bold">1-24h</span>
@@ -1127,7 +1148,7 @@ export default function Navbar() {
                       className="min-h-[40px] flex items-center justify-between px-3 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/60 hover:bg-teal-100/70 dark:hover:bg-teal-900/60 rounded-lg transition-colors mb-1"
                     >
                       <span className="flex items-center gap-2">
-                        <span>🎨</span>
+                        <Palette className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Saarthi Craft (Models &amp; Files)</span>
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 dark:bg-teal-800 text-teal-900 dark:text-teal-100 font-bold">500+ Items</span>
@@ -1152,30 +1173,34 @@ export default function Navbar() {
                     <Link
                       href="/blogs"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                      className="min-h-[40px] flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
-                      📝 Engineering &amp; Research Blog
+                      <FileText className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" aria-hidden="true" />
+                      <span>Engineering &amp; Research Blog</span>
                     </Link>
                     <Link
                       href="/podcasts"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                      className="min-h-[40px] flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
-                      🎙️ Tech &amp; Career Podcasts
+                      <Mic className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+                      <span>Tech &amp; Career Podcasts</span>
                     </Link>
                     <Link
                       href="/referral"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                      className="min-h-[40px] flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
-                      🎁 Refer &amp; Earn Rewards
+                      <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Refer &amp; Earn Rewards</span>
                     </Link>
                     <Link
                       href="/#faqs"
                       onClick={() => setMobileOpen(false)}
-                      className="min-h-[40px] flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                      className="min-h-[40px] flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
-                      ❓ Frequently Asked Questions
+                      <HelpCircle className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+                      <span>Frequently Asked Questions</span>
                     </Link>
                   </div>
                 )}
@@ -1293,22 +1318,17 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* ── Global 195-Country Modal & Estimate Modal ─────────── */}
+      {/* ── Global 195-Country Selector ───────────────────────── */}
       <CountrySelectorModal
         isOpen={isCountryModalOpen}
         onClose={() => setIsCountryModalOpen(false)}
       />
 
-      <EstimateModal
-        isOpen={estimateOpen}
-        onClose={() => setEstimateOpen(false)}
-      />
-
       {/* ── Prominent Logout Toast Notification (100% English) ── */}
       {logoutNotice && (
         <div className="fixed top-24 right-4 sm:right-8 z-[9999] bg-white border-2 border-rose-400 shadow-2xl shadow-rose-500/20 rounded-2xl p-4 flex items-center gap-3.5 max-w-sm animate-in fade-in slide-in-from-top-4 duration-300">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white font-black text-lg shrink-0 shadow-md shadow-rose-500/30">
-            ✓
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-white shrink-0 shadow-md shadow-rose-500/30">
+            <Check className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">

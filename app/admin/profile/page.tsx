@@ -3,12 +3,13 @@
 import { useEffect, useState, useCallback, Suspense } from 'react'
 import { motion, AnimatePresence } from '@/lib/motion'
 import { useSearchParams } from 'next/navigation'
+import { UiIcon } from '@/components/UiIcon'
 
 interface Doc { id: number; doc_type: string; title: string; doc_url?: string; month?: string; notes?: string; created_at: string; uploader?: { fullname: string } }
 interface Appraisal { id: number; period: string; rating: number; performance_score?: number; goals_met?: number; feedback?: string; strengths?: string; areas_to_improve?: string; reviewed_at?: string; reviewer?: { fullname: string } }
 interface Leave { id: number; leave_type: string; start_date: string; end_date: string; days: number; reason: string; status: string; created_at: string }
 
-const DOC_TYPE_ICONS: Record<string, string> = { joining_letter:'📜', offer_letter:'📋', payslip:'💰', appraisal:'⭐', id_card:'🪪', nda:'🔒', other:'📄' }
+const DOC_TYPE_ICONS: Record<string, string> = { joining_letter:'', offer_letter:'', payslip:'', appraisal:'', id_card:'', nda:'', other:'' }
 const DOC_TYPE_COLORS: Record<string, string> = { joining_letter:'#8B5CF6', offer_letter:'#3B82F6', payslip:'#10B981', appraisal:'#F59E0B', id_card:'#06B6D4', nda:'#EF4444', other:'#6B7280' }
 
 const LEAVE_TYPES = ['casual','sick','earned','maternity','paternity','unpaid','comp_off']
@@ -20,9 +21,9 @@ const STATUS_STYLES: Record<string, { bg: string; text: string }> = {
 
 type TabKey = 'docs' | 'appraisals' | 'leaves'
 const TABS = [
-  { key: 'docs' as TabKey, label: '📁 My Documents' },
-  { key: 'appraisals' as TabKey, label: '⭐ Appraisals' },
-  { key: 'leaves' as TabKey, label: '🏖️ Leave History' },
+  { key: 'docs' as TabKey, label: 'My Documents' },
+  { key: 'appraisals' as TabKey, label: 'Appraisals' },
+  { key: 'leaves' as TabKey, label: 'Leave History' },
 ]
 const VALID_TABS: TabKey[] = ['docs', 'appraisals', 'leaves']
 
@@ -87,9 +88,9 @@ function ProfileContent() {
       setDocs(p => [d.doc, ...p])
       setDocForm({ doc_type: 'joining_letter', title: '', doc_url: '', month: '', notes: '' })
       setShowDocForm(false)
-      showToast('✅ Document uploaded successfully!')
+      showToast('Document uploaded successfully!')
     } else {
-      showToast('❌ Failed to upload document')
+      showToast('Failed to upload document')
     }
   }
 
@@ -100,9 +101,9 @@ function ProfileContent() {
       loadLeaves()
       setLeaveForm({ leave_type: 'casual', start_date: '', end_date: '', days: '', reason: '' })
       setShowLeaveForm(false)
-      showToast('✅ Leave request submitted!')
+      showToast('Leave request submitted!')
     } else {
-      showToast('❌ Failed to submit leave request')
+      showToast('Failed to submit leave request')
     }
   }
 
@@ -111,7 +112,7 @@ function ProfileContent() {
     const res = await fetch('/api/admin/profile', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete_doc', id }) })
     if (res.ok) {
       setDocs(p => p.filter(d => d.id !== id))
-      showToast('🗑️ Document removed')
+      showToast('Document removed')
     }
   }
 
@@ -126,7 +127,7 @@ function ProfileContent() {
         {toast && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="fixed top-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-bold"
-            style={{ background: toast.startsWith('✅') ? '#10B981' : '#EF4444' }}>
+            style={{ background: toast.startsWith('') ? '#10B981' : '#EF4444' }}>
             {toast}
           </motion.div>
         )}
@@ -134,7 +135,7 @@ function ProfileContent() {
 
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-navy font-heading">👤 My Profile &amp; Documents</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-navy font-heading">My Profile &amp; Documents</h1>
           <p className="text-slate-500 text-sm mt-0.5">Your joining documents, payslips, appraisals and leave history</p>
         </div>
       </div>
@@ -170,7 +171,7 @@ function ProfileContent() {
             {showDocForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy font-heading mb-4">📎 Upload Your Document</h4>
+                <h4 className="font-bold text-navy font-heading mb-4"><UiIcon name="paperclip" className="w-4 h-4 inline-block shrink-0" /> Upload Your Document</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   <select value={docForm.doc_type} onChange={e => setDocForm(p => ({ ...p, doc_type: e.target.value }))}
                     className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
@@ -204,7 +205,7 @@ function ProfileContent() {
           {/* Payslips */}
           {payslips.length > 0 && (
             <div>
-              <h3 className="font-bold text-slate-600 text-sm mb-3">💰 Payslips</h3>
+              <h3 className="font-bold text-slate-600 text-sm mb-3"><UiIcon name="dollar" className="w-4 h-4 inline-block shrink-0" /> Payslips</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {payslips.map(d => <DocCard key={d.id} doc={d} onDelete={deleteDoc} />)}
               </div>
@@ -214,7 +215,7 @@ function ProfileContent() {
           {/* Joining Docs */}
           {joiningDocs.length > 0 && (
             <div>
-              <h3 className="font-bold text-slate-600 text-sm mb-3">📋 Joining &amp; HR Documents</h3>
+              <h3 className="font-bold text-slate-600 text-sm mb-3">Joining &amp; HR Documents</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {joiningDocs.map(d => <DocCard key={d.id} doc={d} onDelete={deleteDoc} />)}
               </div>
@@ -224,7 +225,7 @@ function ProfileContent() {
           {/* Other docs */}
           {otherDocs.length > 0 && (
             <div>
-              <h3 className="font-bold text-slate-600 text-sm mb-3">📁 Other Documents</h3>
+              <h3 className="font-bold text-slate-600 text-sm mb-3"><UiIcon name="folder" className="w-4 h-4 inline-block shrink-0" /> Other Documents</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {otherDocs.map(d => <DocCard key={d.id} doc={d} onDelete={deleteDoc} />)}
               </div>
@@ -233,7 +234,7 @@ function ProfileContent() {
 
           {docs.length === 0 && !showDocForm && (
             <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-              <span className="text-5xl block mb-3">📁</span>
+              <span className="text-5xl block mb-3"><UiIcon name="folder" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-400 text-sm mb-4">No documents yet. Upload your joining letter, payslips, or other documents.</p>
               <button onClick={() => setShowDocForm(true)}
                 className="px-4 py-2 rounded-xl font-bold text-white text-xs cursor-pointer hover:opacity-90"
@@ -248,7 +249,7 @@ function ProfileContent() {
         <div className="space-y-4">
           {appraisals.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-              <span className="text-5xl block mb-3">⭐</span>
+              <span className="text-5xl block mb-3"><UiIcon name="star" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-400 text-sm">No appraisals yet. Your manager or HR will add appraisal records here.</p>
             </div>
           ) : (
@@ -262,7 +263,7 @@ function ProfileContent() {
                   </div>
                   {a.rating && (
                     <div className="text-right">
-                      <p className="text-amber-400 text-lg font-bold">{'★'.repeat(Math.floor(a.rating))}{'☆'.repeat(5 - Math.floor(a.rating))}</p>
+                      <p className="text-amber-400 text-lg font-bold">{''.repeat(Math.floor(a.rating))}{''.repeat(5 - Math.floor(a.rating))}</p>
                       <p className="text-xs text-slate-400">{a.rating}/5 Rating</p>
                     </div>
                   )}
@@ -293,9 +294,9 @@ function ProfileContent() {
                 </div>
 
                 <div className="space-y-3">
-                  {a.feedback && <div className="bg-blue-50 rounded-xl p-4"><p className="text-xs font-bold text-blue-600 mb-1">💬 Manager Feedback</p><p className="text-sm text-slate-700">{a.feedback}</p></div>}
-                  {a.strengths && <div className="bg-green-50 rounded-xl p-4"><p className="text-xs font-bold text-green-600 mb-1">✅ Strengths</p><p className="text-sm text-slate-700">{a.strengths}</p></div>}
-                  {a.areas_to_improve && <div className="bg-amber-50 rounded-xl p-4"><p className="text-xs font-bold text-amber-600 mb-1">📈 Areas to Improve</p><p className="text-sm text-slate-700">{a.areas_to_improve}</p></div>}
+                  {a.feedback && <div className="bg-blue-50 rounded-xl p-4"><p className="text-xs font-bold text-blue-600 mb-1"><UiIcon name="message" className="w-4 h-4 inline-block shrink-0" /> Manager Feedback</p><p className="text-sm text-slate-700">{a.feedback}</p></div>}
+                  {a.strengths && <div className="bg-green-50 rounded-xl p-4"><p className="text-xs font-bold text-green-600 mb-1"><UiIcon name="check-circle" className="w-4 h-4 inline-block shrink-0" /> Strengths</p><p className="text-sm text-slate-700">{a.strengths}</p></div>}
+                  {a.areas_to_improve && <div className="bg-amber-50 rounded-xl p-4"><p className="text-xs font-bold text-amber-600 mb-1"><UiIcon name="trending" className="w-4 h-4 inline-block shrink-0" /> Areas to Improve</p><p className="text-sm text-slate-700">{a.areas_to_improve}</p></div>}
                 </div>
               </motion.div>
             ))
@@ -318,7 +319,7 @@ function ProfileContent() {
             {showLeaveForm && (
               <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h4 className="font-bold text-navy font-heading mb-4">🏖️ Apply for Leave</h4>
+                <h4 className="font-bold text-navy font-heading mb-4"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /> Apply for Leave</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   <select value={leaveForm.leave_type} onChange={e => setLeaveForm(p => ({ ...p, leave_type: e.target.value }))}
                     className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none">
@@ -363,7 +364,7 @@ function ProfileContent() {
 
           {leaves.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-slate-100">
-              <span className="text-5xl block mb-3">🏖️</span>
+              <span className="text-5xl block mb-3"><UiIcon name="calendar" className="w-4 h-4 inline-block shrink-0" /></span>
               <p className="text-slate-400 text-sm">No leave requests yet</p>
             </div>
           ) : (
@@ -407,7 +408,7 @@ function ProfileContent() {
 
 function DocCard({ doc, onDelete }: { doc: Doc; onDelete: (id: number) => void }) {
   const color = DOC_TYPE_COLORS[doc.doc_type] || '#6B7280'
-  const icon = DOC_TYPE_ICONS[doc.doc_type] || '📄'
+  const icon = DOC_TYPE_ICONS[doc.doc_type] || ''
 
   return (
     <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
@@ -423,12 +424,12 @@ function DocCard({ doc, onDelete }: { doc: Doc; onDelete: (id: number) => void }
         {doc.doc_url && (
           <a href={doc.doc_url} target="_blank" rel="noreferrer"
             className="flex-1 text-center py-1.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition-colors">
-            🔗 Open
+            <UiIcon name="link" className="w-4 h-4 inline-block shrink-0" /> Open
           </a>
         )}
         <button onClick={() => onDelete(doc.id)}
           className="px-2 py-1.5 rounded-lg text-[10px] bg-slate-50 text-slate-400 hover:bg-red-50 hover:text-red-500 cursor-pointer transition-colors">
-          🗑
+          <UiIcon name="trash" className="w-4 h-4 inline-block shrink-0" />
         </button>
       </div>
     </div>

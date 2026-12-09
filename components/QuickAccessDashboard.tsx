@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { UiIcon } from '@/components/UiIcon'
 
 // ─── Dark-themed Widget Wrapper ────────────────────────────────────────────────
 const W = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
@@ -60,7 +61,7 @@ const PodcastWidget = () => {
 
   return (
     <W delay={0}>
-      <WidgetTitle icon="🎙️" label="Latest Podcast" href="/podcasts" />
+      <WidgetTitle icon="" label="Latest Podcast" href="/podcasts" />
       {!data ? (
         <div style={{ flex: 1 }}>
           <div style={skRow} className="skeleton" />
@@ -103,7 +104,7 @@ const PodcastWidget = () => {
               fontSize: 11, fontWeight: 700,
               backgroundColor: 'rgba(239,68,68,0.12)', color: '#ef4444',
               border: '1px solid rgba(239,68,68,0.2)', textDecoration: 'none',
-            }}>📺 Subscribe</a>
+            }}><UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Subscribe</a>
           </div>
         </div>
       )}
@@ -139,7 +140,7 @@ const HackathonWidget = () => {
 
   return (
     <W delay={80}>
-      <WidgetTitle icon="💻" label="Hackathon" href="/hackathons" linkLabel="View All →" />
+      <WidgetTitle icon="" label="Hackathon" href="/hackathons" linkLabel="View All →" />
       {!event ? (
         <div style={{ flex: 1 }}>
           <div style={skRow} className="skeleton" />
@@ -203,7 +204,7 @@ const SeminarWidget = () => {
 
   return (
     <W delay={160}>
-      <WidgetTitle icon="🎓" label="Upcoming Seminar" href="/events" linkLabel="View All →" />
+      <WidgetTitle icon="" label="Upcoming Seminar" href="/events" linkLabel="View All →" />
       {!event ? (
         <div style={{ flex: 1 }}>
           <div style={skRow} className="skeleton" />
@@ -218,7 +219,7 @@ const SeminarWidget = () => {
           <h4 style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-ink)', fontFamily: 'var(--font-display)', marginTop: 6, marginBottom: 8, lineHeight: 1.35 }}>{event.title}</h4>
           <p style={{ fontSize: 12, color: 'var(--color-ink-muted)', marginBottom: 14 }}>Speaker: <span style={{ fontWeight: 600, color: 'var(--color-ink)' }}>Dr. Industry Expert</span></p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 'auto' }}>
-            {[{ label: '📅 Add to Google Calendar', color: '#0099ff' }, { label: '📼 View Past Recordings', color: '#22c55e' }].map(item => (
+            {[{ label: 'Add to Google Calendar', color: '#0099ff' }, { label: 'View Past Recordings', color: '#22c55e' }].map(item => (
               <a key={item.label} href="#" style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 fontSize: 11, fontWeight: 600, color: 'var(--color-ink-muted)',
@@ -272,7 +273,7 @@ export default function QuickAccessDashboard() {
             backgroundColor: 'rgba(0,153,255,0.08)', color: 'var(--color-accent-blue)',
             border: '1px solid rgba(0,153,255,0.18)', marginBottom: 18,
           }}>
-            ⚡ Quick Access
+            <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" /> Quick Access
           </span>
           <h2 style={{
             fontFamily: 'var(--font-display)',

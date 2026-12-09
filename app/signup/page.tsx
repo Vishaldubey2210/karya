@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect, useCallback, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Navbar from '@/components/Navbar'
+import { UiIcon } from '@/components/UiIcon'
 
 type SignupStep = 'form' | 'otp' | 'complete'
 
@@ -255,7 +256,7 @@ function SignupContent() {
                   className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-slate-200/75 dark:border-slate-700/80 hover:border-[#159B83]/35 transition-colors flex items-start gap-2.5"
                 >
                   <span className="w-5 h-5 rounded-full bg-[#159B83]/12 dark:bg-[#159B83]/25 text-[#159B83] dark:text-emerald-400 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">
-                    ✓
+                    <UiIcon name="zap" className="w-4 h-4 inline-block shrink-0" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#172B45] dark:text-slate-100 leading-snug">{item.title}</p>
@@ -322,7 +323,7 @@ function SignupContent() {
               {/* Error Alert */}
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3.5 py-3 flex items-start gap-2.5">
-                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p className="text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed">{error}</p>
                 </div>
               )}
@@ -591,7 +592,7 @@ function SignupContent() {
               </p>
 
               <div className="mb-5 rounded-xl bg-teal-50/90 dark:bg-slate-900/90 dark:border dark:border-slate-700/80 dark:text-slate-200 border border-[#159B83]/30 p-3.5 text-xs leading-relaxed whitespace-normal flex items-start gap-2.5 shadow-2xs">
-                <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold shrink-0 mt-0.5">📩</span>
+                <span className="text-[#159B83] dark:text-emerald-400 text-base font-bold shrink-0 mt-0.5"><UiIcon name="mail" className="w-4 h-4 inline-block shrink-0" /></span>
                 <div className="min-w-0 flex-1 whitespace-normal break-words">
                   <p className="font-bold text-[#172B45] dark:text-white leading-snug mb-1">
                     Real OTP sent to your registered email
@@ -600,14 +601,14 @@ function SignupContent() {
                     Please check the Gmail app or inbox on your phone for the 6-digit code sent to <strong className="text-[#172B45] dark:text-emerald-300 font-semibold">{formData.email}</strong>.
                   </p>
                   <p className="text-[11px] text-[#0D9488] dark:text-emerald-400/90 leading-relaxed mt-2 pt-2 border-t border-teal-200/60 dark:border-slate-800 whitespace-normal">
-                    💡 <strong>Quick Step:</strong> Enter the 6-digit OTP code directly in the 6 boxes below. (If checking on your mobile phone, enter the code here on your computer rather than clicking the local link).
+                    <UiIcon name="lightbulb" className="w-4 h-4 inline-block shrink-0" /> <strong>Quick Step:</strong> Enter the 6-digit OTP code directly in the 6 boxes below. (If checking on your mobile phone, enter the code here on your computer rather than clicking the local link).
                   </p>
                 </div>
               </div>
 
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-3.5 py-3 flex items-start gap-2.5">
-                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5">⚠</span>
+                  <span className="text-rose-600 dark:text-rose-400 font-bold text-sm leading-none mt-0.5"><UiIcon name="alert" className="w-4 h-4 inline-block shrink-0" /></span>
                   <p className="text-xs font-medium text-rose-700 dark:text-rose-300 leading-relaxed">{error}</p>
                 </div>
               )}
@@ -683,7 +684,7 @@ function SignupContent() {
           {step === 'complete' && (
             <div className="text-center py-4">
               <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-emerald-950/70 border border-[#159B83]/25 dark:border-emerald-700/60 text-3xl flex items-center justify-center mx-auto mb-5">
-                🎉
+                <UiIcon name="sparkles" className="w-4 h-4 inline-block shrink-0" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B45] dark:text-white mb-2">You&apos;re in!</h2>
               {success && <p className="text-sm font-medium text-[#159B83] dark:text-emerald-400 mb-6">{success}</p>}

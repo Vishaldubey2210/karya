@@ -21,7 +21,7 @@ function getSmartFallbackResponse(
       .join('\n')
 
     return {
-      text: `Namaste! As your **Saarthi 2.0 Global Guide**, here is a step-by-step framework for **${guide.title}**:\n\n### 📘 Academic & Technical Roadmap:\n${guide.keyConcepts.map((c, i) => `${i + 1}. **${c}**`).join('\n')}\n\n💡 **Mentor's Advice:** ${guide.teachingAdvice}\n\n---\n### 🚀 Recommended Karya Saarthi Solutions:\n${servicesList || '• Comprehensive Project Guidance & Custom Execution'}\n\nNeed hands-on expert execution or urgent delivery? You can connect directly with our human specialists on WhatsApp at **+91 85950 25753** or email **support@karyasaarthi.com**.`,
+      text: `Namaste! As your **Saarthi 2.0 Global Guide**, here is a step-by-step framework for **${guide.title}**:\n\n### Academic & Technical Roadmap:\n${guide.keyConcepts.map((c, i) => `${i + 1}. **${c}**`).join('\n')}\n\n**Mentor's Advice:** ${guide.teachingAdvice}\n\n---\n### Recommended Karya Saarthi Solutions:\n${servicesList || '• Comprehensive Project Guidance & Custom Execution'}\n\nNeed hands-on expert execution or urgent delivery? You can connect directly with our human specialists on WhatsApp at **+91 85950 25753** or email **support@karyasaarthi.com**.`,
       suggestions: [
         'Talk on WhatsApp',
         'Pricing & Timelines',
@@ -39,7 +39,7 @@ function getSmartFallbackResponse(
     q.includes('fee')
   ) {
     return {
-      text: `Here is our transparent pricing structure across our key verticals:\n\n⚡ **Saarthi Express (1–4 Hr Delivery):**\n• Thesis & Formatting (APA/IEEE/Harvard): ₹500\n• AI Content Humanisation (Turnitin-safe): ₹500\n• Urgent Plagiarism Removal & Rewriting: ₹800\n• Code Bug Fixing & Debugging: ₹600\n\n🎓 **Academic & Research Solutions:**\n• Master's Thesis: ₹15,000 – ₹25,000\n• Research Paper (Scopus / UGC CARE): ₹5,000 – ₹8,000\n\n💻 **Software & Engineering:**\n• Responsive Website / Web App: ₹10,000 – ₹30,000\n\n🎨 **Saarthi Craft (Physical & 3D Models):**\n• B.Ed TLM, Working Science & Robotics Models: ₹500 – ₹15,000\n\nClick **"Start Your Project"** or **"Schedule Free Consultation"** for a detailed milestone quote!`,
+      text: `Here is our transparent pricing structure across our key verticals:\n\n**Saarthi Express (1–4 Hr Delivery):**\n• Thesis & Formatting (APA/IEEE/Harvard): ₹500\n• AI Content Humanisation (Turnitin-safe): ₹500\n• Urgent Plagiarism Removal & Rewriting: ₹800\n• Code Bug Fixing & Debugging: ₹600\n\n**Academic & Research Solutions:**\n• Master's Thesis: ₹15,000 – ₹25,000\n• Research Paper (Scopus / UGC CARE): ₹5,000 – ₹8,000\n\n**Software & Engineering:**\n• Responsive Website / Web App: ₹10,000 – ₹30,000\n\n**Saarthi Craft (Physical & 3D Models):**\n• B.Ed TLM, Working Science & Robotics Models: ₹500 – ₹15,000\n\nClick **"Start Your Project"** or **"Schedule Free Consultation"** for a detailed milestone quote!`,
       suggestions: [
         'Thesis Formatting',
         'Plagiarism Removal',
@@ -51,21 +51,21 @@ function getSmartFallbackResponse(
 
   if (q.includes('craft') || q.includes('model') || q.includes('tlm')) {
     return {
-      text: `Welcome to **Saarthi Craft**! 🎨 We design and craft physical, working, and 3D educational models:\n\n• **B.Ed TLM & Teaching Aids:** Chart models, interactive learning kits\n• **Science Exhibition & Robotics:** Working physics, chemistry & automated models\n• **Medical & Nursing Demonstrators:** Anatomical models & organ kits\n\nAll models are handcrafted by artisans and delivered safely pan-India within 3-7 days. Would you like a catalog or custom quote?`,
+      text: `Welcome to **Saarthi Craft**! We design and craft physical, working, and 3D educational models:\n\n• **B.Ed TLM & Teaching Aids:** Chart models, interactive learning kits\n• **Science Exhibition & Robotics:** Working physics, chemistry & automated models\n• **Medical & Nursing Demonstrators:** Anatomical models & organ kits\n\nAll models are handcrafted by artisans and delivered safely pan-India within 3-7 days. Would you like a catalog or custom quote?`,
       suggestions: ['B.Ed TLM Models', 'Science Exhibition Models', 'Talk to Artisan Team'],
     }
   }
 
   if (q.includes('hub') || q.includes('buy code') || q.includes('notes')) {
     return {
-      text: `Explore **KS Hub** — India's verified student & developer digital marketplace! 🛒\n\n• Instant verified full-stack project source codes (React, Next.js, Python, Flutter)\n• Semester lecture notes, viva question banks & project reports\n• Peer-to-peer code exchange verified by tech mentors\n\nInstant download available starting at ₹299.`,
+      text: `Explore **KS Hub** — India's verified student & developer digital marketplace! \n\n• Instant verified full-stack project source codes (React, Next.js, Python, Flutter)\n• Semester lecture notes, viva question banks & project reports\n• Peer-to-peer code exchange verified by tech mentors\n\nInstant download available starting at ₹299.`,
       suggestions: ['Browse Source Codes', 'Semester Notes', 'Sell My Project on KS Hub'],
     }
   }
 
   if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('namaste') || q.trim() === '') {
     return {
-      text: `Namaste! 👋 I am **Saarthi 2.0**, your Global AI Educational & Project Consultant at Karya Saarthi.\n\nI can guide you step-by-step through:\n1. 🎓 **Academic Research & Thesis** (Methodology, APA/IEEE formatting, Turnitin originality)\n2. 💻 **Full-Stack Development & Debugging** (Next.js, React, Node.js, Python)\n3. ⚡ **Saarthi Express** (Urgent 1–4 Hour turnaround for formatting, bug fixes & AI humanisation)\n4. 🎨 **Saarthi Craft** (Handmade & 3D working models for science exhibitions & B.Ed)\n5. 🛒 **KS Hub & Gaming** (Verified project codes & esports tournaments)\n\nHow can I mentor or assist your project today?`,
+      text: `Namaste! I am **Saarthi 2.0**, your Global AI Educational & Project Consultant at Karya Saarthi.\n\nI can guide you step-by-step through:\n1. **Academic Research & Thesis** (Methodology, APA/IEEE formatting, Turnitin originality)\n2. **Full-Stack Development & Debugging** (Next.js, React, Node.js, Python)\n3. **Saarthi Express** (Urgent 1–4 Hour turnaround for formatting, bug fixes & AI humanisation)\n4. **Saarthi Craft** (Handmade & 3D working models for science exhibitions & B.Ed)\n5. **KS Hub & Gaming** (Verified project codes & esports tournaments)\n\nHow can I mentor or assist your project today?`,
       suggestions: [
         'Research Methodology help',
         'Thesis formatting ₹500',
